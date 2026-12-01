@@ -1,11 +1,11 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { Photo, Project } from '@/lib/types';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import MasonryGrid from './MasonryGrid';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
 
 interface HomeGalleryProps {
   photos: Photo[];
@@ -17,9 +17,14 @@ const photoAspect = (photo: Photo) =>
   photo.width && photo.height ? photo.height / photo.width : undefined;
 
 export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
-  const searchParams = useSearchParams();
-  const scrollToPhotoId = searchParams.get('photoId');
   const photoRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+
+  // useSearchParams yerine tarayıcıdan okunur: hook sayfayı Suspense'e düşürüp galeriyi
+  // sunucu HTML'inden çıkarıyordu, fotoğraflar JS yüklenene kadar görünmüyordu.
+  const [scrollToPhotoId, setScrollToPhotoId] = useState<string | null>(null);
+  useEffect(() => {
+    setScrollToPhotoId(new URLSearchParams(window.location.search).get('photoId'));
+  }, []);
 
   const [pageReady, setPageReady] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -88,7 +93,8 @@ export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
     img.onload = () => {
       if (!cancelled) setLightboxPortrait(img.naturalHeight > img.naturalWidth);
     };
-    img.src = currentPhoto.url;
+    // Yönü anlamak için küçük sürüm yeterli; orijinali (~10 MB) indirmeyelim
+    img.src = cloudinaryLoader({ src: currentPhoto.url, width: 64, quality: 40 });
     return () => {
       cancelled = true;
     };
@@ -118,13 +124,7 @@ export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
 
   if (photos.length === 0) {
     return (
-      <div
-        className="px-4 md:px-6 lg:px-8 py-20 text-center"
-        style={{
-          opacity: pageReady ? 1 : 0,
-          transition: 'opacity 1s ease',
-        }}
-      >
+      <div className="px-4 md:px-6 lg:px-8 py-20 text-center animate-fade-in">
         <p className="text-neutral-500">Henüz fotoğraf eklenmemiş.</p>
       </div>
     );
@@ -139,13 +139,7 @@ export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
   return (
     <>
       {/* Gallery Grid */}
-      <div
-        className="px-4 md:px-6 lg:px-8 bg-[#f5f5f5] py-8"
-        style={{
-          opacity: pageReady ? 1 : 0,
-          transition: 'opacity 1.2s ease',
-        }}
-      >
+      <div className="px-4 md:px-6 lg:px-8 bg-[#f5f5f5] py-8 animate-fade-in">
         <MasonryGrid
           items={photos}
           getKey={photoKey}
@@ -198,11 +192,12 @@ export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
                         }}
                       >
                         <Image
+                          loader={cloudinaryLoader}
                           src={photo.url}
                           alt={photo.title || 'Photo'}
                           width={800}
                           height={600}
-                          quality={90}
+                          quality={80}
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="w-full h-auto block"
                         />
@@ -295,11 +290,12 @@ export default function HomeGallery({ photos, projects }: HomeGalleryProps) {
                   >
                     <Image
                       key={currentPhoto.id}
+                      loader={cloudinaryLoader}
                       src={currentPhoto.url}
                       alt={currentPhoto.title || ''}
                       width={isPortrait ? 1280 : 1920}
                       height={isPortrait ? 1920 : 1280}
-                      quality={95}
+                      quality={90}
                       sizes="100vw"
                       className="block w-auto h-auto object-contain max-w-[calc(100vw-100px)] sm:max-w-[calc(100vw-164px)] md:max-w-[calc(100vw-196px)] max-h-[calc(100vh-168px)] sm:max-h-[calc(100vh-252px)] md:max-h-[calc(100vh-284px)]"
                       priority

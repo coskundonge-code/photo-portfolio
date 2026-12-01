@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { Save, Loader2, Upload, X, Globe, Menu, User, Mail } from 'lucide-react';
 import { getSettings, updateSettings, uploadImage } from '@/lib/supabase';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
 import { Settings } from '@/lib/types';
 import toast from 'react-hot-toast';
 
@@ -215,7 +216,7 @@ export default function SettingsPage() {
               <div className="flex items-start gap-6">
                 {aboutImage ? (
                   <div className="relative w-40 h-40 rounded-lg overflow-hidden">
-                    <Image src={aboutImage} alt="About" fill className="object-cover grayscale" />
+                    <Image loader={cloudinaryLoader} src={aboutImage} alt="About" fill sizes="160px" className="object-cover grayscale" />
                     <button
                       onClick={() => setAboutImage('')}
                       className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600"

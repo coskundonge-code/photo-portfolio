@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback, memo } from 'react';
 import Image from 'next/image';
 import { Loader2, Plus, Edit2, Trash2, X, Upload, ImageIcon, Star, ShoppingBag, CheckSquare, Square, GripVertical } from 'lucide-react';
-import { getPhotos, getProjects, createPhoto, updatePhoto, deletePhoto, getAllProducts, createProduct, createProductSize, updateProduct, uploadImage, updatePhotoOrder } from '@/lib/supabase';
+import { getPhotos, getProjects, createPhoto, updatePhoto, deletePhotos, getAllProducts, createProduct, createProductSize, updateProduct, uploadImage, updatePhotoOrder } from '@/lib/supabase';
 import { smartUploadToCloudinary } from '@/lib/cloudinary';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
+import { refreshPublicSite } from '@/lib/revalidate';
 import { Photo, Project, Product } from '@/lib/types';
 import {
   DndContext,
@@ -49,7 +51,8 @@ interface SortablePhotoItemProps {
   onDelete: (id: string) => void;
 }
 
-function SortablePhotoItem({
+// memo: bir fotoğrafı seçmek yalnızca o kartı yeniden çizsin (önceden tüm kartlar çiziliyordu, tık 270+ ms sürüyordu)
+const SortablePhotoItem = memo(function SortablePhotoItem({
   photo,
   isSelectionMode,
   isSelected,
@@ -102,7 +105,15 @@ function SortablePhotoItem({
         className="aspect-square relative cursor-pointer"
         onClick={isSelectionMode ? () => onToggleSelection(photo.id) : undefined}
       >
-        <Image src={photo.url} alt={photo.title || ''} fill className="object-cover" />
+        <Image
+          loader={cloudinaryLoader}
+          src={photo.url}
+          alt={photo.title || ''}
+          fill
+          quality={70}
+          sizes="(max-width: 768px) 50vw, (max-width: 1280px) 25vw, 20vw"
+          className="object-cover"
+        />
 
         {isSelectionMode ? (
           <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
@@ -164,7 +175,7 @@ function SortablePhotoItem({
       </div>
     </div>
   );
-}
+});
 
 export default function AdminPhotosPage() {
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -268,7 +279,7 @@ export default function AdminPhotosPage() {
     setIsModalOpen(true);
   };
 
-  const openEditModal = (photo: Photo) => {
+  const openEditModal = useCallback((photo: Photo) => {
     setEditingPhoto(photo);
     setFormData({
       title: photo.title || '',
@@ -284,7 +295,7 @@ export default function AdminPhotosPage() {
       price100x150: '5000',
     });
     setIsModalOpen(true);
-  };
+  }, []);
 
   // DOSYA YÜKLEME - CLOUDINARY İLE ÇALIŞAN VERSİYON
   // Çözünürlük ve kalite korunarak yükleme yapılır
@@ -480,17 +491,42 @@ export default function AdminPhotosPage() {
     setIsModalOpen(false);
     resetForm();
     await loadData();
+    refreshPublicSite();
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Bu fotoğrafı silmek istediğinize emin misiniz?')) {
-      await deletePhoto(id);
-      await loadData();
+  // Silinenleri listeden hemen çıkar (tüm veriyi yeniden çekmeye gerek yok)
+  const removePhotosFromState = useCallback((ids: string[]) => {
+    const removed = new Set(ids);
+    setPhotos(prev => prev.filter(p => !removed.has(p.id)));
+    setProducts(prev => prev.filter(p => !p.photo_id || !removed.has(p.photo_id)));
+    setSelectedPhotos(prev => {
+      const next = new Set(prev);
+      ids.forEach(id => next.delete(id));
+      return next;
+    });
+  }, []);
+
+  // Siler, sonucu doğrular; silinemeyenler için nedenini gösterir
+  const deleteAndReport = useCallback(async (ids: string[]) => {
+    const result = await deletePhotos(ids);
+
+    if (result.deleted.length > 0) {
+      removePhotosFromState(result.deleted);
+      refreshPublicSite();
     }
-  };
+    if (result.failed.length > 0) {
+      alert(`${result.failed.length} fotoğraf silinemedi.\n\n${result.error ?? ''}`);
+    }
+    return result;
+  }, [removePhotosFromState]);
+
+  const handleDelete = useCallback(async (id: string) => {
+    if (!confirm('Bu fotoğrafı silmek istediğinize emin misiniz?')) return;
+    await deleteAndReport([id]);
+  }, [deleteAndReport]);
 
   // Selection functions
-  const togglePhotoSelection = (id: string) => {
+  const togglePhotoSelection = useCallback((id: string) => {
     setSelectedPhotos(prev => {
       const newSet = new Set(prev);
       if (newSet.has(id)) {
@@ -500,7 +536,7 @@ export default function AdminPhotosPage() {
       }
       return newSet;
     });
-  };
+  }, []);
 
   const toggleSelectAll = () => {
     if (selectedPhotos.size === photos.length) {
@@ -518,22 +554,18 @@ export default function AdminPhotosPage() {
   const handleBulkDelete = async () => {
     if (selectedPhotos.size === 0) return;
 
-    if (confirm(`${selectedPhotos.size} fotoğrafı silmek istediğinize emin misiniz?`)) {
-      setIsDeleting(true);
-      try {
-        const idsToDelete = Array.from(selectedPhotos);
-        for (const id of idsToDelete) {
-          await deletePhoto(id);
-        }
-        setSelectedPhotos(new Set());
-        setIsSelectionMode(false);
-        await loadData();
-      } catch (error) {
-        console.error('Bulk delete error:', error);
-        alert('Silme işlemi sırasında bir hata oluştu.');
-      } finally {
-        setIsDeleting(false);
-      }
+    if (!confirm(`${selectedPhotos.size} fotoğraf silinecek. Emin misiniz?`)) return;
+
+    setIsDeleting(true);
+    try {
+      const result = await deleteAndReport(Array.from(selectedPhotos));
+      // Hepsi silindiyse seçim modundan çık; silinemeyenler seçili kalır
+      if (result.failed.length === 0) setIsSelectionMode(false);
+    } catch (error) {
+      console.error('Bulk delete error:', error);
+      alert('Silme işlemi sırasında bir hata oluştu.');
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -655,6 +687,7 @@ export default function AdminPhotosPage() {
 
     setIsMultiUploading(false);
     await loadData();
+    refreshPublicSite();
   };
 
   const closeMultiUpload = () => {
@@ -691,8 +724,12 @@ export default function AdminPhotosPage() {
       }));
 
       await updatePhotoOrder(orderUpdates);
+      refreshPublicSite();
     }
   };
+
+  // Sabit kimlik: SortableContext her çizimde yeni dizi görürse tüm kartlar yeniden çizilir
+  const photoIds = useMemo(() => photos.map(p => p.id), [photos]);
 
   if (loading) {
     return (
@@ -744,7 +781,7 @@ export default function AdminPhotosPage() {
                 className="flex items-center gap-2 px-4 py-2 bg-neutral-700 hover:bg-neutral-600 text-white rounded-lg"
               >
                 <CheckSquare className="w-5 h-5" />
-                <span>Seç</span>
+                <span>Seç / Toplu Sil</span>
               </button>
               <button
                 onClick={() => multiFileInputRef.current?.click()}
@@ -780,7 +817,7 @@ export default function AdminPhotosPage() {
           collisionDetection={closestCenter}
           onDragEnd={handleDragEnd}
         >
-          <SortableContext items={photos.map(p => p.id)} strategy={rectSortingStrategy}>
+          <SortableContext items={photoIds} strategy={rectSortingStrategy}>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {photos.map((photo) => (
                 <SortablePhotoItem
@@ -824,7 +861,7 @@ export default function AdminPhotosPage() {
                 {formData.url ? (
                   <div className="relative">
                     <div className="relative aspect-video rounded-lg overflow-hidden bg-neutral-800">
-                      <Image src={formData.url} alt="Preview" fill className="object-contain" />
+                      <Image loader={cloudinaryLoader} src={formData.url} alt="Preview" fill sizes="512px" className="object-contain" />
                     </div>
                     <button
                       type="button"
