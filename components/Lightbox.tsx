@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
 
 // Photo tipi - projedeki mevcut tip ile uyumlu
 interface Photo {
@@ -99,7 +100,8 @@ export default function Lightbox(props: LightboxProps) {
     img.onload = () => {
       if (!cancelled) setIsPortrait(img.naturalHeight > img.naturalWidth);
     };
-    img.src = imageUrl;
+    // Yönü anlamak için küçük sürüm yeterli; orijinali (~10 MB) indirmeyelim
+    img.src = cloudinaryLoader({ src: imageUrl, width: 64, quality: 40 });
     return () => {
       cancelled = true;
     };
@@ -190,11 +192,12 @@ export default function Lightbox(props: LightboxProps) {
               >
                 <Image
                   key={imageUrl}
+                  loader={cloudinaryLoader}
                   src={imageUrl}
                   alt={title || 'Photo'}
                   width={isPortrait ? 1280 : 1920}
                   height={isPortrait ? 1920 : 1280}
-                  quality={95}
+                  quality={90}
                   sizes="100vw"
                   className="block w-auto h-auto object-contain max-w-[calc(100vw-78px)] sm:max-w-[calc(100vw-162px)] md:max-w-[calc(100vw-194px)] max-h-[calc(100vh-162px)] sm:max-h-[calc(100vh-250px)] md:max-h-[calc(100vh-282px)]"
                   priority

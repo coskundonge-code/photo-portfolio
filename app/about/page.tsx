@@ -5,6 +5,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import Image from 'next/image';
 import { getSettings, getProjects } from '@/lib/supabase';
+import cloudinaryLoader from '@/lib/cloudinaryLoader';
 import { useLanguage } from '@/lib/language';
 import { Settings, Project } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
@@ -50,9 +51,12 @@ export default function AboutPage() {
               {settings?.about_image ? (
                 <div className="aspect-[4/5] relative">
                   <Image
+                    loader={cloudinaryLoader}
                     src={settings.about_image}
                     alt={settings?.site_name || 'Photographer'}
                     fill
+                    quality={85}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover grayscale"
                     priority
                   />

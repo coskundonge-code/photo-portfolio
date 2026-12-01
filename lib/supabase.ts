@@ -368,6 +368,60 @@ export const deletePhoto = async (id: string): Promise<boolean> => {
   return true;
 };
 
+export interface DeletePhotosResult {
+  deleted: string[];
+  failed: string[];
+  error?: string;
+}
+
+const DELETE_CHUNK_SIZE = 50;
+
+/**
+ * Fotoğrafları siler ve gerçekten silinip silinmediğini doğrular.
+ *
+ * Supabase'de RLS silmeye izin vermiyorsa hata DÖNMEZ, sadece 0 satır silinir.
+ * Bu yüzden `.select('id')` ile silinen satırlar geri okunur; istenen kayıtların
+ * hepsi dönmediyse kullanıcıya nedeni söylenir.
+ */
+export const deletePhotos = async (ids: string[]): Promise<DeletePhotosResult> => {
+  const deleted: string[] = [];
+  let error: string | undefined;
+
+  for (let i = 0; i < ids.length; i += DELETE_CHUNK_SIZE) {
+    const chunk = ids.slice(i, i + DELETE_CHUNK_SIZE);
+
+    // Mağaza ürünleri fotoğrafa bağlıdır; bağlı ürün varsa önce onlar kaldırılır.
+    // (Tablo/yetki yoksa bu adım sessizce atlanır, asıl silme sonucu yine doğrulanır.)
+    const { error: productError } = await supabase.from('products').delete().in('photo_id', chunk);
+    if (productError) console.warn('Photo products could not be removed:', productError.message);
+
+    const { data, error: deleteError } = await supabase
+      .from('photos')
+      .delete()
+      .in('id', chunk)
+      .select('id');
+
+    if (deleteError) {
+      console.error('Error deleting photos:', deleteError);
+      error = deleteError.code === '23503'
+        ? 'Fotoğraf başka kayıtlara (mağaza ürünü veya sipariş) bağlı olduğu için silinemedi.'
+        : `Veritabanı hatası: ${deleteError.message}`;
+      continue;
+    }
+
+    deleted.push(...(data ?? []).map((row: { id: string }) => row.id));
+  }
+
+  const failed = ids.filter((id) => !deleted.includes(id));
+  if (failed.length > 0 && !error) {
+    error =
+      'Veritabanı silmeye izin vermedi (Supabase RLS politikalarında yazma izni yok). ' +
+      'Supabase → SQL Editor\'de docs/VERITABANI-ONARIM.md içindeki "Adım 1" SQL\'ini çalıştırın.';
+  }
+
+  return { deleted, failed, error };
+};
+
 export const updatePhotoOrder = async (photos: { id: string; order_index: number }[]): Promise<boolean> => {
   try {
     for (const photo of photos) {

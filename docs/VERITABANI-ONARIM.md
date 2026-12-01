@@ -52,6 +52,28 @@ where table_schema = 'public'
 -- 5 satır dönmeli
 ```
 
+#### Hızlı çözüm: "Fotoğraf silinemedi / veritabanı silmeye izin vermedi" uyarısı
+
+Yönetim paneli silerken bu uyarıyı gösteriyorsa Supabase'de yazma/silme izni (RLS politikası)
+yoktur. Supabase, izin yokken **hata vermez**, sadece 0 satır siler. Tüm şemayı çalıştırmadan
+yalnızca izinleri vermek için SQL Editor'de şunu çalıştırın (tekrar çalıştırmak zararsızdır,
+olmayan tabloları atlar):
+
+```sql
+do $$
+declare t text;
+begin
+  foreach t in array array['settings','projects','photos','products','product_sizes','frame_options','customers','orders','order_items','cart_items','members']
+  loop
+    if to_regclass('public.' || t) is not null then
+      execute format('alter table public.%I enable row level security', t);
+      execute format('drop policy if exists "%s app access" on public.%I', t, t);
+      execute format('create policy "%s app access" on public.%I for all to anon, authenticated using (true) with check (true)', t, t);
+    end if;
+  end loop;
+end $$;
+```
+
 ### Adım 2 — Kodu yayına al
 
 Bu değişiklikleri içeren PR `main` dalına birleştirildiğinde Vercel otomatik derler.
