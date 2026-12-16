@@ -10,6 +10,12 @@ import { useLanguage } from '@/lib/language';
 import { Settings, Project } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 
+// Yönetim panelinden fotoğraf yüklenmediyse depodaki portre gösterilir.
+// Dosya yatay (1334×750), çerçeve dikey (4:5): yüz ve omuzlar kadrajda kalsın diye sağa kaydırılır.
+// Küçük bir dosya olduğu için optimizer'dan geçirilmez (dikey kadrajda büyütüldüğünden küçültülmüş hali bulanık kalıyordu).
+const BUNDLED_PORTRAIT = '/portrait.webp';
+const BUNDLED_PORTRAIT_POSITION = '62% center';
+
 export default function AboutPage() {
   const { t, language } = useLanguage();
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -48,24 +54,20 @@ export default function AboutPage() {
 
             {/* Sol: Fotoğraf */}
             <div className="relative">
-              {settings?.about_image ? (
-                <div className="aspect-[4/5] relative">
-                  <Image
-                    loader={cloudinaryLoader}
-                    src={settings.about_image}
-                    alt={settings?.site_name || 'Photographer'}
-                    fill
-                    quality={85}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover grayscale"
-                    priority
-                  />
-                </div>
-              ) : (
-                <div className="aspect-[4/5] bg-neutral-100 flex items-center justify-center">
-                  <span className="text-neutral-400">{t('about.photo')}</span>
-                </div>
-              )}
+              <div className="aspect-[4/5] relative">
+                <Image
+                  loader={settings?.about_image ? cloudinaryLoader : undefined}
+                  unoptimized={!settings?.about_image}
+                  src={settings?.about_image || BUNDLED_PORTRAIT}
+                  alt={settings?.site_name || 'Photographer'}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover grayscale"
+                  style={settings?.about_image ? undefined : { objectPosition: BUNDLED_PORTRAIT_POSITION }}
+                  priority
+                />
+              </div>
             </div>
 
             {/* Sağ: İçerik */}
