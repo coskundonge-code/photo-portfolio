@@ -189,6 +189,12 @@ export default function AdminPhotosPage() {
   const [selectedPhotos, setSelectedPhotos] = useState<Set<string>>(new Set());
   const [isSelectionMode, setIsSelectionMode] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  // Silme onayı ve hata penceresi (tarayıcının confirm/alert kutuları sayfayı kilitliyordu)
+  const [deleteDialog, setDeleteDialog] = useState<
+    | { kind: 'confirm'; ids: string[] }
+    | { kind: 'error'; failed: number; message: string }
+    | null
+  >(null);
 
   // Multi-upload state
   const [isMultiUploadOpen, setIsMultiUploadOpen] = useState(false);
@@ -506,7 +512,7 @@ export default function AdminPhotosPage() {
     });
   }, []);
 
-  // Siler, sonucu doğrular; silinemeyenler için nedenini gösterir
+  // Siler ve sonucu doğrular; silinenleri listeden çıkarır, herkese açık sayfaların önbelleğini yeniler
   const deleteAndReport = useCallback(async (ids: string[]) => {
     const result = await deletePhotos(ids);
 
@@ -514,16 +520,13 @@ export default function AdminPhotosPage() {
       removePhotosFromState(result.deleted);
       refreshPublicSite();
     }
-    if (result.failed.length > 0) {
-      alert(`${result.failed.length} fotoğraf silinemedi.\n\n${result.error ?? ''}`);
-    }
     return result;
   }, [removePhotosFromState]);
 
-  const handleDelete = useCallback(async (id: string) => {
-    if (!confirm('Bu fotoğrafı silmek istediğinize emin misiniz?')) return;
-    await deleteAndReport([id]);
-  }, [deleteAndReport]);
+  // Tek fotoğraf: onay penceresini aç
+  const handleDelete = useCallback((id: string) => {
+    setDeleteDialog({ kind: 'confirm', ids: [id] });
+  }, []);
 
   // Selection functions
   const togglePhotoSelection = useCallback((id: string) => {
@@ -551,19 +554,31 @@ export default function AdminPhotosPage() {
     setIsSelectionMode(false);
   };
 
-  const handleBulkDelete = async () => {
+  // Seçilenler: onay penceresini aç
+  const handleBulkDelete = () => {
     if (selectedPhotos.size === 0) return;
+    setDeleteDialog({ kind: 'confirm', ids: Array.from(selectedPhotos) });
+  };
 
-    if (!confirm(`${selectedPhotos.size} fotoğraf silinecek. Emin misiniz?`)) return;
-
+  // Onay penceresinde "Sil"e basılınca gerçekten sil
+  const runDelete = async (ids: string[]) => {
     setIsDeleting(true);
     try {
-      const result = await deleteAndReport(Array.from(selectedPhotos));
-      // Hepsi silindiyse seçim modundan çık; silinemeyenler seçili kalır
-      if (result.failed.length === 0) setIsSelectionMode(false);
+      const result = await deleteAndReport(ids);
+      if (result.failed.length > 0) {
+        // Silinemeyenler seçili kalır; nedeni pencerede gösterilir
+        setDeleteDialog({ kind: 'error', failed: result.failed.length, message: result.error ?? '' });
+      } else {
+        setDeleteDialog(null);
+        setIsSelectionMode(false);
+      }
     } catch (error) {
-      console.error('Bulk delete error:', error);
-      alert('Silme işlemi sırasında bir hata oluştu.');
+      console.error('Delete error:', error);
+      setDeleteDialog({
+        kind: 'error',
+        failed: ids.length,
+        message: 'Silme işlemi sırasında beklenmeyen bir hata oluştu.',
+      });
     } finally {
       setIsDeleting(false);
     }
@@ -731,6 +746,16 @@ export default function AdminPhotosPage() {
   // Sabit kimlik: SortableContext her çizimde yeni dizi görürse tüm kartlar yeniden çizilir
   const photoIds = useMemo(() => photos.map(p => p.id), [photos]);
 
+  // Esc ile silme penceresini kapat (silme sürerken kapatma)
+  useEffect(() => {
+    if (!deleteDialog) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isDeleting) setDeleteDialog(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [deleteDialog, isDeleting]);
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -837,6 +862,71 @@ export default function AdminPhotosPage() {
             </div>
           </SortableContext>
         </DndContext>
+      )}
+
+      {/* Silme onayı / hata penceresi */}
+      {deleteDialog && (
+        <div
+          className="fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4"
+          onClick={() => { if (!isDeleting) setDeleteDialog(null); }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-neutral-900 border border-neutral-800 rounded-xl w-full max-w-sm p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {deleteDialog.kind === 'confirm' ? (
+              <>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-red-500/10 rounded-full">
+                    <Trash2 className="w-5 h-5 text-red-500" />
+                  </div>
+                  <h2 className="text-lg font-semibold text-white">
+                    {deleteDialog.ids.length === 1
+                      ? 'Fotoğraf silinsin mi?'
+                      : `${deleteDialog.ids.length} fotoğraf silinsin mi?`}
+                  </h2>
+                </div>
+                <p className="text-sm text-neutral-400 mb-6">Bu işlem geri alınamaz.</p>
+                <div className="flex justify-end gap-3">
+                  <button
+                    autoFocus
+                    onClick={() => setDeleteDialog(null)}
+                    disabled={isDeleting}
+                    className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg disabled:opacity-50"
+                  >
+                    Vazgeç
+                  </button>
+                  <button
+                    onClick={() => runDelete(deleteDialog.ids)}
+                    disabled={isDeleting}
+                    className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    <span>{isDeleting ? 'Siliniyor…' : 'Sil'}</span>
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="text-lg font-semibold text-white mb-3">
+                  {deleteDialog.failed} fotoğraf silinemedi
+                </h2>
+                <p className="text-sm text-neutral-400 mb-6 whitespace-pre-line">{deleteDialog.message}</p>
+                <div className="flex justify-end">
+                  <button
+                    autoFocus
+                    onClick={() => setDeleteDialog(null)}
+                    className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white rounded-lg"
+                  >
+                    Tamam
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       )}
 
       {/* MODAL */}
