@@ -1,5 +1,13 @@
 /* ===== dünya haritası ===== */
 const WM = { ready: false, t: null, w: 0, h: 0, sel: null, raf: 0 };
+/* düz harita (görünümün --wm-flat değişkeni 1 ise): Miller silindirik izdüşümü, kutuplar kırpılır.
+   Enlem aralığı Antarktika'yı dışarıda bırakır (Ateş Toprağı ve Grönland'ın kuzeyi içeride kalır). */
+const FLAT_LAT = [-57, 83.7];
+function millerRaw(l, p) { return [l, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * p))]; }
+millerRaw.invert = (x, y) => [x, 2.5 * Math.atan(Math.exp(0.8 * y)) - 0.625 * Math.PI];
+const flatBox = () => ({ type: 'MultiPoint', coordinates: [[-179.999, FLAT_LAT[0]], [179.999, FLAT_LAT[1]], [0, FLAT_LAT[0]], [0, FLAT_LAT[1]]] });
+/* şehir ve yer işaretleri dünya görünümünde gizli: bu yakınlıktan sonra ya da "işaretler" düğmesiyle görünür */
+const PIN_K = 2.5;
 const CONT_BOX = { EU: [-24, 34, 45, 71.5], AS: [26, -11, 150, 76], AF: [-19, -35.5, 52, 38], NA: [-168, 7, -52, 73], SA: [-82, -56, -34, 13], OC: [110, -48, 180, 2] };
 
 /* etiketleri üst üste bindirmeden göster: önceliğe göre sırayla yerleştir */
@@ -81,13 +89,17 @@ function wmLayout(force) {
   WM.resetNext = false;
   WM.w = w; WM.h = h;
   WM.svg.attr('viewBox', '0 0 ' + w + ' ' + h);
-  const pad = wide() ? 22 : 8;
-  WM.proj = d3.geoEqualEarth().fitExtent([[pad, pad], [w - pad, h - pad]], { type: 'Sphere' });
+  WM.flat = cssNum('--wm-flat', 0) > 0;
+  const pad = WM.flat ? 0 : wide() ? 22 : 8;
+  WM.proj = WM.flat
+    ? d3.geoProjection(millerRaw).fitExtent([[0, 0], [w, h]], flatBox())
+    : d3.geoEqualEarth().fitExtent([[pad, pad], [w - pad, h - pad]], { type: 'Sphere' });
   WM.path = d3.geoPath(WM.proj);
-  WM.sphere.attr('d', WM.path({ type: 'Sphere' }));
-  WM.grat.attr('d', WM.path(d3.geoGraticule().step([30, 30])()));
+  // düz haritada çerçeve ve enlem-boylam ağı yok
+  WM.sphere.attr('d', WM.flat ? null : WM.path({ type: 'Sphere' }));
+  WM.grat.attr('d', WM.flat ? null : WM.path(d3.geoGraticule().step([30, 30])()));
   const par = (lat) => ({ type: 'LineString', coordinates: d3.range(-180, 181, 6).map((x) => [x, lat]) });
-  WM.grat2.attr('d', [0, 23.44, -23.44, 66.56, -66.56].map((l) => WM.path(par(l))).join(''));
+  WM.grat2.attr('d', WM.flat ? null : [0, 23.44, -23.44, 66.56, -66.56].map((l) => WM.path(par(l))).join(''));
   WM.paths.attr('d', WM.path);
   WM.coast.attr('d', WM.path);
   WM.bb = {};
@@ -97,7 +109,7 @@ function wmLayout(force) {
   if (keep) { const p = WM.proj(keep.c); WM.svg.call(WM.zoom.scaleTo, keep.k); WM.svg.call(WM.zoom.translateTo, p[0], p[1]); }
   else if ($('#mw').classList.contains('full') && h > w * 1.15) {
     // dik ekranda büyütülmüş harita: evin çevresinden başla
-    const hm = S.owner.home, p = WM.proj([hm.lng, hm.lat]), sb = WM.path.bounds({ type: 'Sphere' });
+    const hm = S.owner.home, p = WM.proj([hm.lng, hm.lat]), sb = WM.path.bounds(WM.flat ? flatBox() : { type: 'Sphere' });
     WM.svg.call(WM.zoom.scaleTo, Math.min(4, (h * 0.94) / Math.max(1, sb[1][1] - sb[0][1])));
     WM.svg.call(WM.zoom.translateTo, p[0], (sb[0][1] + sb[1][1]) / 2);
   }
@@ -145,7 +157,10 @@ function wmScale() {
   const k = WM.t.k;
   WM.svg.classed('zk3', k >= 3);
   $('#mapbox').classList.toggle('zoomed', k > 1.01); // görünüm için kanca: yakınlaşmış harita bir pencereden görünür
-  WM.pinG.classed('far', k < 1.8 && WM.w < 700);
+  // gece haritasında işaretler yakınlaşınca ya da düğmeyle görünür; öbür görünümlerde eskisi gibi (telefonda dünya görünümünde gizli)
+  WM.pinG.classed('far', !ui.pins && (WM.flat ? k < PIN_K : k < 1.8 && WM.w < 700));
+  const pb = $('#b-pins');
+  if (pb) pb.setAttribute('aria-pressed', ui.pins ? 'true' : 'false');
   WM.dotG.selectAll('circle').attr('r', (k < 2 ? 2.6 : 3.4) / k);
   const pr = (k < 2.5 ? 1.5 : k < 7 ? 2.2 : 3.2) / k;
   WM.pinG.selectAll('circle').attr('r', (d) => (d.c === 'home' ? pr * 1.5 : pr));
@@ -199,11 +214,25 @@ function world() {
   const conts = new Set(D.visited.map((cc) => M[cc].k));
   return { all, v, conts: conts.size };
 }
+/* sayı bandının dili: sitenin dil seçimi (site localStorage'ta tutar; çerçeve aynı kökendedir). Uygulamanın geri kalanı Türkçedir. */
+const BAND = {
+  tr: { c: () => 'ülke', s: () => 'şehir', y: () => 'yer', w: 'dünyanın', pct: (n) => '%' + n },
+  en: { c: (n) => (n === 1 ? 'country' : 'countries'), s: (n) => (n === 1 ? 'city' : 'cities'), y: (n) => (n === 1 ? 'place' : 'places'), w: 'of the world', pct: (n) => n + '%' },
+};
+function siteLang() {
+  if (!SITE) return 'tr';
+  try { const j = JSON.parse(localStorage.getItem('language-storage') || 'null'); const l = j && j.state && j.state.language; if (l === 'tr' || l === 'en') return l; } catch (e) { /* yok */ }
+  return 'en'; // sitenin varsayılanı
+}
 function renderTally() {
   const cities = S.places.filter((p) => p.k === 'c').length, sights = S.places.length - cities;
   const w = world();
   $('#t-c').textContent = w.v; $('#t-s').textContent = cities; $('#t-y').textContent = sights;
   const pw = pct(w.v, w.all);
+  const L = BAND[siteLang()] || BAND.tr;
+  $('#tally').setAttribute('lang', L === BAND.en ? 'en' : 'tr');
+  $('#t-p').textContent = L.pct(pw);
+  $('#t-cl').textContent = L.c(w.v); $('#t-sl').textContent = L.s(cities); $('#t-yl').textContent = L.y(sights); $('#t-pl').textContent = L.w;
   $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülke ve bölgenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);

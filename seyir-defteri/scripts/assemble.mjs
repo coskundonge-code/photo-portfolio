@@ -23,9 +23,10 @@ const BIG = ['world', 'regions', 'cities', 'flags'];
 
 // site: ilk boyamadan önce çalışsın diye <head> içinde, kendi başına küçük bir betik.
 // 1) Uygulama kipi belirleyene kadar düğmeler gizli kalsın diye "sd-boot" sınıfını koyar (app-boot.js kaldırır).
-// 2) Karşılaştırma için görünüm seçimi: ?gorunum=deniz (gömülüyken ana sayfanın adresinden okunur).
-const EARLY = "(function(){var d=document.documentElement,w=window;d.classList.add('sd-boot');try{var f=w.frameElement;if(f&&f.hasAttribute('data-sd-host'))w=w.parent}catch(e){w=window}try{if(new URLSearchParams(w.location.search).get('gorunum')==='deniz')d.setAttribute('data-skin','deniz')}catch(e){}})();";
-const HTML = { site: '<html lang="tr" data-skin="sade" data-theme="light">', single: '<html lang="tr">' };
+// 2) Karşılaştırma için görünüm seçimi: ?gorunum=deniz, ?harita=gri (gömülüyken ana sayfanın adresinden okunur).
+const EARLY = "(function(){var d=document.documentElement,w=window;d.classList.add('sd-boot');try{var f=w.frameElement;if(f&&f.hasAttribute('data-sd-host'))w=w.parent}catch(e){w=window}try{var q=new URLSearchParams(w.location.search);if(q.get('gorunum')==='deniz')d.setAttribute('data-skin','deniz');if(q.get('harita')==='gri')d.removeAttribute('data-harita')}catch(e){}})();";
+// data-harita="gece": koyu zeminli, mavi tonlu dünya haritası (src/map-gece.css). Kaldırılırsa sade görünümün gri haritası döner.
+const HTML = { site: '<html lang="tr" data-skin="sade" data-harita="gece" data-theme="light">', single: '<html lang="tr">' };
 const HEAD = {
   site: [
     '<meta name="robots" content="noindex" data-sd>',
@@ -88,7 +89,7 @@ export function build({ variant, seed, photos, photoDir } = {}) {
   const data = [tag('d-countries', mini(rd(path.join(APP, 'data/countries.json')))), tag('seed', JSON.stringify(seed))];
   if (photos.length) data.push(tag('seed-photos', JSON.stringify(photos)));
   if (!site) for (const n of BIG) data.push(tag('d-' + n, mini(rd(path.join(PUB, 'data', n + '.json')))));
-  const css = (site ? src('fonts.css').trimEnd() + '\n' : '') + src('style.css') + (site ? src('skin-sade.css') : ''); // sade görünüm yalnızca site sürümünde
+  const css = (site ? src('fonts.css').trimEnd() + '\n' : '') + src('style.css') + (site ? src('skin-sade.css') + src('map-gece.css') : ''); // sade görünüm ve gece haritası yalnızca site sürümünde
   const js = "(function(){'use strict';\n" + JS.map(src).join('\n') + '\n})();';
   return fill(src('template.html'), {
     '<html lang="tr">': HTML[variant],

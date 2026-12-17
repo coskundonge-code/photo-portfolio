@@ -158,7 +158,7 @@ function load(name) {
 /* ----- durum ----- */
 let S = null;
 const D = { by: {}, plan: {}, stops: [], visited: [] };
-const ui = { tab: 'harita', cc: null, edit: false, filter: 'v', q: '', cont: '', draft: null, from: 'harita' };
+const ui = { tab: 'harita', cc: null, edit: false, filter: 'v', q: '', cont: '', draft: null, from: 'harita', pins: false };
 
 function loadState() {
   let local = null;

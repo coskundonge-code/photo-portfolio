@@ -24,6 +24,17 @@ app/seyir-defteri/             ← sitenin sayfası: menüyü çizer, uygulamay�
   tarayıcının Geri/İleri tuşları bölümler arasında gezer.
 - İki görünüm vardır: `sade` (sitenin diliyle, varsayılan) ve `deniz` (ilk tasarım; adrese `?gorunum=deniz`
   eklenince).
+- Sade görünümde harita **gece haritasıdır** (`src/map-gece.css`, `<html data-harita="gece">`): koyu zemin, gidilmemiş
+  ülkeler beyaz, gidilenler keşif derinliğine göre dört mavi ton; düz (Miller) izdüşüm, Antarktika kırpılır, çerçeve ve
+  enlem-boylam ağı yoktur. Haritanın üstündeki bantta ülke, şehir, yer sayısı ve dünyanın yüzdesi yazar.
+  - Renk tek yerden değişir: `map-gece.css`'in başındaki `--ton` (dört ton ondan türetilir; eski tarayıcılar için
+    `--v1`…`--v4` sabitleri de orada).
+  - Eski gri harita: adrese `?harita=gri`. Kalıcı dönmek için `scripts/assemble.mjs`'te site `<html>` etiketinden
+    `data-harita="gece"` kaldırılır (CSS'e dokunmak gerekmez).
+  - Şehir ve yer işaretleri dünya görünümünde gizlidir; yakınlaşınca (×2,5) ya da haritadaki **işaretler**
+    düğmesiyle görünür.
+  - Bandın dili sitenin dil seçimini izler (sitenin `language-storage` kaydı; seçim yoksa sitenin varsayılanı
+    İngilizce). Uygulamanın geri kalanı Türkçedir.
 - `public/seyir-defteri/app.html` adresi doğrudan açılırsa menülü sayfaya yönlendirilir
   (`next.config.js`); hata ayıklamak için `app.html?yalniz=1`.
 - `app.html` depoda durur; sitenin `npm run build` komutu da (`prebuild`) onu her derlemede kaynaktan yeniden
@@ -85,6 +96,7 @@ depoya girmez.
 | Dosya | İş |
 |---|---|
 | `src/template.html`, `src/style.css`, `src/skin-sade.css` | sayfa iskeleti ve iki görünüm (`skin-sade.css` yalnızca site sürümünde) |
+| `src/map-gece.css` | sade görünümün gece haritası ve sayı bandı (yalnızca site sürümünde; renk `--ton`) |
 | `src/shared.js` | düzey hesabı, bölge bulma, Türkçe arama, yedek temizliği (`SD.cleanState`) |
 | `src/app-core.js` | kip (ziyaretçi / sahibi), durum, kayıt, fotoğraflar, site sayfasıyla adres eşitleme |
 | `src/app-map.js`, `src/app-country.js`, `src/app-views.js` | harita, ülke sayfası, liste / karne / planlar / albüm / ayarlar |
@@ -129,11 +141,13 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 - Telefonda harita büyütülmemişken tek parmak sayfayı kaydırır, iki parmak yakınlaştırır (bilerek).
 - `localStorage` anahtarını ya da kayıt biçimini değiştirirsen eski kaydı dönüştür.
 - Site geneline `X-Frame-Options: DENY` ya da `frame-ancestors 'none'` eklenirse bölüm boş görünür.
+- Gece haritasının kuralları `:root[data-skin="sade"][data-harita="gece"]` altında durur; öbür görünümler
+  (`?harita=gri`, `?gorunum=deniz`, tek dosya) değişmemeli (`node test/site.mjs 9` bakar).
 
 ## Açık fikirler
 
 - Düzenlemeyi siteden doğrudan yayınlamak (şimdilik yedek dosyası üzerinden).
-- TR/EN dil seçimi (site iki dilli, uygulama yalnızca Türkçe).
+- TR/EN dil seçimi (site iki dilli; uygulamada şimdilik yalnızca haritanın üstündeki sayı bandı iki dilli).
 - Gezi tarihleri ve yıllara göre zaman çizelgesi (veri modelinde tarih yok).
 
 ## Kaynaklar ve lisanslar
