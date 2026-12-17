@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" data-sd>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-sd>
+<title data-sd>Seyir Defteri</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2333'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23F2F6F7'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23C1177A'/%3E%3C/svg%3E" data-sd>
+<!--__HEAD__-->
+<style data-sd>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app" data-sd>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-t">Seyir Defteri<i>.</i></span>
+      <span class="brand-s" id="brand-s">Gezi haritası</span>
+    </div>
+    <button class="pill p" id="b-draft" data-act="settings" title="Yayınlanmamış değişiklik var" aria-label="Yayınlanmamış değişiklik var" hidden>Taslak</button>
+    <button class="btn sm editbtn" id="b-edit" data-act="edit" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg><span class="off">Düzenle</span><span class="on">Bitti</span></button>
+    <button class="ibtn" id="b-set" data-act="settings" aria-label="Ayarlar ve veri"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  </header>
+  <main id="main">
+    <section class="view" id="v-harita" aria-label="Harita">
+      <div class="mw" id="mw">
+        <div class="tally" id="tally">
+          <p class="ttl" id="ttl" hidden>Seyir Defteri</p>
+          <div class="tally-n">
+            <div class="tn"><b class="num" id="t-c">–</b><span>ülke</span></div>
+            <div class="tn"><b class="num" id="t-s">–</b><span>şehir</span></div>
+            <div class="tn"><b class="num" id="t-y">–</b><span>yer</span></div>
+          </div>
+          <p class="tally-s" id="t-sub"></p>
+        </div>
+        <div class="mapbox" id="mapbox">
+          <svg class="wm" id="wmap" role="img" aria-label="Gidilen ülkeleri gösteren dünya haritası"></svg>
+          <svg class="rose" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="22" fill="none" stroke="currentColor" stroke-width=".8"/><circle r="27" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="1 3.7"/><path d="M0-27 4-4 27 0 4 4 0 27-4 4-27 0-4-4z" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M0-27 0 0 4-4zM27 0 0 0 4 4zM0 27 0 0-4 4zM-27 0 0 0-4-4z" fill="currentColor"/><text y="-16" text-anchor="middle" font-size="7" font-family="Barlow Condensed,sans-serif" font-weight="700" fill="currentColor" stroke="none" dy="-13.5">K</text></svg>
+          <div class="coord num" id="coord"></div>
+          <div class="zc">
+            <button class="ibtn" data-act="zin" aria-label="Yakınlaştır"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="ibtn" data-act="zout" aria-label="Uzaklaştır"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button class="ibtn" data-act="full" aria-label="Haritayı büyüt veya küçült"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          </div>
+          <button class="btn mk fab" data-act="add" data-edit><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button>
+        </div>
+        <div class="ctl">
+          <div class="legend">
+            <span class="ramp">Uğradım <span class="ramp-b"><i></i><i></i><i></i><i></i></span> Avucumun içi</span>
+            <span class="sw" id="lg-plan"><i></i>Planda</span>
+            <span class="sw pinl"><i></i>Şehir, yer</span>
+          </div>
+          <div class="conts" id="conts"></div>
+        </div>
+        <div class="extra" id="extra"></div>
+        <p class="about" id="about" hidden><button data-act="settings">Hakkında ve kaynaklar</button></p>
+      </div>
+    </section>
+    <section class="view" id="v-ulkeler" aria-label="Ülkeler" hidden></section>
+    <section class="view" id="v-karne" aria-label="Karne" hidden></section>
+    <section class="view" id="v-planlar" aria-label="Planlar" hidden></section>
+    <section class="view" id="v-album" aria-label="Albüm" hidden></section>
+    <section class="view" id="v-ulke" aria-label="Ülke sayfası" hidden></section>
+  </main>
+  <nav class="tabs" aria-label="Bölümler">
+    <button class="tab" data-tab="harita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Harita</button>
+    <button class="tab" data-tab="ulkeler"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Ülkeler</button>
+    <button class="tab" data-tab="karne"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Karne</button>
+    <button class="tab" data-tab="planlar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" stroke-dasharray="2.5 2.5"/></svg>Planlar</button>
+    <button class="tab" data-tab="album"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.3"/></svg>Albüm</button>
+  </nav>
+</div>
+<div id="layer" data-sd></div>
+<div id="toast" role="status" aria-live="polite" data-sd></div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute" data-sd><defs><pattern id="sd-hatch" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#fff"/><path d="M1.8 0v3.6" stroke="#404040" stroke-width=".8"/></pattern><pattern id="sd-hatch-c" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#fff"/><path d="M1.8 0v3.6" stroke="#404040" stroke-width=".8"/></pattern></defs></svg>
+<input type="file" id="f-photo" accept="image/*" multiple hidden data-sd>
+<input type="file" id="f-import" accept=".json,application/json" hidden data-sd>
+<!--__DATA__-->
+<!--__LIBS__-->
+<script data-sd>
+/*__JS__*/
+</script>
+</body>
+</html>

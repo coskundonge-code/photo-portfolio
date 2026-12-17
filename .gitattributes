@@ -1,0 +1,4 @@
+# Seyir Defteri: üretilen sayfa (public/seyir-defteri/app.html) kaynaktan bayt bayt aynı çıkmalı;
+# bu yüzden uygulamanın metin dosyaları her işletim sisteminde LF satır sonuyla durur.
+/seyir-defteri/** text=auto eol=lf
+/public/seyir-defteri/** text=auto eol=lf

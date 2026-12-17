@@ -1,0 +1,28 @@
+{
+  "name": "seyir-defteri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seyir Defteri — kişisel gezi haritası (tek sayfalık, sunucusuz web uygulaması)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node scripts/assemble.mjs",
+    "check": "node scripts/assemble.mjs --check",
+    "yayinla": "node scripts/publish.mjs",
+    "fetch-raw": "node scripts/fetch-raw.mjs",
+    "data": "node scripts/build-data.mjs",
+    "test": "node test/run.mjs",
+    "test:embed": "node test/embed.mjs",
+    "test:host": "node test/host.mjs",
+    "shots": "node test/shot.mjs"
+  },
+  "devDependencies": {
+    "all-the-cities": "3.1.0",
+    "country-flag-icons": "1.6.20",
+    "d3": "7.9.0",
+    "mapshaper": "0.8.23",
+    "puppeteer-core": "26.2.0",
+    "topojson": "3.0.2",
+    "topojson-client": "3.1.0",
+    "world-countries": "5.1.0"
+  }
+}
