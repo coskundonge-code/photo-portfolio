@@ -2504,7 +2504,7 @@ async function syncPull(force) {
   } catch (e) { r = null; }
   LIVE.busy = false;
   if (!r) return liveFail();
-  if (r.status === 401 || r.status === 403) return liveAuth();
+  if (r.status === 401 || r.status === 403 || (j && (j.auth === 'oturum' || j.auth === 'yetki'))) return liveAuth(); // oturum yok ya da yönetici değil
   if (r.status === 503 || r.status === 404 || (j && j.off === true)) return liveOff();
   if (!r.ok || !j || !revOK(j.rev)) return liveFail();
   LIVE.on = true; LIVE.tries = 0;
@@ -2588,7 +2588,7 @@ function liveReset() {
 /* ziyaretçi: güncel kopya sayfaya gömülü veriden yeniyse onu göster */
 async function liveVisitor() {
   let j = null;
-  try { const r = await fetch(API); j = await r.json().catch(() => null); if (!r.ok) j = null; } catch (e) { return; }
+  try { const r = await fetch(API, { cache: 'no-cache', headers: { accept: 'application/json' } }); j = await r.json().catch(() => null); if (!r.ok) j = null; } catch (e) { return; }
   if (!j || j.off || !revOK(j.rev) || j.rev <= (S.rev || SEED.rev || 0)) return;
   const st = SD.cleanState(j.data, (cc) => typeof cc === 'string' && !!M[cc]);
   if (!st) return;

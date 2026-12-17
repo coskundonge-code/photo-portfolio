@@ -20,6 +20,7 @@ app/seyir-defteri/             ← sitenin sayfası: menüyü çizer, uygulamay�
 - Menü başlığı ve sayfa `lib/features.ts` içindeki `TRAVEL_LOG_ENABLED` ile açılıp kapanır.
 - Ziyaretçi yalnızca görür; tarayıcısında hiçbir şey saklanmaz. Sitenin yönetici girişi açıkken
   (`localStorage.adminAuth`) aynı sayfada **Düzenle** düğmesi ve **Ayarlar** görünür.
+- Canlı kayıt kuruluysa sahibinin değişiklikleri sunucuya kaydedilir (bkz. [Canlı kayıt](#canlı-kayıt)).
 - Adres çubuğu bölümü taşır (`/seyir-defteri#karne`, `/seyir-defteri#ulke-tr`); bağlantı paylaşılabilir,
   tarayıcının Geri/İleri tuşları bölümler arasında gezer.
 - İki görünüm vardır: `sade` (sitenin diliyle, varsayılan) ve `deniz` (ilk tasarım; adrese `?gorunum=deniz`
@@ -42,10 +43,35 @@ menüden yeniden "Seyir Defteri"ne basılması site sayfasından çerçeveye akt
 - `app.html` için `next.config.js`'te ayrı güvenlik başlıkları vardır (`Content-Security-Policy`:
   başka sunucuya istek yok, `frame-ancestors 'self'`; `X-Content-Type-Options: nosniff`).
 
-## Veriyi güncellemek (yayınlamak)
+## Canlı kayıt
 
-Sahibinin düzenlemeleri (fotoğraflar dahil) kendi tarayıcısında durur; ziyaretçiler son **yayınlanan** hâli görür.
-Yayınlanmamış değişiklik varken sahibine "Taslak" rozeti görünür.
+Supabase'de şemanın 16. bölümü kuruluysa (`supabase-schema.sql` → `travel_log`) sahibinin değişiklikleri
+(ülkeler, yerler, notlar, ad ve ev şehri, planlar) son dokunuştan ~1 sn sonra kendiliğinden sunucuya kaydedilir.
+
+- **Ziyaretçi** sayfayı açınca `GET /api/seyir-defteri` sorar; yanıt sayfaya gömülü veriden (`seed.rev`) yeniyse
+  onu gösterir. Bu kopyada plan yoktur. Tarayıcı her açılışta yeniden sorar; Vercel'in önbelleği en çok 10 sn
+  saklar (`Vercel-CDN-Cache-Control`).
+- **Sahibi** `GET/PUT /api/seyir-defteri/sahip` ile okur ve yazar. İstek yönetici oturumunun çereziyle gider
+  (PR #8, Supabase Auth); yazma aynı kökenden, JSON ve en çok 1,5 MB olmalı, veri `SD.cleanState` denetiminden
+  geçer. Veritabanında tabloya doğrudan yazılamaz; tek yol `travel_log_save()` (yalnızca yönetici, sürüm denetimli).
+- **Sürüm:** her kayıt artan bir `rev` alır. Cihaz, en son gördüğü sürümü (`base`) gönderir. Arada başka bir cihaz
+  kaydetmişse hiçbir şey yazılmaz (409) ve uygulama "İki farklı kayıt" penceresini açar: **Diğer cihazdakini al** ya
+  da **Bu cihazdakini kaydet**. Değişiklik yokken sunucudaki yeni sürüm sessizce alınır.
+- **Bağlantı yoksa** değişiklik tarayıcıda bekler; 3 / 10 / 30 / 60 sn arayla, internet gelince ve sekmeye
+  dönülünce yeniden denenir. Üst çubuktaki rozet durumu söyler: Kaydediliyor · Kaydedildi · Kaydedilmedi · Çakışma.
+- **Oturum yoksa** (yönetici bayrağı kalmış, oturum bitmiş) değişiklik gönderilmez; Ayarlar giriş önerir.
+  `GET /sahip` bu durumda veri yerine `{ auth: 'oturum' | 'yetki' }` döner (konsola hata düşmesin diye 200).
+- **Kurulu değilse** (`{ off: true }`) uygulama eski yoldan sürer (yedekle yayın, "Taslak" rozeti).
+- **Fotoğraflar** canlı kayda girmez: eklendikleri cihazın IndexedDB'sinde durur; herkese açmak için yedekle yayın.
+- Kod: `src/app-sync.js` (uygulama), `../app/api/seyir-defteri/` ve `../lib/travelLog.ts` (sunucu).
+  Sınama: `test/live.mjs` (sahte sunucuyla, `npm test` içinde).
+
+## Veriyi güncellemek (yedekle yayın)
+
+Canlı kayıt kuruluysa bu yol yalnızca **fotoğrafları** yayınlamak için gerekir; yedek, sunucudaki son hâli
+taşıyan cihazdan alınmalıdır. Canlı kayıt kurulu değilse sahibinin düzenlemeleri (fotoğraflar dahil) kendi
+tarayıcısında durur; ziyaretçiler son **yayınlanan** hâli görür. Yayınlanmamış değişiklik varken sahibine
+"Taslak" rozeti görünür.
 
 1. Sitede yönetici girişi yap, Seyir Defteri'nde **Düzenle** ile değiştir.
 2. **Ayarlar → Yedeği indir**: `seyir-defteri-yedek-YYYY-AA-GG.json` iner.
@@ -68,7 +94,7 @@ cd seyir-defteri
 npm ci                 # derleme ve test araçları (site derlemesi için gerekmez)
 npm run build          # src/ + data/  →  ../public/seyir-defteri/app.html  ve  dist/seyir-defteri.html
 npm run check          # app.html güncel mi? (yazmaz; güncel değilse 1 ile çıkar)
-npm test               # uçtan uca testler: yayın aracı, sahibinin akışları, site sürümü
+npm test               # uçtan uca testler: yayın aracı, sahibinin akışları, site sürümü, canlı kayıt
 npm run test:embed     # çerçeve içinde adres ve geçmiş eşitlemesi (yerel deneme sayfasında)
 SD_HOST_URL=http://127.0.0.1:3000 npm run test:host   # gerçek sitede: menü, Geri/İleri, derin bağlantı
 npm run shots          # ekran görüntüleri → test/out/
@@ -88,11 +114,12 @@ depoya girmez.
 | `src/shared.js` | düzey hesabı, bölge bulma, Türkçe arama, yedek temizliği (`SD.cleanState`) |
 | `src/app-core.js` | kip (ziyaretçi / sahibi), durum, kayıt, fotoğraflar, site sayfasıyla adres eşitleme |
 | `src/app-map.js`, `src/app-country.js`, `src/app-views.js` | harita, ülke sayfası, liste / karne / planlar / albüm / ayarlar |
+| `src/app-sync.js` | canlı kayıt: otomatik kayıt, cihazlar arası eşitleme, çakışma, ziyaretçide güncel kopya |
 | `src/app-boot.js` | gezinme, olaylar, açılış |
 | `scripts/assemble.mjs` | kaynakları tek sayfada birleştirir (`site` ve `single` çıktıları; `--site`, `--check`) |
 | `scripts/publish.mjs` | yedekten yayın (`npm run yayinla`) |
 | `scripts/fetch-raw.mjs`, `scripts/build-data.mjs` | harita verisini kaynaklarından yeniden üretir (nadiren gerekir) |
-| `test/` | `npm test` (`run.mjs`), `embed.mjs`, `host.mjs`, `shot.mjs`; deneme verisi `test/fixtures/` |
+| `test/` | `npm test` (`run.mjs`; canlı kayıt `live.mjs`), `embed.mjs`, `host.mjs`, `shot.mjs`; deneme verisi `test/fixtures/` |
 
 Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını sırayla tek bir işlevin içine koyar.
 
@@ -108,6 +135,7 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 ```
 
 - Tarayıcı kaydı: `localStorage` → `seyir-defteri:v1` (yalnızca sahibinde); fotoğraflar IndexedDB'de.
+  Canlı kaydın durumu `seyir-defteri:v1:sync` → `{ base, saved }` (sunucudaki son bilinen sürüm, son kaydedilen düzenleme).
 - Açılışta tarayıcıdaki kayıt, sayfaya gömülü yayın verisinden yeniyse (`kayıt.t >= seed.rev`) kayıt kullanılır.
 - “Planda” durumu planlardan türetilir; istek listesi `id:"wish"` olan plandır.
 - Düzey: ev ülkesi 4; 2.500 km²'den küçük ülke 4; dokunulan bölge oranı ≥ %50 → 4; ≥ %25 ya da ≥ 8 yer → 3;
@@ -132,7 +160,7 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 
 ## Açık fikirler
 
-- Düzenlemeyi siteden doğrudan yayınlamak (şimdilik yedek dosyası üzerinden).
+- Fotoğrafları da canlı kaydetmek (şimdilik cihazda durur, yedekle yayınlanır).
 - TR/EN dil seçimi (site iki dilli, uygulama yalnızca Türkçe).
 - Gezi tarihleri ve yıllara göre zaman çizelgesi (veri modelinde tarih yok).
 

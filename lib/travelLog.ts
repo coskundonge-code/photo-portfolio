@@ -43,12 +43,19 @@ function env() {
   return url && anonKey ? { url, anonKey } : null;
 }
 
+/**
+ * Supabase'e giden her istek önbelleksiz. Next.js sunucudaki fetch yanıtlarını kendi veri önbelleğinde
+ * saklayabilir (çerezsiz istekler özellikle); o zaman ziyaretçiler ilk okunan hâli görmeye devam ederdi.
+ */
+const noStore: typeof fetch = (input, init) => fetch(input, { ...init, cache: 'no-store' });
+
 /** Oturumsuz (ziyaretçi) istemci. Supabase ayarlı değilse null. */
 export function anonClient(): SupabaseClient | null {
   const e = env();
   if (!e) return null;
   return createClient(e.url, e.anonKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: noStore },
   });
 }
 
@@ -74,6 +81,7 @@ export async function sessionClient(
       },
     },
     cookieOptions: { secure },
+    global: { fetch: noStore },
   }) as unknown as SupabaseClient;
 
   try {

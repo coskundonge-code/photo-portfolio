@@ -79,9 +79,13 @@ Sitenin sayfası (`app/seyir-defteri/`) yalnızca menüyü çizer; uygulama men�
 `public/seyir-defteri/app.html` olarak çalışır. Kaynak ve ayrıntılı açıklama: [`seyir-defteri/README.md`](./seyir-defteri/README.md).
 
 - Aç/kapat: `lib/features.ts` → `TRAVEL_LOG_ENABLED`.
-- Ziyaretçi yalnızca görür. Yönetici girişi açık tarayıcıda aynı sayfada **Düzenle** ve **Ayarlar** çıkar;
-  düzenlemeler o tarayıcıda kalır, **Ayarlar → Yedeği indir** ile alınan dosya `seyir-defteri/` klasöründe
-  `npm ci` ardından `npm run yayinla -- <yedek.json>` ile yayınlanır (önce `--kuru` ile özet).
+- Ziyaretçi yalnızca görür. Yönetici girişi açık tarayıcıda aynı sayfada **Düzenle** ve **Ayarlar** çıkar.
+- **Canlı kayıt:** Supabase'de `supabase-schema.sql` (bölüm 16, `travel_log`) kuruluysa sahibinin değişiklikleri
+  kendiliğinden kaydedilir, öbür cihazlarına geçer ve ziyaretçilere ~10 sn içinde ulaşır. Sunucu tarafı:
+  `app/api/seyir-defteri/` (herkese açık okuma; `/sahip` yönetici okuma/yazma) ve `lib/travelLog.ts`.
+  Planlar özel kalır; fotoğraflar canlı kayda girmez (cihazda durur).
+- Fotoğrafları yayınlamak için (ya da canlı kayıt kurulu değilse) eski yol: **Ayarlar → Yedeği indir**, ardından
+  `seyir-defteri/` klasöründe `npm ci` ve `npm run yayinla -- <yedek.json>` (önce `--kuru` ile özet).
 - Planlar varsayılan olarak yayınlanmaz. Yedek dosyaları depoya konmaz (depo herkese açıktır).
 - `npm run build` önce `app.html` dosyasını kaynaktan yeniden üretir (`prebuild`); bunun için ek paket gerekmez.
 

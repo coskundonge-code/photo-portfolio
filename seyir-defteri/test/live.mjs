@@ -29,8 +29,11 @@ function api(q, s, p, body) {
   if (M.down) { q.socket.destroy(); return; }
   if (p === '/api/seyir-defteri' && q.method === 'GET') { M.vgets++; return reply(s, 200, M.pub ? M.pub : { rev: 0, data: null }); }
   if (p !== '/api/seyir-defteri/sahip') return reply(s, 404, { error: 'yok' });
-  if (M.auth === 'none') return reply(s, 401, { error: 'oturum' });
-  if (M.auth === 'member') return reply(s, 403, { error: 'yetki' });
+  if (M.auth !== 'admin') { // okumada 200 + auth (konsola hata düşmez), yazmada 401/403
+    const why = M.auth === 'none' ? 'oturum' : 'yetki';
+    if (q.method === 'GET') return reply(s, 200, { rev: 0, data: null, auth: why });
+    return reply(s, why === 'oturum' ? 401 : 403, { error: why });
+  }
   if (q.method === 'GET') { M.gets++; return reply(s, 200, M.priv ? M.priv : { rev: 0, data: null }); }
   if (q.method !== 'PUT') return reply(s, 405, { error: 'yok' });
   if (!/^application\/json/.test(q.headers['content-type'] || '')) return reply(s, 415, { error: 'bicim' });
@@ -209,8 +212,7 @@ await part('6. yönetici oturumu yok: değişiklik tarayıcıda kalır, giriş �
   await visit(m, 'IE');
   ok(await until(async () => (await pill(m)) === 'Kaydedilmedi', 4000) && M.puts.length === n, 'yönetici olmayan hesap da kaydedemez → ' + (await pill(m)));
   M.auth = 'admin';
-  drop(page, /401|403/); drop(m, /401|403/);
-  clean(page, ok, 'oturumsuz'); clean(m, ok, 'üye');
+  clean(page, ok, 'oturumsuz (konsolda 401 de yok)'); clean(m, ok, 'üye (konsolda 403 de yok)');
   await ctx.close();
 });
 

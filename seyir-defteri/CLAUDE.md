@@ -13,9 +13,13 @@ Kısa kurallar:
 - Her değişiklikten sonra: `npm run build && npm test`. Çerçeve ya da adres eşitlemesine dokunduysan ayrıca
   `npm run test:embed` ve derlenip başlatılmış sitede `SD_HOST_URL=http://127.0.0.1:3000 npm run test:host`.
   Testler geçmeden teslim etme.
-- Gezi verisi elle yazılmaz. Sahibi sitede (yönetici girişi açıkken) düzenler, **Ayarlar → Yedeği indir** ile
-  dosyayı verir; veri bu klasörde `npm ci` sonrası `npm run yayinla -- <yedek.json>` ile yayınlanır. Önce `--kuru`
-  ile özeti sahibine göster, onayını al.
+- Gezi verisi elle yazılmaz. Sahibi sitede (yönetici girişi açıkken) düzenler. Canlı kayıt kuruluysa
+  (Supabase `travel_log`, `src/app-sync.js`, `../app/api/seyir-defteri/`) değişiklikler kendiliğinden kaydedilir;
+  fotoğraflar ve canlı kayıt yokken her şey için yol: **Ayarlar → Yedeği indir**, ardından bu klasörde `npm ci`
+  sonrası `npm run yayinla -- <yedek.json>`. Önce `--kuru` ile özeti sahibine göster, onayını al.
+- Canlı kaydın sunucu tarafına dokunduysan (`../app/api/seyir-defteri/`, `../lib/travelLog.ts`, şemanın 16. bölümü)
+  `test/live.mjs`'teki sahte sunucuyu da aynı sözleşmeye getir. Gerçek Supabase projesinde şema çalıştırmak ya da
+  veri yazmak sahibinin işidir.
 - **Bu depo herkese açıktır.** Yedek dosyaları, planlar ve özel notlar depoya girmez. Planlar varsayılan olarak
   yayınlanmaz (`--planlar` yalnızca sahibi açıkça isterse). Ülke notları yayınlanır; araç hangilerini yazar.
 - `seed.rev` değerini elle değiştirme; yayın aracı yönetir (yanlış değer, sahibinin tarayıcısındaki
