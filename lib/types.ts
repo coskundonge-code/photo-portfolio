@@ -33,8 +33,15 @@ export interface Photo {
   title?: string;
   url: string;
   project_id?: string;
+  /** Work sayfasındaki sıra (küçükten büyüğe). */
   order_index: number;
+  /** Ana sayfada gösterilsin mi. */
   is_featured: boolean;
+  /** Ana sayfadaki sıra. Sütun veritabanında yoksa undefined gelir. */
+  home_order?: number | null;
+  /** Work sayfasında gösterilsin mi. Sütun yoksa undefined gelir (= göster). */
+  show_on_work?: boolean;
+  theme?: string | null;
   width?: number;
   height?: number;
   orientation?: string;

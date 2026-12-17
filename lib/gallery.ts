@@ -37,3 +37,54 @@ export function filterGalleryPhotos<T extends Photo>(photos: T[]): T[] {
   }
   return result;
 }
+
+// ---------------------------------------------------------------------------
+// Ana sayfa ve Work düzeni (yönetim → "Ana Sayfa & Work")
+// ---------------------------------------------------------------------------
+//
+// Girdi listesi Work sırasıyla (order_index) gelir; getPhotos böyle sıralar.
+
+type DisplayFields = Pick<Photo, 'is_featured' | 'home_order' | 'show_on_work'>;
+
+/** Sütun veritabanında yoksa (undefined) fotoğraf Work'te gösterilir. */
+export const isShownOnWork = (photo: Pick<Photo, 'show_on_work'>): boolean => photo.show_on_work !== false;
+
+/**
+ * Ana sayfa fotoğraflarını ana sayfa sırasına dizer. home_order'ı olmayanlar
+ * (ör. düzenleme penceresinden yeni eklenenler) sona, kendi Work sıralarıyla gelir.
+ */
+export function sortByHomeOrder<T extends DisplayFields>(photos: T[]): T[] {
+  return photos
+    .map((photo, index) => ({ photo, index }))
+    .sort((a, b) => {
+      const ah = a.photo.home_order ?? Number.POSITIVE_INFINITY;
+      const bh = b.photo.home_order ?? Number.POSITIVE_INFINITY;
+      return ah === bh ? a.index - b.index : ah - bh;
+    })
+    .map(({ photo }) => photo);
+}
+
+/** Work sayfasında görünecek fotoğraflar, Work sırasıyla. */
+export function selectWorkPhotos<T extends Photo>(photos: T[]): T[] {
+  return filterGalleryPhotos(photos.filter(isShownOnWork));
+}
+
+/**
+ * Ana sayfada görünecek fotoğraflar, ana sayfa sırasıyla.
+ * Ana sayfa için hiç fotoğraf seçilmemişse sayfa boş kalmasın diye Work'teki fotoğraflar gösterilir.
+ */
+export function selectHomePhotos<T extends Photo>(photos: T[]): T[] {
+  const featured = photos.filter((photo) => photo.is_featured);
+  if (featured.length === 0) return selectWorkPhotos(photos);
+  return filterGalleryPhotos(sortByHomeOrder(featured));
+}
+
+/**
+ * Tüm listenin içindeki bir alt kümeyi (ör. tek bir projenin fotoğrafları) yeni sırasına
+ * dizer; alt kümede olmayanlar yerinden oynamaz, alt küme yalnızca kendi yerlerini paylaşır.
+ */
+export function reorderSubset(allIds: string[], subsetInNewOrder: string[]): string[] {
+  const subset = new Set(subsetInNewOrder);
+  let next = 0;
+  return allIds.map((id) => (subset.has(id) ? subsetInNewOrder[next++] : id));
+}

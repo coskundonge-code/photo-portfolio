@@ -43,8 +43,15 @@ export interface Photo {
   title?: string;
   url: string;
   project_id?: string;
+  /** Work sayfasındaki sıra (küçükten büyüğe). */
   order_index: number;
+  /** Ana sayfada gösterilsin mi. */
   is_featured: boolean;
+  /** Ana sayfadaki sıra. Sütun veritabanında yoksa undefined gelir. */
+  home_order?: number | null;
+  /** Work sayfasında gösterilsin mi. Sütun yoksa undefined gelir (= göster). */
+  show_on_work?: boolean;
+  theme?: string | null;
   width?: number;
   height?: number;
   orientation?: string;
@@ -279,29 +286,59 @@ export const deleteProject = async (id: string): Promise<boolean> => {
 // ================================================
 // PHOTOS
 // ================================================
+//
+// Hangi fotoğrafın nerede, hangi sırayla görüneceği (yönetim → "Ana Sayfa & Work"):
+//   • order_index   → Work sayfasındaki sıra
+//   • show_on_work  → Work sayfasında gösterilsin mi (varsayılan: evet)
+//   • is_featured   → Ana sayfada gösterilsin mi
+//   • home_order    → Ana sayfadaki sıra
+// home_order ve show_on_work Aralık 2026'da eklendi; veritabanında henüz yoksa
+// okuma tarafı varsayılanlarla çalışır (bkz. lib/gallery.ts), yazma tarafı
+// eksik sütunu atlar ve yönetim paneli kurulum SQL'ini gösterir.
+
+type PostgrestErrorLike = { code?: string; message?: string };
+
+/** Hata "böyle bir sütun yok" ise sütunun adını döndürür (PGRST204: yazarken, 42703: okurken). */
+const missingColumnOf = (error: PostgrestErrorLike | null | undefined): string | null => {
+  if (!error || (error.code !== 'PGRST204' && error.code !== '42703')) return null;
+  const message = error.message ?? '';
+  return (
+    message.match(/'([^']+)' column/)?.[1] ??
+    message.match(/column (?:\w+\.)?(\w+) does not exist/)?.[1] ??
+    null
+  );
+};
+
+/**
+ * Veritabanında olmayan bir sütun (ör. theme, home_order) yazılmaya çalışılınca PostgREST
+ * isteğin tamamını reddeder; başlık, ana sayfa seçimi gibi diğer alanlar da kaydolmaz.
+ * Bu yardımcı eksik sütunu yükten çıkarıp isteği tekrarlar.
+ */
+const writeSkippingMissingColumns = async <T>(
+  payload: Record<string, unknown>,
+  run: (body: Record<string, unknown>) => PromiseLike<{ data: T | null; error: PostgrestErrorLike | null }>
+): Promise<{ data: T | null; error: PostgrestErrorLike | null }> => {
+  let body = { ...payload };
+  for (;;) {
+    const result = await run(body);
+    const column = missingColumnOf(result.error);
+    if (!column || !(column in body)) return result;
+    console.warn(`photos.${column} sütunu veritabanında yok; bu alan kaydedilmeden devam ediliyor.`);
+    const { [column]: _skipped, ...rest } = body;
+    body = rest;
+  }
+};
+
 export const getPhotos = async (): Promise<Photo[]> => {
   const { data, error } = await supabase
     .from('photos')
     .select('*, projects(*)')
-    .order('order_index', { ascending: true });
+    .order('order_index', { ascending: true })
+    // Aynı sıra numarasına sahip kayıtlar her sorguda farklı sırada gelmesin
+    .order('created_at', { ascending: true });
 
   if (error) {
     console.error('Error fetching photos:', error);
-    return [];
-  }
-
-  return data || [];
-};
-
-export const getFeaturedPhotos = async (): Promise<Photo[]> => {
-  const { data, error } = await supabase
-    .from('photos')
-    .select('*, projects(*)')
-    .eq('is_featured', true)
-    .order('order_index', { ascending: true });
-
-  if (error) {
-    console.error('Error fetching featured photos:', error);
     return [];
   }
 
@@ -324,11 +361,9 @@ export const getPhotosByProject = async (projectId: string): Promise<Photo[]> =>
 };
 
 export const createPhoto = async (photo: Partial<Photo>): Promise<Photo | null> => {
-  const { data, error } = await supabase
-    .from('photos')
-    .insert([photo])
-    .select()
-    .single();
+  const { data, error } = await writeSkippingMissingColumns<Photo>(photo, (body) =>
+    supabase.from('photos').insert([body]).select().single()
+  );
 
   if (error) {
     console.error('Error creating photo:', error);
@@ -339,12 +374,10 @@ export const createPhoto = async (photo: Partial<Photo>): Promise<Photo | null> 
 };
 
 export const updatePhoto = async (id: string, photo: Partial<Photo>): Promise<Photo | null> => {
-  const { data, error } = await supabase
-    .from('photos')
-    .update({ ...photo, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
+  const { data, error } = await writeSkippingMissingColumns<Photo>(
+    { ...photo, updated_at: new Date().toISOString() },
+    (body) => supabase.from('photos').update(body).eq('id', id).select().single()
+  );
 
   if (error) {
     console.error('Error updating photo:', error);
@@ -422,24 +455,65 @@ export const deletePhotos = async (ids: string[]): Promise<DeletePhotosResult> =
   return { deleted, failed, error };
 };
 
-export const updatePhotoOrder = async (photos: { id: string; order_index: number }[]): Promise<boolean> => {
-  try {
-    for (const photo of photos) {
-      const { error } = await supabase
-        .from('photos')
-        .update({ order_index: photo.order_index })
-        .eq('id', photo.id);
+/** Bir fotoğrafın ana sayfa / Work yerleşiminde değişen alanları. */
+export interface PhotoDisplayPatch {
+  id: string;
+  order_index?: number;
+  show_on_work?: boolean;
+  is_featured?: boolean;
+  home_order?: number | null;
+}
 
-      if (error) {
-        console.error('Error updating photo order:', error);
-        return false;
+export interface SavePhotoDisplayResult {
+  saved: string[];
+  failed: string[];
+  error?: string;
+  /** home_order / show_on_work sütunları veritabanında yok */
+  missingColumns?: boolean;
+}
+
+const DISPLAY_SAVE_CONCURRENCY = 10;
+
+/**
+ * Ana sayfa / Work yerleşimini kaydeder: yalnızca değişen fotoğraflar, 10'arlı paralel
+ * isteklerle güncellenir. Supabase'de RLS yazmaya izin vermiyorsa hata DÖNMEZ, 0 satır
+ * güncellenir; bu yüzden güncellenen satırlar `.select('id')` ile geri okunup doğrulanır.
+ */
+export const savePhotoDisplay = async (patches: PhotoDisplayPatch[]): Promise<SavePhotoDisplayResult> => {
+  const saved: string[] = [];
+  let error: string | undefined;
+  let missingColumns = false;
+
+  for (let i = 0; i < patches.length && !missingColumns; i += DISPLAY_SAVE_CONCURRENCY) {
+    const chunk = patches.slice(i, i + DISPLAY_SAVE_CONCURRENCY);
+    const results = await Promise.all(
+      chunk.map(({ id, ...fields }) => supabase.from('photos').update(fields).eq('id', id).select('id'))
+    );
+
+    results.forEach((result, index) => {
+      if (result.error) {
+        console.error('Error saving photo display:', result.error);
+        if (missingColumnOf(result.error)) {
+          missingColumns = true;
+          error = 'Veritabanında ana sayfa sırası ve Work görünürlüğü sütunları henüz yok. Sayfanın üstündeki kurulum SQL\'ini bir kez çalıştırın.';
+        } else {
+          error = `Veritabanı hatası: ${result.error.message}`;
+        }
+      } else if (result.data && result.data.length > 0) {
+        saved.push(chunk[index].id);
       }
-    }
-    return true;
-  } catch (error) {
-    console.error('Error updating photo order:', error);
-    return false;
+    });
   }
+
+  const savedSet = new Set(saved);
+  const failed = patches.map((patch) => patch.id).filter((id) => !savedSet.has(id));
+  if (failed.length > 0 && !error) {
+    error =
+      'Veritabanı kaydetmeye izin vermedi (Supabase RLS politikalarında yazma izni yok). ' +
+      'Sayfanın üstündeki kurulum SQL\'ini Supabase SQL Editor\'de bir kez çalıştırın.';
+  }
+
+  return { saved, failed, error, missingColumns };
 };
 
 // ================================================

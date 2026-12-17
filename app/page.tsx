@@ -2,21 +2,20 @@ import { Suspense } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import HomeGallery from '@/components/HomeGallery';
-import { getSettings, getProjects, getPhotos, getFeaturedPhotos } from '@/lib/supabase';
-import { filterGalleryPhotos } from '@/lib/gallery';
+import { getSettings, getProjects, getPhotos } from '@/lib/supabase';
+import { selectHomePhotos } from '@/lib/gallery';
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [settings, projects, allPhotos, featuredPhotos] = await Promise.all([
+  const [settings, projects, allPhotos] = await Promise.all([
     getSettings(),
     getProjects(),
     getPhotos(),
-    getFeaturedPhotos()
   ]);
 
-  // Featured fotoğraflar varsa onları göster, yoksa tümünü göster
-  const photos = filterGalleryPhotos(featuredPhotos.length > 0 ? featuredPhotos : allPhotos);
+  // Yönetim → "Ana Sayfa & Work"te seçilen fotoğraflar, oradaki sırayla
+  const photos = selectHomePhotos(allPhotos);
 
   return (
     <main className="min-h-screen bg-white">
