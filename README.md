@@ -31,12 +31,41 @@ Ekim 2026'da yaşanan veri kaybı ve geri yükleme sonrası yapılması gerekenl
 
 İlk kurulum rehberi: [`KURULUM-REHBERI.md`](./KURULUM-REHBERI.md)
 
+## Yönetici girişi ve yetkiler
+
+`/admin` yalnızca geçerli bir **Supabase Auth oturumu** olan yöneticiye açılır; kodda ya da
+ortam değişkenlerinde şifre yoktur.
+
+- **Sayfa koruması:** `middleware.ts` her `/admin/*` isteğinde oturum çerezini Supabase'e
+  doğrulatır ve veritabanındaki `public.is_admin()` fonksiyonuna sorar.
+- **Veri koruması (asıl sınır):** RLS politikaları. İçerik tablolarını herkes okuyabilir,
+  yalnızca yönetici yazabilir; müşteri / sipariş / üye tabloları yalnızca yöneticiye
+  (üyeler kendi kayıtlarına) açıktır. Sitedeki anon anahtarla hiçbir tablo değiştirilemez.
+- **Kim yönetici?** `public.admin_users` tablosundaki kullanıcılar. Bu tabloya API'den
+  yazılamaz; yalnızca Supabase SQL Editor'den değiştirilir.
+
+Yönetici hesabı oluşturma (bir kez):
+
+1. Supabase → Authentication → Users → **Add user** (e-posta + yeni, güçlü bir şifre;
+   "Auto Confirm User" işaretli).
+2. SQL Editor'de `supabase-schema.sql` dosyasını çalıştırın.
+3. SQL Editor'de: `select public.grant_admin('yonetici@ornek.com');`
+
+Yetkiyi geri almak için: `select public.revoke_admin('yonetici@ornek.com');`
+Ayrıntılı anlatım: [`KURULUM-REHBERI.md`](./KURULUM-REHBERI.md) → "Yönetici Hesabı".
+
+> `localStorage.adminAuth` yalnızca bir görünüm bayrağıdır (giriş yapınca yazılır, çıkışta
+> silinir); hiçbir yetki vermez. Seyir Defteri, **Düzenle** ve **Ayarlar** düğmelerini bu
+> bayrağa göre gösterir; düzenlemeler tarayıcıda kalır, sunucuya yazılmaz.
+
 ## Dizin yapısı
 
 ```
 app/            Sayfalar (App Router): /, /work, /shop, /shop/[id], /about, /contact, /seyir-defteri, /checkout, /account, /admin/*
 components/     Navigation, Footer, HomeGallery, MasonryGrid, Lightbox, CartDrawer, AuthModal
-lib/            supabase.ts (veri katmanı), cloudinary.ts (yükleme), auth.tsx, store.ts, language.ts
+middleware.ts   /admin/* için sunucu tarafı oturum kontrolü
+lib/            supabase.ts (veri katmanı), cloudinary.ts (yükleme), auth.tsx (üye oturumu),
+                store.ts (yönetici girişi), adminSession.ts (sunucu tarafı yönetici kontrolü), language.ts
 lib/translations/  en.json, tr.json
 supabase-schema.sql  Veritabanı şeması (idempotent)
 docs/           Operasyon belgeleri

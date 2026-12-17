@@ -1,9 +1,26 @@
 import { createClient } from '@supabase/supabase-js';
+import { cookieSessionStorage } from './supabaseCookieStorage';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const isBrowser = typeof window !== 'undefined';
+
+// Tarayıcıda oturum çerezde tutulur; böylece middleware.ts /admin sayfalarını sunucuda
+// koruyabilir. Sunucuda (herkese açık sayfaların ISR üretimi) oturum kullanılmaz,
+// istekler anon anahtarla ve yalnızca okuma yetkisiyle yapılır.
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  auth: isBrowser
+    ? { storage: cookieSessionStorage }
+    : { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+});
+
+/** Sunucuya ulaşılamasa bile bu tarayıcıdaki oturumu siler (çıkışın garantisi). */
+export const clearLocalSession = (): void => {
+  if (!isBrowser) return;
+  const storageKey = `sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`;
+  cookieSessionStorage.removeItem(storageKey);
+};
 
 // ================================================
 // TYPES
@@ -415,8 +432,9 @@ export const deletePhotos = async (ids: string[]): Promise<DeletePhotosResult> =
   const failed = ids.filter((id) => !deleted.includes(id));
   if (failed.length > 0 && !error) {
     error =
-      'Veritabanı silmeye izin vermedi (Supabase RLS politikalarında yazma izni yok). ' +
-      'Supabase → SQL Editor\'de docs/VERITABANI-ONARIM.md içindeki "Adım 1" SQL\'ini çalıştırın.';
+      'Veritabanı silmeye izin vermedi. Yönetici oturumunuz sona ermiş olabilir: ' +
+      'çıkış yapıp yeniden giriş yapın. Sorun sürerse KURULUM-REHBERI.md içindeki ' +
+      '"Yönetici Hesabı" adımlarını kontrol edin.';
   }
 
   return { deleted, failed, error };
@@ -1085,16 +1103,13 @@ export const signUp = async (email: string, password: string, name: string) => {
     return { user: null, error: error.message };
   }
 
-  // Also create a member record
-  if (data.user) {
-    await supabase.from('members').insert([{
+  // Üye kaydını veritabanındaki tetikleyici oluşturur; oturum hemen açıldıysa burada da tamamlanır.
+  if (data.user && data.session) {
+    await supabase.from('members').upsert([{
       id: data.user.id,
       email: data.user.email,
       name,
-      is_active: true,
-      role: 'member',
-      created_at: new Date().toISOString(),
-    }]);
+    }], { onConflict: 'id' });
   }
 
   return { user: data.user, error: null };

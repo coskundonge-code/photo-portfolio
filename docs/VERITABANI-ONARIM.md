@@ -38,6 +38,9 @@ Görünen belirtiler:
 3. Depodaki `supabase-schema.sql` dosyasının **tamamını** yapıştırın → **Run**.
 4. "Success" görmelisiniz. Dosya tekrar tekrar çalıştırılabilir; mevcut verilere dokunmaz,
    sadece eksik sütun/tablo/politikaları ekler.
+5. Yönetici hesabını tanımlayın (bir kez): `KURULUM-REHBERI.md` → "Adım 1.4: Yönetici Hesabı".
+   Aralık 2026'dan itibaren şema, yazma izinlerini **yalnızca yöneticiye** verir; bu adım
+   yapılmadan yönetim paneline girilemez ve hiçbir şey değiştirilemez.
 
 Doğrulama (SQL Editor'da):
 
@@ -52,27 +55,28 @@ where table_schema = 'public'
 -- 5 satır dönmeli
 ```
 
-#### Hızlı çözüm: "Fotoğraf silinemedi / veritabanı silmeye izin vermedi" uyarısı
+#### "Fotoğraf silinemedi / veritabanı silmeye izin vermedi" uyarısı
 
-Yönetim paneli silerken bu uyarıyı gösteriyorsa Supabase'de yazma/silme izni (RLS politikası)
-yoktur. Supabase, izin yokken **hata vermez**, sadece 0 satır siler. Tüm şemayı çalıştırmadan
-yalnızca izinleri vermek için SQL Editor'de şunu çalıştırın (tekrar çalıştırmak zararsızdır,
-olmayan tabloları atlar):
+Yönetim paneli silerken ya da kaydederken bu uyarıyı gösteriyorsa veritabanı isteği
+yönetici oturumu olmadan almıştır. Supabase, izin yokken **hata vermez**, sadece 0 satır
+değiştirir. Sırayla deneyin:
 
-```sql
-do $$
-declare t text;
-begin
-  foreach t in array array['settings','projects','photos','products','product_sizes','frame_options','customers','orders','order_items','cart_items','members']
-  loop
-    if to_regclass('public.' || t) is not null then
-      execute format('alter table public.%I enable row level security', t);
-      execute format('drop policy if exists "%s app access" on public.%I', t, t);
-      execute format('create policy "%s app access" on public.%I for all to anon, authenticated using (true) with check (true)', t, t);
-    end if;
-  end loop;
-end $$;
-```
+1. Yönetim panelinde **Çıkış Yap** deyip yeniden giriş yapın (oturum süresi dolmuş olabilir).
+2. Hesabınızın yönetici olduğunu doğrulayın (SQL Editor):
+
+   ```sql
+   select u.email from public.admin_users a join auth.users u on u.id = a.user_id;
+   ```
+
+   E-postanız listede yoksa: `select public.grant_admin('siz@ornek.com');`
+3. Liste sorgusu "relation public.admin_users does not exist" diyorsa `supabase-schema.sql`
+   dosyasını yeniden çalıştırın (Adım 1).
+
+> **Uyarı:** Bu belgenin eski sürümünde, bütün tablolara `anon` (giriş yapmamış herkes)
+> için tam yazma izni veren bir "hızlı çözüm" SQL'i vardı. O SQL **kullanılmamalıdır**:
+> sitenin herkese açık anahtarını bilen herkesin verileri değiştirmesine ve silmesine izin
+> verir. Daha önce çalıştırdıysanız `supabase-schema.sql` dosyasını yeniden çalıştırmanız
+> yeterlidir; dosya eski izinlerin hepsini kaldırır.
 
 ### Adım 2 — Kodu yayına al
 
@@ -111,11 +115,15 @@ migrasyonların Claude tarafından doğrudan uygulanabilmesi için iki seçenek:
 
 ## 3. Bilinmesi gereken riskler
 
-- **Yönetim paneli herkese açık anahtarla yazıyor.** Şema dosyasındaki RLS politikaları bu
-  yüzden `anon` rolüne tam erişim verir. Anahtarı (publishable key) bilen herkes veritabanına
-  yazabilir. Kalıcı çözüm: yönetim panelini Supabase Auth (admin rolü) arkasına almak.
-- **Yönetici şifresi istemci paketinde** (`lib/store.ts`). Aynı şekilde Supabase Auth'a
-  taşınmalıdır.
+- ~~Yönetim paneli herkese açık anahtarla yazıyor.~~ **Giderildi (Aralık 2026):** yazma
+  izinleri artık yalnızca Supabase Auth ile giriş yapmış yöneticiye verilir
+  (`supabase-schema.sql` bölüm 13–15, `middleware.ts`). Değişikliğin geçerli olması için
+  şema dosyasının Supabase'de yeniden çalıştırılması ve yönetici hesabının tanımlanması
+  gerekir (`KURULUM-REHBERI.md` → "Adım 1.4").
+- ~~Yönetici şifresi istemci paketinde.~~ **Giderildi (Aralık 2026):** kodda artık şifre yok.
+  Ancak eski şifre, herkese açık site paketinde ve bu deponun geçmişinde yer aldığı için
+  **herkesçe biliniyor kabul edilmelidir**: yeni yönetici hesabında ve başka hiçbir yerde
+  kullanılmamalı, başka bir yerde kullanılıyorsa orada da değiştirilmelidir.
 - **Ücretsiz Supabase planı 7 gün trafik olmayınca projeyi duraklatır.** Site ISR ile
   önbelleklendiği için veritabanına seyrek gidilir. Supabase panelinde projeyi
   "Pro" plana almak ya da haftalık ziyaret eden bir uptime kontrolü kurmak tekrar kaybı önler.
