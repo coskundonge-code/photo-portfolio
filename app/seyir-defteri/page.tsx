@@ -32,7 +32,9 @@ export default async function TravelLogPage() {
   const [settings, projects] = await Promise.all([getSettings(), getProjects()]);
 
   return (
-    <main className="min-h-screen bg-white">
+    // Menü ve uygulama alanı sabit (fixed) durur; sayfanın kendisi kaydırılacak bir şey taşımaz. Yükseklik verilmez:
+    // telefonda 100vh görünen alandan uzundur, sayfa araç çubuğu kadar kayar ve uygulamanın alt şeridi oynardı.
+    <main className="bg-white">
       {/* Menü kendi Suspense sınırında: dili Türkçe kayıtlı ziyaretçide menünün ilk çizimi sunucudakinden
           farklı olur; React bu farkı yalnızca bu sınırın içinde yeniden çizer. Sınır olmasa bütün sayfa
           baştan kurulur ve uygulama çerçevesi ikinci kez yüklenir. */}

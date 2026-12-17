@@ -268,6 +268,7 @@ path.rg.pl{fill:var(--marksoft)}
 #layer:empty{display:none}
 .scrim{position:fixed;inset:0;background:rgba(8,19,29,.42);z-index:40}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88%;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(8,19,29,.22);animation:up .22s ease-out}
+#layer .sheet:focus{outline:none} /* açılınca odak çekmecenin kendisine alınır; çerçeve çizilmez, içindeki öğelerinki çizilir */
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 .sheet-h{display:flex;align-items:center;gap:12px;padding:14px 16px 10px}
 .sheet-h h2{font:700 24px/1.05 var(--f-d);letter-spacing:.05em;text-transform:uppercase;flex:1;min-width:0}

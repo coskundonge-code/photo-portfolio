@@ -339,16 +339,25 @@ function toast(msg) {
 }
 let sheetClose = null;
 /* kind: çekmecenin türü (örn. 'cs' ülke kartı); perdeye ve çekmeceye sınıf olarak eklenir, görünüm buna göre biçimler */
+/* sheetBack: çekmece açılmadan önce odağın olduğu öğe. Klavye ve ekran okuyucu kullanan, çekmece açılınca onun
+   içine alınır; kapanınca (Esc, Kapat) kaldığı yere döner. Aynı çekmece yeniden çizilirken bu yer değişmez. */
+let sheetBack = null;
 function openSheet(title, body, onClose, kind) {
+  const from = $('#layer').firstChild ? sheetBack : document.activeElement;
+  sheetBack = null;
   closeSheet(true);
   const k = kind ? ' ' + kind : '';
-  $('#layer').innerHTML = '<div class="scrim' + k + '" data-act="close"></div><div class="sheet' + k + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="sheet-h"><h2>' + title + '</h2><button class="ibtn" data-act="close" aria-label="Kapat">' + I.x + '</button></div><div class="sheet-b">' + body + '</div></div>';
+  $('#layer').innerHTML = '<div class="scrim' + k + '" data-act="close"></div><div class="sheet' + k + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '" tabindex="-1"><div class="sheet-h"><h2>' + title + '</h2><button class="ibtn" data-act="close" aria-label="Kapat">' + I.x + '</button></div><div class="sheet-b">' + body + '</div></div>';
   sheetClose = onClose || null;
+  sheetBack = from && from !== document.body && from.isConnected ? from : null;
+  try { $('#layer .sheet').focus({ preventScroll: true }); } catch (e) { /* odak taşınamadı */ }
 }
 function closeSheet(silent) {
   if (!$('#layer').firstChild) return;
+  const inside = $('#layer').contains(document.activeElement);
   $('#layer').innerHTML = '';
-  const f = sheetClose; sheetClose = null;
+  const f = sheetClose, b = sheetBack; sheetClose = null; sheetBack = null;
+  if (b && inside && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* öğe artık odaklanamıyor */ } }
   if (f && !silent) f();
 }
 const pips = (l) => '<span class="pips l' + l + '" title="' + esc(LV[l] || '') + '"><i></i><i></i><i></i><i></i></span>';

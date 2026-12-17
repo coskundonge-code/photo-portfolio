@@ -52,7 +52,8 @@ Sitenin sayfası (`app/seyir-defteri/`) yalnızca menüyü çizer; uygulama men�
 
 - Aç/kapat: `lib/features.ts` → `TRAVEL_LOG_ENABLED`.
 - Ziyaretçi yalnızca görür. Yönetici girişi açık tarayıcıda aynı sayfada **Düzenle** ve **Ayarlar** çıkar;
-  düzenlemeler o tarayıcıda kalır, **Ayarlar → Yedeği indir** ile alınan dosya `npm run yayinla` ile yayınlanır.
+  düzenlemeler o tarayıcıda kalır, **Ayarlar → Yedeği indir** ile alınan dosya `seyir-defteri/` klasöründe
+  `npm ci` ardından `npm run yayinla -- <yedek.json>` ile yayınlanır (önce `--kuru` ile özet).
 - Planlar varsayılan olarak yayınlanmaz. Yedek dosyaları depoya konmaz (depo herkese açıktır).
 - `npm run build` önce `app.html` dosyasını kaynaktan yeniden üretir (`prebuild`); bunun için ek paket gerekmez.
 

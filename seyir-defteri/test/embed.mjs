@@ -224,6 +224,15 @@ async function core(o, name) {
   await fclick(page, '#v-ulke [data-act=back]');
   s = await settle(page, (x) => agree(x, '#karne', 'karne'));
   ok(agree(s, '#karne', 'karne') && s.top.len === s2.top.len + 1, 'ülke sayfasının geri düğmesi: son sekme (Karne), adres #karne, yeni kayıt → ' + brief(s));
+  /* sekmeden az önce açılan ülke sayfasında geri oku geçmişte bir adım geri gider: yeni kayıt açmaz, İleri ülkeye döner
+     (yoksa tarayıcının Geri tuşu liste ile ülke sayfası arasında gidip gelirdi) */
+  const c3 = await page.evaluate(() => { const b = document.querySelector('iframe').contentWindow.document.querySelector('#v-karne [data-act=country]'); if (!b) return ''; b.click(); return b.getAttribute('data-cc').toLowerCase(); });
+  const s3 = await settle(page, (x) => agree(x, '#ulke-' + c3, 'ulke'));
+  await fclick(page, '#v-ulke [data-act=back]');
+  const s4 = await settle(page, (x) => agree(x, '#karne', 'karne'));
+  ok(!!c3 && agree(s4, '#karne', 'karne') && s4.top.len === s3.top.len && s4.top.say.push === s3.top.say.push, 'sekmeden açılan ülke sayfasında geri oku: Karne’ye bir adım geri, yeni kayıt yok → ' + brief(s4) + ', ana pushState ' + s3.top.say.push + '→' + s4.top.say.push);
+  p = await press(page, 'forward');
+  ok(p.live && agree(p.b, '#ulke-' + c3, 'ulke') && p.b.top.len === s3.top.len, 'İleri → aynı ülke sayfası (geri oku gerçekten geri gitmişti) → ' + brief(p.b));
   clean(page, 'temel akış');
   await shut(page);
 }
@@ -652,6 +661,12 @@ async function solo() {
   await page.evaluate(() => history.back());
   b = await settle(page, (x) => up(x) && x.f.view === 'karne', true);
   ok(b.top.url === '/seyir-defteri/app.html?yalniz=1#karne' && b.f.view === 'karne', '… Geri → Karne → ' + b.top.url);
+  /* çerçevesizken de: sekmeden açılan ülke sayfasının geri oku bir adım geri gider, kayıt eklemez */
+  const k = await page.evaluate(() => { const x = document.querySelector('#v-karne [data-act=country]'); if (!x) return ''; x.click(); return x.getAttribute('data-cc').toLowerCase(); });
+  const u = await settle(page, (x) => up(x) && x.f.view === 'ulke' && x.top.hash === '#ulke-' + k, true);
+  await page.evaluate(() => document.querySelector('#v-ulke [data-act=back]').click());
+  b = await settle(page, (x) => up(x) && x.f.view === 'karne', true);
+  ok(!!k && u.top.len === b.top.len && b.top.url === '/seyir-defteri/app.html?yalniz=1#karne', '… ülke sayfasının geri oku: Karne’ye bir adım geri, kayıt eklenmedi → ' + b.top.url + ', uzunluk ' + u.top.len + '→' + b.top.len);
   await page.goto(base + '/seyir-defteri/app.html?yalniz=1', { waitUntil: 'load' });
   a = await settle(page, (x) => up(x) && x.f.view === 'harita', true);
   await page.evaluate(() => document.querySelector('.tab[data-tab=harita]').click());

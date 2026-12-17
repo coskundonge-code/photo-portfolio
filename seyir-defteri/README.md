@@ -49,7 +49,8 @@ Yayınlanmamış değişiklik varken sahibine "Taslak" rozeti görünür.
 
 1. Sitede yönetici girişi yap, Seyir Defteri'nde **Düzenle** ile değiştir.
 2. **Ayarlar → Yedeği indir**: `seyir-defteri-yedek-YYYY-AA-GG.json` iner.
-3. Depoda: `cd seyir-defteri && npm run yayinla -- /yol/yedek.json --kuru`
+3. Depoda: `cd seyir-defteri && npm ci && npm run yayinla -- /tam/yol/yedek.json --kuru`
+   (`npm ci` bu klasörün araçlarını kurar; bir kez yeter.)
    Araç ne değişeceğini özetler (ülke, şehir, not, plan, fotoğraf sayıları) ve hiçbir dosyaya dokunmaz.
    Özet doğruysa aynı komut `--kuru` olmadan çalıştırılır: `data/seed.json`, fotoğraflar ve `app.html` yenilenir.
    Seçenekler: `--planlar` (planları da yayınlar), `--fotografsiz` (fotoğrafları yayınlamaz).
@@ -109,8 +110,8 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 - Tarayıcı kaydı: `localStorage` → `seyir-defteri:v1` (yalnızca sahibinde); fotoğraflar IndexedDB'de.
 - Açılışta tarayıcıdaki kayıt, sayfaya gömülü yayın verisinden yeniyse (`kayıt.t >= seed.rev`) kayıt kullanılır.
 - “Planda” durumu planlardan türetilir; istek listesi `id:"wish"` olan plandır.
-- Düzey: ev ülkesi 4; 2.500 km²'den küçük ülke 4; dokunulan bölge oranı ≥ %50 → 4, ≥ %25 → 3,
-  ≥ %10 ya da ≥ 3 yer → 2, aksi 1 (Uğradım, Gördüm, Gezdim, Avucumun içi).
+- Düzey: ev ülkesi 4; 2.500 km²'den küçük ülke 4; dokunulan bölge oranı ≥ %50 → 4; ≥ %25 ya da ≥ 8 yer → 3;
+  ≥ %10 ya da ≥ 3 yer → 2; aksi 1 (Uğradım, Gördüm, Gezdim, Avucumun içi). Sahibi ülke sayfasından elle de seçebilir.
 
 ### Veri hakkında bilinmesi gerekenler
 

@@ -301,6 +301,7 @@ path.rg.pl{fill:var(--marksoft)}
 #layer:empty{display:none}
 .scrim{position:fixed;inset:0;background:rgba(8,19,29,.42);z-index:40}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88%;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(8,19,29,.22);animation:up .22s ease-out}
+#layer .sheet:focus{outline:none} /* açılınca odak çekmecenin kendisine alınır; çerçeve çizilmez, içindeki öğelerinki çizilir */
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
 .sheet-h{display:flex;align-items:center;gap:12px;padding:14px 16px 10px}
 .sheet-h h2{font:700 24px/1.05 var(--f-d);letter-spacing:.05em;text-transform:uppercase;flex:1;min-width:0}
@@ -1524,16 +1525,25 @@ function toast(msg) {
 }
 let sheetClose = null;
 /* kind: çekmecenin türü (örn. 'cs' ülke kartı); perdeye ve çekmeceye sınıf olarak eklenir, görünüm buna göre biçimler */
+/* sheetBack: çekmece açılmadan önce odağın olduğu öğe. Klavye ve ekran okuyucu kullanan, çekmece açılınca onun
+   içine alınır; kapanınca (Esc, Kapat) kaldığı yere döner. Aynı çekmece yeniden çizilirken bu yer değişmez. */
+let sheetBack = null;
 function openSheet(title, body, onClose, kind) {
+  const from = $('#layer').firstChild ? sheetBack : document.activeElement;
+  sheetBack = null;
   closeSheet(true);
   const k = kind ? ' ' + kind : '';
-  $('#layer').innerHTML = '<div class="scrim' + k + '" data-act="close"></div><div class="sheet' + k + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="sheet-h"><h2>' + title + '</h2><button class="ibtn" data-act="close" aria-label="Kapat">' + I.x + '</button></div><div class="sheet-b">' + body + '</div></div>';
+  $('#layer').innerHTML = '<div class="scrim' + k + '" data-act="close"></div><div class="sheet' + k + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '" tabindex="-1"><div class="sheet-h"><h2>' + title + '</h2><button class="ibtn" data-act="close" aria-label="Kapat">' + I.x + '</button></div><div class="sheet-b">' + body + '</div></div>';
   sheetClose = onClose || null;
+  sheetBack = from && from !== document.body && from.isConnected ? from : null;
+  try { $('#layer .sheet').focus({ preventScroll: true }); } catch (e) { /* odak taşınamadı */ }
 }
 function closeSheet(silent) {
   if (!$('#layer').firstChild) return;
+  const inside = $('#layer').contains(document.activeElement);
   $('#layer').innerHTML = '';
-  const f = sheetClose; sheetClose = null;
+  const f = sheetClose, b = sheetBack; sheetClose = null; sheetBack = null;
+  if (b && inside && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* öğe artık odaklanamıyor */ } }
   if (f && !silent) f();
 }
 const pips = (l) => '<span class="pips l' + l + '" title="' + esc(LV[l] || '') + '"><i></i><i></i><i></i><i></i></span>';
@@ -2378,8 +2388,10 @@ function iyelik(v) {
   return n % 1000 === 0 ? 'i' : 'ü';
 }
 const curView = () => (ui.cc ? 'ulke' : ui.tab);
+let backTo = null; // ülke sayfasının geri okunun geri alabileceği kayıt (go, goBack)
 function route() {
   const h = hsec();
+  if (backTo && h !== backTo.at) backTo = null; // başka bir kayda geçildi: geri okunun bildiği kayıt artık bu değil
   const m = /^ulke-([a-z]{2})$/.exec(h);
   if (m && M[m[1].toUpperCase()]) ui.cc = m[1].toUpperCase();
   else {
@@ -2396,7 +2408,22 @@ function route() {
 function go(h) {
   const cur = hsec();
   if (cur === h || (HOSTW && !cur && h === 'harita' && curView() === 'harita')) route();
-  else if (!hostPush(h)) location.hash = h;
+  else {
+    // bir sekmeden ülke sayfası açılıyor: sayfadaki geri oku bu kaydı geri alabilsin (bkz. 'back')
+    backTo = /^ulke-/.test(h) && !ui.cc ? { at: h, tab: ui.tab } : null;
+    if (!hostPush(h)) location.hash = h;
+  }
+}
+/* ülke sayfasındaki geri oku: sayfa az önce bir sekmeden açıldıysa geçmişte bir adım geri gider (tarayıcının
+   Geri tuşuyla aynı iş; yeni kayıt açmaz, yoksa Geri tuşu liste ile ülke arasında gidip gelirdi). Öbür durumlarda
+   (paylaşılan bağlantıyla gelindi, Geri/İleri ile buraya dönüldü, başka ülkeye geçildi) sekmeye gider */
+function goBack() {
+  const b = backTo;
+  backTo = null;
+  if (b && hsec() === b.at && b.tab === ui.tab) {
+    try { (HOSTW || window).history.back(); return; } catch (e) { /* aşağıda sekmeye gidilir */ }
+  }
+  go(ui.tab);
 }
 function show() {
   closeSheet(true);
@@ -2459,7 +2486,7 @@ function onClick(ev) {
     case 'cont': wmZoomCont(t.getAttribute('data-k')); break;
     case 'add': ui.sheetCC = null; addSheet(); break;
     case 'country': ui.sheetCC = null; closeSheet(true); wmSelect(null); go('ulke-' + cc.toLowerCase()); break;
-    case 'back': go(ui.tab); break;
+    case 'back': goBack(); break;
     case 'visit': setVisited(cc, true); break;
     case 'unvisit': setVisited(cc, false); break;
     case 'wish': setWish(cc, true); break;

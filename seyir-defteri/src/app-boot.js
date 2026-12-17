@@ -9,8 +9,10 @@ function iyelik(v) {
   return n % 1000 === 0 ? 'i' : 'ü';
 }
 const curView = () => (ui.cc ? 'ulke' : ui.tab);
+let backTo = null; // ülke sayfasının geri okunun geri alabileceği kayıt (go, goBack)
 function route() {
   const h = hsec();
+  if (backTo && h !== backTo.at) backTo = null; // başka bir kayda geçildi: geri okunun bildiği kayıt artık bu değil
   const m = /^ulke-([a-z]{2})$/.exec(h);
   if (m && M[m[1].toUpperCase()]) ui.cc = m[1].toUpperCase();
   else {
@@ -27,7 +29,22 @@ function route() {
 function go(h) {
   const cur = hsec();
   if (cur === h || (HOSTW && !cur && h === 'harita' && curView() === 'harita')) route();
-  else if (!hostPush(h)) location.hash = h;
+  else {
+    // bir sekmeden ülke sayfası açılıyor: sayfadaki geri oku bu kaydı geri alabilsin (bkz. 'back')
+    backTo = /^ulke-/.test(h) && !ui.cc ? { at: h, tab: ui.tab } : null;
+    if (!hostPush(h)) location.hash = h;
+  }
+}
+/* ülke sayfasındaki geri oku: sayfa az önce bir sekmeden açıldıysa geçmişte bir adım geri gider (tarayıcının
+   Geri tuşuyla aynı iş; yeni kayıt açmaz, yoksa Geri tuşu liste ile ülke arasında gidip gelirdi). Öbür durumlarda
+   (paylaşılan bağlantıyla gelindi, Geri/İleri ile buraya dönüldü, başka ülkeye geçildi) sekmeye gider */
+function goBack() {
+  const b = backTo;
+  backTo = null;
+  if (b && hsec() === b.at && b.tab === ui.tab) {
+    try { (HOSTW || window).history.back(); return; } catch (e) { /* aşağıda sekmeye gidilir */ }
+  }
+  go(ui.tab);
 }
 function show() {
   closeSheet(true);
@@ -90,7 +107,7 @@ function onClick(ev) {
     case 'cont': wmZoomCont(t.getAttribute('data-k')); break;
     case 'add': ui.sheetCC = null; addSheet(); break;
     case 'country': ui.sheetCC = null; closeSheet(true); wmSelect(null); go('ulke-' + cc.toLowerCase()); break;
-    case 'back': go(ui.tab); break;
+    case 'back': goBack(); break;
     case 'visit': setVisited(cc, true); break;
     case 'unvisit': setVisited(cc, false); break;
     case 'wish': setWish(cc, true); break;

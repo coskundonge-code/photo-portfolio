@@ -82,6 +82,12 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   await note();
   await click(page, '#layer [data-act=close]');
   ok(!(await has(page, '#layer .sheet')), 'hakkında penceresi kapandı');
+  // klavye: çekmece açılınca odak içine alınır; Esc ile kapanınca odak açan düğmeye döner
+  await page.focus('#about button');
+  await page.keyboard.press('Enter');
+  ok(await until(() => page.evaluate(() => { const s = document.querySelector('#layer .sheet'); return !!s && s.contains(document.activeElement); })), 'klavyeyle açılan çekmecede odak çekmecenin içinde');
+  await page.keyboard.press('Escape');
+  ok(await until(() => page.evaluate(() => !document.querySelector('#layer .sheet') && document.activeElement === document.querySelector('#about button'))), 'Esc: çekmece kapandı, odak açan düğmeye döndü');
   // ülke kartı ve ülke sayfası
   await mapClick(page, 'TR');
   const sheet = await page.evaluate(() => { const s = document.querySelector('#layer .sheet'); return s ? { pill: (s.querySelector('.pill') || {}).textContent, cov: (s.querySelector('.mono') || {}).textContent, chips: s.querySelectorAll('.chip').length, open: s.querySelector('[data-act=country]').getClientRects().length > 0 } : null; });
