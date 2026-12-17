@@ -26,9 +26,15 @@
     "terms": "Kullanım Koşulları",
     "admin": "Admin",
     "adminLogin": "Admin Girişi",
+    "email": "E-posta",
     "password": "Şifre",
     "login": "Giriş Yap",
-    "wrongPassword": "Şifre yanlış"
+    "wrongPassword": "E-posta veya şifre hatalı",
+    "notAdmin": "Bu hesabın yönetici yetkisi yok",
+    "emailNotConfirmed": "E-posta adresi henüz doğrulanmamış",
+    "adminNotSetUp": "Yönetici girişi henüz kurulmamış",
+    "cookiesBlocked": "Oturum saklanamadı; tarayıcınızda çerezlere izin verin",
+    "loginFailed": "Giriş yapılamadı, lütfen tekrar deneyin"
   },
   "shop": {
     "themes": "TEMALAR",

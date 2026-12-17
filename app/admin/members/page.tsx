@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   Loader2,
@@ -21,16 +20,13 @@ import {
   XCircle,
   RefreshCw
 } from 'lucide-react';
-import { getMembers, updateMember, toggleMemberStatus, deleteMember } from '@/lib/supabase';
-import { useAdminStore } from '@/lib/store';
+import { getMembers, toggleMemberStatus, deleteMember } from '@/lib/supabase';
 import { Member } from '@/lib/types';
 import toast from 'react-hot-toast';
 
+// Oturum kontrolü app/admin/layout.tsx ve middleware.ts tarafından yapılır.
 export default function AdminMembersPage() {
-  const router = useRouter();
-  const { checkAuth } = useAdminStore();
   const [loading, setLoading] = useState(true);
-  const [authChecked, setAuthChecked] = useState(false);
   const [members, setMembers] = useState<Member[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'inactive'>('all');
@@ -39,21 +35,8 @@ export default function AdminMembersPage() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   useEffect(() => {
-    const verifyAuth = () => {
-      const zustandAuth = checkAuth();
-      const legacyAuth = localStorage.getItem('adminAuth') === 'true';
-
-      if (zustandAuth || legacyAuth) {
-        setAuthChecked(true);
-        loadMembers();
-      } else {
-        router.replace('/admin/login');
-      }
-    };
-
-    const timer = setTimeout(verifyAuth, 100);
-    return () => clearTimeout(timer);
-  }, [checkAuth, router]);
+    loadMembers();
+  }, []);
 
   const loadMembers = async () => {
     setLoading(true);
@@ -104,25 +87,6 @@ export default function AdminMembersPage() {
     setActionLoading(null);
   };
 
-  const handleUpdateRole = async (member: Member, role: 'member' | 'admin') => {
-    setActionLoading(member.id);
-    try {
-      const updated = await updateMember(member.id, { role });
-      if (updated) {
-        setMembers(members.map(m =>
-          m.id === member.id ? { ...m, role } : m
-        ));
-        setSelectedMember({ ...member, role });
-        toast.success(`Rol güncellendi: ${role === 'admin' ? 'Yönetici' : 'Üye'}`);
-      } else {
-        toast.error('Rol güncellenemedi');
-      }
-    } catch (err) {
-      toast.error('Bir hata oluştu');
-    }
-    setActionLoading(null);
-  };
-
   const filteredMembers = members.filter(member => {
     const matchesSearch =
       member.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -147,14 +111,6 @@ export default function AdminMembersPage() {
       minute: '2-digit'
     });
   };
-
-  if (!authChecked) {
-    return (
-      <div className="min-h-screen bg-neutral-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-white" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-neutral-950">
@@ -450,34 +406,23 @@ export default function AdminMembersPage() {
                 </div>
               </div>
 
-              {/* Role Selection */}
+              {/* Rol (salt okunur) */}
               <div>
                 <label className="block text-xs font-medium text-neutral-400 mb-2">ROL</label>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handleUpdateRole(selectedMember, 'member')}
-                    disabled={actionLoading === selectedMember.id}
-                    className={`flex-1 py-3 rounded-lg text-sm font-medium transition-colors ${
-                      selectedMember.role === 'member'
-                        ? 'bg-white text-black'
-                        : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
-                    }`}
-                  >
-                    Üye
-                  </button>
-                  <button
-                    onClick={() => handleUpdateRole(selectedMember, 'admin')}
-                    disabled={actionLoading === selectedMember.id}
-                    className={`flex-1 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 ${
-                      selectedMember.role === 'admin'
-                        ? 'bg-purple-500 text-white'
-                        : 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700'
-                    }`}
-                  >
-                    <Shield className="w-4 h-4" />
-                    Yönetici
-                  </button>
+                <div
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${
+                    selectedMember.role === 'admin'
+                      ? 'bg-purple-500 text-white'
+                      : 'bg-neutral-800 text-neutral-300'
+                  }`}
+                >
+                  {selectedMember.role === 'admin' && <Shield className="w-4 h-4" />}
+                  {selectedMember.role === 'admin' ? 'Yönetici' : 'Üye'}
                 </div>
+                <p className="text-xs text-neutral-500 mt-2">
+                  Yönetici yetkisi güvenlik nedeniyle bu panelden değiştirilemez; yalnızca
+                  Supabase SQL Editor&apos;den verilir veya alınır (KURULUM-REHBERI.md → &quot;Yönetici Hesabı&quot;).
+                </p>
               </div>
 
               {/* Status Toggle */}

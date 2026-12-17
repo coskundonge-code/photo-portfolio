@@ -55,7 +55,61 @@ Supabase, fotoğraflarınızı ve veritabanınızı barındıracak ücretsiz bir
 > Bu dosya tekrar tekrar çalıştırılabilir. Uygulama güncellendiğinde yeni sütun/tablo
 > gerekiyorsa aynı dosyayı yeniden çalıştırmanız yeterlidir; mevcut verilere dokunmaz.
 
-### Adım 1.4: Fotoğraf Depolama (Cloudinary)
+### Adım 1.4: Yönetici Hesabı
+
+Admin paneline **e-posta + şifre** ile girilir. Şifre kodda ya da Vercel ayarlarında
+tutulmaz: hesabı Supabase'de siz oluşturur, sonra veritabanına "bu kişi yönetici" dersiniz.
+
+1. Sol menüden **Authentication** → **Users** → **Add user** → **Create new user**
+   - **Email**: yönetici olarak kullanacağınız e-posta
+   - **Password**: yeni ve güçlü bir şifre (başka hiçbir yerde kullanmadığınız)
+   - **Auto Confirm User** işaretli olsun
+
+   > **Eski panel şifresini kullanmayın.** Önceki sürümde admin şifresi sitenin koduna
+   > yazılıydı. Site kodu ve bu depo herkese açık olduğu için o şifre **herkesçe biliniyor**
+   > sayılmalıdır. Aynı şifreyi başka bir yerde de kullanıyorsanız orada da değiştirin.
+2. **SQL Editor** → **New query** → aşağıdaki satırı **kendi e-postanızla** çalıştırın:
+
+   ```sql
+   select public.grant_admin('siz@ornek.com');
+   ```
+
+   Sonuç `Tamam: siz@ornek.com artık yönetici.` olmalı.
+   - "Bu e-posta ile kayıtlı kullanıcı yok" derse 1. adımdaki e-postayı kontrol edin.
+   - "function public.grant_admin does not exist" derse önce Adım 1.3'ü uygulayın.
+3. Kontrol (isteğe bağlı) — aşağıdaki sorgu **boş** dönmelidir. Satır dönerse, giriş
+   yapmamış ziyaretçilere yazma izni veren eski bir kural ya da korumasız bir tablo
+   kalmış demektir:
+
+   ```sql
+   select 'herkese yazma izni: ' || schemaname || '.' || tablename || ' → ' || policyname as sorun
+   from   pg_policies
+   where  schemaname in ('public', 'storage')
+   and    cmd <> 'SELECT'
+   and    roles && array['anon', 'public']::name[]
+   union all
+   select 'RLS kapalı: public.' || c.relname
+   from   pg_class c
+   where  c.relnamespace = 'public'::regnamespace
+   and    c.relkind = 'r'
+   and    not c.relrowsecurity;
+   ```
+
+Bilmeniz gerekenler:
+
+- Yönetici yetkisi **yalnızca** bu SQL komutuyla verilir; siteden ya da admin panelinden
+  verilemez. Geri almak için: `select public.revoke_admin('siz@ornek.com');`
+- Şifrenizi değiştirmek için: Supabase → **Authentication** → **Users** → kullanıcı
+  satırındaki **⋯** menüsü → şifre sıfırlama (ya da sitedeki "Şifremi unuttum").
+- Sitede üye olan herkes bir Supabase kullanıcısıdır ama yönetici **değildir**: yönetici
+  olmayan bir hesap `/admin`'e giremez ve hiçbir içeriği değiştiremez.
+- Supabase **Authentication** ayarlarında e-posta doğrulaması (**Confirm email**) açık
+  kalsın. Üyeler siparişlerini e-posta adresleriyle görür; doğrulama kapatılırsa biri
+  başkasının adresiyle kayıt olabilir.
+- İçerik tablolarını (fotoğraf, proje, ürün, ayarlar) herkes okuyabilir, yalnızca yönetici
+  değiştirebilir. Müşteri, sipariş ve üye kayıtlarını yalnızca yönetici görür.
+
+### Adım 1.5: Fotoğraf Depolama (Cloudinary)
 
 Fotoğraf dosyaları Supabase'de değil **Cloudinary**'de tutulur; Supabase yalnızca
 fotoğrafların bağlantı ve bilgilerini saklar. Yönetim paneli dosyaları doğrudan
@@ -69,7 +123,7 @@ Farklı bir Cloudinary hesabı kullanacaksanız `lib/cloudinary.ts` içindeki
 `CLOUD_NAME` ve `UPLOAD_PRESET` değerlerini güncelleyin ve Cloudinary panelinde
 unsigned bir upload preset oluşturun.
 
-### Adım 1.5: API Anahtarlarını Alın
+### Adım 1.6: API Anahtarlarını Alın
 
 1. Sol menüden **Project Settings** (dişli ikonu) seçin
 2. **API** sekmesine tıklayın
@@ -129,8 +183,10 @@ Deploy ekranında **Environment Variables** bölümünü bulun ve şunları ekle
 |------|-------|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL'niz |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon public key'iniz |
-| `ADMIN_PASSWORD` | Admin paneli için şifreniz |
 | `NEXT_PUBLIC_SITE_NAME` | Sitenizin adı |
+
+> Admin şifresi için ortam değişkeni **yoktur**. Yönetici girişi Supabase kullanıcısıyla
+> yapılır (Adım 1.4). Vercel'de eskiden kalma bir `ADMIN_PASSWORD` değişkeni varsa silebilirsiniz.
 
 ### Adım 2.4: Deploy
 
@@ -173,8 +229,11 @@ Değer: cname.vercel-dns.com
 
 ### Giriş
 
-1. `https://your-site.com/admin` adresine gidin
-2. Belirlediğiniz `ADMIN_PASSWORD` ile giriş yapın
+1. `https://your-site.com/admin` adresine gidin (ya da sitenin en altındaki **Admin** bağlantısına tıklayın)
+2. Adım 1.4'te oluşturduğunuz yönetici **e-postası ve şifresiyle** giriş yapın
+3. İşiniz bitince sol alttaki **Çıkış Yap** ile oturumu kapatın
+
+Giriş yapılmadan `/admin` altındaki hiçbir sayfa açılmaz; doğrudan giriş sayfasına yönlendirilirsiniz.
 
 ### Fotoğraf Yükleme
 
@@ -244,13 +303,30 @@ siteName="SİZİN İSMİNİZ"
 
 ### "Fotoğraflar yüklenmiyor"
 
-- Supabase Storage'da `images` bucket'ının **public** olduğundan emin olun
+- Fotoğraflar Cloudinary'ye yüklenir (Adım 1.5): upload preset **unsigned** mı?
+- RAW dosyalar ve Hakkımda görseli Supabase Storage'daki `photos` bucket'ına yüklenir:
+  bucket var mı ve **public** mi? (Yükleme yalnızca yönetici oturumuyla yapılabilir.)
 - Browser console'da hata mesajını kontrol edin
 
 ### "Admin paneline giremiyorum"
 
-- `ADMIN_PASSWORD` environment variable'ı doğru ayarlandı mı?
-- Vercel'de değişiklik yaptıysanız **Redeploy** yapın
+Giriş ekranındaki mesaja göre:
+
+- **"E-posta veya şifre hatalı"** — Supabase → Authentication → Users'ta bu e-postayla
+  bir kullanıcı var mı? Şifreyi oradan sıfırlayabilirsiniz.
+- **"Bu hesabın yönetici yetkisi yok"** — Adım 1.4'teki `grant_admin` komutunu çalıştırın.
+- **"Yönetici girişi henüz kurulmamış"** — `supabase-schema.sql` dosyasını SQL Editor'de
+  çalıştırın (Adım 1.3), ardından Adım 1.4'ü uygulayın.
+- **"E-posta adresi henüz doğrulanmamış"** — kullanıcıyı Supabase → Authentication → Users
+  ekranından onaylayın (ya da "Auto Confirm User" işaretli olarak yeniden oluşturun).
+- Giriş yaptıktan sonra yine giriş ekranına dönüyorsanız tarayıcınızın bu site için
+  çerezleri engellemediğinden emin olun.
+
+### "Admin panelinde kaydetme / silme çalışmıyor"
+
+- Oturumunuz sona ermiş olabilir: **Çıkış Yap** deyip yeniden giriş yapın.
+- Hesabınız hâlâ yönetici mi? SQL Editor'de:
+  `select u.email from public.admin_users a join auth.users u on u.id = a.user_id;`
 
 ### "Veriler görünmüyor"
 

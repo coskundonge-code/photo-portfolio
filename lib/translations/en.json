@@ -26,9 +26,15 @@
     "terms": "Terms of Use",
     "admin": "Admin",
     "adminLogin": "Admin Login",
+    "email": "Email",
     "password": "Password",
     "login": "Login",
-    "wrongPassword": "Wrong password"
+    "wrongPassword": "Wrong email or password",
+    "notAdmin": "This account is not an administrator",
+    "emailNotConfirmed": "This email address has not been confirmed yet",
+    "adminNotSetUp": "Admin sign-in has not been set up yet",
+    "cookiesBlocked": "The session could not be stored; please allow cookies",
+    "loginFailed": "Could not sign in, please try again"
   },
   "shop": {
     "themes": "THEMES",
