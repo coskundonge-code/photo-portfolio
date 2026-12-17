@@ -1,0 +1,576 @@
+/* Seyir Defteri — "sade" görünüm: galeri duvarı.
+   Sitenin kendi dili: beyaz sayfa, ince çizgi, köşeli biçim, hafif büyük rakam, küçük büyük harfli etiket.
+   Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda var.
+   Fotoğraflar sitedeki gibi asılır: açık gri duvar, siyah çerçeve, beyaz paspartu, kırpılmamış kare.
+   Yalnızca site sürümüne eklenir (scripts/assemble.mjs); her kural :root[data-skin="sade"] altındadır,
+   "deniz" görünümüne dokunmaz. Yazı tipi dosyası istemez: 'DM Sans' yoksa sistem yazı tipi kullanılır.
+   Hizalama: --gut sitenin menüsündeki kenar boşluğudur (16px, 1024px'ten sonra 32px, 1800px'lik gövde ortalanır).
+   Betiğe verilen sayılar: --lbw (ülke adı yazısının genişlik katsayısı; etiketler üst üste binmesin diye),
+   --cm-far (nokta kadar kalan ülkede ülke haritasının ölçeği, kutunun kısa kenarının katı; ülke çevresiyle birlikte gösterilir). */
+:root[data-skin="sade"]{
+  color-scheme:light;
+  --paper:#fff; --card:#fff; --sea:#fff; --ink:#171717; --ink2:#737373; --line:#e5e5e5;
+  --land:#e5e5e5; --land2:#f5f5f5; --landline:#fff;
+  --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717;
+  --mark:#171717; --marksoft:#f5f5f5; --onmark:#fff;
+  --f-d:'DM Sans',system-ui,sans-serif; --f-b:'DM Sans',system-ui,sans-serif; --f-m:'DM Sans',system-ui,sans-serif;
+  --body:#525252; --rule:#d4d4d4; --coast:#7a7a7a; --wall:#f5f5f5; --pad:16px;
+  --gut:max(var(--pad),calc((100vw - 1800px)/2 + var(--pad)));
+  /* "planda" taraması: haritadaki desenle aynı aralık ve yön */
+  --hatch:repeating-linear-gradient(135deg,#404040 0 .8px,transparent .8px 3.6px);
+  --lbw:1.16; --cm-far:6;
+}
+@media (min-width:1024px){:root[data-skin="sade"]{--pad:32px}}
+@keyframes sade-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sade-fade{from{opacity:0}to{opacity:1}}
+
+:root[data-skin="sade"] body{background:#fff;color:var(--ink);font:400 15px/1.5 var(--f-b);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root[data-skin="sade"] ::selection{background:#000;color:#fff}
+:root[data-skin="sade"] :focus-visible{outline:2px solid #000;outline-offset:2px}
+:root[data-skin="sade"] .mono{font-family:inherit;font-size:inherit;letter-spacing:0}
+:root[data-skin="sade"] .cap{font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+/* sayaç birimiyle yazılır: "13 şehir", "2 plan" (birim betikten data-u ile gelir) */
+:root[data-skin="sade"] .cap[data-u]::after{content:" " attr(data-u)}
+:root[data-skin="sade"] .sub{font-size:13px;line-height:1.5;color:var(--ink2)}
+:root[data-skin="sade"] .ic{stroke-width:1.5}
+:root[data-skin="sade"] .view,:root[data-skin="sade"] .extra,:root[data-skin="sade"] .cp-body,:root[data-skin="sade"] .sheet-b{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+/* sekme ve ülke sayfası geçişi: kısa bir belirme (hareket istemeyende temel kural kapatır) */
+:root[data-skin="sade"] .view{animation:sade-in .2s ease-out both}
+
+/* ---------- iskelet: telefonda altta sekmeler; ziyaretçide üst şerit yok, sahibinde ince bir şerit ---------- */
+:root[data-skin="sade"] .brand{display:none}
+:root[data-skin="sade"] .top{grid-row:1;display:none;justify-content:flex-end;gap:8px;height:48px;min-height:0;padding:0 1px 0 var(--pad);background:#fff;border-bottom:1px solid var(--line)}
+:root[data-skin="sade"] #app.owner .top{display:flex}
+:root[data-skin="sade"] .top .ibtn:focus-visible{outline-offset:-2px}
+:root[data-skin="sade"] #main{grid-row:2}
+:root[data-skin="sade"] .tabs{grid-row:3;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-skin="sade"] .tab{position:relative;gap:4px;margin:0;padding:9px 2px 8px;border:0;overflow:visible;color:var(--ink2);font:500 11px/1.2 var(--f-b);letter-spacing:.02em;text-transform:none;transition:color .15s}
+:root[data-skin="sade"] .tab svg{width:22px;height:22px}
+:root[data-skin="sade"] .tab:focus-visible{outline-offset:-3px}
+:root[data-skin="sade"] .tab[aria-current="page"]{color:var(--ink)}
+:root[data-skin="sade"] .tab[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:50%;width:24px;height:2px;margin-left:-12px;background:var(--ink)}
+
+/* ---------- düğmeler, alanlar, küçük parçalar ---------- */
+/* ikincil düğme sitedeki gibi: 1px siyah çerçeve; açık gri çerçeve yalnızca yazı alanlarında */
+:root[data-skin="sade"] .btn{min-height:44px;padding:0 20px;gap:8px;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 14px/1.2 var(--f-b);letter-spacing:.025em;transition:background-color .15s,border-color .15s,color .15s}
+:root[data-skin="sade"] .btn.pri,:root[data-skin="sade"] .btn.mk,:root[data-skin="sade"] .btn[aria-pressed="true"],:root[data-skin="sade"] .editing .editbtn{background:var(--ink);border-color:var(--ink);color:#fff}
+:root[data-skin="sade"] .btn.sm{position:relative;min-height:36px;padding:0 12px;font-size:13px}
+:root[data-skin="sade"] .btn.sm::after{content:"";position:absolute;inset:-5px -2px}
+:root[data-skin="sade"] .btn .ic{width:18px;height:18px}
+:root[data-skin="sade"] .ibtn{width:44px;height:44px;border:0;border-radius:0;background:none;color:var(--ink);transition:opacity .15s,color .15s}
+:root[data-skin="sade"] .chip{min-height:0;padding:0;gap:8px;border:0;border-radius:0;background:none;color:var(--ink);font:400 14px/1.5 var(--f-b)}
+:root[data-skin="sade"] button.chip{min-height:44px;margin-right:24px;color:#404040;transition:color .15s}
+:root[data-skin="sade"] button.chip:last-child{margin-right:0}
+:root[data-skin="sade"] .chip[aria-pressed="true"]{background:none;color:var(--ink)}
+:root[data-skin="sade"] .chips{gap:0}
+/* düz etiketler (yer adları, diller, paralar): kutusuz, virgülle akan satır */
+:root[data-skin="sade"] span.chip{display:inline;font-size:15px;line-height:1.9;color:#404040}
+:root[data-skin="sade"] .chips>span.chip:not(:last-child)::after{content:",";margin-right:8px;color:var(--ink2)}
+:root[data-skin="sade"] span.chip .sub,:root[data-skin="sade"] span.chip .mono{margin-left:2px;font-size:13px;color:var(--ink2)}
+:root[data-skin="sade"] span.chip[style*="--mark"]{color:var(--ink2);font-style:italic}
+/* komşu ülke bağlantıları: düzenli sütunlar (telefonda iki sütun, ince çizgili satırlar); sayı adın hemen yanında */
+:root[data-skin="sade"] .chips.nb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+:root[data-skin="sade"] .chips.nb .chip{justify-content:flex-start;min-width:0;min-height:44px;margin:0;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.3;text-align:left;white-space:normal}
+:root[data-skin="sade"] .chips.nb .chip .sub{margin-left:-2px;font-size:13px}
+:root[data-skin="sade"] .flag{border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+:root[data-skin="sade"] .flag.lg{width:30px;height:20px;border-radius:0}
+:root[data-skin="sade"] .field{gap:8px}
+:root[data-skin="sade"] .field>span{font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+:root[data-skin="sade"] .inp{min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-size:16px;line-height:1.5;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+:root[data-skin="sade"] .inp::placeholder{color:var(--ink2);opacity:1}
+:root[data-skin="sade"] .inp:focus{outline:0;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+:root[data-skin="sade"] select.inp{padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px 16px;text-overflow:ellipsis}
+:root[data-skin="sade"] textarea.inp{min-height:120px;line-height:1.6}
+:root[data-skin="sade"] .inp::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0 0 0 8px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+:root[data-skin="sade"] .pill{padding:3px 8px;border:1px solid transparent;border-radius:0;font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+:root[data-skin="sade"] .pill.v{background:var(--ink);border-color:var(--ink);color:#fff}
+/* planda / taslak: kesik çizgi (renksiz ayırt edilir) */
+:root[data-skin="sade"] .pill.p{background:none;border:1px dashed var(--ink2);color:#404040}
+:root[data-skin="sade"] .pill.n{border-color:var(--line);color:var(--ink2)}
+/* düzey göstergesi: dört küçük kare; dolu olanlar siyah (kaç kare dolu, o düzey) */
+:root[data-skin="sade"] .pips{gap:3px}
+:root[data-skin="sade"] .pips i{width:7px;height:7px;border-radius:0;background:var(--line)}
+:root[data-skin="sade"] .pips.l1 i:nth-child(-n+1),:root[data-skin="sade"] .pips.l2 i:nth-child(-n+2),:root[data-skin="sade"] .pips.l3 i:nth-child(-n+3),:root[data-skin="sade"] .pips.l4 i:nth-child(-n+4){background:var(--ink)}
+:root[data-skin="sade"] .bar{height:2px!important;min-width:48px;border-radius:0;background:var(--line)}
+:root[data-skin="sade"] .bar i{border-radius:0;background:var(--ink)}
+:root[data-skin="sade"] .rows{min-width:0}
+:root[data-skin="sade"] .row{gap:12px;min-height:56px;padding:10px 0}
+:root[data-skin="sade"] .row-t{font-size:15px;font-weight:500;line-height:1.35}
+:root[data-skin="sade"] .row-s{font-size:13px;line-height:1.4}
+:root[data-skin="sade"] button.row:hover .row-t{text-decoration-thickness:1px;text-underline-offset:4px}
+:root[data-skin="sade"] .row .bar{width:56px}
+:root[data-skin="sade"] .row .frac{width:44px;font:400 13px/1 var(--f-b);color:var(--ink2)}
+:root[data-skin="sade"] .row>.ic{width:16px;height:16px;margin-right:-6px;color:#a3a3a3}
+/* satırın içindeki düğme (Fikirler): dokunma alanı 44px, satır yüksekliği aynı kalır */
+:root[data-skin="sade"] .row .row{min-height:44px}
+:root[data-skin="sade"] .ideas div.row{padding:6px 0}
+:root[data-skin="sade"] .empty{max-width:56ch;padding:40px 0;color:var(--ink2);line-height:1.6}
+:root[data-skin="sade"] .fatal h2{font:500 18px/1.3 var(--f-b)!important;letter-spacing:0!important;text-transform:none!important}
+:root[data-skin="sade"] .wrap{max-width:none;margin:0;padding:24px var(--gut) 48px}
+:root[data-skin="sade"] .extra h2,:root[data-skin="sade"] .sec h2,:root[data-skin="sade"] .kc h2{font:500 18px/1.3 var(--f-b);letter-spacing:0;text-transform:none}
+:root[data-skin="sade"] .sec-t{margin:48px 0 20px;gap:12px}
+:root[data-skin="sade"] .sec-t h2{font:300 28px/1.15 var(--f-b);letter-spacing:0;text-transform:none}
+:root[data-skin="sade"] .sec-t .cap{white-space:nowrap}
+
+/* ---------- harita: önce harita, kenardan kenara; altında etiket şeridi (ev, araçlar) ---------- */
+:root[data-skin="sade"] .mapbox{order:-1;aspect-ratio:1.585/1;margin-bottom:44px;border:0;background:#fff;overflow:visible}
+/* yakınlaşınca harita net kenarlı bir pencereden görünür: ince çizgi (telefonda üstte ve altta, geniş ekranda dört yanda) */
+:root[data-skin="sade"] .mapbox::after{content:"";position:absolute;inset:0;pointer-events:none;border-block:1px solid var(--line);opacity:0;transition:opacity .2s}
+:root[data-skin="sade"] .mapbox.zoomed::after{opacity:1}
+:root[data-skin="sade"] .rose{display:none}
+:root[data-skin="sade"] .rose text{font-family:var(--f-b)}
+:root[data-skin="sade"] .sphere{stroke:var(--rule)}
+:root[data-skin="sade"] .grat{stroke:#ececec;opacity:1}
+:root[data-skin="sade"] .grat.sp{display:none}
+:root[data-skin="sade"] path.c{stroke:#fff;stroke-width:.6;transition:opacity .2s}
+/* kıyı: ince, ölçekle kalınlaşmayan gri çizgi; kara ile deniz ayrılır, küçük adalar kaybolmaz */
+:root[data-skin="sade"] .coast{stroke:var(--coast);stroke-width:.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;transition:opacity .2s}
+/* planda: çapraz tarama, kesik çizgili kenar (renksiz ayırt edilir; küçük ülkede de okunur) */
+:root[data-skin="sade"] path.c.pl{fill:url(#sd-hatch);stroke:#404040;stroke-width:.9;stroke-dasharray:3 2}
+:root[data-skin="sade"] path.c.sel{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:none}
+/* seçili ülke: ötekiler solar (koyu ülkede siyah çizgi görünmez, bu her tonda işler) */
+:root[data-skin="sade"] .wm.picked path.c:not(.sel),:root[data-skin="sade"] .wm.picked .dot{opacity:.4}
+:root[data-skin="sade"] .wm.picked .coast{opacity:.45}
+:root[data-skin="sade"] .dot{stroke:var(--coast);stroke-width:.6}
+:root[data-skin="sade"] .dot.v1,:root[data-skin="sade"] .dot.v2,:root[data-skin="sade"] .dot.v3,:root[data-skin="sade"] .dot.v4{stroke:#fff;stroke-width:.8}
+:root[data-skin="sade"] .dot.pl{fill:#fff;stroke:#404040;stroke-width:1;stroke-dasharray:1.6 1.2}
+:root[data-skin="sade"] .pin.pc{fill:var(--ink);stroke:#fff;stroke-width:.6}
+:root[data-skin="sade"] .pin.ps{fill:#fff;stroke:var(--ink);stroke-width:.9}
+:root[data-skin="sade"] .pin.pp{fill:#fff;stroke:var(--ink2);stroke-width:.9}
+:root[data-skin="sade"] .zk3 .pin.pc,:root[data-skin="sade"] .cm .pin.pc{stroke-width:1}
+:root[data-skin="sade"] .zk3 .pin.ps,:root[data-skin="sade"] .zk3 .pin.pp,:root[data-skin="sade"] .cm .pin.ps,:root[data-skin="sade"] .cm .pin.pp{stroke-width:1.3}
+:root[data-skin="sade"] .pin.home{fill:#fff;stroke:var(--ink);stroke-width:2}
+/* etiketler: orta kalınlık, açık aralık, ince beyaz hale (yazı boyuna bağlı: her yakınlıkta ekranda yaklaşık 2,5px) */
+:root[data-skin="sade"] .lb{font-family:var(--f-b);font-size:.92em;font-weight:500;letter-spacing:.06em;fill:var(--ink);stroke:#fff;stroke-width:.236em}
+:root[data-skin="sade"] .lb.city{font-size:.96em;font-weight:400;letter-spacing:0;stroke-width:.24em}
+:root[data-skin="sade"] .lb.pp{fill:var(--body)}
+:root[data-skin="sade"] .lb .snd{font-family:var(--f-b);font-style:normal;font-weight:400;fill:var(--ink2)}
+:root[data-skin="sade"] .coord{left:var(--pad);top:100%;bottom:auto;max-width:calc(100% - var(--pad) - 144px);height:44px;padding:0;border-radius:0;background:none;color:var(--ink2);font:500 11px/44px var(--f-b);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* araçlar: son simgenin çizimi (kutusu değil) kenar boşluğu çizgisine oturur */
+:root[data-skin="sade"] .zc{top:100%;right:1px;flex-direction:row;gap:0}
+:root[data-skin="sade"] .zc .ibtn{width:44px;height:44px;box-shadow:none}
+:root[data-skin="sade"] .zc .ibtn:focus-visible{outline-offset:-2px}
+:root[data-skin="sade"] .fab{right:var(--pad);bottom:12px;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+:root[data-skin="sade"] .tally{padding:20px var(--pad) 24px}
+/* bölümün adı: telefonda sitenin menüsü kapalıdır, sayfanın ne olduğunu bu satır söyler (şablonda gizli durur) */
+:root[data-skin="sade"] .ttl{margin:0 0 20px;color:var(--ink);font:600 11px/1.4 var(--f-b);letter-spacing:.14em;text-transform:uppercase}
+:root[data-skin="sade"] .tally-n{gap:32px;align-items:flex-start}
+:root[data-skin="sade"] .tn{gap:8px}
+:root[data-skin="sade"] .tn b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .tn span{font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+:root[data-skin="sade"] .tally-s{margin-top:16px;font-size:13px;line-height:1.5;color:var(--ink2);text-wrap:balance}
+:root[data-skin="sade"] .tally-s b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .ctl{margin:0 var(--pad);padding:16px 0 12px;gap:4px;border-top:1px solid var(--line)}
+:root[data-skin="sade"] .legend{gap:8px 20px;font-size:12px;line-height:1.4;color:var(--ink2)}
+:root[data-skin="sade"] .ramp{gap:8px}
+:root[data-skin="sade"] .ramp-b{gap:2px;border-radius:0;box-shadow:none;overflow:visible}
+:root[data-skin="sade"] .ramp-b i{width:10px;height:10px}
+:root[data-skin="sade"] .sw{gap:8px}
+:root[data-skin="sade"] .sw i{width:16px;height:10px;border:1px dashed #404040;border-radius:0;background:var(--hatch) #fff;box-shadow:none}
+:root[data-skin="sade"] .sw.pinl i{width:6px;height:6px;border:0;border-radius:50%;background:var(--ink);box-shadow:none}
+/* kıta kısayolları: yazı bağlantıları; sığmayınca alt satıra geçer (yana kaymaz) */
+:root[data-skin="sade"] .conts{flex-wrap:wrap;gap:0;margin:0;padding:0;overflow:visible}
+:root[data-skin="sade"] .conts .chip{min-width:44px;justify-content:center;font-size:13px;font-weight:500;color:var(--ink2)}
+/* ilk kısayol satırın başındadır: yazısı sayfa kenarına tam otursun */
+:root[data-skin="sade"] .conts .chip:first-child{justify-content:flex-start}
+:root[data-skin="sade"] .extra{margin:0 var(--pad);padding:24px 0 32px;border-top:1px solid var(--line)}
+:root[data-skin="sade"] .extra:empty{display:none}
+:root[data-skin="sade"] .extra h2{margin-bottom:4px}
+:root[data-skin="sade"] .extra .rows{margin-top:8px}
+/* telefonda ziyaretçi: üst şerit olmadığı için "hakkında" haritanın sonunda sessiz bir satır */
+:root[data-skin="sade"] .about{margin:0 var(--pad);padding:8px 0 24px;border-top:1px solid var(--line)}
+:root[data-skin="sade"] .about button{min-height:44px;color:var(--ink2);font-size:13px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+:root[data-skin="sade"] .about button:hover{color:var(--ink)}
+/* büyütülmüş harita: görünümü doldurur, araçlar haritanın üstüne çıkar */
+:root[data-skin="sade"] .mw.full{display:block;overflow:hidden;padding:0}
+:root[data-skin="sade"] .mw.full>:not(.mapbox){display:none}
+:root[data-skin="sade"] .mw.full .mapbox{position:absolute;inset:0;align-self:stretch;margin:0;aspect-ratio:auto;height:auto;max-height:none}
+:root[data-skin="sade"] .mw.full .mapbox::after{display:none}
+:root[data-skin="sade"] .mw.full .coord{top:auto;bottom:16px;left:calc(var(--gut) - 10px);max-width:calc(100% - 32px);height:auto;padding:8px 10px;background:rgba(255,255,255,.92);line-height:1.4}
+:root[data-skin="sade"] .mw.full .zc{top:16px;right:var(--gut);flex-direction:column}
+:root[data-skin="sade"] .mw.full .zc .ibtn{width:44px;height:44px;margin-top:-1px;border:1px solid var(--line);background:#fff}
+:root[data-skin="sade"] .mw.full .zc .ibtn:hover{opacity:1;background:#f5f5f5}
+:root[data-skin="sade"] .mw.full .fab{right:var(--gut);bottom:16px}
+
+/* ---------- ülkeler ---------- */
+:root[data-skin="sade"] .lhead{gap:4px;padding:16px 0 0;background:#fff}
+:root[data-skin="sade"] .lhead .field{margin-right:168px}
+:root[data-skin="sade"] .lhead .field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root[data-skin="sade"] .lhead-r{gap:0;flex-wrap:nowrap}
+:root[data-skin="sade"] #l-f .chip{margin:0 20px -1px 0;border-bottom:2px solid transparent;color:var(--ink2);font-size:13px;font-weight:500;gap:6px;transition:color .15s,border-color .15s}
+:root[data-skin="sade"] #l-f .chip .num{font-weight:400}
+:root[data-skin="sade"] #l-f .chip[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+:root[data-skin="sade"] .lhead select.inp{position:absolute;top:16px;right:0;width:160px;min-height:48px;padding:11px 38px 11px 14px;font-size:16px}
+:root[data-skin="sade"] #l-rows .row{border-bottom:1px solid var(--line)}
+
+/* ---------- karne: kutu yok; bölümler ince çizgiyle ayrılır ---------- */
+:root[data-skin="sade"] .kgrid{gap:0}
+:root[data-skin="sade"] .kc{padding:28px 0 36px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+:root[data-skin="sade"] .kgrid>.kc:first-child{padding-top:4px;border-top:0}
+:root[data-skin="sade"] .kc h2{margin-bottom:20px}
+:root[data-skin="sade"] .kc p.lead{margin-bottom:16px;color:#404040;font-size:15px;line-height:1.6}
+:root[data-skin="sade"] .kc p.lead b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .kc .note{margin-top:16px;color:var(--ink2);font-size:13px;line-height:1.5}
+/* özet sayıları, telefon: ilk sayı tam satır, ötekiler iki sütun; sol kenarlar yinelenir, satır arası ince çizgi */
+:root[data-skin="sade"] .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+:root[data-skin="sade"] .tile{padding:20px 0;border-top:1px solid var(--line)}
+:root[data-skin="sade"] .tile:first-child{grid-column:1/-1;padding-top:0;border-top:0}
+:root[data-skin="sade"] .tile:nth-last-child(-n+2){padding-bottom:0}
+:root[data-skin="sade"] .tile b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .tile b small{margin-left:6px;color:var(--ink2);font:400 15px/1 var(--f-b);letter-spacing:0}
+:root[data-skin="sade"] .tile span{display:block;margin-top:8px;color:var(--ink2);font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+:root[data-skin="sade"] .share{gap:20px}
+:root[data-skin="sade"] .share-r{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+:root[data-skin="sade"] .share-r b{font:300 28px/1 var(--f-b);letter-spacing:-.01em;text-align:left}
+:root[data-skin="sade"] .share-r div{color:#404040;font-size:14px;line-height:1.4}
+:root[data-skin="sade"] .share-r .bar{margin-top:10px}
+:root[data-skin="sade"] .crow{grid-template-columns:132px minmax(0,1fr) 52px;gap:16px;padding:9px 0;font-size:15px}
+:root[data-skin="sade"] .crow .frac{color:var(--ink2);font:400 13px/1 var(--f-b)}
+:root[data-skin="sade"] .lvbar{height:6px;margin-bottom:14px;border-radius:0}
+:root[data-skin="sade"] .lvkey{gap:6px 20px;margin-bottom:12px;font-size:13px}
+:root[data-skin="sade"] .lvkey span{gap:8px}
+:root[data-skin="sade"] .lvkey i{width:8px;height:8px;border-radius:0}
+:root[data-skin="sade"] .lvkey b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .kc .row{min-height:48px}
+:root[data-skin="sade"] .ext{gap:20px 16px}
+:root[data-skin="sade"] .ext div{gap:2px}
+:root[data-skin="sade"] .ext b{font-weight:500}
+:root[data-skin="sade"] .ext small{color:var(--ink2);font-size:13px}
+:root[data-skin="sade"] .az{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}
+:root[data-skin="sade"] .az span{height:32px;border-color:var(--line);border-radius:0;color:var(--ink2);font:400 13px/1 var(--f-b)}
+:root[data-skin="sade"] .az span.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
+:root[data-skin="sade"] .ms{gap:20px}
+:root[data-skin="sade"] .ms b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .ms p{color:#404040}
+:root[data-skin="sade"] .ms p b{color:var(--ink);font:500 15px/1.5 var(--f-b);letter-spacing:0}
+
+/* ---------- planlar: her plan, haritadaki "planda" taramasından bir şeritle başlar ---------- */
+:root[data-skin="sade"] .plans{gap:0 48px}
+:root[data-skin="sade"] .plan{gap:12px;padding:0 0 32px;border:0;border-radius:0;background:none}
+:root[data-skin="sade"] .plan::before{content:"";height:6px;margin-bottom:8px;border-top:1px solid #404040;background:var(--hatch)}
+:root[data-skin="sade"] .plan h3{font:500 18px/1.3 var(--f-b);letter-spacing:0;text-transform:none}
+:root[data-skin="sade"] .plan-w{color:var(--ink2);font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase}
+:root[data-skin="sade"] .plan p{color:#404040}
+:root[data-skin="sade"] .plan-a{gap:8px;margin-top:4px}
+:root[data-skin="sade"] .confirm{flex:1 1 auto;gap:12px;padding:12px 16px;border:1px solid var(--ink);border-radius:0;background:#fff;font-size:14px}
+:root[data-skin="sade"] .confirm .btn{flex:0 0 auto}
+:root[data-skin="sade"] .ideas{gap:0 48px}
+:root[data-skin="sade"] .ideas .cap{margin:20px 0 4px!important}
+/* plan formu: çıkarılabilir etiketler (ülke düz çizgili, durak kesik çizgili) */
+:root[data-skin="sade"] #pf-chips{gap:8px}
+:root[data-skin="sade"] #pf-chips .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 0 0 12px;border:1px solid var(--rule);color:var(--ink);font-size:14px;font-style:normal;line-height:1.2}
+:root[data-skin="sade"] #pf-chips .chip::after{content:none}
+:root[data-skin="sade"] #pf-chips .chip[style*="--mark"]{border:1px dashed var(--ink2)!important}
+:root[data-skin="sade"] #pf-chips .x{width:44px;height:44px;margin:0 0 0 -10px;opacity:1;color:var(--ink2);transition:color .15s}
+:root[data-skin="sade"] #pf-chips .x:hover{color:var(--ink)}
+
+/* ---------- ülke sayfası ---------- */
+:root[data-skin="sade"] .cp-head{gap:12px;min-height:72px;padding:12px var(--pad);background:#fff}
+/* geri oku: çizim kenar boşluğu çizgisinde durur, odak çizgisi kutunun içinde kalır */
+:root[data-skin="sade"] .cp-head .ibtn{margin:0 -6px 0 -18px}
+:root[data-skin="sade"] .cp-head .ibtn:focus-visible,:root[data-skin="sade"] .sheet-h .ibtn:focus-visible,:root[data-skin="sade"] .del:focus-visible{outline-offset:-2px}
+:root[data-skin="sade"] .cp-head h1{font:300 28px/1.15 var(--f-b);letter-spacing:.01em;text-transform:none;white-space:normal;overflow:visible;text-wrap:balance}
+:root[data-skin="sade"] .cp-head .sub{margin-top:2px;font-size:12px}
+:root[data-skin="sade"] .cp-head .pill{flex:none}
+/* ülke haritası: net kenarlı pencere (ince çizgi), gidilen bölgeler siyah, komşular bir ton açık */
+:root[data-skin="sade"] .cp-map{height:min(66vw,400px);min-height:240px;margin-bottom:44px;border:0;background:#fff;overflow:visible}
+:root[data-skin="sade"] .cp-map::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-bottom:1px solid var(--line)}
+:root[data-skin="sade"] .cp-map .zc{top:100%;right:1px}
+:root[data-skin="sade"] .cm .ctx{fill:#f5f5f5;stroke:#dcdcdc;stroke-width:.5}
+:root[data-skin="sade"] path.rg{fill:#e5e5e5;stroke:#fff;stroke-width:.7}
+:root[data-skin="sade"] path.rg.on{fill:var(--ink)}
+:root[data-skin="sade"] path.rg.pl{fill:url(#sd-hatch-c);stroke:#404040;stroke-width:.9;stroke-dasharray:3 2}
+:root[data-skin="sade"] path.rg.sel{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:none}
+:root[data-skin="sade"] path.rg.on.sel{fill:#525252}
+/* nokta kadar ülke (Vatikan): harita çevreyi gösterir, ülkenin yeri bir halkayla işaretlenir */
+:root[data-skin="sade"] .cm.far .ctx{fill:#e5e5e5;stroke:#fff;stroke-width:.7}
+:root[data-skin="sade"] .spot{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+:root[data-skin="sade"] .cp-cap{display:flex;align-items:center;top:100%;bottom:auto;left:var(--pad);right:148px;height:44px;font-size:12px;line-height:1.35}
+:root[data-skin="sade"] .cp-cap span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:0;border:0;border-radius:0;background:none;color:var(--ink2)}
+:root[data-skin="sade"] .cp-cap b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .cp-body{padding:0 var(--pad) 48px}
+:root[data-skin="sade"] .sec{padding:24px 0}
+:root[data-skin="sade"] .sec-h{gap:12px;margin-bottom:12px}
+:root[data-skin="sade"] .kv{gap:20px 16px}
+:root[data-skin="sade"] .kv div{gap:2px}
+:root[data-skin="sade"] .kv b{font-weight:400}
+:root[data-skin="sade"] .cov-t{gap:12px;margin-bottom:14px;color:#404040}
+:root[data-skin="sade"] .cov-t b{color:var(--ink);font:300 28px/1 var(--f-b);letter-spacing:-.01em}
+:root[data-skin="sade"] .lvsel{gap:0;margin-top:16px}
+:root[data-skin="sade"] .lvsel .chip{min-height:44px;margin:0 -1px -1px 0;padding:0 14px;border:1px solid var(--ink);color:var(--ink);font-size:13px;font-weight:500}
+:root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+:root[data-skin="sade"] .pl-i{gap:12px;min-height:52px;padding:8px 0}
+:root[data-skin="sade"] .pl-i .gl,:root[data-skin="sade"] .sugg .gl,:root[data-skin="sade"] .row .gl{flex:none;width:6px!important;height:6px!important;margin:0 3px;border-radius:50%;background:var(--ink)}
+:root[data-skin="sade"] .pl-i .gl.s{width:8px!important;height:8px!important;margin:0 2px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+:root[data-skin="sade"] .pl-i .gl.p,:root[data-skin="sade"] .sugg .gl.p{width:8px!important;height:8px!important;margin:0 2px;background:#fff;box-shadow:none;border:1px dashed var(--ink2)}
+:root[data-skin="sade"] .pl-i .nm b{font-weight:500}
+:root[data-skin="sade"] .pl-i .nm small{font-size:13px;line-height:1.4}
+:root[data-skin="sade"] .del{width:44px;height:44px;margin-right:-16px;border-radius:0;color:var(--ink2)}
+:root[data-skin="sade"] .del:hover{background:none;color:var(--ink)}
+:root[data-skin="sade"] .adder{gap:8px;margin-top:16px}
+:root[data-skin="sade"] .sugg{border-color:var(--rule);border-radius:0}
+:root[data-skin="sade"] .sugg button{gap:12px;min-height:48px;padding:10px 14px}
+:root[data-skin="sade"] .sugg button:hover{background:#f5f5f5}
+:root[data-skin="sade"] .sugg b{font-weight:500}
+:root[data-skin="sade"] .sugg small{font-size:13px}
+:root[data-skin="sade"] .notev{max-width:65ch;color:#404040;line-height:1.6}
+/* haritadan yer seçerken: pencerenin çizgisi siyaha döner */
+:root[data-skin="sade"] .cp-map.picking{box-shadow:none}
+:root[data-skin="sade"] .cp-map.picking::after{border:0;box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* ---------- fotoğraflar: sitedeki gibi siyah çerçeve, beyaz paspartu; fotoğraf kırpılmaz ---------- */
+:root[data-skin="sade"] #v-album{background:var(--wall)}
+:root[data-skin="sade"] #v-album .cap,:root[data-skin="sade"] #v-album .sub,:root[data-skin="sade"] #v-album .empty{color:var(--body)}
+:root[data-skin="sade"] .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+:root[data-skin="sade"] .photos button{padding:11%;border:4px solid #111;border-radius:0;background:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.3);transition:box-shadow .2s,transform .2s}
+:root[data-skin="sade"] .photos button:focus-visible{outline-offset:3px}
+:root[data-skin="sade"] .photos img{object-fit:contain}
+:root[data-skin="sade"] .photos .tag{left:7px;bottom:7px}
+/* ışık kutusu: açık duvar, çerçeveli baskı, sade düğmeler, ortada sayaç */
+:root[data-skin="sade"] .lightbox{background:var(--wall);color:var(--ink);animation:sade-fade .2s ease-out}
+:root[data-skin="sade"] .lb-top{display:contents}
+:root[data-skin="sade"] .lb-top .cap{position:absolute;left:64px;right:64px;bottom:18px;z-index:1;flex:none;color:var(--body);font:400 13px/20px var(--f-b);letter-spacing:.2em;text-align:center;text-transform:uppercase}
+:root[data-skin="sade"] .lb-top .ibtn{position:absolute;z-index:1;width:48px;height:48px;border:0;background:none;color:var(--body)}
+:root[data-skin="sade"] .lb-top .ibtn:hover{opacity:1;color:var(--ink)}
+:root[data-skin="sade"] .lb-top [data-act="lbclose"]{top:8px;right:8px}
+:root[data-skin="sade"] .lb-top [data-act="lbclose"] .ic{width:28px;height:28px}
+:root[data-skin="sade"] .lb-top [data-act="photodel"]{top:8px;left:8px}
+:root[data-skin="sade"] .lb-top [data-act="lbprev"]{left:8px;bottom:4px}
+:root[data-skin="sade"] .lb-top [data-act="lbnext"]{right:8px;bottom:4px}
+:root[data-skin="sade"] .lb-top [data-act="lbprev"] .ic,:root[data-skin="sade"] .lb-top [data-act="lbnext"] .ic{display:none}
+:root[data-skin="sade"] .lb-top [data-act="lbprev"]::before,:root[data-skin="sade"] .lb-top [data-act="lbnext"]::before{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:translateX(3px) rotate(45deg)}
+:root[data-skin="sade"] .lb-top [data-act="lbnext"]::before{transform:translateX(-3px) rotate(-135deg)}
+:root[data-skin="sade"] .lb-scr figure{gap:12px;padding:64px 16px 64px}
+:root[data-skin="sade"] .lb-scr img{box-sizing:border-box;padding:clamp(12px,3vmin,36px);border:6px solid #111;border-radius:0;background:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}
+:root[data-skin="sade"] .lb-scr figcaption{color:var(--body);font-size:13px}
+
+/* ---------- çekmece, bildirim ---------- */
+/* perde: açık bir tül (sayfa griye dönmez); çekmece gölgesiyle ayrılır */
+:root[data-skin="sade"] .scrim{background:rgba(255,255,255,.7);animation:sade-fade .2s ease-out}
+/* haritadan açılan ülke kartında perde yok: seçili ülke haritada net görünür */
+:root[data-skin="sade"] .scrim.cs{background:transparent}
+:root[data-skin="sade"] .sheet{border-radius:0;box-shadow:0 -12px 40px rgba(0,0,0,.12)}
+:root[data-skin="sade"] .sheet-h{gap:12px;padding:10px 0 10px var(--pad);border-bottom:1px solid var(--line)}
+:root[data-skin="sade"] .sheet-h h2{display:flex;align-items:center;gap:12px;font:500 18px/1.3 var(--f-b);letter-spacing:0;text-transform:none}
+:root[data-skin="sade"] .sheet-b{gap:16px;padding:20px var(--pad) 24px}
+:root[data-skin="sade"] .sheet-b>p:not([class]){color:var(--body);line-height:1.6}
+:root[data-skin="sade"] .sheet-b .btn.pri{min-height:48px}
+:root[data-skin="sade"] .acts{gap:8px}
+/* çekmecedeki düzenleme düğmeleri: alt alta, tam genişlikte; asıl düğme tek kalsın diye "Gittim" burada çerçevelidir */
+:root[data-skin="sade"] #layer .acts[data-edit]{gap:0}
+:root[data-skin="sade"] #layer .acts[data-edit] .btn{width:100%}
+:root[data-skin="sade"] #layer .acts[data-edit] .btn+.btn{margin-top:8px}
+:root[data-skin="sade"] #layer .acts[data-edit] .btn.mk{background:#fff;border-color:var(--ink);color:var(--ink)}
+:root[data-skin="sade"] .credits{padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:12px;line-height:1.6}
+:root[data-skin="sade"] #toast{left:var(--pad);right:var(--pad);display:flex;justify-content:center;transform:none}
+:root[data-skin="sade"] #toast span{max-width:min(100%,480px);padding:12px 20px;border-radius:0;background:var(--ink);color:#fff;font:500 13px/1.4 var(--f-b);letter-spacing:.025em;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* ---------- düzenleme: temel kural gizli parçaları "revert" ile açar; düzen isteyenler burada yeniden kurulur ---------- */
+:root[data-skin="sade"] .editing .acts[data-edit],:root[data-skin="sade"] .editing .plan-a[data-edit],:root[data-skin="sade"] .editing .lvsel[data-edit],:root[data-skin="sade"] .editing .adder[data-edit]{display:flex!important}
+:root[data-skin="sade"] .editing .btn[data-edit]{display:inline-flex!important}
+:root[data-skin="sade"] .editing .del[data-edit]{display:grid!important}
+:root[data-skin="sade"] .editing .ibtn[data-edit]{display:inline-grid!important}
+
+/* ---------- telefon ve dik tablet ---------- */
+@media (max-width:899.98px){
+  /* ziyaretçide "hakkında" satırı ve bölümün adı görünür (şablonda gizli dururlar) */
+  :root[data-skin="sade"] #app.visitor .mw:not(.full)>.about[hidden]{display:block!important}
+  :root[data-skin="sade"] .mw:not(.full) .ttl[hidden]{display:block!important}
+  :root[data-skin="sade"] .editbtn{min-height:36px;padding:0 14px}
+  /* bildirim alttaki sekmelerin üstünde durur (başlığı örtmez); alttan çekmece açıkken yukarı çıkar (çekmeceyi örtmez) */
+  :root[data-skin="sade"] #toast{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  :root[data-skin="sade"] #layer:not(:empty)~#toast{top:60px;bottom:auto}
+  /* düzenlerken "Ekle" haritayı örtmez: etiket şeridinin altında tam genişlikte düğme */
+  :root[data-skin="sade"] #app.editing .mw:not(.full) .mapbox{margin-bottom:112px}
+  :root[data-skin="sade"] .mw:not(.full) .fab{top:calc(100% + 48px);right:var(--pad);bottom:auto;left:var(--pad);min-height:48px;box-shadow:none}
+}
+/* yatay telefon: harita görünür alana sığar (dünya kaydırmadan görünür) */
+@media (max-width:899.98px) and (orientation:landscape) and (max-height:560px){
+  :root[data-skin="sade"] .mw:not(.full) .mapbox{aspect-ratio:auto;height:calc(100vh - 112px)}
+}
+/* küçük haritada minik ülke noktaları da küçülür (yakınlaşınca asıl boyuna döner) */
+@media (max-width:1199.98px){
+  :root[data-skin="sade"] .wm:not(.zk3) .dot{transform-box:fill-box;transform-origin:center;transform:scale(.78)}
+}
+@media (max-width:699.98px){
+  :root[data-skin="sade"] .wm:not(.zk3) .dot{transform:scale(.62)}
+  /* küçük haritada kıyı çizgisi bir ton açık ve ince: adalar leke gibi koyulaşmaz */
+  :root[data-skin="sade"] .wm:not(.zk3) .coast{stroke:#8f8f8f;stroke-width:.5}
+}
+
+/* ---------- tablet: haritanın altı iki sütun ---------- */
+@media (min-width:640px){
+  :root[data-skin="sade"] .chips.nb{grid-template-columns:repeat(auto-fill,minmax(184px,1fr));column-gap:32px}
+  :root[data-skin="sade"] .chips.nb .chip{padding:4px 0;border-bottom:0}
+  :root[data-skin="sade"] .photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  :root[data-skin="sade"] .photos button{border-width:6px}
+}
+@media (min-width:640px) and (max-width:899.98px){
+  :root[data-skin="sade"] .mw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:40px}
+  :root[data-skin="sade"] .mapbox{grid-column:1/-1;grid-row:1}
+  :root[data-skin="sade"] .tally{grid-column:1;grid-row:2;padding:24px 0 24px var(--pad)}
+  :root[data-skin="sade"] .ctl{grid-column:1;grid-row:3;margin:0 0 0 var(--pad)}
+  :root[data-skin="sade"] .about{grid-column:1;grid-row:4;margin:16px 0 0 var(--pad)}
+  :root[data-skin="sade"] .extra{grid-column:2;grid-row:2/6;margin:0 var(--pad) 0 0;border-top:0}
+  :root[data-skin="sade"] #l-rows .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  :root[data-skin="sade"] .mw:not(.full) .fab{right:auto;min-width:200px}
+  /* alttan çekmece tam genişliktedir; içindeki düğmeler ve metin sütunu genişlemez */
+  :root[data-skin="sade"] .sheet-b>*{max-width:560px}
+  :root[data-skin="sade"] .sheet .acts .btn{flex:0 1 320px;max-width:320px}
+  :root[data-skin="sade"] #layer .acts[data-edit] .btn{width:320px}
+}
+@media (min-width:768px){
+  /* karne: bölümler iki sütuna akar, boşluk kalmaz; özet ve kapı komşuları tam genişlikte */
+  :root[data-skin="sade"] .kgrid{display:block;columns:2;column-gap:64px}
+  :root[data-skin="sade"] .kc{break-inside:avoid}
+  :root[data-skin="sade"] .kc:not(.h){column-span:all}
+  :root[data-skin="sade"] .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+  :root[data-skin="sade"] .tile,:root[data-skin="sade"] .tile:first-child,:root[data-skin="sade"] .tile:nth-last-child(-n+2){grid-column:auto;padding:0;border-top:0}
+  :root[data-skin="sade"] .plans,:root[data-skin="sade"] .ideas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-skin="sade"] .wrap>.acts .btn{flex:0 0 auto;min-width:200px}
+}
+
+/* ---------- geniş ekran: sitenin menüsünün altında tek ince satır (Work sayfasındaki sekme düzeni) ---------- */
+@media (min-width:900px){
+  :root[data-skin="sade"]{--air:38px;--side:320px;--toph:63px;--ctlh:92px}
+  :root[data-skin="sade"] .top{display:flex;align-items:center;gap:12px;height:63px;padding:0 var(--gut) 11px;border-bottom:0}
+  :root[data-skin="sade"] .top::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:1px;background:var(--line)}
+  :root[data-skin="sade"] .top .ibtn{width:36px;height:36px;margin-right:-11px}
+  :root[data-skin="sade"] .editbtn{min-height:36px;padding:0 14px}
+  /* ziyaretçide sağda simge yerine sözcük: "Hakkında" (sekmelerle aynı yazı, sağ kenarı menünün kenar boşluğunda) */
+  :root[data-skin="sade"] #app.visitor #b-set{width:auto;height:36px;margin:0;padding:0;color:var(--ink2);font:500 14px/20px var(--f-b);transition:color .15s}
+  :root[data-skin="sade"] #app.visitor #b-set .ic{display:none}
+  :root[data-skin="sade"] #app.visitor #b-set::after{content:"Hakkında"}
+  :root[data-skin="sade"] #app.visitor #b-set:hover{opacity:1;color:var(--ink)}
+  :root[data-skin="sade"] #app.visitor #b-set:focus-visible{outline-offset:4px}
+  :root[data-skin="sade"] .tabs{top:16px;left:var(--gut);height:auto;gap:32px;padding:0;border:0;background:none;transform:none}
+  :root[data-skin="sade"] .tab{flex-direction:row;gap:0;padding:0 0 8px;border-bottom:2px solid transparent;font:500 14px/20px var(--f-b);letter-spacing:0;white-space:nowrap;transition:color .15s,border-color .15s}
+  :root[data-skin="sade"] .tab svg{display:none}
+  :root[data-skin="sade"] .tab:focus-visible{outline-offset:4px}
+  :root[data-skin="sade"] .tab:hover{color:var(--ink)}
+  :root[data-skin="sade"] .tab[aria-current="page"]{border-bottom-color:var(--ink)}
+  :root[data-skin="sade"] .tab[aria-current="page"]::before{display:none}
+  :root[data-skin="sade"] .btn{min-height:40px}
+  :root[data-skin="sade"] .btn.sm{min-height:32px}
+  :root[data-skin="sade"] .ibtn{width:40px;height:40px}
+  :root[data-skin="sade"] button.chip{min-height:32px}
+  :root[data-skin="sade"] .chips.nb .chip{min-height:36px}
+  :root[data-skin="sade"] .inp{min-height:44px;padding:9px 14px;font-size:15px}
+  :root[data-skin="sade"] .wrap{padding:40px var(--gut) 80px}
+  /* bildirim altta durur (haritayı ve başlıkları örtmez); sağdan çekmece açıkken kalan alanın ortasında */
+  :root[data-skin="sade"] #toast{top:auto;bottom:32px}
+  :root[data-skin="sade"] #layer:not(:empty)~#toast{right:calc(clamp(352px,calc(var(--gut) + 352px),448px) + var(--pad))}
+  /* sayfa başlıkları sitedeki gibi: ince, büyük */
+  :root[data-skin="sade"] .wrap>.sec-t:first-child{margin-bottom:32px}
+  :root[data-skin="sade"] .wrap>.sec-t:first-child h2{font-size:40px;line-height:1.1;letter-spacing:.02em}
+
+  /* harita: solda asılı baskı (küre kenarı site adıyla, üst kenarı sayılarla hizalı), hemen altında etiket şeridi ve gösterge; sağda sayılar ve liste.
+     Harita kutusu kürenin kendi oranındadır (--gh), üstünde ve altında --air kadar boşluk kalır; pencere alçaksa kutu kısalır (--mh).
+     Gösterge kutunun hemen altına oturur: sol sütunun alanı içinde, yüksekliği bilinen kutuya göre konumlanır (satır yüksekliklerine bağlı değildir). */
+  :root[data-skin="sade"]{--gh:calc((100vw - var(--gut)*2 - var(--side) - 54px)*.4867);--mh:max(200px,min(calc(var(--gh) + var(--air)*2),calc(100vh - var(--toph) - 44px - var(--ctlh))))}
+  :root[data-skin="sade"] .mw{position:relative;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);column-gap:32px;height:100%;min-height:0;padding-right:var(--gut)}
+  :root[data-skin="sade"] .mapbox{order:0;grid-column:1;grid-row:1/3;align-self:start;aspect-ratio:auto;height:var(--mh);min-height:0;margin:0 0 0 calc(var(--gut) - 22px)}
+  /* yakınlaşınca pencere: yanlarda küre kenarıyla hizalı, üstte sekme çizgisine değmez */
+  :root[data-skin="sade"] .mapbox::after{inset:16px 22px 0;border:1px solid var(--line)}
+  :root[data-skin="sade"] .mw:not(.full) .mapbox.zoomed .wm{clip-path:inset(16px 22px 0)}
+  :root[data-skin="sade"] .coord{left:22px;max-width:calc(100% - 180px)}
+  :root[data-skin="sade"] .zc{top:calc(100% + 4px);right:11px}
+  :root[data-skin="sade"] .zc .ibtn{width:36px;height:36px}
+  :root[data-skin="sade"] .fab{right:22px;bottom:16px}
+  :root[data-skin="sade"] .mapbox.zoomed .fab{right:38px}
+  :root[data-skin="sade"] .tally{grid-column:2;grid-row:1;padding:32px 0 28px;border-bottom:1px solid var(--line);background:none}
+  :root[data-skin="sade"] .ctl{grid-column:1/2;grid-row:1/3;position:absolute;top:calc(var(--mh) + 44px);left:var(--gut);right:22px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;margin:0;padding:10px 0 18px;background:none}
+  :root[data-skin="sade"] .legend{min-height:32px}
+  :root[data-skin="sade"] .conts .chip{min-width:0;min-height:32px}
+  :root[data-skin="sade"] .extra{grid-column:2;grid-row:2;min-height:0;margin:0 calc(var(--gut) * -1) 0 -4px;padding:28px var(--gut) 32px 4px;border-top:0;overflow-y:auto;background:none}
+  :root[data-skin="sade"] .mw.full .zc .ibtn{width:40px;height:40px}
+
+  /* ülkeler: solda arama ve süzgeç, sağda liste */
+  :root[data-skin="sade"] #v-ulkeler .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:64px;align-items:start;padding-bottom:80px}
+  :root[data-skin="sade"] .lhead{gap:24px;padding:40px 0 0;border-bottom:0}
+  :root[data-skin="sade"] .lhead .field{margin-right:0}
+  :root[data-skin="sade"] .lhead .field>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  :root[data-skin="sade"] .lhead-r{flex-direction:column;align-items:stretch}
+  :root[data-skin="sade"] #l-f .chip{justify-content:space-between;min-height:44px;margin:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:400}
+  :root[data-skin="sade"] #l-f .chip:first-child{border-top:1px solid var(--line)}
+  :root[data-skin="sade"] #l-f .chip:hover{color:var(--ink)}
+  :root[data-skin="sade"] #l-f .chip[aria-pressed="true"]{border-bottom-color:var(--line);font-weight:500}
+  :root[data-skin="sade"] .lhead select.inp{position:static;width:100%;min-height:44px;margin-top:24px;padding:9px 38px 9px 14px;font-size:15px}
+  :root[data-skin="sade"] #l-rows{padding-top:40px}
+  :root[data-skin="sade"] #l-rows .rows{border-top:1px solid var(--line)}
+  :root[data-skin="sade"] #l-rows .empty{padding-top:8px}
+
+  /* karne */
+  :root[data-skin="sade"] .kc{padding:32px 0 44px}
+  :root[data-skin="sade"] .kgrid>.kc:first-child{padding-top:0}
+  :root[data-skin="sade"] .kc h2{margin-bottom:24px}
+
+  /* ülke sayfası: büyük ince başlık, solda çerçeveli harita penceresi, sağda kayan bölümler */
+  :root[data-skin="sade"] #v-ulke{display:flex;flex-direction:column;overflow:hidden}
+  :root[data-skin="sade"] .cp-head{flex:none;gap:16px;min-height:0;padding:20px var(--gut);border-bottom:0}
+  :root[data-skin="sade"] .cp-head::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:1px;background:var(--line)}
+  :root[data-skin="sade"] .cp-head .ibtn{margin:0 -4px 0 -16px}
+  :root[data-skin="sade"] .cp-head .flag.lg{width:42px;height:28px}
+  :root[data-skin="sade"] .cp-head h1{font-size:40px;line-height:1.1;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-skin="sade"] .cp-head .sub{margin-top:4px;font-size:13px}
+  :root[data-skin="sade"] .cp-grid{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  :root[data-skin="sade"] .cp-map{height:auto;min-height:0;margin:32px 0 68px var(--gut)}
+  :root[data-skin="sade"] .cp-map::after{border:1px solid var(--line)}
+  :root[data-skin="sade"] .cp-map .zc{top:calc(100% + 4px);right:-11px}
+  :root[data-skin="sade"] .cp-map .zc .ibtn{width:36px;height:36px}
+  :root[data-skin="sade"] .cp-cap{left:0;right:120px}
+  :root[data-skin="sade"] .cp-body{padding:8px var(--gut) 64px 56px}
+  :root[data-skin="sade"] .sec{padding:28px 0}
+  :root[data-skin="sade"] .del{width:36px;height:36px;margin-right:-12px}
+  :root[data-skin="sade"] .lvsel .chip{min-height:40px}
+  :root[data-skin="sade"] .cp-body .photos{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
+  :root[data-skin="sade"] .cp-body .photos button{border-width:4px}
+  :root[data-skin="sade"] #v-album .photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+
+  /* çekmece: sağdan, gölgeli; genişliği sağ sütun kadardır (sol kenarı harita sütununun bittiği yerde), harita ve araçları açıkta kalır */
+  :root[data-skin="sade"] .sheet{width:clamp(352px,calc(var(--gut) + 352px),448px);max-width:100%;border:0;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+  :root[data-skin="sade"] .sheet-h{padding:18px 9px 18px 24px}
+  :root[data-skin="sade"] .sheet-b{gap:20px;padding:24px}
+  /* ışık kutusu: oklar yanlarda ortada */
+  :root[data-skin="sade"] .lb-top [data-act="lbclose"]{top:16px;right:16px}
+  :root[data-skin="sade"] .lb-top [data-act="photodel"]{top:16px;left:16px}
+  :root[data-skin="sade"] .lb-top [data-act="lbprev"],:root[data-skin="sade"] .lb-top [data-act="lbnext"]{top:50%;bottom:auto;width:56px;height:56px;margin-top:-28px}
+  :root[data-skin="sade"] .lb-top [data-act="lbprev"]{left:16px}
+  :root[data-skin="sade"] .lb-top [data-act="lbnext"]{right:16px}
+  :root[data-skin="sade"] .lb-top [data-act="lbprev"]::before,:root[data-skin="sade"] .lb-top [data-act="lbnext"]::before{width:18px;height:18px}
+  :root[data-skin="sade"] .lb-top .cap{bottom:24px}
+  :root[data-skin="sade"] .lb-scr figure{padding:72px 96px}
+}
+@media (min-width:1200px){
+  :root[data-skin="sade"] #l-rows .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+}
+@media (min-width:1536px){
+  :root[data-skin="sade"]{--ctlh:60px}
+}
+/* geniş ama çok basık pencere: haritaya yer kalsın diye kıta kısayolları gizlenir (yakınlaştırma düğmeleri durur) */
+@media (min-width:900px) and (max-height:520px){
+  :root[data-skin="sade"]{--ctlh:60px}
+  :root[data-skin="sade"] .conts{display:none}
+}
+@media (hover:hover){
+  :root[data-skin="sade"] .btn:hover{background:#f5f5f5}
+  :root[data-skin="sade"] .btn.pri:hover,:root[data-skin="sade"] .btn.mk:hover,:root[data-skin="sade"] .btn[aria-pressed="true"]:hover,:root[data-skin="sade"] .editing .editbtn:hover{background:#404040;border-color:#404040}
+  :root[data-skin="sade"] #layer .acts[data-edit] .btn.mk:hover{background:#f5f5f5;border-color:var(--ink)}
+  :root[data-skin="sade"] .ibtn:hover{opacity:.6}
+  :root[data-skin="sade"] .inp:hover{border-color:#a3a3a3}
+  :root[data-skin="sade"] .inp:focus:hover{border-color:var(--ink)}
+  :root[data-skin="sade"] path.c:hover{fill:#d4d4d4}
+  :root[data-skin="sade"] path.c.v1:hover{fill:#919191}
+  :root[data-skin="sade"] path.c.v2:hover{fill:#636363}
+  :root[data-skin="sade"] path.c.v3:hover{fill:#303030}
+  :root[data-skin="sade"] path.c.v4:hover{fill:#000}
+  :root[data-skin="sade"] path.c.pl:hover{fill:url(#sd-hatch);stroke:#000;stroke-width:1.2}
+  :root[data-skin="sade"] path.rg:hover{fill:#d4d4d4}
+  :root[data-skin="sade"] path.rg.on:hover{fill:#404040}
+  :root[data-skin="sade"] path.rg.pl:hover{fill:url(#sd-hatch-c);stroke:#000;stroke-width:1.2}
+  :root[data-skin="sade"] button.chip:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  :root[data-skin="sade"] #l-f .chip:hover,:root[data-skin="sade"] .lvsel .chip:hover{text-decoration:none}
+  :root[data-skin="sade"] .lvsel .chip:hover{background:#f5f5f5}
+  :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
+  :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
+}

@@ -6,7 +6,7 @@ import { Instagram, Mail, X, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Settings } from '@/lib/types';
 import { useAdminStore, type AdminLoginError } from '@/lib/store';
 import { useLanguage } from '@/lib/language';
-import { SHOP_ENABLED } from '@/lib/features';
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 
 interface FooterProps {
   settings?: Settings | null;
@@ -97,6 +97,11 @@ export default function Footer({ settings }: FooterProps) {
                 {SHOP_ENABLED && (
                   <Link href="/shop" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                     {t('nav.shop')}
+                  </Link>
+                )}
+                {TRAVEL_LOG_ENABLED && (
+                  <Link href="/seyir-defteri" className="block text-neutral-600 hover:text-black text-sm transition-colors">
+                    {t('nav.travelLog')}
                   </Link>
                 )}
                 <Link href="/about" className="block text-neutral-600 hover:text-black text-sm transition-colors">

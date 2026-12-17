@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node seyir-defteri/scripts/assemble.mjs --site",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "seyir:build": "npm --prefix seyir-defteri run build",
+    "seyir:test": "npm --prefix seyir-defteri test"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",

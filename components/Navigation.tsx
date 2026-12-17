@@ -7,7 +7,7 @@ import { Menu, X, User, ShoppingBag, ChevronDown, Globe, LogOut } from 'lucide-r
 import { Settings as SettingsType, Project } from '@/lib/types';
 import { useLanguage } from '@/lib/language';
 import { useAuth } from '@/lib/auth';
-import { SHOP_ENABLED } from '@/lib/features';
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import CartDrawer from './CartDrawer';
 import AuthModal from './AuthModal';
 
@@ -80,7 +80,13 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
             </Link>
 
             {/* Orta: Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-10">
+            {/* Mağaza ile Seyir Defteri birlikte açıkken altı başlık olur; dar masaüstünde
+                (1024–1279 piksel) sıkışmasın diye başlık aralığı o durumda küçülür. */}
+            <div
+              className={`hidden lg:flex items-center ${
+                SHOP_ENABLED && TRAVEL_LOG_ENABLED ? 'gap-6 xl:gap-10' : 'gap-10'
+              }`}
+            >
               <Link
                 href="/"
                 className={`relative text-[15px] tracking-wide transition-colors pb-1 ${
@@ -144,6 +150,18 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
                   }`}
                 >
                   {t('nav.shop')}
+                </Link>
+              )}
+              {TRAVEL_LOG_ENABLED && (
+                <Link
+                  href="/seyir-defteri"
+                  className={`relative text-[15px] tracking-wide whitespace-nowrap transition-colors pb-1 ${
+                    pathname?.startsWith('/seyir-defteri')
+                      ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
+                      : 'text-neutral-700 hover:text-black'
+                  }`}
+                >
+                  {t('nav.travelLog')}
                 </Link>
               )}
               <Link
@@ -282,6 +300,9 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
               ))}
               {SHOP_ENABLED && (
                 <Link href="/shop" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.shop')}</Link>
+              )}
+              {TRAVEL_LOG_ENABLED && (
+                <Link href="/seyir-defteri" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travelLog')}</Link>
               )}
               <Link href="/about" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.about')}</Link>
               <Link href="/contact" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.contact')}</Link>
