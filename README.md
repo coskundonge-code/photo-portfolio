@@ -55,7 +55,8 @@ Yetkiyi geri almak için: `select public.revoke_admin('yonetici@ornek.com');`
 Ayrıntılı anlatım: [`KURULUM-REHBERI.md`](./KURULUM-REHBERI.md) → "Yönetici Hesabı".
 
 > `localStorage.adminAuth` yalnızca bir görünüm bayrağıdır (giriş yapınca yazılır, çıkışta
-> silinir); hiçbir yetki vermez.
+> silinir); hiçbir yetki vermez. Seyir Defteri, **Düzenle** ve **Ayarlar** düğmelerini bu
+> bayrağa göre gösterir; düzenlemeler tarayıcıda kalır, sunucuya yazılmaz.
 
 ## Dizin yapısı
 

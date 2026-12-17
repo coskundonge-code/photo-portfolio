@@ -26,20 +26,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Get initial session
-    supabase.auth.getSession().then(({ data: { session }, error }) => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
         getMemberProfile(session.user.id).then(setMember);
-      } else if (!error) {
-        // Oturum yoksa localStorage.adminAuth bayrağı da kalmaz (bayrak gerçek oturumu izler).
-        clearAdminFlag();
       }
       setLoading(false);
     });
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      // Çıkış (bu sekmede, başka sekmede ya da üye menüsünden) görünüm bayrağını da kaldırır.
+      // Bayrak yalnızca çıkışta silinir; oturumu olmayan bir ziyarette ona dokunulmaz
+      // (Seyir Defteri düzenleme düğmelerini bu bayrağa göre gösterir).
       if (event === 'SIGNED_OUT') clearAdminFlag();
 
       setSession(session);
