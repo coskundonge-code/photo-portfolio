@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-skin="sade" data-theme="light">
+<html lang="tr" data-skin="sade" data-harita="gece" data-theme="light">
 <head>
 <meta charset="utf-8" data-sd>
 <meta name="viewport" content="width=device-width, initial-scale=1" data-sd>
@@ -10,7 +10,7 @@
 <meta name="sd-mode" content="site" data-sd>
 <meta name="sd-owner" content="adminAuth" data-sd>
 <meta name="sd-host" content="/seyir-defteri" data-sd>
-<script data-sd>(function(){var d=document.documentElement,w=window;d.classList.add('sd-boot');try{var f=w.frameElement;if(f&&f.hasAttribute('data-sd-host'))w=w.parent}catch(e){w=window}try{if(new URLSearchParams(w.location.search).get('gorunum')==='deniz')d.setAttribute('data-skin','deniz')}catch(e){}})();</script>
+<script data-sd>(function(){var d=document.documentElement,w=window;d.classList.add('sd-boot');try{var f=w.frameElement;if(f&&f.hasAttribute('data-sd-host'))w=w.parent}catch(e){w=window}try{var q=new URLSearchParams(w.location.search);if(q.get('gorunum')==='deniz')d.setAttribute('data-skin','deniz');if(q.get('harita')==='gri')d.removeAttribute('data-harita')}catch(e){}})();</script>
 <style data-sd>
 /* Barlow, Barlow Condensed (SIL OFL 1.1, © The Barlow Project Authors) ve IBM Plex Mono (SIL OFL 1.1, © IBM Corp.) — kendi sunucumuzdan; yalnızca "deniz" görünümünde kullanılır. */
 @font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -130,6 +130,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .tn{display:flex;flex-direction:column;gap:1px;text-align:left}
 .tn b{font:700 52px/.9 var(--f-d);letter-spacing:.01em}
 .tn span{font-family:var(--f-m);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.tn-p{display:none} /* dünyanın yüzdesi: yalnızca gece haritasında ayrı sayı (öbür görünümlerde alt satırda yazar) */
+#b-pins{display:none} /* işaretler düğmesi: yalnızca gece haritasında */
 .tally-s{margin-top:9px;color:var(--ink2);font-size:13.5px}
 .tally-s b{color:var(--ink);font-weight:600}
 .mapbox{position:relative;aspect-ratio:1.72/1;background:var(--paper);border-block:1px solid var(--line);overflow:hidden;min-height:200px}
@@ -940,6 +942,128 @@ path.rg.pl{fill:var(--marksoft)}
   :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
   :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
 }
+/* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
+   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
+   keşif derinliğine göre dört kademe mavi. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
+   Yalnızca site sürümüne eklenir; her kural :root[data-skin="sade"][data-harita="gece"] altındadır.
+   Kapatmak: scripts/assemble.mjs'teki data-harita="gece" kaldırılır (ya da karşılaştırma için adrese ?harita=gri).
+   Renk tek değişkendedir: --ton. Kademeler ondan türetilir; gri bir harita için --ton:#525252 yeter. */
+:root[data-skin="sade"][data-harita="gece"]{
+  --wm-flat:1;
+  --ton:#2a78b4;
+  /* color-mix desteklemeyen tarayıcı için sabit kademeler (aşağıda --ton'dan yeniden hesaplanır) */
+  --v1:#a6cbe4; --v2:#6ca5d0; --v3:#2a78b4; --v4:#174b72;
+  --night:#18212c;   /* harita zemini */
+  --unseen:#f1f3f5;  /* gidilmemiş ülke */
+  --pick:#f0b43c;    /* seçili ülkenin kenarı */
+}
+@supports (color:color-mix(in oklab,red,blue)){
+  :root[data-skin="sade"][data-harita="gece"]{
+    --v1:color-mix(in oklab,var(--ton) 40%,#fff);
+    --v2:color-mix(in oklab,var(--ton) 68%,#fff);
+    --v3:var(--ton);
+    --v4:color-mix(in oklab,var(--ton) 62%,#000);
+  }
+}
+
+/* ---------- levha ---------- */
+:root[data-skin="sade"][data-harita="gece"] .mapbox{order:0;width:100%;aspect-ratio:2/1;background:var(--night)} /* genişlik sabit: dar ekranda en az yükseklik (200px) haritayı yana taşırmaz */
+:root[data-skin="sade"][data-harita="gece"] .mapbox::after{display:none}
+:root[data-skin="sade"][data-harita="gece"] .wm{overflow:hidden}
+:root[data-skin="sade"][data-harita="gece"] .sphere,:root[data-skin="sade"][data-harita="gece"] .grat,:root[data-skin="sade"][data-harita="gece"] .coast{display:none}
+/* sınır: zeminle aynı renkte ince çizgi; yakınlaşınca kalınlaşmaz */
+:root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--night);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+:root[data-skin="sade"][data-harita="gece"] path.c.v1{fill:var(--v1)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v2{fill:var(--v2)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v3{fill:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v4{fill:var(--v4)}
+:root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#c9ced4}
+/* planda: açık zemin üstünde mavi tarama, kesik kenar */
+:root[data-skin="sade"][data-harita="gece"] #sd-hatch rect{fill:var(--unseen)}
+:root[data-skin="sade"][data-harita="gece"] #sd-hatch path{stroke:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.c.pl{fill:url(#sd-hatch);stroke:var(--v3);stroke-width:.9;stroke-dasharray:3 2}
+:root[data-skin="sade"][data-harita="gece"] path.c.sel{stroke:var(--pick);stroke-width:1.6;stroke-dasharray:none}
+:root[data-skin="sade"][data-harita="gece"] .wm.picked path.c:not(.sel),:root[data-skin="sade"][data-harita="gece"] .wm.picked .dot{opacity:.45}
+/* minik ülkeler (harita ölçeğinde şekli kaybolanlar) */
+:root[data-skin="sade"][data-harita="gece"] .dot{fill:var(--unseen);stroke:var(--night);stroke-width:.6}
+:root[data-skin="sade"][data-harita="gece"] .dot.v1,:root[data-skin="sade"][data-harita="gece"] .dot.v2,:root[data-skin="sade"][data-harita="gece"] .dot.v3,:root[data-skin="sade"][data-harita="gece"] .dot.v4{stroke:#fff;stroke-width:.9}
+:root[data-skin="sade"][data-harita="gece"] .dot.pl{fill:var(--unseen);stroke:var(--v3)}
+/* şehir ve yer işaretleri: mavi üstünde koyu nokta, beyaz kenar */
+:root[data-skin="sade"][data-harita="gece"] .pin.pc{fill:var(--night);stroke:#fff;stroke-width:.7}
+:root[data-skin="sade"][data-harita="gece"] .pin.ps{fill:#fff;stroke:var(--night);stroke-width:1}
+:root[data-skin="sade"][data-harita="gece"] .pin.home{fill:var(--pick);stroke:var(--night);stroke-width:1.6}
+/* etiketler: beyaz yazı, koyu hale (her mavi tonda ve zeminde okunur) */
+:root[data-skin="sade"][data-harita="gece"] .lb{fill:#fff;stroke:var(--night);stroke-width:.26em;paint-order:stroke}
+:root[data-skin="sade"][data-harita="gece"] .lb.city{stroke-width:.26em}
+:root[data-skin="sade"][data-harita="gece"] .lb.pp{fill:#fff}
+:root[data-skin="sade"][data-harita="gece"] .lb .snd{fill:var(--v1)}
+@media (hover:hover){
+  :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#dde3e9}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v2:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v3:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{filter:brightness(.88)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover{fill:var(--v1)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v2:hover{fill:var(--v2)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v3:hover{fill:var(--v3)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.pl:hover{fill:url(#sd-hatch);stroke:var(--v4);stroke-width:1.2}
+}
+/* işaret düğmesi: yalnızca bu görünümde var; basılıyken mavi */
+:root[data-skin="sade"][data-harita="gece"] #b-pins{display:inline-grid}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"]{color:var(--ton)}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:color-mix(in oklab,var(--ton) 22%,transparent)}
+
+/* ---------- sayı bandı: haritanın üstünde, ince dikey çizgilerle ayrılmış dört sayı ---------- */
+:root[data-skin="sade"][data-harita="gece"] .tally{order:-1;padding:20px var(--pad) 20px}
+:root[data-skin="sade"][data-harita="gece"] .tally-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+:root[data-skin="sade"][data-harita="gece"] .tn{gap:6px;min-width:0;padding:0 12px}
+:root[data-skin="sade"][data-harita="gece"] .tn:first-child{padding-left:0}
+:root[data-skin="sade"][data-harita="gece"] .tn+.tn{border-left:1px solid var(--line)}
+:root[data-skin="sade"][data-harita="gece"] .tn b{font:300 34px/1 var(--f-b);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+:root[data-skin="sade"][data-harita="gece"] .tn span{font:500 10.5px/1.3 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);overflow-wrap:anywhere}
+:root[data-skin="sade"][data-harita="gece"] .tn-p{display:flex}
+:root[data-skin="sade"][data-harita="gece"] .tn-p b{color:var(--ton)}
+:root[data-skin="sade"][data-harita="gece"] .tally-s{display:none}
+
+/* ---------- telefon: bant, altında kenardan kenara levha, levhanın altında etiket şeridi ---------- */
+@media (max-width:639.98px){
+  :root[data-skin="sade"][data-harita="gece"] .ttl{margin-bottom:16px}
+}
+
+/* ---------- tablet: bant ve levha tam genişlikte, altı iki sütun ---------- */
+@media (min-width:640px) and (max-width:899.98px){
+  :root[data-skin="sade"][data-harita="gece"] .tally{grid-column:1/-1;grid-row:1;padding:24px var(--pad)}
+  :root[data-skin="sade"][data-harita="gece"] .mapbox{grid-column:1/-1;grid-row:2}
+  :root[data-skin="sade"][data-harita="gece"] .ctl{grid-row:3}
+  :root[data-skin="sade"][data-harita="gece"] .about{grid-row:4}
+  :root[data-skin="sade"][data-harita="gece"] .extra{grid-row:3/6;padding-top:16px}
+  :root[data-skin="sade"][data-harita="gece"] .tn b{font-size:40px}
+}
+
+/* ---------- geniş ekran: sayfa akışı yukarıdan aşağı — bant, levha, etiket şeridi ve gösterge, liste ---------- */
+@media (min-width:900px){
+  :root[data-skin="sade"][data-harita="gece"] .mw{display:block;height:auto;min-height:0;padding:0 var(--gut) 56px}
+  :root[data-skin="sade"][data-harita="gece"] .tally{padding:28px 0 24px;border-bottom:0}
+  :root[data-skin="sade"][data-harita="gece"] .tally-n{display:flex;gap:0}
+  :root[data-skin="sade"][data-harita="gece"] .tn{padding:0 40px}
+  :root[data-skin="sade"][data-harita="gece"] .tn:first-child{padding-left:0}
+  :root[data-skin="sade"][data-harita="gece"] .tn b{font-size:48px}
+  :root[data-skin="sade"][data-harita="gece"] .tn span{font-size:11px}
+  /* levha sayfanın enini doldurur; pencere alçaksa yükseklik sınırlanır, harita levhanın ortasında kalır */
+  :root[data-skin="sade"][data-harita="gece"] .mapbox{width:100%;height:auto;aspect-ratio:2/1;max-height:max(320px,calc(100vh - var(--toph) - 176px));min-height:0;margin:0 0 44px}
+  :root[data-skin="sade"][data-harita="gece"] .mw:not(.full) .mapbox.zoomed .wm{clip-path:none}
+  :root[data-skin="sade"][data-harita="gece"] .coord{left:0;max-width:calc(100% - 220px)}
+  :root[data-skin="sade"][data-harita="gece"] .zc{right:-8px}
+  :root[data-skin="sade"][data-harita="gece"] .fab{right:16px;bottom:16px}
+  :root[data-skin="sade"][data-harita="gece"] .mapbox.zoomed .fab{right:16px}
+  :root[data-skin="sade"][data-harita="gece"] .ctl{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;margin:0;padding:10px 0 18px;border-top:1px solid var(--line)}
+  :root[data-skin="sade"][data-harita="gece"] .extra{margin:0;padding:28px 0 8px;overflow:visible;border-top:1px solid var(--line)}
+  :root[data-skin="sade"][data-harita="gece"] .extra .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+  :root[data-skin="sade"][data-harita="gece"] .about{margin:0;padding:8px 0 0}
+  :root[data-skin="sade"][data-harita="gece"] .mw.full{padding:0}
+  :root[data-skin="sade"][data-harita="gece"] .mw.full .mapbox{max-height:none;aspect-ratio:auto;margin:0}
+}
+@media (min-width:1280px){
+  :root[data-skin="sade"][data-harita="gece"] .extra .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
 </style>
 </head>
@@ -960,9 +1084,10 @@ path.rg.pl{fill:var(--marksoft)}
         <div class="tally" id="tally">
           <p class="ttl" id="ttl" hidden>Seyir Defteri</p>
           <div class="tally-n">
-            <div class="tn"><b class="num" id="t-c">–</b><span>ülke</span></div>
-            <div class="tn"><b class="num" id="t-s">–</b><span>şehir</span></div>
-            <div class="tn"><b class="num" id="t-y">–</b><span>yer</span></div>
+            <div class="tn"><b class="num" id="t-c">–</b><span id="t-cl">ülke</span></div>
+            <div class="tn"><b class="num" id="t-s">–</b><span id="t-sl">şehir</span></div>
+            <div class="tn"><b class="num" id="t-y">–</b><span id="t-yl">yer</span></div>
+            <div class="tn tn-p"><b class="num" id="t-p">–</b><span id="t-pl">dünyanın</span></div>
           </div>
           <p class="tally-s" id="t-sub"></p>
         </div>
@@ -971,6 +1096,7 @@ path.rg.pl{fill:var(--marksoft)}
           <svg class="rose" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="22" fill="none" stroke="currentColor" stroke-width=".8"/><circle r="27" fill="none" stroke="currentColor" stroke-width=".4" stroke-dasharray="1 3.7"/><path d="M0-27 4-4 27 0 4 4 0 27-4 4-27 0-4-4z" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M0-27 0 0 4-4zM27 0 0 0 4 4zM0 27 0 0-4 4zM-27 0 0 0-4-4z" fill="currentColor"/><text y="-16" text-anchor="middle" font-size="7" font-family="Barlow Condensed,sans-serif" font-weight="700" fill="currentColor" stroke="none" dy="-13.5">K</text></svg>
           <div class="coord num" id="coord"></div>
           <div class="zc">
+            <button class="ibtn" id="b-pins" data-act="pins" aria-pressed="false" aria-label="Şehir ve yer işaretlerini göster"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></button>
             <button class="ibtn" data-act="zin" aria-label="Yakınlaştır"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
             <button class="ibtn" data-act="zout" aria-label="Uzaklaştır"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
             <button class="ibtn" data-act="full" aria-label="Haritayı büyüt veya küçült"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
@@ -1344,7 +1470,7 @@ function load(name) {
 /* ----- durum ----- */
 let S = null;
 const D = { by: {}, plan: {}, stops: [], visited: [] };
-const ui = { tab: 'harita', cc: null, edit: false, filter: 'v', q: '', cont: '', draft: null, from: 'harita' };
+const ui = { tab: 'harita', cc: null, edit: false, filter: 'v', q: '', cont: '', draft: null, from: 'harita', pins: false };
 
 function loadState() {
   let local = null;
@@ -1579,6 +1705,14 @@ const jsafe = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 /* ===== dünya haritası ===== */
 const WM = { ready: false, t: null, w: 0, h: 0, sel: null, raf: 0 };
+/* düz harita (görünümün --wm-flat değişkeni 1 ise): Miller silindirik izdüşümü, kutuplar kırpılır.
+   Enlem aralığı Antarktika'yı dışarıda bırakır (Ateş Toprağı ve Grönland'ın kuzeyi içeride kalır). */
+const FLAT_LAT = [-57, 83.7];
+function millerRaw(l, p) { return [l, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * p))]; }
+millerRaw.invert = (x, y) => [x, 2.5 * Math.atan(Math.exp(0.8 * y)) - 0.625 * Math.PI];
+const flatBox = () => ({ type: 'MultiPoint', coordinates: [[-179.999, FLAT_LAT[0]], [179.999, FLAT_LAT[1]], [0, FLAT_LAT[0]], [0, FLAT_LAT[1]]] });
+/* şehir ve yer işaretleri dünya görünümünde gizli: bu yakınlıktan sonra ya da "işaretler" düğmesiyle görünür */
+const PIN_K = 2.5;
 const CONT_BOX = { EU: [-24, 34, 45, 71.5], AS: [26, -11, 150, 76], AF: [-19, -35.5, 52, 38], NA: [-168, 7, -52, 73], SA: [-82, -56, -34, 13], OC: [110, -48, 180, 2] };
 
 /* etiketleri üst üste bindirmeden göster: önceliğe göre sırayla yerleştir */
@@ -1660,13 +1794,17 @@ function wmLayout(force) {
   WM.resetNext = false;
   WM.w = w; WM.h = h;
   WM.svg.attr('viewBox', '0 0 ' + w + ' ' + h);
-  const pad = wide() ? 22 : 8;
-  WM.proj = d3.geoEqualEarth().fitExtent([[pad, pad], [w - pad, h - pad]], { type: 'Sphere' });
+  WM.flat = cssNum('--wm-flat', 0) > 0;
+  const pad = WM.flat ? 0 : wide() ? 22 : 8;
+  WM.proj = WM.flat
+    ? d3.geoProjection(millerRaw).fitExtent([[0, 0], [w, h]], flatBox())
+    : d3.geoEqualEarth().fitExtent([[pad, pad], [w - pad, h - pad]], { type: 'Sphere' });
   WM.path = d3.geoPath(WM.proj);
-  WM.sphere.attr('d', WM.path({ type: 'Sphere' }));
-  WM.grat.attr('d', WM.path(d3.geoGraticule().step([30, 30])()));
+  // düz haritada çerçeve ve enlem-boylam ağı yok
+  WM.sphere.attr('d', WM.flat ? null : WM.path({ type: 'Sphere' }));
+  WM.grat.attr('d', WM.flat ? null : WM.path(d3.geoGraticule().step([30, 30])()));
   const par = (lat) => ({ type: 'LineString', coordinates: d3.range(-180, 181, 6).map((x) => [x, lat]) });
-  WM.grat2.attr('d', [0, 23.44, -23.44, 66.56, -66.56].map((l) => WM.path(par(l))).join(''));
+  WM.grat2.attr('d', WM.flat ? null : [0, 23.44, -23.44, 66.56, -66.56].map((l) => WM.path(par(l))).join(''));
   WM.paths.attr('d', WM.path);
   WM.coast.attr('d', WM.path);
   WM.bb = {};
@@ -1676,7 +1814,7 @@ function wmLayout(force) {
   if (keep) { const p = WM.proj(keep.c); WM.svg.call(WM.zoom.scaleTo, keep.k); WM.svg.call(WM.zoom.translateTo, p[0], p[1]); }
   else if ($('#mw').classList.contains('full') && h > w * 1.15) {
     // dik ekranda büyütülmüş harita: evin çevresinden başla
-    const hm = S.owner.home, p = WM.proj([hm.lng, hm.lat]), sb = WM.path.bounds({ type: 'Sphere' });
+    const hm = S.owner.home, p = WM.proj([hm.lng, hm.lat]), sb = WM.path.bounds(WM.flat ? flatBox() : { type: 'Sphere' });
     WM.svg.call(WM.zoom.scaleTo, Math.min(4, (h * 0.94) / Math.max(1, sb[1][1] - sb[0][1])));
     WM.svg.call(WM.zoom.translateTo, p[0], (sb[0][1] + sb[1][1]) / 2);
   }
@@ -1724,7 +1862,10 @@ function wmScale() {
   const k = WM.t.k;
   WM.svg.classed('zk3', k >= 3);
   $('#mapbox').classList.toggle('zoomed', k > 1.01); // görünüm için kanca: yakınlaşmış harita bir pencereden görünür
-  WM.pinG.classed('far', k < 1.8 && WM.w < 700);
+  // gece haritasında işaretler yakınlaşınca ya da düğmeyle görünür; öbür görünümlerde eskisi gibi (telefonda dünya görünümünde gizli)
+  WM.pinG.classed('far', !ui.pins && (WM.flat ? k < PIN_K : k < 1.8 && WM.w < 700));
+  const pb = $('#b-pins');
+  if (pb) pb.setAttribute('aria-pressed', ui.pins ? 'true' : 'false');
   WM.dotG.selectAll('circle').attr('r', (k < 2 ? 2.6 : 3.4) / k);
   const pr = (k < 2.5 ? 1.5 : k < 7 ? 2.2 : 3.2) / k;
   WM.pinG.selectAll('circle').attr('r', (d) => (d.c === 'home' ? pr * 1.5 : pr));
@@ -1778,11 +1919,25 @@ function world() {
   const conts = new Set(D.visited.map((cc) => M[cc].k));
   return { all, v, conts: conts.size };
 }
+/* sayı bandının dili: sitenin dil seçimi (site localStorage'ta tutar; çerçeve aynı kökendedir). Uygulamanın geri kalanı Türkçedir. */
+const BAND = {
+  tr: { c: () => 'ülke', s: () => 'şehir', y: () => 'yer', w: 'dünyanın', pct: (n) => '%' + n },
+  en: { c: (n) => (n === 1 ? 'country' : 'countries'), s: (n) => (n === 1 ? 'city' : 'cities'), y: (n) => (n === 1 ? 'place' : 'places'), w: 'of the world', pct: (n) => n + '%' },
+};
+function siteLang() {
+  if (!SITE) return 'tr';
+  try { const j = JSON.parse(localStorage.getItem('language-storage') || 'null'); const l = j && j.state && j.state.language; if (l === 'tr' || l === 'en') return l; } catch (e) { /* yok */ }
+  return 'en'; // sitenin varsayılanı
+}
 function renderTally() {
   const cities = S.places.filter((p) => p.k === 'c').length, sights = S.places.length - cities;
   const w = world();
   $('#t-c').textContent = w.v; $('#t-s').textContent = cities; $('#t-y').textContent = sights;
   const pw = pct(w.v, w.all);
+  const L = BAND[siteLang()] || BAND.tr;
+  $('#tally').setAttribute('lang', L === BAND.en ? 'en' : 'tr');
+  $('#t-p').textContent = L.pct(pw);
+  $('#t-cl').textContent = L.c(w.v); $('#t-sl').textContent = L.s(cities); $('#t-yl').textContent = L.y(sights); $('#t-pl').textContent = L.w;
   $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülke ve bölgenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);
@@ -2466,7 +2621,7 @@ function setEdit(on) {
 let noteT = 0, qT = 0;
 const later = (f) => { clearTimeout(qT); qT = setTimeout(f, 140); };
 /* ziyaretçi yalnızca bunları yapabilir: gezinme, yakınlaştırma, fotoğrafa bakma, liste süzgeci */
-const V_ACTS = ['settings', 'close', 'zin', 'zout', 'full', 'cont', 'country', 'back', 'czin', 'czout', 'cfit', 'photo', 'lbprev', 'lbnext', 'lbclose', 'filter'];
+const V_ACTS = ['settings', 'close', 'pins', 'zin', 'zout', 'full', 'cont', 'country', 'back', 'czin', 'czout', 'cfit', 'photo', 'lbprev', 'lbnext', 'lbclose', 'filter'];
 
 function onClick(ev) {
   const t = ev.target.closest ? ev.target.closest('[data-act],[data-tab]') : null;
@@ -2480,6 +2635,7 @@ function onClick(ev) {
     case 'edit': setEdit(!ui.edit); toast(ui.edit ? 'Düzenleme açık. Bitince “Bitti”ye bas.' : 'Düzenleme kapandı.'); break;
     case 'settings': ui.confirm = null; ui.sheetCC = null; if (VISITOR) aboutSheet(); else settingsSheet(); break;
     case 'close': ui.sheetCC = null; closeSheet(); break;
+    case 'pins': ui.pins = !ui.pins; wmScale(); break;
     case 'zin': z(1.9); break;
     case 'zout': z(1 / 1.9); break;
     case 'full': if ($('#mw').classList.contains('full')) WM.resetNext = true; $('#mw').classList.toggle('full'); break;
@@ -2631,6 +2787,8 @@ function start(d) {
   if (!h && d.cc && M[d.cc]) ui.cc = d.cc;
   if (h) route(); else show();
   hostListen();
+  // sitenin dili değişince sayı bandı da değişir (site seçimini localStorage'ta tutar; olay çerçeveye de gelir)
+  addEventListener('storage', (e) => { if (e.key === 'language-storage') renderTally(); });
   const tasks = [
     load('flags').then((f) => { FLAGS = f; }).catch(() => {}),
     wmInit().catch(() => { $('#mapbox').insertAdjacentHTML('beforeend', '<p class="empty" style="position:absolute;inset:0;padding:24px">Harita verisi yüklenemedi. Sayfayı yenilemeyi dene.</p>'); }),

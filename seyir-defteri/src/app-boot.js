@@ -87,7 +87,7 @@ function setEdit(on) {
 let noteT = 0, qT = 0;
 const later = (f) => { clearTimeout(qT); qT = setTimeout(f, 140); };
 /* ziyaretçi yalnızca bunları yapabilir: gezinme, yakınlaştırma, fotoğrafa bakma, liste süzgeci */
-const V_ACTS = ['settings', 'close', 'zin', 'zout', 'full', 'cont', 'country', 'back', 'czin', 'czout', 'cfit', 'photo', 'lbprev', 'lbnext', 'lbclose', 'filter'];
+const V_ACTS = ['settings', 'close', 'pins', 'zin', 'zout', 'full', 'cont', 'country', 'back', 'czin', 'czout', 'cfit', 'photo', 'lbprev', 'lbnext', 'lbclose', 'filter'];
 
 function onClick(ev) {
   const t = ev.target.closest ? ev.target.closest('[data-act],[data-tab]') : null;
@@ -101,6 +101,7 @@ function onClick(ev) {
     case 'edit': setEdit(!ui.edit); toast(ui.edit ? 'Düzenleme açık. Bitince “Bitti”ye bas.' : 'Düzenleme kapandı.'); break;
     case 'settings': ui.confirm = null; ui.sheetCC = null; if (VISITOR) aboutSheet(); else settingsSheet(); break;
     case 'close': ui.sheetCC = null; closeSheet(); break;
+    case 'pins': ui.pins = !ui.pins; wmScale(); break;
     case 'zin': z(1.9); break;
     case 'zout': z(1 / 1.9); break;
     case 'full': if ($('#mw').classList.contains('full')) WM.resetNext = true; $('#mw').classList.toggle('full'); break;
@@ -252,6 +253,8 @@ function start(d) {
   if (!h && d.cc && M[d.cc]) ui.cc = d.cc;
   if (h) route(); else show();
   hostListen();
+  // sitenin dili değişince sayı bandı da değişir (site seçimini localStorage'ta tutar; olay çerçeveye de gelir)
+  addEventListener('storage', (e) => { if (e.key === 'language-storage') renderTally(); });
   const tasks = [
     load('flags').then((f) => { FLAGS = f; }).catch(() => {}),
     wmInit().catch(() => { $('#mapbox').insertAdjacentHTML('beforeend', '<p class="empty" style="position:absolute;inset:0;padding:24px">Harita verisi yüklenemedi. Sayfayı yenilemeyi dene.</p>'); }),
