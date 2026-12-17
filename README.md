@@ -34,13 +34,27 @@ Ekim 2026'da yaşanan veri kaybı ve geri yükleme sonrası yapılması gerekenl
 ## Dizin yapısı
 
 ```
-app/            Sayfalar (App Router): /, /work, /shop, /shop/[id], /about, /contact, /checkout, /account, /admin/*
+app/            Sayfalar (App Router): /, /work, /shop, /shop/[id], /about, /contact, /seyir-defteri, /checkout, /account, /admin/*
 components/     Navigation, Footer, HomeGallery, MasonryGrid, Lightbox, CartDrawer, AuthModal
 lib/            supabase.ts (veri katmanı), cloudinary.ts (yükleme), auth.tsx, store.ts, language.ts
 lib/translations/  en.json, tr.json
 supabase-schema.sql  Veritabanı şeması (idempotent)
 docs/           Operasyon belgeleri
+seyir-defteri/  Seyir Defteri uygulamasının kaynağı, verisi, araçları ve testleri
+public/seyir-defteri/  Seyir Defteri'nin sunulan dosyaları (app.html üretilir, elle düzenlenmez)
 ```
+
+## Seyir Defteri
+
+Menüdeki **Seyir Defteri** başlığı (`/seyir-defteri`) kişisel gezi haritasıdır: gidilen ülkeler, şehirler ve yerler.
+Sitenin sayfası (`app/seyir-defteri/`) yalnızca menüyü çizer; uygulama menünün altındaki çerçevede
+`public/seyir-defteri/app.html` olarak çalışır. Kaynak ve ayrıntılı açıklama: [`seyir-defteri/README.md`](./seyir-defteri/README.md).
+
+- Aç/kapat: `lib/features.ts` → `TRAVEL_LOG_ENABLED`.
+- Ziyaretçi yalnızca görür. Yönetici girişi açık tarayıcıda aynı sayfada **Düzenle** ve **Ayarlar** çıkar;
+  düzenlemeler o tarayıcıda kalır, **Ayarlar → Yedeği indir** ile alınan dosya `npm run yayinla` ile yayınlanır.
+- Planlar varsayılan olarak yayınlanmaz. Yedek dosyaları depoya konmaz (depo herkese açıktır).
+- `npm run build` önce `app.html` dosyasını kaynaktan yeniden üretir (`prebuild`); bunun için ek paket gerekmez.
 
 ## Dallar
 

@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { getProducts, getProjects } from '@/lib/supabase'
-import { SHOP_ENABLED } from '@/lib/features'
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.coskundonge.com'
@@ -25,6 +25,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: new Date(),
           changeFrequency: 'weekly' as const,
           priority: 0.9,
+        }]
+      : []),
+    ...(TRAVEL_LOG_ENABLED
+      ? [{
+          url: `${baseUrl}/seyir-defteri`,
+          lastModified: new Date(),
+          changeFrequency: 'monthly' as const,
+          priority: 0.6,
         }]
       : []),
     {

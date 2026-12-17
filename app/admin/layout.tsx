@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAdminStore } from '@/lib/store';
+import { TRAVEL_LOG_ENABLED } from '@/lib/features';
 import {
   LayoutDashboard,
   ImageIcon,
@@ -14,7 +15,8 @@ import {
   ChevronRight,
   Globe,
   Package,
-  Users
+  Users,
+  Compass
 } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -99,6 +101,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div className="p-4 border-t border-neutral-800 space-y-1">
+          {/* Yönetici girişi açıkken bu sayfada Düzenle düğmesi görünür */}
+          {TRAVEL_LOG_ENABLED && (
+            <Link
+              href="/seyir-defteri"
+              target="_blank"
+              className="flex items-center space-x-3 px-4 py-3 text-neutral-400 hover:text-white hover:bg-neutral-800 rounded-lg transition-colors"
+            >
+              <Compass className="w-5 h-5" />
+              <span>Seyir Defteri</span>
+            </Link>
+          )}
           <Link
             href="/"
             target="_blank"
