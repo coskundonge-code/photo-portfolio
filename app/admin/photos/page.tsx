@@ -1,30 +1,15 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo, useCallback, memo } from 'react';
+import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import Image from 'next/image';
-import { Loader2, Plus, Edit2, Trash2, X, Upload, ImageIcon, Star, ShoppingBag, CheckSquare, Square, GripVertical } from 'lucide-react';
-import { getPhotos, getProjects, createPhoto, updatePhoto, deletePhotos, getAllProducts, createProduct, createProductSize, updateProduct, uploadImage, updatePhotoOrder } from '@/lib/supabase';
+import Link from 'next/link';
+import { Loader2, Plus, Edit2, Trash2, X, Upload, ImageIcon, Home, ShoppingBag, CheckSquare, Square, LayoutGrid, EyeOff } from 'lucide-react';
+import { getPhotos, getProjects, createPhoto, updatePhoto, deletePhotos, getAllProducts, createProduct, createProductSize, updateProduct, uploadImage } from '@/lib/supabase';
 import { smartUploadToCloudinary } from '@/lib/cloudinary';
 import cloudinaryLoader from '@/lib/cloudinaryLoader';
 import { refreshPublicSite } from '@/lib/revalidate';
+import { isShownOnWork } from '@/lib/gallery';
 import { Photo, Project, Product } from '@/lib/types';
-import {
-  DndContext,
-  closestCenter,
-  KeyboardSensor,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  arrayMove,
-  SortableContext,
-  sortableKeyboardCoordinates,
-  rectSortingStrategy,
-  useSortable,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
 
 const themeOptions = [
   { id: '', label: 'Tema Seçin...' },
@@ -37,12 +22,13 @@ const themeOptions = [
   { id: 'documentary', label: 'Belgesel' },
 ];
 
-// Sortable Photo Item Component
-interface SortablePhotoItemProps {
+// Fotoğraf kartı. Sıralama ve ana sayfa/Work seçimi "Ana Sayfa & Work" sayfasında yapılır.
+interface PhotoCardProps {
   photo: Photo;
   isSelectionMode: boolean;
   isSelected: boolean;
   isFeatured: boolean;
+  isHiddenOnWork: boolean;
   isInShop: boolean;
   theme?: string;
   projectTitle?: string;
@@ -52,55 +38,27 @@ interface SortablePhotoItemProps {
 }
 
 // memo: bir fotoğrafı seçmek yalnızca o kartı yeniden çizsin (önceden tüm kartlar çiziliyordu, tık 270+ ms sürüyordu)
-const SortablePhotoItem = memo(function SortablePhotoItem({
+const PhotoCard = memo(function PhotoCard({
   photo,
   isSelectionMode,
   isSelected,
   isFeatured,
+  isHiddenOnWork,
   isInShop,
   theme,
   projectTitle,
   onToggleSelection,
   onEdit,
   onDelete,
-}: SortablePhotoItemProps) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id: photo.id });
-
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
-    zIndex: isDragging ? 1000 : 1,
-  };
-
+}: PhotoCardProps) {
   return (
     <div
-      ref={setNodeRef}
-      style={style}
       className={`relative group bg-neutral-900 border rounded-lg overflow-hidden transition-all ${
         isSelectionMode && isSelected
           ? 'border-blue-500 ring-2 ring-blue-500/50'
           : 'border-neutral-800'
       }`}
     >
-      {/* Drag Handle */}
-      {!isSelectionMode && (
-        <div
-          {...attributes}
-          {...listeners}
-          className="absolute top-2 left-2 z-20 p-1.5 bg-black/60 rounded cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
-        >
-          <GripVertical className="w-4 h-4 text-white" />
-        </div>
-      )}
-
       <div
         className="aspect-square relative cursor-pointer"
         onClick={isSelectionMode ? () => onToggleSelection(photo.id) : undefined}
@@ -146,10 +104,19 @@ const SortablePhotoItem = memo(function SortablePhotoItem({
           </div>
         )}
 
-        {/* Featured star */}
-        {isFeatured && (
-          <div className="absolute top-2 left-2 p-1 bg-yellow-500 rounded-full" style={{ left: isSelectionMode ? '8px' : '40px' }}>
-            <Star className="w-4 h-4 text-white" fill="white" />
+        {/* Ana sayfada / Work'te gizli işaretleri */}
+        {!isSelectionMode && (isFeatured || isHiddenOnWork) && (
+          <div className="absolute top-2 left-2 flex gap-1">
+            {isFeatured && (
+              <div className="p-1 bg-yellow-500 rounded-full" title="Ana sayfada">
+                <Home className="w-3.5 h-3.5 text-white" />
+              </div>
+            )}
+            {isHiddenOnWork && (
+              <div className="p-1 bg-neutral-700 rounded-full" title="Work'te gizli">
+                <EyeOff className="w-3.5 h-3.5 text-white" />
+              </div>
+            )}
           </div>
         )}
 
@@ -206,18 +173,6 @@ export default function AdminPhotosPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const multiFileInputRef = useRef<HTMLInputElement>(null);
 
-  // Drag-drop sensors
-  const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        distance: 8,
-      },
-    }),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  );
-
   const [formData, setFormData] = useState({
     title: '',
     url: '',
@@ -248,6 +203,10 @@ export default function AdminPhotosPage() {
     setProducts(productsData);
     setLoading(false);
   };
+
+  // Yeni yüklenen fotoğraflar Work sırasının sonuna eklenir
+  const nextOrderIndex = (offset = 0) =>
+    photos.reduce((max, p) => Math.max(max, p.order_index ?? 0), -1) + 1 + offset;
 
   // Check if a photo is in the shop
   const isPhotoInShop = (photoId: string) => {
@@ -426,7 +385,11 @@ export default function AdminPhotosPage() {
     };
 
     if (editingPhoto) {
-      await updatePhoto(editingPhoto.id, photoData);
+      const updated = await updatePhoto(editingPhoto.id, photoData);
+      if (!updated) {
+        alert('Fotoğraf kaydedilemedi. Veritabanı yazmaya izin vermiyor olabilir; "Ana Sayfa & Work" sayfasındaki kurulum adımlarına bakın.');
+        return;
+      }
 
       // Eğer bu fotoğrafa bağlı bir ürün varsa, ürün başlığını da güncelle
       const linkedProduct = getProductForPhoto(editingPhoto.id);
@@ -462,8 +425,12 @@ export default function AdminPhotosPage() {
         }
       }
     } else {
-      // Yeni fotoğraf oluştur
-      const newPhoto = await createPhoto(photoData);
+      // Yeni fotoğraf oluştur; Work sırasında sona eklenir
+      const newPhoto = await createPhoto({ ...photoData, order_index: nextOrderIndex() });
+      if (!newPhoto) {
+        alert('Fotoğraf kaydedilemedi. Veritabanı yazmaya izin vermiyor olabilir; "Ana Sayfa & Work" sayfasındaki kurulum adımlarına bakın.');
+        return;
+      }
 
       // Mağazaya da ekle seçiliyse ürün ve boyutları oluştur
       if (newPhoto && formData.addToShop) {
@@ -618,6 +585,7 @@ export default function AdminPhotosPage() {
       initialProgress[`file_${index}`] = 0;
     });
     setMultiUploadProgress(initialProgress);
+    const firstOrderIndex = nextOrderIndex();
 
     for (let i = 0; i < multiUploadFiles.length; i++) {
       const file = multiUploadFiles[i];
@@ -641,6 +609,7 @@ export default function AdminPhotosPage() {
               project_id: undefined,
               is_featured: false,
               orientation: 'landscape',
+              order_index: firstOrderIndex + i,
             });
             setMultiUploadProgress(prev => ({ ...prev, [fileKey]: 100 }));
           } else {
@@ -675,6 +644,7 @@ export default function AdminPhotosPage() {
                 project_id: undefined,
                 is_featured: false,
                 orientation: orientation,
+                order_index: firstOrderIndex + i,
               });
               setMultiUploadProgress(prev => ({ ...prev, [fileKey]: 100 }));
             } else {
@@ -721,31 +691,6 @@ export default function AdminPhotosPage() {
     setMultiUploadFiles(prev => prev.filter((_, i) => i !== index));
   };
 
-  // Drag-drop handler
-  const handleDragEnd = async (event: DragEndEvent) => {
-    const { active, over } = event;
-
-    if (over && active.id !== over.id) {
-      const oldIndex = photos.findIndex((p) => p.id === active.id);
-      const newIndex = photos.findIndex((p) => p.id === over.id);
-
-      const newPhotos = arrayMove(photos, oldIndex, newIndex);
-      setPhotos(newPhotos);
-
-      // Update order in database
-      const orderUpdates = newPhotos.map((photo, index) => ({
-        id: photo.id,
-        order_index: index,
-      }));
-
-      await updatePhotoOrder(orderUpdates);
-      refreshPublicSite();
-    }
-  };
-
-  // Sabit kimlik: SortableContext her çizimde yeni dizi görürse tüm kartlar yeniden çizilir
-  const photoIds = useMemo(() => photos.map(p => p.id), [photos]);
-
   // Esc ile silme penceresini kapat (silme sürerken kapatma)
   useEffect(() => {
     if (!deleteDialog) return;
@@ -770,7 +715,13 @@ export default function AdminPhotosPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-semibold text-white">Fotoğraflar</h1>
-          <p className="text-neutral-400 mt-1">{photos.length} fotoğraf</p>
+          <p className="text-neutral-400 mt-1">
+            {photos.length} fotoğraf · Work sırasıyla.{' '}
+            <Link href="/admin/display" className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300">
+              <LayoutGrid className="w-4 h-4" />
+              Ana sayfa ve Work düzeni
+            </Link>
+          </p>
         </div>
         <div className="flex items-center gap-3">
           {isSelectionMode ? (
@@ -837,31 +788,24 @@ export default function AdminPhotosPage() {
           </button>
         </div>
       ) : (
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          onDragEnd={handleDragEnd}
-        >
-          <SortableContext items={photoIds} strategy={rectSortingStrategy}>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {photos.map((photo) => (
-                <SortablePhotoItem
-                  key={photo.id}
-                  photo={photo}
-                  isSelectionMode={isSelectionMode}
-                  isSelected={selectedPhotos.has(photo.id)}
-                  isFeatured={photo.is_featured}
-                  isInShop={isPhotoInShop(photo.id)}
-                  theme={(photo as any).theme}
-                  projectTitle={projects.find(p => p.id === photo.project_id)?.title}
-                  onToggleSelection={togglePhotoSelection}
-                  onEdit={openEditModal}
-                  onDelete={handleDelete}
-                />
-              ))}
-            </div>
-          </SortableContext>
-        </DndContext>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {photos.map((photo) => (
+            <PhotoCard
+              key={photo.id}
+              photo={photo}
+              isSelectionMode={isSelectionMode}
+              isSelected={selectedPhotos.has(photo.id)}
+              isFeatured={photo.is_featured}
+              isHiddenOnWork={!isShownOnWork(photo)}
+              isInShop={isPhotoInShop(photo.id)}
+              theme={photo.theme ?? undefined}
+              projectTitle={projects.find(p => p.id === photo.project_id)?.title}
+              onToggleSelection={togglePhotoSelection}
+              onEdit={openEditModal}
+              onDelete={handleDelete}
+            />
+          ))}
+        </div>
       )}
 
       {/* Silme onayı / hata penceresi */}
@@ -1075,7 +1019,7 @@ export default function AdminPhotosPage() {
                   onChange={(e) => setFormData({ ...formData, is_featured: e.target.checked })}
                   className="w-5 h-5 rounded"
                 />
-                <label htmlFor="is_featured" className="text-neutral-300">Öne çıkan fotoğraf</label>
+                <label htmlFor="is_featured" className="text-neutral-300">Ana sayfada göster</label>
               </div>
 
               {/* Mağazaya Ekle - Yeni fotoğraf veya mağazada olmayan fotoğraf için göster */}

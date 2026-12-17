@@ -31,6 +31,27 @@ Ekim 2026'da yaşanan veri kaybı ve geri yükleme sonrası yapılması gerekenl
 
 İlk kurulum rehberi: [`KURULUM-REHBERI.md`](./KURULUM-REHBERI.md)
 
+## Ana sayfa ve Work düzeni
+
+Yönetim paneli → **Ana Sayfa & Work** (`/admin/display`):
+
+- **Ana Sayfa** sekmesi: ana sayfada hangi fotoğrafların görüneceği ve sırası. Hiç seçim yoksa
+  ana sayfa Work'teki fotoğrafları gösterir.
+- **Work** sekmesi: Work sırası (proje filtresiyle) ve fotoğrafı Work'te gizleme.
+- Değişiklikler **Kaydet**'e basınca yazılır; site önbelleği hemen yenilenir.
+
+| Sütun (`photos`) | Anlamı |
+|---|---|
+| `is_featured` | Ana sayfada görünür |
+| `home_order` | Ana sayfa sırası |
+| `order_index` | Work sırası |
+| `show_on_work` | Work'te görünür (varsayılan: evet) |
+
+`home_order` ve `show_on_work` Aralık 2026'da eklendi. Veritabanında yoksa panel, Supabase SQL
+Editor'de bir kez çalıştırılacak kurulum SQL'ini kopyalanabilir şekilde gösterir
+([`lib/displaySetup.ts`](./lib/displaySetup.ts); aynı adımlar `supabase-schema.sql` içinde de var).
+O zamana kadar ana sayfa seçimi ve Work sırası çalışır, ana sayfa Work sırasını izler.
+
 ## Dizin yapısı
 
 ```

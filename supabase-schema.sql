@@ -114,15 +114,25 @@ alter table public.photos
     add column if not exists width         integer,
     add column if not exists height        integer,
     add column if not exists orientation   varchar(20),
-    add column if not exists theme         varchar(50);
+    add column if not exists theme         varchar(50),
+    -- Yönetim → "Ana Sayfa & Work": order_index = Work sırası, is_featured = ana sayfada,
+    -- home_order = ana sayfa sırası, show_on_work = Work sayfasında görünür
+    add column if not exists home_order    integer,
+    add column if not exists show_on_work  boolean not null default true;
 
 update public.photos
 set    orientation = case when height > width then 'portrait' else 'landscape' end
 where  orientation is null and width is not null and height is not null;
 
-create index if not exists idx_photos_project  on public.photos(project_id);
-create index if not exists idx_photos_order    on public.photos(order_index);
-create index if not exists idx_photos_featured on public.photos(is_featured);
+-- Ana sayfa sırası ilk kez eklenirken bugünkü sırayı koru
+update public.photos
+set    home_order = order_index
+where  is_featured and home_order is null;
+
+create index if not exists idx_photos_project    on public.photos(project_id);
+create index if not exists idx_photos_order      on public.photos(order_index);
+create index if not exists idx_photos_featured   on public.photos(is_featured);
+create index if not exists idx_photos_home_order on public.photos(home_order);
 
 -- ---------------------------------------------------------------------
 -- 4. PRODUCTS (mağaza ürünleri)
