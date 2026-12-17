@@ -167,3 +167,6 @@ SD._clean = function (raw, hasCountry) {
   out.countries = C; out.places = P; out.plans = L; out.cache = K; out.nextId = next; out.phDel = del;
   return out;
 };
+
+/* Sitenin sunucusu (Next.js API) aynı denetimi kullanır; tarayıcıda module tanımsızdır, bu satır bir şey yapmaz. */
+if (typeof module === 'object' && module && module.exports) module.exports = SD;

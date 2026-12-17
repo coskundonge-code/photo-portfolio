@@ -56,6 +56,8 @@ const srv = http.createServer((q, s) => {
   // "no-store" yok: sayfa geri/ileri belleğine (bfcache) girebilsin
   if (PAGES[p]) { s.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' }); s.end(PAGES[p]); return; }
   if (p === '/favicon.ico') { s.writeHead(204); s.end(); return; }
+  // sitenin canlı veri adresi: "kurulmadı" yanıtı (uygulama gömülü veriyle sürer; canlı kayıt test/live.mjs'te sınanır)
+  if (p === '/api/seyir-defteri' || p.startsWith('/api/seyir-defteri/')) { s.writeHead(q.method === 'GET' ? 200 : 503, { 'content-type': 'application/json', 'cache-control': 'no-store' }); s.end(q.method === 'GET' ? '{"rev":0,"data":null,"off":true}' : '{"error":"kurulmadi"}'); return; }
   const m = /^\/seyir-defteri\/((?:data|vendor|fonts)\/[A-Za-z0-9._-]+)$/.exec(p);
   const f = m ? path.join(PUB, m[1]) : '';
   if (!f || !fs.existsSync(f)) { s.writeHead(404, { 'content-type': MIME['.txt'] }); s.end('yok: ' + p); return; }

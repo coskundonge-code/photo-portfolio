@@ -160,10 +160,16 @@ let S = null;
 const D = { by: {}, plan: {}, stops: [], visited: [] };
 const ui = { tab: 'harita', cc: null, edit: false, filter: 'v', q: '', cont: '', draft: null, from: 'harita' };
 
+/* bu cihazda kayıtlı durum yayındaki veriden eski değilse o, değilse sayfaya gömülü veri. true: gömülü veri alındı */
 function loadState() {
   let local = null;
   try { local = JSON.parse(store.get(LS) || 'null'); } catch (e) { local = null; }
-  S = local && local.v === 1 && (local.t || 0) >= (SEED.rev || 0) ? local : JSON.parse(JSON.stringify(SEED));
+  const own = !!local && local.v === 1 && (local.t || 0) >= (SEED.rev || 0);
+  useState(own ? local : JSON.parse(JSON.stringify(SEED)));
+  return !own;
+}
+function useState(st) {
+  S = st;
   S.countries = S.countries || {}; S.places = S.places || []; S.plans = S.plans || []; S.cache = S.cache || {};
   S.owner = S.owner || {}; S.owner.home = S.owner.home || { n: 'İstanbul', cc: 'TR', lat: 41.014, lng: 28.95 };
   S.nextId = S.nextId || 1; S.phDel = S.phDel || [];
@@ -194,15 +200,17 @@ function level(cc) {
   return SD.autoLevel(M[cc].ar, cc === S.owner.home.cc, 0, 0, (D.by[cc] || []).length);
 }
 const cls = (cc) => { const st = status(cc); return st === 'v' ? 'v' + level(cc) : st === 'p' ? 'pl' : ''; };
-/* sitede sahibi: yayındaki veriden yeni bir değişiklik varsa “Taslak” görünür */
-function draftSync() { const b = $('#b-draft'); if (b) b.hidden = !(SITE && OWNER && (S.t || 0) > (SEED.rev || 0)); }
+/* sitede sahibi: kayıt durumu üst çubukta görünür (app-sync.js) */
+function draftSync() { liveShow(); }
+/* değişiklik zamanı hep ileri gider: cihazın saati sunucununkinden geride olsa da yeni değişiklik “yeni” sayılır */
+const tick = () => { S.t = Math.max(Date.now(), (S.t || 0) + 1); };
 /* küçük değişiklik (not, ad, fotoğraf silme): yeniden çizmeden kaydet */
-function stamp() { S.t = Date.now(); store.set(LS, JSON.stringify(S)); draftSync(); }
+function stamp() { tick(); store.set(LS, JSON.stringify(S)); syncSoon(); }
 function commit(msg) {
-  S.t = Date.now();
+  tick();
   derive();
   store.set(LS, JSON.stringify(S));
-  draftSync();
+  syncSoon();
   refresh();
   if (msg) toast(msg);
   ensureCoverage();

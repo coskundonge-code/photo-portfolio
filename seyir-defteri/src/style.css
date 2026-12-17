@@ -277,6 +277,8 @@ path.rg.pl{fill:var(--marksoft)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .acts .btn{flex:1 1 auto}
 .sub{font-size:13px;color:var(--ink2)}
+.live-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+a.btn{text-decoration:none}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,12,18,.94);display:flex;flex-direction:column;color:#EAF1F4}
 .lb-top{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .lb-top .cap{color:#B6C6CF;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
