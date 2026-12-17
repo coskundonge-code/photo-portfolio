@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase, getMemberProfile, Member } from './supabase';
+import { clearAdminFlag } from './store';
 
 interface AuthContextType {
   user: User | null;
@@ -25,23 +26,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(({ data: { session }, error }) => {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
         getMemberProfile(session.user.id).then(setMember);
+      } else if (!error) {
+        // Oturum yoksa localStorage.adminAuth bayrağı da kalmaz (bayrak gerçek oturumu izler).
+        clearAdminFlag();
       }
       setLoading(false);
     });
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') clearAdminFlag();
+
       setSession(session);
       setUser(session?.user ?? null);
 
       if (session?.user) {
-        const memberData = await getMemberProfile(session.user.id);
-        setMember(memberData);
+        // Bu geri çağırmanın içinde başka bir Supabase çağrısı BEKLENMEZ: auth kütüphanesi
+        // o sırada kendi kilidini tutar ve sonraki bütün Supabase istekleri askıda kalır
+        // (ör. sekmeye geri dönünce). Profil bu yüzden geri çağırma bittikten sonra okunur.
+        const userId = session.user.id;
+        setTimeout(() => {
+          getMemberProfile(userId).then(setMember);
+        }, 0);
       } else {
         setMember(null);
       }
@@ -76,15 +87,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: error.message, needsConfirmation: false };
     }
 
-    // Create member record if user was created
-    if (data.user) {
+    // Üye kaydını veritabanındaki tetikleyici oluşturur. Oturum hemen açıldıysa
+    // (e-posta doğrulaması kapalıysa) kayıt burada da tamamlanır; rol ve durum
+    // alanlarını istemci belirleyemez, veritabanı belirler.
+    if (data.user && data.session) {
       await supabase.from('members').upsert([{
         id: data.user.id,
         email: data.user.email,
         name,
-        is_active: true,
-        role: 'member',
-        created_at: new Date().toISOString(),
       }], { onConflict: 'id' });
     }
 

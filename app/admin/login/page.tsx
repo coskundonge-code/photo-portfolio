@@ -1,62 +1,48 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAdminStore } from '@/lib/store';
+import { useState } from 'react';
+import { useAdminStore, type AdminLoginError } from '@/lib/store';
 import { Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 
+const ERROR_MESSAGES: Record<AdminLoginError, string> = {
+  invalid: 'E-posta veya şifre hatalı.',
+  unconfirmed:
+    'Bu e-posta adresi henüz doğrulanmamış. Supabase → Authentication → Users bölümünden kullanıcıyı onaylayın.',
+  'not-admin':
+    'Bu hesabın yönetici yetkisi yok. Yetki, Supabase SQL Editor\'deki grant_admin komutuyla verilir (KURULUM-REHBERI.md → "Yönetici Hesabı").',
+  setup:
+    'Yönetici girişi henüz kurulmamış: Supabase → SQL Editor\'de supabase-schema.sql çalıştırılmalı (KURULUM-REHBERI.md → "Yönetici Hesabı").',
+  storage: 'Oturum bu tarayıcıda saklanamadı. Tarayıcınızın bu site için çerezleri engellemediğinden emin olun.',
+  network: 'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
+  unknown: 'Giriş yapılamadı. Biraz bekleyip tekrar deneyin.',
+};
+
+// Bu sayfaya yalnızca yönetici oturumu OLMAYANLAR ulaşır; oturumu olan yöneticiyi
+// middleware.ts doğrudan /admin'e yönlendirir.
 export default function AdminLoginPage() {
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [checking, setChecking] = useState(true);
-  const { login, checkAuth } = useAdminStore();
-  const router = useRouter();
-
-  // Sayfa yüklendiğinde auth kontrolü - zaten giriş yapılmışsa direkt admin'e git
-  useEffect(() => {
-    const alreadyLoggedIn = checkAuth();
-    // Ayrıca legacy localStorage kontrolü
-    const legacyAuth = localStorage.getItem('adminAuth') === 'true';
-    
-    if (alreadyLoggedIn || legacyAuth) {
-      // Zaten giriş yapılmış, direkt admin'e yönlendir
-      router.replace('/admin');
-    } else {
-      setChecking(false);
-    }
-  }, [checkAuth, router]);
+  const { login } = useAdminStore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
-    await new Promise(resolve => setTimeout(resolve, 300));
+    const result = await login(email, password);
 
-    // Zustand store ile giriş yap (bu aynı zamanda localStorage'a da yazacak)
-    const success = login(password);
-    
-    if (success) {
-      // Ek olarak legacy auth'u da set et
-      localStorage.setItem('adminAuth', 'true');
-      router.push('/admin');
-    } else {
-      setError('Şifre yanlış');
+    if (result.ok) {
+      // Tam sayfa geçişi: sunucu (middleware) yeni oturum çereziyle yeniden karar verir.
+      window.location.replace('/admin');
+      return;
     }
-    
+
+    setError(ERROR_MESSAGES[result.error]);
     setIsLoading(false);
   };
-
-  // Auth kontrol edilirken loading göster
-  if (checking) {
-    return (
-      <div className="min-h-screen bg-neutral-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-white" />
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-neutral-950 flex items-center justify-center px-6">
@@ -64,7 +50,7 @@ export default function AdminLoginPage() {
         {/* Logo */}
         <div className="text-center mb-12">
           <h1 className="text-3xl font-semibold text-white mb-2">Admin Panel</h1>
-          <p className="text-neutral-500">Devam etmek için şifrenizi girin</p>
+          <p className="text-neutral-500">Devam etmek için yönetici hesabınızla giriş yapın</p>
         </div>
 
         {/* Login Form */}
@@ -74,19 +60,33 @@ export default function AdminLoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            <input
+              type="email"
+              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="E-posta"
+              autoComplete="username"
+              className="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-lg text-white placeholder:text-neutral-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+              required
+              autoFocus
+            />
+
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
+                name="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Şifre"
+                autoComplete="current-password"
                 className="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-lg text-white placeholder:text-neutral-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none pr-12"
                 required
-                autoFocus
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white transition-colors"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -94,12 +94,12 @@ export default function AdminLoginPage() {
             </div>
 
             {error && (
-              <p className="text-red-500 text-sm text-center">{error}</p>
+              <p role="alert" className="text-red-500 text-sm text-center">{error}</p>
             )}
 
             <button
               type="submit"
-              disabled={isLoading || !password}
+              disabled={isLoading || !email || !password}
               className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors disabled:bg-neutral-700 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading && <Loader2 className="w-5 h-5 animate-spin" />}

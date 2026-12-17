@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAdminStore } from '@/lib/store';
+import { supabase } from '@/lib/supabase';
 import {
   LayoutDashboard,
   ImageIcon,
@@ -14,36 +15,91 @@ import {
   ChevronRight,
   Globe,
   Package,
-  Users
+  Users,
+  Loader2
 } from 'lucide-react';
 
+const LOGIN_PATH = '/admin/login';
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, checkAuth, logout } = useAdminStore();
-  const router = useRouter();
+  const { checkAuth, logout } = useAdminStore();
   const pathname = usePathname();
-  const [authChecked, setAuthChecked] = useState(false);
+  const isLoginPage = pathname === LOGIN_PATH;
+  const [guard, setGuard] = useState<'checking' | 'ok' | 'error'>('checking');
+
+  // Asıl kapı sunucudadır (middleware.ts). Buradaki kontrol, sayfa açıkken oturumun
+  // bitmesi ya da tarayıcının sayfayı ara bellekten geri getirmesi durumları içindir.
+  const verify = useCallback(async () => {
+    const status = await checkAuth();
+    if (status === 'admin') {
+      setGuard('ok');
+    } else if (status === 'none') {
+      setGuard('checking');
+      // Yönetici olmayan bir oturum panelde kalmaz; sunucu da aynı kararı verir.
+      await logout();
+      window.location.replace(LOGIN_PATH);
+    } else {
+      setGuard('error');
+    }
+  }, [checkAuth, logout]);
 
   useEffect(() => {
-    // Dual auth check: Zustand + localStorage
-    const zustandAuth = checkAuth();
-    const legacyAuth = typeof window !== 'undefined' && localStorage.getItem('adminAuth') === 'true';
-    const isLoggedIn = zustandAuth || legacyAuth;
-
-    if (!isLoggedIn && pathname !== '/admin/login') {
-      router.push('/admin/login');
-    } else {
-      setAuthChecked(true);
+    if (isLoginPage) {
+      setGuard('checking');
+      return;
     }
-  }, [checkAuth, pathname, router]);
+
+    verify();
+
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) verify();
+    };
+    window.addEventListener('pageshow', onPageShow);
+
+    // Oturum başka bir sekmede kapatıldıysa ya da iptal edildiyse panel hemen kapanır.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT' && !useAdminStore.getState().loggingOut) {
+        setGuard('checking');
+        window.location.replace(LOGIN_PATH);
+      }
+    });
+
+    return () => {
+      window.removeEventListener('pageshow', onPageShow);
+      subscription.unsubscribe();
+    };
+  }, [isLoginPage, verify]);
 
   // Login sayfası için layout yok
-  if (pathname === '/admin/login') {
+  if (isLoginPage) {
     return <>{children}</>;
   }
 
-  // Auth kontrol edilene kadar bekle
-  if (!authChecked) {
-    return null;
+  if (guard === 'error') {
+    return (
+      <div className="min-h-screen bg-neutral-950 flex items-center justify-center px-6">
+        <div className="text-center">
+          <p className="text-neutral-300 mb-4">
+            Oturum doğrulanamadı: sunucuya ulaşılamıyor. İnternet bağlantınızı kontrol edin.
+          </p>
+          <button
+            onClick={() => { setGuard('checking'); verify(); }}
+            className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+          >
+            Tekrar dene
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Oturum doğrulanana kadar panel gösterilmez
+  if (guard !== 'ok') {
+    return (
+      <div className="min-h-screen bg-neutral-950 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-white" />
+      </div>
+    );
   }
 
   const navItems = [
@@ -56,10 +112,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/settings', label: 'Ayarlar', icon: Settings },
   ];
 
-  const handleLogout = () => {
-    logout();
-    localStorage.removeItem('adminAuth');
-    router.push('/admin/login');
+  const handleLogout = async () => {
+    await logout();
+    // Tam sayfa geçişi: tarayıcıda yönetim sayfalarına ait hiçbir şey açık kalmaz.
+    window.location.assign(LOGIN_PATH);
   };
 
   return (
@@ -82,6 +138,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={false}
                     className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                       isActive
                         ? 'bg-white/10 text-white'

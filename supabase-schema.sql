@@ -11,7 +11,12 @@
 --
 --  Uygulamanın (lib/supabase.ts) beklediği tablolar:
 --    settings, projects, photos, products, product_sizes, frame_options,
---    customers, orders, order_items, cart_items, members
+--    customers, orders, order_items, cart_items, members, admin_users
+--
+--  GÜVENLİK: Yazma işlemleri yalnızca yöneticiye açıktır (bölüm 13–15). Dosyayı
+--  çalıştırdıktan sonra yönetici hesabını bir kez tanımlamak gerekir:
+--      select public.grant_admin('yonetici@ornek.com');
+--  Ayrıntı: KURULUM-REHBERI.md → "Yönetici Hesabı".
 -- =====================================================================
 
 begin;
@@ -439,35 +444,287 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- 13. ROW LEVEL SECURITY
+-- 13. YÖNETİCİ (ADMIN) YETKİSİ
 -- ---------------------------------------------------------------------
---  Uygulama tüm okuma/yazma işlemlerini (yönetim paneli dahil) herkese açık
---  "publishable/anon" anahtarla yapar; sunucu tarafı yetkilendirme yoktur.
---  Bu yüzden politikalar anon + authenticated rollerine tam erişim verir.
---  Yönetim panelini gerçek bir kimlik doğrulamaya taşıdığınızda bu politikalar
---  daraltılmalıdır.
+--  Yönetim paneline Supabase Auth ile (e-posta + şifre) girilir. Kimin yönetici
+--  olduğu yalnızca bu tabloda tutulur. Tabloya API üzerinden (anon / authenticated
+--  anahtarlarıyla) yazılamaz ve tablo okunamaz; kayıt yalnızca SQL Editor'dan
+--  eklenir:
+--
+--      select public.grant_admin('yonetici@ornek.com');
+--
+--  Adımlar: KURULUM-REHBERI.md → "Yönetici Hesabı".
+create table if not exists public.admin_users (
+    user_id    uuid primary key references auth.users(id) on delete cascade,
+    created_at timestamptz not null default now()
+);
+
+alter table public.admin_users enable row level security;
+revoke all on table public.admin_users from public, anon, authenticated;
+
+-- Oturum açmış kullanıcı yönetici mi? RLS politikaları, middleware ve yönetim
+-- paneli (rpc) bunu kullanır. security definer: admin_users tablosunu yalnızca bu
+-- fonksiyon okuyabilir.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+    select exists (
+        select 1
+        from   public.admin_users a
+        where  a.user_id = (select auth.uid())
+    );
+$$;
+
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated, service_role;
+
+-- Yönetici ekleme / çıkarma. YALNIZCA SQL Editor'dan çalışır: API rollerinin
+-- (anon, authenticated) bu fonksiyonları çalıştırma izni yoktur; fonksiyonlar
+-- çağıranın yetkisiyle çalıştığı için izin verilse bile admin_users'a yazamazlar.
+create or replace function public.grant_admin(admin_email text)
+returns text
+language plpgsql
+set search_path = ''
+as $$
+declare
+    target_id    uuid;
+    target_email text;
+begin
+    select u.id, u.email
+    into   target_id, target_email
+    from   auth.users u
+    where  lower(u.email) = lower(trim(admin_email))
+    order  by u.created_at
+    limit  1;
+
+    if target_id is null then
+        raise exception 'Bu e-posta ile kayıtlı kullanıcı yok: %. Önce Supabase → Authentication → Users → Add user ile oluşturun.', admin_email;
+    end if;
+
+    insert into public.admin_users (user_id)
+    values (target_id)
+    on conflict (user_id) do nothing;
+
+    -- Üye listesinde "Yönetici" etiketiyle görünsün (yetki bu etiketten gelmez)
+    insert into public.members (id, email, role, is_active)
+    values (target_id, target_email, 'admin', true)
+    on conflict (id) do update set role = 'admin';
+
+    return format('Tamam: %s artık yönetici.', target_email);
+end;
+$$;
+
+create or replace function public.revoke_admin(admin_email text)
+returns text
+language plpgsql
+set search_path = ''
+as $$
+declare
+    target_id uuid;
+begin
+    select u.id
+    into   target_id
+    from   auth.users u
+    where  lower(u.email) = lower(trim(admin_email))
+    order  by u.created_at
+    limit  1;
+
+    if target_id is null then
+        raise exception 'Bu e-posta ile kayıtlı kullanıcı yok: %', admin_email;
+    end if;
+
+    delete from public.admin_users where user_id = target_id;
+    update public.members set role = 'member' where id = target_id;
+
+    return format('Tamam: %s artık yönetici değil.', admin_email);
+end;
+$$;
+
+revoke all on function public.grant_admin(text)  from public, anon, authenticated;
+revoke all on function public.revoke_admin(text) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- 14. ROW LEVEL SECURITY
+-- ---------------------------------------------------------------------
+--  Kural:
+--    • İçerik tabloları (settings, projects, photos, products, product_sizes,
+--      frame_options): herkes OKUR; yalnızca yönetici ekler / değiştirir / siler.
+--    • Kişisel veri tabloları (customers, orders, order_items, cart_items,
+--      members): anon anahtarla ne okunur ne yazılır. Üye yalnızca kendi kaydını
+--      ve kendi siparişlerini görür; gerisi yalnızca yöneticinindir.
+--
+--  Politikalar "izin verici"dir (biri izin verirse erişim açılır). Bu yüzden bu
+--  tablolardaki TÜM eski politikalar, adları ne olursa olsun, önce kaldırılır;
+--  dosya çalıştıktan sonra geriye yalnızca aşağıda tanımlananlar kalır.
 do $$
 declare
-    t text;
-begin
-    foreach t in array array[
-        'settings', 'projects', 'photos', 'products', 'product_sizes', 'frame_options',
+    content_tables text[] := array[
+        'settings', 'projects', 'photos', 'products', 'product_sizes', 'frame_options'
+    ];
+    private_tables text[] := array[
         'customers', 'orders', 'order_items', 'cart_items', 'members'
-    ]
+    ];
+    t text;
+    p record;
+begin
+    for p in
+        select policyname, tablename
+        from   pg_policies
+        where  schemaname = 'public'
+        and    tablename  = any (content_tables || private_tables || array['admin_users'])
+    loop
+        execute format('drop policy %I on public.%I', p.policyname, p.tablename);
+    end loop;
+
+    foreach t in array content_tables || private_tables
     loop
         execute format('alter table public.%I enable row level security', t);
-        -- eski/ad çakışan politikaları temizle
-        execute format('drop policy if exists "Public can view visible projects" on public.%I', t);
-        execute format('drop policy if exists "Public can view photos" on public.%I', t);
-        execute format('drop policy if exists "Public can view available products" on public.%I', t);
-        execute format('drop policy if exists "Public can view settings" on public.%I', t);
-        execute format('drop policy if exists "%s app access" on public.%I', t, t);
+
+        -- Tablo izinleri de daraltılır: yanlışlıkla izin verici bir politika
+        -- eklense bile anon anahtar bu tablolara yazamaz.
+        execute format('revoke all on table public.%I from public, anon, authenticated', t);
+        execute format('grant select, insert, update, delete on table public.%I to authenticated', t);
+
         execute format(
-            'create policy "%s app access" on public.%I for all to anon, authenticated using (true) with check (true)',
-            t, t
+            'create policy %I on public.%I for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()))',
+            t || ' admin full access', t
+        );
+    end loop;
+
+    foreach t in array content_tables
+    loop
+        execute format('grant select on table public.%I to anon', t);
+        execute format(
+            'create policy %I on public.%I for select to anon, authenticated using (true)',
+            t || ' public read', t
         );
     end loop;
 end $$;
+
+-- Üye kendi kaydını görür, oluşturur ve günceller (korunan sütunlar: aşağıdaki tetikleyici)
+create policy "members read own" on public.members
+    for select to authenticated
+    using (id = (select auth.uid()));
+
+create policy "members insert own" on public.members
+    for insert to authenticated
+    with check (id = (select auth.uid()));
+
+create policy "members update own" on public.members
+    for update to authenticated
+    using (id = (select auth.uid()))
+    with check (id = (select auth.uid()));
+
+-- Üye yalnızca kendi e-postasına kesilmiş siparişleri görür
+create policy "orders read own" on public.orders
+    for select to authenticated
+    using (lower(customer_email) = lower((select auth.jwt()) ->> 'email'));
+
+-- Alt sorgu orders tablosunun politikalarından geçer: yalnızca görebildiği siparişin kalemleri
+create policy "order_items read own" on public.order_items
+    for select to authenticated
+    using (exists (select 1 from public.orders o where o.id = order_items.order_id));
+
+-- Üyeler kendi kayıtlarında yönetime ait alanları değiştiremez.
+--   • role: API üzerinden hiç değişmez (yalnızca grant_admin / revoke_admin yazar)
+--   • is_active, membership_type, notes, email: yalnızca yönetici değiştirir
+-- SQL Editor (postgres), service_role ve auth tetikleyicisi bu kısıttan etkilenmez.
+create or replace function public.members_guard_columns()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+    if current_user not in ('anon', 'authenticated') then
+        return new;
+    end if;
+
+    if tg_op = 'INSERT' then
+        new.role := 'member';
+    else
+        new.role := old.role;
+    end if;
+
+    if not public.is_admin() then
+        if tg_op = 'INSERT' then
+            new.email           := coalesce((select auth.jwt()) ->> 'email', new.email);
+            new.is_active       := true;
+            new.membership_type := null;
+            new.notes           := null;
+        else
+            new.email           := old.email;
+            new.is_active       := old.is_active;
+            new.membership_type := old.membership_type;
+            new.notes           := old.notes;
+        end if;
+    end if;
+
+    return new;
+end;
+$$;
+
+drop trigger if exists members_guard_columns on public.members;
+create trigger members_guard_columns
+    before insert or update on public.members
+    for each row execute function public.members_guard_columns();
+
+-- Tetikleyici kurulmadan önce kaydolmuş kullanıcıların eksik üye kayıtlarını tamamla
+do $$
+begin
+    insert into public.members (id, email, name)
+    select u.id, u.email, coalesce(u.raw_user_meta_data ->> 'name', '')
+    from   auth.users u
+    where  u.email is not null
+    on conflict (id) do nothing;
+exception
+    when insufficient_privilege then
+        raise notice 'auth.users okunamadı (yetki yok); eksik üye kayıtları tamamlanmadı.';
+end $$;
+
+-- ---------------------------------------------------------------------
+-- 15. STORAGE ("photos" kovası: RAW dosyalar ve Hakkımda görseli)
+-- ---------------------------------------------------------------------
+--  Kova herkese açık (public) ise dosyalar bağlantıyla okunmaya devam eder; yükleme,
+--  değiştirme ve silme yalnızca yöneticiye açıktır.
+--
+--  Eskiden yönetim paneli anon anahtarla yüklediği için "photos" kovasına herkese
+--  yazma izni veren politikalar eklenmiş olabilir; bunlar burada kaldırılır.
+--  Kapsam bilerek dardır: yalnızca YAZMA politikaları ve yalnızca "photos" kovasını
+--  (veya kova ayırt etmeden tüm kovaları) kapsayanlar. Okuma (SELECT) politikalarına
+--  ve başka kovalara özel politikalara dokunulmaz.
+do $$
+declare
+    p record;
+begin
+    for p in
+        select policyname
+        from   pg_policies
+        where  schemaname = 'storage'
+        and    tablename  = 'objects'
+        and    cmd <> 'SELECT'
+        and    (
+                   (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ilike '%''photos''%'
+                or (coalesce(qual, '') || ' ' || coalesce(with_check, '')) not ilike '%bucket_id%'
+               )
+    loop
+        execute format('drop policy %I on storage.objects', p.policyname);
+    end loop;
+
+    create policy "photos bucket admin write" on storage.objects
+        for all to authenticated
+        using (bucket_id = 'photos' and (select public.is_admin()))
+        with check (bucket_id = 'photos' and (select public.is_admin()));
+exception
+    when insufficient_privilege or undefined_table or invalid_schema_name then
+        raise notice 'Storage politikaları güncellenemedi (%). Dashboard → Storage → Policies üzerinden kontrol edin.', sqlerrm;
+end $$;
+
+-- API (PostgREST) yeni fonksiyon ve izinleri hemen görsün
+notify pgrst, 'reload schema';
 
 commit;
 

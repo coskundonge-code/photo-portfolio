@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Instagram, Mail, X, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Settings } from '@/lib/types';
-import { useAdminStore } from '@/lib/store';
+import { useAdminStore, type AdminLoginError } from '@/lib/store';
 import { useLanguage } from '@/lib/language';
 import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 
@@ -13,8 +12,17 @@ interface FooterProps {
   settings?: Settings | null;
 }
 
+const LOGIN_ERROR_KEYS: Record<AdminLoginError, string> = {
+  invalid: 'footer.wrongPassword',
+  unconfirmed: 'footer.emailNotConfirmed',
+  'not-admin': 'footer.notAdmin',
+  setup: 'footer.adminNotSetUp',
+  storage: 'footer.cookiesBlocked',
+  network: 'footer.loginFailed',
+  unknown: 'footer.loginFailed',
+};
+
 export default function Footer({ settings }: FooterProps) {
-  const router = useRouter();
   const { login, checkAuth } = useAdminStore();
   const { t } = useLanguage();
 
@@ -23,45 +31,42 @@ export default function Footer({ settings }: FooterProps) {
   const instagram = settings?.instagram;
 
   const [showAdminModal, setShowAdminModal] = useState(false);
+  const [adminEmail, setAdminEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleAdminClick = (e: React.MouseEvent) => {
+  const handleAdminClick = async (e: React.MouseEvent) => {
     e.preventDefault();
-    
-    // Hem Zustand hem localStorage kontrolü
-    const zustandAuth = checkAuth();
-    const legacyAuth = localStorage.getItem('adminAuth') === 'true';
-    
-    if (zustandAuth || legacyAuth) {
-      router.push('/admin');
+
+    // Gerçek Supabase oturumuna bakılır; yönetici zaten giriş yaptıysa panele gider.
+    // (Tam sayfa geçişi: /admin'i sunucudaki middleware yeniden denetler.)
+    if ((await checkAuth()) === 'admin') {
+      window.location.assign('/admin');
       return;
     }
-    
+
     // Değilse modal aç
     setShowAdminModal(true);
     setPassword('');
     setError('');
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    // Zustand store ile giriş (bu aynı zamanda localStorage'a da yazacak)
-    const success = login(password);
-    
-    if (success) {
-      // Ek olarak legacy auth'u da set et (eski kodlarla uyumluluk için)
-      localStorage.setItem('adminAuth', 'true');
-      setShowAdminModal(false);
-      router.push('/admin');
-    } else {
-      setError(t('footer.wrongPassword'));
+    // Supabase Auth ile giriş; başarılıysa store localStorage.adminAuth bayrağını da yazar.
+    const result = await login(adminEmail, password);
+
+    if (result.ok) {
+      window.location.assign('/admin');
+      return;
     }
+
+    setError(t(LOGIN_ERROR_KEYS[result.error]));
     setLoading(false);
   };
 
@@ -171,14 +176,25 @@ export default function Footer({ settings }: FooterProps) {
             </div>
 
             <form onSubmit={handleLogin} className="p-4 space-y-4">
+              <input
+                type="email"
+                name="email"
+                value={adminEmail}
+                onChange={(e) => setAdminEmail(e.target.value)}
+                placeholder={t('footer.email')}
+                autoComplete="username"
+                className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent"
+                autoFocus
+              />
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('footer.password')}
+                  autoComplete="current-password"
                   className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-black focus:border-transparent pr-12"
-                  autoFocus
                 />
                 <button
                   type="button"
@@ -195,7 +211,7 @@ export default function Footer({ settings }: FooterProps) {
 
               <button
                 type="submit"
-                disabled={!password || loading}
+                disabled={!adminEmail || !password || loading}
                 className="w-full py-3 bg-black text-white rounded-lg hover:bg-neutral-800 disabled:bg-neutral-300 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading && <Loader2 className="w-5 h-5 animate-spin" />}

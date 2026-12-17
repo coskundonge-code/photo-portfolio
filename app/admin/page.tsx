@@ -2,73 +2,43 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { ImageIcon, FolderOpen, ShoppingBag, ArrowRight, Loader2 } from 'lucide-react';
 import { getPhotos, getProjects, getProducts } from '@/lib/supabase';
 import { useAdminStore } from '@/lib/store';
 
+// Oturum kontrolü app/admin/layout.tsx ve middleware.ts tarafından yapılır;
+// bu sayfa yalnızca doğrulanmış yönetici oturumunda görüntülenir.
 export default function AdminPage() {
-  const router = useRouter();
-  const { isAuthenticated, checkAuth, logout } = useAdminStore();
+  const { logout } = useAdminStore();
   const [loading, setLoading] = useState(true);
-  const [authChecked, setAuthChecked] = useState(false);
   const [stats, setStats] = useState({ photos: 0, projects: 0, products: 0 });
 
-  // Auth kontrolü - HEM Zustand HEM localStorage
   useEffect(() => {
-    const verifyAuth = () => {
-      // Zustand store kontrolü
-      const zustandAuth = checkAuth();
-      // Legacy localStorage kontrolü
-      const legacyAuth = localStorage.getItem('adminAuth') === 'true';
-      
-      if (zustandAuth || legacyAuth) {
-        // Giriş yapılmış, dashboard'u göster
-        setAuthChecked(true);
-        loadStats();
-      } else {
-        // Giriş yapılmamış, login sayfasına yönlendir
-        router.replace('/admin/login');
+    const loadStats = async () => {
+      try {
+        const [photos, projects, products] = await Promise.all([
+          getPhotos(),
+          getProjects(),
+          getProducts()
+        ]);
+        setStats({
+          photos: photos.length,
+          projects: projects.length,
+          products: products.length
+        });
+      } catch (err) {
+        console.error('Stats yüklenemedi:', err);
       }
+      setLoading(false);
     };
-    
-    // Kısa gecikme ile kontrol et (hydration için)
-    const timer = setTimeout(verifyAuth, 100);
-    return () => clearTimeout(timer);
-  }, [checkAuth, router]);
 
-  const loadStats = async () => {
-    try {
-      const [photos, projects, products] = await Promise.all([
-        getPhotos(),
-        getProjects(),
-        getProducts()
-      ]);
-      setStats({
-        photos: photos.length,
-        projects: projects.length,
-        products: products.length
-      });
-    } catch (err) {
-      console.error('Stats yüklenemedi:', err);
-    }
-    setLoading(false);
+    loadStats();
+  }, []);
+
+  const handleLogout = async () => {
+    await logout();
+    window.location.assign('/');
   };
-
-  const handleLogout = () => {
-    logout();
-    localStorage.removeItem('adminAuth');
-    router.push('/');
-  };
-
-  // Auth kontrol edilirken loading göster
-  if (!authChecked) {
-    return (
-      <div className="min-h-screen bg-neutral-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-white" />
-      </div>
-    );
-  }
 
   // Dashboard
   const cards = [
