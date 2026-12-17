@@ -7,3 +7,5 @@ export const SHOP_ENABLED = false;
 // Uygulamanın dosyaları (public/seyir-defteri/) yine sunulur; bölümü tümüyle
 // kaldırmak için o klasör de silinmeli.
 export const TRAVEL_LOG_ENABLED = true;
+export const ATLAS_ENABLED = process.env.NEXT_PUBLIC_ATLAS_ENABLED === '1';
+export const TRAVEL_LOG_URL = ATLAS_ENABLED ? '/seyir-defteri/atlas' : '/seyir-defteri';

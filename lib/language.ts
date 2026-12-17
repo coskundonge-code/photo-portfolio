@@ -12,7 +12,7 @@ const translations = { en, tr };
 interface LanguageState {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, locale?: Language) => string;
 }
 
 export const useLanguage = create<LanguageState>()(
@@ -20,8 +20,8 @@ export const useLanguage = create<LanguageState>()(
     (set, get) => ({
       language: 'en',
       setLanguage: (lang: Language) => set({ language: lang }),
-      t: (key: string) => {
-        const lang = get().language;
+      t: (key: string, locale?: Language) => {
+        const lang = locale || get().language;
         const keys = key.split('.');
         let value: any = translations[lang];
 

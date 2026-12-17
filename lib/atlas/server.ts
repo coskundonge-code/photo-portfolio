@@ -1,0 +1,37 @@
+import { cache } from 'react';
+import { anonClient } from '@/lib/travelLog';
+import { initial, defaults, Book, Log } from './model';
+export const localPreview =
+  process.env.ATLAS_LOCAL_PREVIEW === '1' &&
+  /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(process.env.NEXT_PUBLIC_SUPABASE_URL || '');
+export const readAtlas = cache(async () => {
+  let log: Log = initial;
+  const book: Book = defaults(localPreview);
+  const released = new Set<string>();
+  const db = localPreview ? null : anonClient();
+  if (db) {
+    const [main, chapters] = await Promise.all([
+      db.from('travel_log').select('data,rev').eq('id', 'public').maybeSingle(),
+      db.from('atlas_chapters').select('cc,content').eq('state', 'public'),
+    ]);
+    if (main.data?.data?.places && main.data.rev > Number((initial as Log & { rev: number }).rev))
+      log = main.data.data;
+    for (const row of chapters.data || [])
+      if (log.countries[row.cc]?.s === 'v') {
+        book[row.cc] = row.content;
+        released.add(row.cc);
+      }
+  }
+  // Unconfirmed selections are for local review only. Never expose a working draft to a guest.
+  if (!localPreview)
+    for (const key of Object.keys(book)) {
+      const ch = book[key];
+      ch.frames = ch.frames.filter((f) => f.verified && !f.sample);
+      if (!released.has(key) && !ch.frames.length && key === 'TR')
+        ch.caption = {
+          tr: 'İstanbul’dan Ege kıyılarına, Kapadokya’dan Şanlıurfa’ya uzanan on yedi durak.',
+          en: 'Seventeen stops from Istanbul to the Aegean coast, Cappadocia and Şanlıurfa.',
+        };
+    }
+  return { book, log, local: localPreview };
+});

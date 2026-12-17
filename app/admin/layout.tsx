@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { ATLAS_ENABLED } from '@/lib/features';
 import { useAdminStore } from '@/lib/store';
 import { supabase } from '@/lib/supabase';
 import {
@@ -105,6 +106,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },
+    ...(ATLAS_ENABLED ? [{ href: '/admin/seyir-defteri', label: 'Seyir Defteri', icon: Globe }] : []),
     { href: '/admin/projects', label: 'Projeler', icon: FolderOpen },
     { href: '/admin/products', label: 'Ürünler', icon: ShoppingBag },
     { href: '/admin/orders', label: 'Siparişler', icon: Package },

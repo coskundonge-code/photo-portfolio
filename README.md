@@ -90,6 +90,10 @@ Sitenin sayfası (`app/seyir-defteri/`) yalnızca menüyü çizer; uygulama men�
 - Planlar varsayılan olarak yayınlanmaz. Yedek dosyaları depoya konmaz (depo herkese açıktır).
 - `npm run build` önce `app.html` dosyasını kaynaktan yeniden üretir (`prebuild`); bunun için ek paket gerekmez.
 
+## Seyir Defteri fotoğraf atlası
+
+[Kurulum, yerel önizleme ve arşiv taraması](docs/seyir-atlasi.md) için proje kökünde `npm run atlas:preview` çalıştırın. Windows’ta `tools/atlas-ac.cmd` önizlemeyi açar. Atlas seçeneği kapalı olduğunda klasik sürüm çalışır. Yönetim için ana şemaya ek olarak [atlas tabloları](docs/atlas-migration.sql) gerekir.
+
 ## Dallar
 
 - `main` — canlı (Vercel bu dalı izler)

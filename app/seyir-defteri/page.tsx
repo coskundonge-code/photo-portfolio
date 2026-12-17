@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import { getSettings, getProjects } from '@/lib/supabase';
-import { TRAVEL_LOG_ENABLED } from '@/lib/features';
+import Entry from './Entry';
+import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import TravelLogFrame from './TravelLogFrame';
 
 export const revalidate = 60;
@@ -42,7 +43,7 @@ export default async function TravelLogPage() {
         <Navigation projects={projects} settings={settings} />
       </Suspense>
       <h1 className="sr-only" lang="tr">Seyir Defteri</h1>
-      <TravelLogFrame />
+      {ATLAS_ENABLED ? <Entry /> : <TravelLogFrame />}
     </main>
   );
 }

@@ -48,3 +48,7 @@ coverage/
 # Seyir Defteri: yerel deneme sayfaları ve sahibinin yedek dosyaları (depo herkese açık; yedek buraya girmez)
 /public/seyir-defteri/app-*.html
 seyir-defteri-yedek-*.json
+
+/.Codex/settings.local.json
+/.atlas-preview/
+/tools/__pycache__/

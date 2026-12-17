@@ -7,7 +7,7 @@ import { Menu, X, User, ShoppingBag, ChevronDown, Globe, LogOut } from 'lucide-r
 import { Settings as SettingsType, Project } from '@/lib/types';
 import { useLanguage } from '@/lib/language';
 import { useAuth } from '@/lib/auth';
-import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
 import CartDrawer from './CartDrawer';
 import AuthModal from './AuthModal';
 
@@ -19,7 +19,12 @@ interface NavigationProps {
 export default function Navigation({ projects = [], settings }: NavigationProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { language, setLanguage, t } = useLanguage();
+  const { language: saved, setLanguage, t: translate } = useLanguage();
+  // Keep the first client render in sync with the server, then use the saved preference.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const language = ready ? saved : 'en';
+  const t = (key: string) => translate(key, language);
   const { user, member, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -56,7 +61,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
   const isAdminPage = pathname?.startsWith('/admin');
   if (isAdminPage) return null;
 
-  const siteName = settings?.site_name || 'COŞKUN DÖNGE';
+  const siteName = settings?.site_name || 'Coşkun Dönge';
 
   // Proje başlığını çevir
   const getProjectTitle = (title: string) => {
@@ -154,7 +159,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
               )}
               {TRAVEL_LOG_ENABLED && (
                 <Link
-                  href="/seyir-defteri"
+                  href={TRAVEL_LOG_URL}
                   className={`relative text-[15px] tracking-wide whitespace-nowrap transition-colors pb-1 ${
                     pathname?.startsWith('/seyir-defteri')
                       ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
@@ -302,7 +307,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
                 <Link href="/shop" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.shop')}</Link>
               )}
               {TRAVEL_LOG_ENABLED && (
-                <Link href="/seyir-defteri" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travelLog')}</Link>
+                <Link href={TRAVEL_LOG_URL} className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travelLog')}</Link>
               )}
               <Link href="/about" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.about')}</Link>
               <Link href="/contact" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.contact')}</Link>

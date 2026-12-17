@@ -1,0 +1,291 @@
+.as-studio {
+  font:
+    15px/1.55 'DM Sans',
+    Arial,
+    sans-serif;
+  background: #f5f4ef;
+  color: #142b39;
+  min-height: 100vh;
+}
+.as-studio > header,
+.as-studio .as-head,
+.as-studio .as-status,
+.as-studio .as-nav,
+.as-row,
+.as-save,
+.as-logo,
+.as-studio > header a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.as-studio > header,
+.as-studio .as-head,
+.as-studio .as-status {
+  justify-content: space-between;
+}
+.as-studio > header {
+  background: #102735;
+  color: #f1cc96;
+  padding: 18px 5%;
+}
+.as-logo {
+  font-size: 13px;
+  letter-spacing: 0.17em;
+}
+.as-studio > header a {
+  color: white;
+}
+.as-studio > section {
+  width: min(92%, 1360px);
+  margin: auto;
+  padding: 42px 0 140px;
+}
+.as-studio .as-head h1 {
+  font:
+    500 clamp(40px, 4vw, 68px)/1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.as-studio h2:not(.at h2) {
+  font:
+    500 32px 'Cormorant Garamond',
+    serif;
+  margin: 24px 0 15px;
+}
+.as-studio p:not(.at p) {
+  margin: 18px 0;
+  color: #455964;
+}
+.as-studio p a {
+  text-decoration: underline;
+}
+.as-studio .as-status {
+  margin: 20px 0;
+  color: #45655f;
+  font-size: 14px;
+}
+.as-studio :where(input, textarea, select, button, .as-file):where(:not(.at *)):where(:not([type='checkbox'])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  border: 1px solid #c8cfcd;
+  border-radius: 4px;
+  padding: 10px 13px;
+  text-align: left;
+  background: #fff;
+  color: #203443;
+  max-width: 100%;
+}
+.as-studio :is(button, .as-file):not(.at *):not(:disabled) {
+  cursor: pointer;
+}
+.as-studio button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+.as-studio button:is(.primary, [aria-pressed='true']):not(.at *) {
+  background: #164d51;
+  border-color: #164d51;
+  color: white;
+}
+.as-studio button:not(.at *):not(:disabled):hover {
+  box-shadow: 0 0 0 2px #ba8846;
+}
+.as-studio .as-nav {
+  gap: 5px;
+  border-bottom: 1px solid #ccd2ce;
+  padding-bottom: 16px;
+}
+.as-studio .as-nav button:not(.at *) {
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+.as-studio .as-nav button[aria-pressed='true']:not(.at *) {
+  background: #142b39;
+}
+.as-studio .as-row {
+  gap: 9px;
+  margin: 12px 0;
+}
+.as-studio .as-selection,
+.as-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(475px, 100%), 1fr));
+  gap: 15px;
+}
+.as-selection article {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: stretch;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid #d8dace;
+  border-radius: 5px;
+  background: white;
+}
+.as-selection article > div {
+  min-width: 0;
+}
+.as-selection article > img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: #f0f1ee;
+}
+.as-studio .as-selection .as-row {
+  margin: 5px 0;
+  gap: 4px;
+}
+.as-studio .as-selection :is(.as-row button, .as-row select):not(.at *) {
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.as-selection article input:not([type='checkbox']),
+.as-pair textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+}
+.as-selection label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  font-size: 14px;
+}
+.as-selection small,
+.as-contact small {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  opacity: 0.82;
+  margin-top: 4px;
+}
+.as-selection input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: #246061;
+}
+.as-studio .as-file input[type='file'] {
+  position: absolute;
+  width: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+.as-file:focus-within {
+  outline: 2px solid #a06422;
+}
+.as-contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(235px, 100%), 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.as-studio .as-contact button:not(.at *) {
+  display: block;
+  position: relative;
+  text-align: left;
+  padding: 10px;
+}
+.as-studio .as-contact button > img {
+  width: 100%;
+  height: 178px;
+  object-fit: contain;
+  background: #0c1c26;
+  margin-bottom: 10px;
+}
+.as-contact button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.as-contact button span {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #fff8e6;
+  color: #102735;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+}
+.as-studio .as-trip {
+  background: white;
+  margin: 22px 0;
+  padding: 22px;
+}
+.as-studio .as-trip label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.as-studio .as-save {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  bottom: 0;
+  background: #e3eae5;
+  padding: 14px 20px;
+  box-shadow: 0 -8px 26px #10273514;
+  z-index: 4;
+  margin-top: 32px;
+  border-top: 1px solid #b8c6c2;
+}
+.as-save span {
+  margin-right: auto;
+  flex: 1;
+  font-size: 14px;
+  min-width: 185px;
+}
+.as-studio .at {
+  padding-top: 0;
+  --space: 24px;
+}
+@media (max-width: 750px) {
+  .as-studio > section {
+    padding-top: 20px;
+  }
+  .as-studio .as-save {
+    padding: 12px;
+    gap: 6px;
+  }
+  .as-save span {
+    flex: 1 0 100%;
+  }
+  .as-studio .as-nav {
+    gap: 4px;
+  }
+  .as-studio .as-nav button:not(.at *),
+  .as-studio .as-save button:not(.at *) {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .as-contact {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .as-contact button {
+    min-width: 0;
+  }
+  .as-studio .as-contact button > img {
+    height: 128px;
+  }
+  .as-selection article {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .as-selection article > img {
+    max-height: 210px;
+  }
+  .as-studio > header a {
+    font-size: 13px;
+  }
+}

@@ -98,6 +98,8 @@ for (const cc of allCC) {
       cu: Object.keys(w.currencies || {}).map((c) => { let n; try { n = dnCur.of(c); } catch (e) { n = null; } return [c, capTR(!n || n === c ? w.currencies[c].name : n)]; }),
       un: w.unMember && cc !== 'VA' ? 1 : 0,
     };
+    // ECB, 1 January 2026 (world-countries 5.1 still reports BGN).
+    if (cc === 'BG') m.cu = [['EUR', capTR(dnCur.of('EUR'))]];
     if (cc === 'CY') m.br = [...new Set([...m.br, 'XN'])];
   }
   if (ALIAS[cc]) m.al = ALIAS[cc];

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
+import {atlas,href,initial,ccList} from '@/lib/atlas/model'
 import { getProducts, getProjects } from '@/lib/supabase'
-import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features'
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, ATLAS_ENABLED } from '@/lib/features'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.coskundonge.com'
@@ -57,5 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Supabase hata verirse statik sayfalarla devam et
   }
 
-  return [...staticPages, ...productPages]
+  const atlasPages = TRAVEL_LOG_ENABLED && ATLAS_ENABLED
+    ? [atlas, ...ccList(initial).map(href)].map(path => ({ url: baseUrl + path, changeFrequency:'weekly' as const, priority:0.7 }))
+    : []
+  return [...staticPages, ...productPages, ...atlasPages]
 }

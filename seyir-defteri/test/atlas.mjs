@@ -1,0 +1,171 @@
+// Local fixtures only. The browser uses a fresh profile, never the owner's session.
+import puppeteer from 'puppeteer-core';
+import assert from 'node:assert/strict';
+
+const base = process.env.SD_HOST_URL || 'http://127.0.0.1:3417';
+assert.match(base, /^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
+const section = base + '/seyir-defteri';
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  headless: true,
+});
+try {
+  const page = await browser.newPage();
+  const issues = [],
+    writes = [];
+  page.on('pageerror', (e) => issues.push(e.message));
+  page.on('request', (r) => {
+    if (!['GET', 'OPTIONS', 'HEAD'].includes(r.method()) && r.resourceType() !== 'ping')
+      writes.push(r.method() + ' ' + new URL(r.url()).pathname);
+  });
+  page.setDefaultTimeout(15000);
+  const wait = (selector) => page.waitForSelector(selector, { visible: true });
+  const text = (selector) => page.$eval(selector, (e) => e.innerText);
+  const count = (selector) => page.$$eval(selector, (els) => els.length);
+  const click = async (selector) => {
+    await wait(selector);
+    await page.click(selector);
+  };
+  const escape = async () => {
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('dialog[open]', { hidden: true });
+  };
+  async function open(path, selector) {
+    await page.goto(section + path, { waitUntil: 'domcontentloaded' });
+    await wait(selector);
+    await page.evaluate(() => document.fonts.ready);
+  }
+  const fits = async () =>
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true,
+      page.url() + ' overflows',
+    );
+  await page.setViewport({ width: 1440, height: 900 });
+  await open('/atlas?dil=tr', '.at-geo path');
+  await wait('nav button[title="English"]');
+  assert.equal(await count('.at-cards a'), 3);
+  assert.match(await text('.at-cards'), /Kamboçya[\s\S]*Türkiye[\s\S]*Japonya/);
+  await click('.at-switch button:nth-child(2)');
+  await wait('.at-switch button:nth-child(2)[aria-pressed=true]');
+  await click('.at-tools button:last-child');
+  await wait('.at-map.is-full');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.at-map.is-full', { hidden: true });
+  await click('.at-switch button:nth-child(4)');
+  await wait('.at-hit image');
+  assert.equal(await count('.at-hit image'), 2);
+  assert.deepEqual(await page.$$eval('.at-hit text', (els) => els.map((e) => e.textContent).sort()), [
+    '2',
+    '4',
+  ]);
+  await click('.at-hit image');
+  assert.match(await page.$eval('.at-tile a', (a) => a.href), /durak=p(118|63)#rota$/);
+  await click('.at-switch button:first-child');
+  await click('nav button[title="English"]');
+  await wait('main[lang=en]');
+  assert.match(await text('.at-intro h1'), /Travel\s+Log/);
+  await click('nav button[title="Türkçe"]');
+  await wait('main[lang=tr]');
+  console.log('OK map, globe, fullscreen, 6 located images, TR/EN');
+  await click('.at-search');
+  await wait('.at-finder input');
+  await page.type('.at-finder input', 'Kyoto');
+  await wait('.at-finder a[href*="japonya?durak=p84"]');
+  assert.equal(await count('.at-finder a'), 1);
+  await click('.at-finder button[aria-label="Kapat"]');
+  await click('.at-tabs button:nth-child(2)');
+  await wait('.at-results input');
+  await page.type('.at-results input', 'Cappadocia');
+  await wait('.at-results a[href*="turkiye?durak=p14"]');
+  await click('.at-tabs button:nth-child(4)');
+  await wait('a[href*="whc.unesco.org/en/list/668"]');
+  await click('.at-time');
+  await click('.at-line button:nth-child(3)');
+  await wait('.at-line a');
+  assert.match(await text('.at-line'), /Kamboçya/);
+  await click('.at-time');
+  await click('.at-tabs button:nth-child(3)');
+  await wait('.at-album button');
+  assert.equal(await count('.at-album button'), 31);
+  await click('.at-filters button:nth-child(2)');
+  await page.waitForFunction(() => document.querySelectorAll('.at-album button').length < 31);
+  await click('.at-filters button:first-child');
+  await page.waitForFunction(() => document.querySelectorAll('.at-album button').length === 31);
+  await click('.at-album button:first-child');
+  await wait('dialog[open] .at-vbar');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.querySelector('.at-vbar').innerText.includes('2 / 31'));
+  await escape();
+  await click('.at-album button:nth-child(4)');
+  await click('.at-photo-link');
+  await wait('.at-stoplist button[aria-pressed=true]:nth-child(2)');
+  assert.match(await text('.at-stoplist button[aria-pressed=true]'), /Angkor Wat/);
+  assert.equal(await count('.at-triptych button'), 3);
+  assert.equal(await count('.at-album button'), 12);
+  await click('.at-title button');
+  await click('.at-filmbar button[aria-label="Duraklat"]');
+  await click('.at-filmbar button:last-child');
+  await wait('.at-screen img');
+  assert.match(await text('.at-filmbar'), /Angkor Wat/);
+  await escape();
+  console.log('OK bilingual search, timeline, UNESCO, album and route playback');
+  await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
+  for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
+    await open('/' + path + '?dil=tr', path === 'atolye' ? '.as-nav' : '.at-geo .at-hit circle');
+    await fits();
+    if (path === 'turkiye') {
+      assert.match(await text('.at-story'), /onay bekleyen/);
+      assert.equal(await count('.at-album button'), 8);
+      assert.equal(await count('.at-stoplist button'), 5);
+      await page.select('.at-trail select', 'all');
+      await page.waitForFunction(() => document.querySelectorAll('.at-stoplist button').length === 17);
+      assert.equal(await count('.at-routecanvas polyline'), 0);
+      await fits();
+    }
+    if (path === 'japonya') {
+      assert.match(await text('.at-byline'), /Temsili/);
+      assert.equal(await count('.at-album button'), 0);
+    }
+  }
+  await page.setViewport({ width: 1280, height: 900 });
+  await open('/atolye', '.as-save button:not([disabled])');
+  assert.match(await text('.as-status'), /Canlı kayıt kapalı/);
+  await click('.as-nav button:nth-child(2)');
+  assert.match(await text('.as-import'), /Portföy · 101/);
+  await click('.as-nav button:nth-child(3)');
+  await wait('textarea');
+  await page.focus('textarea');
+  await page.keyboard.type('TEST-local ');
+  await click('.as-save button:first-of-type');
+  await page.waitForFunction(() =>
+    document.querySelector('.as-status').innerText.includes('Taslak kaydedildi'),
+  );
+  await open('/atolye', '.as-save button:not([disabled])');
+  await click('.as-nav button:nth-child(3)');
+  assert.match(await page.$eval('textarea', (e) => e.value), /^TEST-local/);
+  await click('.as-save button.primary');
+  await click('.as-save button.primary');
+  await page.waitForFunction(() =>
+    document.querySelector('.as-status').innerText.includes('Canlı siteye gönderilmedi'),
+  );
+  await open('/kambocya', '.at-story');
+  await page.waitForFunction(() => document.querySelector('.at-story').innerText.includes('TEST-local'));
+  assert.deepEqual(
+    writes.filter((x) => !x.startsWith('POST /_next/')),
+    [],
+  );
+  console.log('OK mobile widths, sample flags, isolated draft + preview');
+  await open('#ulke-jp', 'iframe');
+  assert.match(await page.$eval('iframe', (f) => f.src), /app\.html/);
+  await open('', '.at-intro');
+  assert.match(page.url(), /\/atlas/);
+  assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);
+  assert.equal((await fetch(section + '/unknown-atlas-test')).status, 404);
+  const xml = await (await fetch(base + '/sitemap.xml')).text();
+  for (const slug of ['turkiye', 'kambocya', 'japonya']) assert.ok(xml.includes('/seyir-defteri/' + slug));
+  assert.deepEqual(issues, []);
+  console.log('OK legacy links, HTTP access and sitemap');
+} finally {
+  await browser.close();
+}
