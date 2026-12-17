@@ -2,6 +2,7 @@
 // 1 ziyaretçi (plansız, fotoğrafsız) · 2 ziyaretçi (planlı, fotoğraflı) · 3 sitede sahibi + kötü niyetli yedek
 // 4 çerçevesiz açılış asıl sayfaya gider · 5 site sayfasının içinde (iframe) adres eşlemesi · 6 her sürüm, masaüstü ve telefon
 // 7 kötü niyetli yedek yayın aracından geçip yayınlanırsa ziyaretçinin gördüğü · 8 boş veri yayınlanırsa ziyaretçinin gördüğü (dört sekme)
+// 9 gece haritası: düz harita, sayı bandı ve dili, işaretler düğmesi, ?harita=gri ile eski görünüm
 // Sayfalar test/fixtures/seed.json'dan kurulur; yayındaki veriye bağlı değildir. Site sürümü hiçbir sayfada yerel sunucunun dışına çıkmamalı.
 // Yalnızca bazı bölümler: node test/site.mjs 3 5
 import fs from 'fs';
@@ -12,7 +13,7 @@ import { makeSeed } from '../scripts/publish.mjs';
 
 const C = checker(), ok = C.ok;
 const ONLY = process.argv.slice(2);
-if (ONLY.some((x) => !/^[1-8]$/.test(x))) { console.error('Bölüm numarası 1-8 olmalı: node test/site.mjs 3 5'); process.exit(2); }
+if (ONLY.some((x) => !/^[1-9]$/.test(x))) { console.error('Bölüm numarası 1-9 olmalı: node test/site.mjs 3 5'); process.exit(2); }
 const part = (name, fn) => (ONLY.length && !ONLY.includes(name[0]) ? null : C.part(name, fn));
 const FX = prepare().fx;
 const PINS = FX.places.length + 1, STOPS = FX.plans.reduce((n, p) => n + (p.stops || []).length, 0); // haritadaki işaretler: yerler + ev (+ plan durakları)
@@ -641,6 +642,92 @@ await part('8. boş veri yayınlanırsa (ülke yok, tek plan): /e/app.html?yalni
   ok(nothing(await kept(page)), 'ziyaretçi bir şey saklamadı → ' + J(await kept(page)));
   clean(page, ok, 'boş yayın');
   await ctx.close();
+});
+
+await part('9. gece haritası: düz harita, sayı bandı ve dili, işaretler düğmesi, ?harita=gri', async () => {
+  /* haritanın ve bandın durumu, tek bakışta */
+  const look = (t) => t.evaluate(() => {
+    const vis = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+    const tx = (s) => { const e = document.querySelector(s); return e ? e.textContent.trim() : null; };
+    const pg = document.querySelector('#wmap .pins'), pb = document.querySelector('#b-pins'), mb = document.querySelector('#mapbox').getBoundingClientRect(), tb = document.querySelector('#tally').getBoundingClientRect();
+    const g = document.querySelector('#wmap path.c').parentNode.getBBox(); // ülkelerin kapladığı alan (yakınlaşmadan önce)
+    const sub = document.querySelector('#t-sub b');
+    return {
+      h: document.documentElement.getAttribute('data-harita'), lang: document.querySelector('#tally').getAttribute('lang'),
+      n: ['#t-cl', '#t-sl', '#t-yl', '#t-pl'].map(tx).join('/'), p: tx('#t-p'), sub: sub ? sub.textContent : null, pv: vis('.tn-p'), sv: vis('#t-sub'),
+      sphere: !!(document.querySelector('#wmap path.sphere') || { getAttribute: () => null }).getAttribute('d'), grat: !!(document.querySelector('#wmap path.grat') || { getAttribute: () => null }).getAttribute('d'),
+      far: pg ? pg.classList.contains('far') : null, pins: pg ? pg.querySelectorAll('circle').length : 0, pb: vis('#b-pins'), pressed: pb ? pb.getAttribute('aria-pressed') : null,
+      above: tb.bottom <= mb.top + 1, ratio: Math.round((mb.width / mb.height) * 100) / 100, fill: Math.round(Math.max(g.width / mb.width, g.height / mb.height) * 100) / 100,
+    };
+  });
+  const TR = JSON.stringify({ state: { language: 'tr' }, version: 0 }), EN = JSON.stringify({ state: { language: 'en' }, version: 0 });
+  // masaüstü, site sürümü: dil seçimi yokken sitenin varsayılanı (İngilizce)
+  {
+    const ctx = await browser.createBrowserContext();
+    const page = await open(ctx, S.origin + '/a/app.html?yalniz=1', { vp: DESK });
+    await ready(page);
+    let L = await look(page);
+    ok(L.h === 'gece' && !L.sphere && !L.grat && L.fill >= 0.97 && L.ratio >= 1.95, 'masaüstü: data-harita="gece", düz harita kutuyu dolduruyor (ekran alçaksa yüksekliğe sığar), çerçeve ve enlem-boylam ağı yok → ' + J({ h: L.h, sphere: L.sphere, grat: L.grat, fill: L.fill, ratio: L.ratio }));
+    ok(L.pv && !L.sv && L.above && (await tally(page)) === '43/127/14', 'masaüstü: sayı bandı haritanın üstünde, dört sayı görünüyor, alt satır gizli → ' + J({ pv: L.pv, sv: L.sv, above: L.above }) + ' ' + (await tally(page)));
+    ok(L.lang === 'en' && L.n === 'countries/cities/places/of the world' && L.p === L.sub.replace('%', '') + '%', 'dil seçimi yokken bant İngilizce (sitenin varsayılanı), yüzde alt satırdakiyle aynı → ' + L.lang + ' ' + L.n + ' ' + L.p + ' (alt satır ' + L.sub + ')');
+    await page.evaluate((v) => { localStorage.setItem('language-storage', v); dispatchEvent(new StorageEvent('storage', { key: 'language-storage', newValue: v })); }, TR);
+    L = await until(async () => { const x = await look(page); return x.lang === 'tr' ? x : false; }, 3000) || (await look(page));
+    ok(L.lang === 'tr' && L.n === 'ülke/şehir/yer/dünyanın' && L.p === L.sub, 'site Türkçeye geçince bant da Türkçe → ' + L.lang + ' ' + L.n + ' ' + L.p);
+    ok(L.far === true && L.pb && L.pressed === 'false' && L.pins === PINS, 'dünya görünümünde işaretler gizli, “işaretler” düğmesi görünüyor → ' + J({ far: L.far, pb: L.pb, pressed: L.pressed, pins: L.pins }));
+    await click(page, '#b-pins');
+    L = await look(page);
+    ok(L.far === false && L.pressed === 'true', 'düğmeye basınca işaretler görünüyor → ' + J({ far: L.far, pressed: L.pressed }));
+    await click(page, '#b-pins');
+    L = await look(page);
+    ok(L.far === true && L.pressed === 'false', 'yeniden basınca gizleniyor → ' + J({ far: L.far, pressed: L.pressed }));
+    const k = () => page.evaluate(() => { const m = /scale\(([\d.]+)/.exec(document.querySelector('#wmap .pins').parentNode.getAttribute('transform') || ''); return m ? +m[1] : 1; });
+    await click(page, '[data-act="zin"]'); await until(async () => (await k()) > 1.85, 3000);
+    ok((await look(page)).far === true, 'bir kez yakınlaşınca (×1,9) işaretler hâlâ gizli → ölçek ' + (await k()));
+    await click(page, '[data-act="zin"]');
+    const near = await until(async () => ((await look(page)).far === false ? true : false), 4000);
+    ok(near === true, 'iki kez yakınlaşınca işaretler kendiliğinden görünüyor → ölçek ' + (await k()));
+    clean(page, ok, 'gece haritası, masaüstü');
+    await ctx.close();
+  }
+  // telefon: bant haritanın üstünde, harita kenardan kenara
+  {
+    const ctx = await browser.createBrowserContext();
+    const page = await open(ctx, S.origin + '/a/app.html?yalniz=1', { vp: PHONE });
+    await ready(page);
+    const L = await look(page), w = await page.evaluate(() => { const b = document.querySelector('#mapbox').getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right), innerWidth]; });
+    ok(L.h === 'gece' && L.pv && L.above && L.far === true && L.pb && w[0] === 0 && w[1] === w[2], 'telefon: bant haritanın üstünde, harita ekranın iki kenarına değiyor, işaretler gizli → ' + J({ pv: L.pv, above: L.above, far: L.far, pb: L.pb, box: w }));
+    clean(page, ok, 'gece haritası, telefon');
+    await ctx.close();
+  }
+  // sitenin sayfası içinde: dil seçimi ana sayfada değişince çerçevedeki bant da değişir (aynı köken, storage olayı)
+  {
+    const ctx = await browser.createBrowserContext();
+    const page = await open(ctx, S.origin + '/seyir-defteri', { vp: DESK });
+    const t = await inner(page);
+    await ready(t);
+    ok((await look(t)).lang === 'en', 'çerçevede, dil seçimi yokken bant İngilizce');
+    await page.evaluate((v) => localStorage.setItem('language-storage', v), TR);
+    let L = await until(async () => { const x = await look(t); return x.lang === 'tr' ? x : false; }, 4000);
+    ok(!!L && L.n === 'ülke/şehir/yer/dünyanın', 'ana sayfada dil Türkçe yapılınca çerçevedeki bant Türkçe → ' + (L ? L.n : (await look(t)).n));
+    await page.evaluate((v) => localStorage.setItem('language-storage', v), EN);
+    L = await until(async () => { const x = await look(t); return x.lang === 'en' ? x : false; }, 4000);
+    ok(!!L && L.n === 'countries/cities/places/of the world', 'İngilizceye dönünce bant da döner → ' + (L ? L.n : (await look(t)).n));
+    clean(page, ok, 'gece haritası, çerçevede');
+    await ctx.close();
+  }
+  // eski görünümler değişmedi: ?harita=gri (gri harita), ?gorunum=deniz ve tek dosya sürümü
+  for (const [u, o, nm] of [['/a/app.html?yalniz=1&harita=gri', {}, '?harita=gri'], ['/a/app.html?yalniz=1&gorunum=deniz', {}, '?gorunum=deniz'], ['/tek/seyir-defteri.html', { single: true }, 'tek dosya']]) {
+    for (const [vn, vp] of [['masaüstü', DESK], ['telefon', PHONE]]) {
+      const ctx = await browser.createBrowserContext();
+      const page = await open(ctx, S.origin + u, { vp, single: o.single });
+      await ready(page);
+      const L = await look(page);
+      const farOk = vn === 'masaüstü' ? L.far === false : L.far === true; // eski kural: işaretler yalnızca telefonda, dünya görünümünde gizli
+      ok(L.sphere && L.grat && !L.pv && L.sv && !L.pb && farOk && (await tally(page)) === '43/127/14', nm + ' ' + vn + ': eski harita (çerçeve ve ağ var), dördüncü sayı ve işaret düğmesi yok, alt satır görünüyor → ' + J({ h: L.h, sphere: L.sphere, grat: L.grat, pv: L.pv, sv: L.sv, pb: L.pb, far: L.far }));
+      clean(page, ok, nm + ' ' + vn);
+      await ctx.close();
+    }
+  }
 });
 
 const left = leftovers();

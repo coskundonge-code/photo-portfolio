@@ -1,0 +1,122 @@
+/* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
+   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
+   keşif derinliğine göre dört kademe mavi. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
+   Yalnızca site sürümüne eklenir; her kural :root[data-skin="sade"][data-harita="gece"] altındadır.
+   Kapatmak: scripts/assemble.mjs'teki data-harita="gece" kaldırılır (ya da karşılaştırma için adrese ?harita=gri).
+   Renk tek değişkendedir: --ton. Kademeler ondan türetilir; gri bir harita için --ton:#525252 yeter. */
+:root[data-skin="sade"][data-harita="gece"]{
+  --wm-flat:1;
+  --ton:#2a78b4;
+  /* color-mix desteklemeyen tarayıcı için sabit kademeler (aşağıda --ton'dan yeniden hesaplanır) */
+  --v1:#a6cbe4; --v2:#6ca5d0; --v3:#2a78b4; --v4:#174b72;
+  --night:#18212c;   /* harita zemini */
+  --unseen:#f1f3f5;  /* gidilmemiş ülke */
+  --pick:#f0b43c;    /* seçili ülkenin kenarı */
+}
+@supports (color:color-mix(in oklab,red,blue)){
+  :root[data-skin="sade"][data-harita="gece"]{
+    --v1:color-mix(in oklab,var(--ton) 40%,#fff);
+    --v2:color-mix(in oklab,var(--ton) 68%,#fff);
+    --v3:var(--ton);
+    --v4:color-mix(in oklab,var(--ton) 62%,#000);
+  }
+}
+
+/* ---------- levha ---------- */
+:root[data-skin="sade"][data-harita="gece"] .mapbox{order:0;width:100%;aspect-ratio:2/1;background:var(--night)} /* genişlik sabit: dar ekranda en az yükseklik (200px) haritayı yana taşırmaz */
+:root[data-skin="sade"][data-harita="gece"] .mapbox::after{display:none}
+:root[data-skin="sade"][data-harita="gece"] .wm{overflow:hidden}
+:root[data-skin="sade"][data-harita="gece"] .sphere,:root[data-skin="sade"][data-harita="gece"] .grat,:root[data-skin="sade"][data-harita="gece"] .coast{display:none}
+/* sınır: zeminle aynı renkte ince çizgi; yakınlaşınca kalınlaşmaz */
+:root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--night);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+:root[data-skin="sade"][data-harita="gece"] path.c.v1{fill:var(--v1)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v2{fill:var(--v2)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v3{fill:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v4{fill:var(--v4)}
+:root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#c9ced4}
+/* planda: açık zemin üstünde mavi tarama, kesik kenar */
+:root[data-skin="sade"][data-harita="gece"] #sd-hatch rect{fill:var(--unseen)}
+:root[data-skin="sade"][data-harita="gece"] #sd-hatch path{stroke:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.c.pl{fill:url(#sd-hatch);stroke:var(--v3);stroke-width:.9;stroke-dasharray:3 2}
+:root[data-skin="sade"][data-harita="gece"] path.c.sel{stroke:var(--pick);stroke-width:1.6;stroke-dasharray:none}
+:root[data-skin="sade"][data-harita="gece"] .wm.picked path.c:not(.sel),:root[data-skin="sade"][data-harita="gece"] .wm.picked .dot{opacity:.45}
+/* minik ülkeler (harita ölçeğinde şekli kaybolanlar) */
+:root[data-skin="sade"][data-harita="gece"] .dot{fill:var(--unseen);stroke:var(--night);stroke-width:.6}
+:root[data-skin="sade"][data-harita="gece"] .dot.v1,:root[data-skin="sade"][data-harita="gece"] .dot.v2,:root[data-skin="sade"][data-harita="gece"] .dot.v3,:root[data-skin="sade"][data-harita="gece"] .dot.v4{stroke:#fff;stroke-width:.9}
+:root[data-skin="sade"][data-harita="gece"] .dot.pl{fill:var(--unseen);stroke:var(--v3)}
+/* şehir ve yer işaretleri: mavi üstünde koyu nokta, beyaz kenar */
+:root[data-skin="sade"][data-harita="gece"] .pin.pc{fill:var(--night);stroke:#fff;stroke-width:.7}
+:root[data-skin="sade"][data-harita="gece"] .pin.ps{fill:#fff;stroke:var(--night);stroke-width:1}
+:root[data-skin="sade"][data-harita="gece"] .pin.home{fill:var(--pick);stroke:var(--night);stroke-width:1.6}
+/* etiketler: beyaz yazı, koyu hale (her mavi tonda ve zeminde okunur) */
+:root[data-skin="sade"][data-harita="gece"] .lb{fill:#fff;stroke:var(--night);stroke-width:.26em;paint-order:stroke}
+:root[data-skin="sade"][data-harita="gece"] .lb.city{stroke-width:.26em}
+:root[data-skin="sade"][data-harita="gece"] .lb.pp{fill:#fff}
+:root[data-skin="sade"][data-harita="gece"] .lb .snd{fill:var(--v1)}
+@media (hover:hover){
+  :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#dde3e9}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v2:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v3:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{filter:brightness(.88)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover{fill:var(--v1)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v2:hover{fill:var(--v2)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v3:hover{fill:var(--v3)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.pl:hover{fill:url(#sd-hatch);stroke:var(--v4);stroke-width:1.2}
+}
+/* işaret düğmesi: yalnızca bu görünümde var; basılıyken mavi */
+:root[data-skin="sade"][data-harita="gece"] #b-pins{display:inline-grid}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"]{color:var(--ton)}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:color-mix(in oklab,var(--ton) 22%,transparent)}
+
+/* ---------- sayı bandı: haritanın üstünde, ince dikey çizgilerle ayrılmış dört sayı ---------- */
+:root[data-skin="sade"][data-harita="gece"] .tally{order:-1;padding:20px var(--pad) 20px}
+:root[data-skin="sade"][data-harita="gece"] .tally-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch}
+:root[data-skin="sade"][data-harita="gece"] .tn{gap:6px;min-width:0;padding:0 12px}
+:root[data-skin="sade"][data-harita="gece"] .tn:first-child{padding-left:0}
+:root[data-skin="sade"][data-harita="gece"] .tn+.tn{border-left:1px solid var(--line)}
+:root[data-skin="sade"][data-harita="gece"] .tn b{font:300 34px/1 var(--f-b);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+:root[data-skin="sade"][data-harita="gece"] .tn span{font:500 10.5px/1.3 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);overflow-wrap:anywhere}
+:root[data-skin="sade"][data-harita="gece"] .tn-p{display:flex}
+:root[data-skin="sade"][data-harita="gece"] .tn-p b{color:var(--ton)}
+:root[data-skin="sade"][data-harita="gece"] .tally-s{display:none}
+
+/* ---------- telefon: bant, altında kenardan kenara levha, levhanın altında etiket şeridi ---------- */
+@media (max-width:639.98px){
+  :root[data-skin="sade"][data-harita="gece"] .ttl{margin-bottom:16px}
+}
+
+/* ---------- tablet: bant ve levha tam genişlikte, altı iki sütun ---------- */
+@media (min-width:640px) and (max-width:899.98px){
+  :root[data-skin="sade"][data-harita="gece"] .tally{grid-column:1/-1;grid-row:1;padding:24px var(--pad)}
+  :root[data-skin="sade"][data-harita="gece"] .mapbox{grid-column:1/-1;grid-row:2}
+  :root[data-skin="sade"][data-harita="gece"] .ctl{grid-row:3}
+  :root[data-skin="sade"][data-harita="gece"] .about{grid-row:4}
+  :root[data-skin="sade"][data-harita="gece"] .extra{grid-row:3/6;padding-top:16px}
+  :root[data-skin="sade"][data-harita="gece"] .tn b{font-size:40px}
+}
+
+/* ---------- geniş ekran: sayfa akışı yukarıdan aşağı — bant, levha, etiket şeridi ve gösterge, liste ---------- */
+@media (min-width:900px){
+  :root[data-skin="sade"][data-harita="gece"] .mw{display:block;height:auto;min-height:0;padding:0 var(--gut) 56px}
+  :root[data-skin="sade"][data-harita="gece"] .tally{padding:28px 0 24px;border-bottom:0}
+  :root[data-skin="sade"][data-harita="gece"] .tally-n{display:flex;gap:0}
+  :root[data-skin="sade"][data-harita="gece"] .tn{padding:0 40px}
+  :root[data-skin="sade"][data-harita="gece"] .tn:first-child{padding-left:0}
+  :root[data-skin="sade"][data-harita="gece"] .tn b{font-size:48px}
+  :root[data-skin="sade"][data-harita="gece"] .tn span{font-size:11px}
+  /* levha sayfanın enini doldurur; pencere alçaksa yükseklik sınırlanır, harita levhanın ortasında kalır */
+  :root[data-skin="sade"][data-harita="gece"] .mapbox{width:100%;height:auto;aspect-ratio:2/1;max-height:max(320px,calc(100vh - var(--toph) - 176px));min-height:0;margin:0 0 44px}
+  :root[data-skin="sade"][data-harita="gece"] .mw:not(.full) .mapbox.zoomed .wm{clip-path:none}
+  :root[data-skin="sade"][data-harita="gece"] .coord{left:0;max-width:calc(100% - 220px)}
+  :root[data-skin="sade"][data-harita="gece"] .zc{right:-8px}
+  :root[data-skin="sade"][data-harita="gece"] .fab{right:16px;bottom:16px}
+  :root[data-skin="sade"][data-harita="gece"] .mapbox.zoomed .fab{right:16px}
+  :root[data-skin="sade"][data-harita="gece"] .ctl{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;margin:0;padding:10px 0 18px;border-top:1px solid var(--line)}
+  :root[data-skin="sade"][data-harita="gece"] .extra{margin:0;padding:28px 0 8px;overflow:visible;border-top:1px solid var(--line)}
+  :root[data-skin="sade"][data-harita="gece"] .extra .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+  :root[data-skin="sade"][data-harita="gece"] .about{margin:0;padding:8px 0 0}
+  :root[data-skin="sade"][data-harita="gece"] .mw.full{padding:0}
+  :root[data-skin="sade"][data-harita="gece"] .mw.full .mapbox{max-height:none;aspect-ratio:auto;margin:0}
+}
+@media (min-width:1280px){
+  :root[data-skin="sade"][data-harita="gece"] .extra .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

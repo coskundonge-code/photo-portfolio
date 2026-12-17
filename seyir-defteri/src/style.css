@@ -97,6 +97,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .tn{display:flex;flex-direction:column;gap:1px;text-align:left}
 .tn b{font:700 52px/.9 var(--f-d);letter-spacing:.01em}
 .tn span{font-family:var(--f-m);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink2)}
+.tn-p{display:none} /* dünyanın yüzdesi: yalnızca gece haritasında ayrı sayı (öbür görünümlerde alt satırda yazar) */
+#b-pins{display:none} /* işaretler düğmesi: yalnızca gece haritasında */
 .tally-s{margin-top:9px;color:var(--ink2);font-size:13.5px}
 .tally-s b{color:var(--ink);font-weight:600}
 .mapbox{position:relative;aspect-ratio:1.72/1;background:var(--paper);border-block:1px solid var(--line);overflow:hidden;min-height:200px}
