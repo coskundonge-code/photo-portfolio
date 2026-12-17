@@ -11,9 +11,10 @@
 --
 --  Uygulamanın (lib/supabase.ts) beklediği tablolar:
 --    settings, projects, photos, products, product_sizes, frame_options,
---    customers, orders, order_items, cart_items, members, admin_users
+--    customers, orders, order_items, cart_items, members, admin_users,
+--    travel_log (Seyir Defteri)
 --
---  GÜVENLİK: Yazma işlemleri yalnızca yöneticiye açıktır (bölüm 13–15). Dosyayı
+--  GÜVENLİK: Yazma işlemleri yalnızca yöneticiye açıktır (bölüm 13–16). Dosyayı
 --  çalıştırdıktan sonra yönetici hesabını bir kez tanımlamak gerekir:
 --      select public.grant_admin('yonetici@ornek.com');
 --  Ayrıntı: KURULUM-REHBERI.md → "Yönetici Hesabı".
@@ -722,6 +723,94 @@ exception
     when insufficient_privilege or undefined_table or invalid_schema_name then
         raise notice 'Storage politikaları güncellenemedi (%). Dashboard → Storage → Policies üzerinden kontrol edin.', sqlerrm;
 end $$;
+
+-- ---------------------------------------------------------------------
+-- 16. SEYİR DEFTERİ (gezi haritası, /seyir-defteri)
+-- ---------------------------------------------------------------------
+--  İki satır tutulur:
+--    • 'private': sahibinin tam defteri (planlar dahil). Yalnızca yönetici okur.
+--    • 'public' : ziyaretçilerin gördüğü kopya (planlar çıkarılmış). Herkes okur.
+--  Satırlar yalnızca public.travel_log_save() ile, ikisi birlikte yazılır; tabloya
+--  doğrudan yazma izni yoktur. Fonksiyon sürüm denetimi yapar: kayıt, sahibinin en son
+--  gördüğü sürümün (base_rev) üzerine kurulmuyorsa (arada başka bir cihaz kaydetmişse)
+--  hiçbir şey yazılmaz ve güncel sürüm döner. Sürüm (rev) milisaniye cinsinden bir
+--  zaman damgasıdır ve her kayıtta büyür.
+create table if not exists public.travel_log (
+    id         text primary key check (id in ('public', 'private')),
+    data       jsonb  not null check (jsonb_typeof(data) = 'object'),
+    rev        bigint not null check (rev > 0),
+    updated_at timestamptz not null default now()
+);
+
+alter table public.travel_log enable row level security;
+revoke all on table public.travel_log from public, anon, authenticated;
+grant select on table public.travel_log to anon, authenticated;
+
+do $$
+declare
+    p record;
+begin
+    for p in
+        select policyname from pg_policies
+        where  schemaname = 'public' and tablename = 'travel_log'
+    loop
+        execute format('drop policy %I on public.travel_log', p.policyname);
+    end loop;
+end $$;
+
+create policy "travel_log public read" on public.travel_log
+    for select to anon, authenticated
+    using (id = 'public');
+
+create policy "travel_log admin read" on public.travel_log
+    for select to authenticated
+    using ((select public.is_admin()));
+
+-- Kaydet. Döner: {"ok": true, "rev": yeni sürüm} ya da çakışmada {"ok": false, "rev": güncel sürüm}.
+-- security definer: tabloya yazma izni yalnızca bu fonksiyondadır; yönetici denetimi içeride.
+create or replace function public.travel_log_save(base_rev bigint, private_data jsonb, public_data jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    current_rev bigint;
+    next_rev    bigint;
+begin
+    if not public.is_admin() then
+        raise exception 'Seyir Defteri''ni yalnızca yönetici kaydedebilir.' using errcode = '42501';
+    end if;
+    if jsonb_typeof(private_data) is distinct from 'object' or jsonb_typeof(public_data) is distinct from 'object' then
+        raise exception 'Seyir Defteri verisi geçersiz.' using errcode = '22023';
+    end if;
+    if octet_length(private_data::text) > 2000000 or octet_length(public_data::text) > 2000000 then
+        raise exception 'Seyir Defteri verisi çok büyük.' using errcode = '54000';
+    end if;
+
+    -- Aynı anda gelen iki kayıt sırayla işlenir; ikincisi birincinin sürümünü görür.
+    perform pg_advisory_xact_lock(hashtext('public.travel_log'));
+
+    select t.rev into current_rev from public.travel_log t where t.id = 'private';
+    current_rev := coalesce(current_rev, 0);
+    if base_rev is distinct from current_rev then
+        return jsonb_build_object('ok', false, 'rev', current_rev);
+    end if;
+
+    next_rev := greatest((extract(epoch from clock_timestamp()) * 1000)::bigint, current_rev + 1);
+
+    insert into public.travel_log (id, data, rev, updated_at)
+    values ('private', private_data || jsonb_build_object('rev', next_rev, 't', next_rev), next_rev, now()),
+           ('public',  public_data  || jsonb_build_object('rev', next_rev, 't', next_rev), next_rev, now())
+    on conflict (id) do update
+        set data = excluded.data, rev = excluded.rev, updated_at = excluded.updated_at;
+
+    return jsonb_build_object('ok', true, 'rev', next_rev);
+end;
+$$;
+
+revoke all on function public.travel_log_save(bigint, jsonb, jsonb) from public, anon;
+grant execute on function public.travel_log_save(bigint, jsonb, jsonb) to authenticated;
 
 -- API (PostgREST) yeni fonksiyon ve izinleri hemen görsün
 notify pgrst, 'reload schema';

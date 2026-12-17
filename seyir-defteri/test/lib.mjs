@@ -57,11 +57,20 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json',
 const WRAP = '<!DOCTYPE html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Site (sınama sarmalayıcısı)</title><link rel="icon" href="data:,">' +
   '<style>html,body{margin:0;height:100%}header{position:fixed;left:0;right:0;top:0;height:64px;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid #ddd;background:#fff;font:15px sans-serif}iframe{position:fixed;left:0;top:64px;width:100%;height:calc(100% - 64px);border:0}</style></head>' +
   '<body><header><b>Site</b><a href="/seyir-defteri">Seyir Defteri</a></header><iframe data-sd-host src="/a/app.html" title="Seyir Defteri"></iframe></body></html>\n';
+/* Sitenin canlı veri adresi (/api/seyir-defteri): varsayılan olarak “kurulmadı” yanıtı verir, uygulama gömülü veriyle sürer.
+   Canlı kayıt sınamaları kendi işleyicisini verir: serve(routes, { api(q, s, path, body) }). */
+const API_OFF = (q, s) => { s.writeHead(q.method === 'GET' ? 200 : 503, { 'content-type': 'application/json', 'cache-control': 'no-store' }); s.end(q.method === 'GET' ? '{"rev":0,"data":null,"off":true}' : '{"error":"kurulmadi"}'); };
 /* routes: [önek, hedef]. Hedef klasörse önekin altındaki dosyalar oradan sunulur; işlevse tam o adres için HTML üretir. En uzun önek kazanır. */
-export function serve(routes) {
+export function serve(routes, opt = {}) {
   const R = routes.slice().sort((a, b) => b[0].length - a[0].length);
+  const api = opt.api || API_OFF;
   const srv = http.createServer((q, s) => {
     let p; try { p = decodeURIComponent(q.url.split('?')[0]); } catch (e) { p = ''; }
+    if (p === '/api/seyir-defteri' || p.startsWith('/api/seyir-defteri/')) {
+      let body = '';
+      q.on('data', (d) => { body += d; }).on('end', () => api(q, s, p, body));
+      return;
+    }
     for (const [pre, to] of R) {
       if (typeof to === 'function') { if (p !== pre) continue; s.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-store' }); s.end(to()); return; }
       if (!p.startsWith(pre)) continue;

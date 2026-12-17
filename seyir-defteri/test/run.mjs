@@ -1,7 +1,8 @@
 // Seyir Defteri — bütün testler: npm test   (Chrome başka yerdeyse CHROME_PATH=<chrome> npm test)
-// Sırayla: derleme (yeni derleme, ardından --check) · yayın araçları (publish.mjs) · sahibinin akışları (func.mjs) · site sürümü (site.mjs).
+// Sırayla: derleme (yeni derleme, ardından --check) · yayın araçları (publish.mjs) · sahibinin akışları (func.mjs) · site sürümü (site.mjs)
+// · canlı kayıt (live.mjs: sitedeki otomatik kayıt, sahte bir sunucuyla).
 // Suitler birbirini beklemeden çalışmaz (yayın araçları gerçek dosyalara dokunulmadığını da denetler). Biri başarısızsa çıkış kodu 1.
-// Yalnızca bazıları: node test/run.mjs func site   (adlar: derleme, yayin, func, site)
+// Yalnızca bazıları: node test/run.mjs func site   (adlar: derleme, yayin, func, site, canli)
 import { spawn } from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
@@ -32,6 +33,7 @@ const SUITES = [
   ['yayin', 'yayın araçları', () => node(['test/publish.mjs'])],
   ['func', 'sahibinin akışları', () => node(['test/func.mjs'])],
   ['site', 'site sürümü', () => node(['test/site.mjs'])],
+  ['canli', 'canlı kayıt', () => node(['test/live.mjs'])],
 ];
 const want = process.argv.slice(2), unknown = want.filter((w) => !SUITES.some((s) => s[0] === w));
 if (unknown.length) { console.error('Bilinmeyen suit: ' + unknown.join(', ') + '. Adlar: ' + SUITES.map((s) => s[0]).join(', ')); process.exit(2); }

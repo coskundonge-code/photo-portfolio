@@ -299,7 +299,7 @@ await part('3. sitede sahibi: /a/app.html?yalniz=1 + adminAuth', async () => {
   ok(await until(async () => (await tally(page)) === '44/127/14'), 'düzenleme çalışıyor: Peru eklendi → ' + (await tally(page)));
   await covered(page);
   const pill = await page.evaluate(() => { const d = document.querySelector('#b-draft'), e = document.querySelector('#b-edit'), a = d.getBoundingClientRect(), b = e.getBoundingClientRect(); return { text: d.textContent, title: d.getAttribute('title'), aria: d.getAttribute('aria-label'), act: d.getAttribute('data-act'), before: !!(d.compareDocumentPosition(e) & 4) && a.width > 0 && a.right <= b.left + 0.5 }; });
-  ok((await draft()) === 1 && pill.text === 'Taslak' && pill.title === 'Yayınlanmamış değişiklik var' && pill.aria === pill.title && pill.act === 'settings' && pill.before, 'değişiklikten sonra “Taslak” rozeti Düzenle’nin önünde görünüyor → ' + J(pill));
+  ok((await draft()) === 1 && pill.text === 'Taslak' && pill.title === 'Yayınlanmamış değişiklik var' && pill.aria === pill.title && pill.act === 'live' && pill.before, 'değişiklikten sonra “Taslak” rozeti Düzenle’nin önünde görünüyor → ' + J(pill));
   await click(page, '#layer [data-act=close]');
   // ayarlar: Sitede yayınla
   await click(page, '#b-draft');
@@ -479,7 +479,7 @@ await part('5. site sayfasının içinde: /seyir-defteri', async () => {
   ok(await until(async () => (await both()) === '#ulke-de #ulke-de ulke') && await countryReady(f, 'de'), 'iframe içinde ülkeye gitmek adresi güncelledi → ' + (await both()));
   await click(f, '#v-ulke [data-act=back]');
   ok(await until(async () => (await both()) === '#karne #karne karne'), 'ülke sayfasındaki Geri düğmesi son sekmeye döndürdü, adres izledi → ' + (await both()));
-  ok((await page.evaluate(() => window.__m)) === 1 && (await f.evaluate(() => window.__m)) === 1 && page.rec.req.filter((u) => /\/(seyir-defteri|a\/app\.html)([?#]|$)/.test(u)).length === 2, 'bütün bunlar olurken sarmalayıcı da iframe de yeniden yüklenmedi → belge isteği ' + page.rec.req.filter((u) => /\/(seyir-defteri|a\/app\.html)([?#]|$)/.test(u)).length);
+  ok((await page.evaluate(() => window.__m)) === 1 && (await f.evaluate(() => window.__m)) === 1 && page.rec.req.filter((u) => /^\/(seyir-defteri|a\/app\.html)$/.test(new URL(u).pathname)).length === 2, 'bütün bunlar olurken sarmalayıcı da iframe de yeniden yüklenmedi → belge isteği ' + page.rec.req.filter((u) => /^\/(seyir-defteri|a\/app\.html)$/.test(new URL(u).pathname)).length);
   ok((await skin(f)) === 'sade/light', 'varsayılan görünüm sade, tema açık → ' + (await skin(f)));
   ok(nothing(await kept(f)), 'iframe içindeki ziyaretçi de bir şey saklamadı → ' + J(await kept(f)));
   clean(page, ok, 'iframe içinde');

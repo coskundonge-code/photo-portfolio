@@ -18,7 +18,7 @@ const src = (f) => rd(path.join(APP, 'src', f));
 const jsafe = (s) => s.replace(/</g, '\\u003c');
 const mini = (text) => JSON.stringify(JSON.parse(text));
 const tag = (id, json) => `<script type="application/json" id="${id}" data-sd>${jsafe(json)}</script>`;
-const JS = ['shared.js', 'app-core.js', 'app-map.js', 'app-country.js', 'app-views.js', 'app-boot.js'];
+const JS = ['shared.js', 'app-core.js', 'app-map.js', 'app-country.js', 'app-views.js', 'app-sync.js', 'app-boot.js'];
 const BIG = ['world', 'regions', 'cities', 'flags'];
 
 // site: ilk boyamadan önce çalışsın diye <head> içinde, kendi başına küçük bir betik.
@@ -34,6 +34,7 @@ const HEAD = {
     '<meta name="sd-mode" content="site" data-sd>',
     '<meta name="sd-owner" content="adminAuth" data-sd>',
     '<meta name="sd-host" content="/seyir-defteri" data-sd>',
+    '<meta name="sd-api" content="/api/seyir-defteri" data-sd>', // canlı veri: sitenin sunucusu (app/api/seyir-defteri)
     '<script data-sd>' + EARLY + '</script>',
   ],
   single: [

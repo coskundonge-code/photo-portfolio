@@ -171,9 +171,13 @@ function onClick(ev) {
     case 'import': $('#f-import').click(); break;
     case 'bake': if (!SITE) bake(); break;
     case 'reset': ui.confirm = 'reset'; settingsSheet(); break;
+    case 'live': ui.confirm = null; ui.sheetCC = null; if (LIVE.state === 'conflict') conflictSheet(); else settingsSheet(); break;
+    case 'livetry': LIVE.tries = 0; if (LIVE.on && edited()) syncNow(); else syncPull(); break;
+    case 'livetheirs': liveTheirs(); break;
+    case 'livemine': liveMine(); break;
     case 'reset2': // bu cihazdaki her şey gider: kayıtlı durum ve burada eklenen fotoğraflar
       try { localStorage.removeItem(LS); } catch (e) { /* yok */ }
-      loadState(); ui.confirm = null; closeSheet(true); refresh();
+      loadState(); ui.confirm = null; closeSheet(true); refresh(); liveReset();
       toast(SITE ? 'Yayındaki hâle dönüldü.' : 'Başlangıç verisine dönüldü.');
       photosReplace([]).then(refresh);
       break;
@@ -236,7 +240,7 @@ function start(d) {
     $('#main').innerHTML = '<div class="fatal"><h2 style="font:700 24px var(--f-d);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Harita açılamadı</h2><p>Harita kitaplığı yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p></div>';
     return;
   }
-  loadState();
+  const fromSeed = loadState();
   ui.edit = store.get(LS + ':edit') === '1';
   d = d && typeof d === 'object' ? d : {};
   if (tabOK(d.tab)) ui.tab = d.tab;
@@ -255,6 +259,7 @@ function start(d) {
   hostListen();
   // sitenin dili değişince sayı bandı da değişir (site seçimini localStorage'ta tutar; olay çerçeveye de gelir)
   addEventListener('storage', (e) => { if (e.key === 'language-storage') renderTally(); });
+  syncInit(fromSeed);
   const tasks = [
     load('flags').then((f) => { FLAGS = f; }).catch(() => {}),
     wmInit().catch(() => { $('#mapbox').insertAdjacentHTML('beforeend', '<p class="empty" style="position:absolute;inset:0;padding:24px">Harita verisi yüklenemedi. Sayfayı yenilemeyi dene.</p>'); }),

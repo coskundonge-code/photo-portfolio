@@ -264,6 +264,21 @@ Giriş yapılmadan `/admin` altındaki hiçbir sayfa açılmaz; doğrudan giriş
 
 Ürünler listesinde, fiyat kutusuna direkt yazıp değiştirebilirsiniz.
 
+### Seyir Defteri (gezi haritası)
+
+1. Yönetici olarak giriş yapın, sonra menüden **Seyir Defteri**'ni açın
+2. **Düzenle** ile ülke, yer ve not ekleyin. Değişiklikler kendiliğinden kaydedilir ve birkaç saniye içinde
+   ziyaretçilere görünür. Üstteki küçük rozet durumu gösterir: *Kaydediliyor*, *Kaydedildi*, *Kaydedilmedi*
+3. **Planlar** yalnızca size görünür. **Fotoğraflar** şimdilik eklendikleri cihazda kalır
+4. İki cihazda aynı anda farklı değişiklik yapılırsa "İki farklı kayıt" penceresi açılır; hangisinin
+   kalacağını siz seçersiniz
+
+> Bunun için Adım 1.3'teki `supabase-schema.sql` dosyasının güncel hâli çalıştırılmış olmalıdır
+> (Seyir Defteri tablosu `travel_log`). Çalıştırılmamışsa bölüm çalışır, ama değişiklikler yalnızca o
+> tarayıcıda kalır; Ayarlar'daki **Sitede yayınla** bölümü bunu söyler.
+
+**Herkese açık sayfada** adınız, ev şehriniz ve gezi listeniz görünür.
+
 ---
 
 ## 5. Özelleştirme
