@@ -208,6 +208,14 @@ try {
   await escape();
   await page.waitForFunction(() => !document.fullscreenElement);
   console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');
+  for (const lang of ['en', 'tr']) {
+    await open('/antigua-ve-barbuda?dil=' + lang, '.at[lang=' + lang + '] .at-allstops');
+    assert.match(await text('.at-allstops'), /St\. John/);
+    assert.equal(await count('.at-next'), 0);
+    assert.doesNotMatch(await text('.at'), /More journeys|Diğer yolculuklar/i);
+    assert.equal(await text('[data-page=countries]'), lang === 'tr' ? 'Yolculuklar' : 'Journeys');
+  }
+  console.log('OK country pages omit suggested journeys and keep the journeys menu');
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
     await open('/' + path + '?dil=tr', path === 'atolye' ? '.as-nav' : '.at-geo .at-hit circle');

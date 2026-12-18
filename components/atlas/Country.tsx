@@ -4,7 +4,6 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   ArrowUpRight,
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -27,7 +26,6 @@ import {
   href,
   root,
   coord,
-  order,
   continent,
   stops,
   placeName,
@@ -275,7 +273,6 @@ export default function Country(props: Context) {
   const frames = ch.frames.filter((f) => !f.sample);
   const list = stops(log, cc),
     cities = list.filter((p) => p.k === 'c').length;
-  const next = order.filter((k) => k !== cc && log.countries[k]);
   const sample = ph?.sample;
   return (
     <>
@@ -446,20 +443,6 @@ export default function Country(props: Context) {
               </h2>
             </div>
             <Album {...{ frames, l }} />
-          </>
-        )}
-        {next.length > 0 && (
-          <>
-            <div className="at-heading">
-              <h2>{tr ? 'Diğer yolculuklar' : 'More journeys'}</h2>
-            </div>
-            <div className="at-next">
-              {next.map((n) => (
-                <Link key={n} href={href(n)}>
-                  {byCode[n][l]} <ArrowRight size={22} />
-                </Link>
-              ))}
-            </div>
           </>
         )}
       </div>

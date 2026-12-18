@@ -556,16 +556,14 @@ body:has(.at-dialog[open]) {
   row-gap: 0;
   column-gap: 38px;
 }
-.at-directory a,
-.at-next a {
+.at-directory a {
   display: flex;
   align-items: center;
   gap: 18px;
   border-bottom: 1px solid var(--rule);
   padding: 17px 0;
 }
-.at-directory a:hover,
-.at-next a:hover {
+.at-directory a:hover {
   color: #9b5a27;
 }
 .at-directory strong {
@@ -891,15 +889,6 @@ body:has(.at-dialog[open]) {
 .at-note {
   margin: 26px 0;
   max-width: 100%;
-}
-.at-next {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4vw;
-}
-.at-next a {
-  justify-content: space-between;
-  font: 500 34px var(--ser);
 }
 .at .at-foot {
   padding: 28px 0 40px;
@@ -1354,10 +1343,6 @@ body:has(.at-dialog[open]) {
   .at-format button:last-child {
     right: 0;
     left: auto;
-  }
-  .at-next a {
-    font-size: 26px;
-    gap: 4px;
   }
   .at-metrics b {
     font-size: 32px;
