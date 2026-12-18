@@ -98,7 +98,6 @@ export default function Report({
     photos = certified(book, log),
     located = photos.filter((f) => f.point),
     trips = codes.flatMap((cc) => book[cc]?.trips || []);
-  const km = trips.reduce((a, t) => a + (t.km || 0), 0);
   const capitals = log.places.filter((p) => p.k === 'c' && norm(byCode[p.cc]?.cap || '') === norm(p.n));
   const country = (cc: string) => byCode[cc]?.[l] || cc;
   const levels = tr
@@ -352,17 +351,11 @@ export default function Report({
         <h2>{t('Yolculuklar ve fotoğraflar', 'Journeys and photography')}</h2>
       </div>
       <div className="at-metrics">
-        {[
-          [located.length, t('Yeri belirlenmiş kare', 'Located frames')],
-          [km ? num(km) + ' km' : '—', t('Kayıtlı mesafe', 'Recorded distance')],
-        ].map(([n, label]) => (
-          <div key={label}>
-            <b>{n}</b>
-            {label}
-          </div>
-        ))}
+        <div>
+          <b>{located.length}</b>
+          {t('Yeri belirlenmiş kare', 'Located frames')}
+        </div>
       </div>
-      {!km && <p className="at-note">{t('Henüz mesafe kaydı yok.', 'No distance recorded yet.')}</p>}
       <div className="rp-grid">
         <section>
           <h3>UNESCO · {t('Dünya Mirası', 'World Heritage')}</h3>

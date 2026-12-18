@@ -253,8 +253,8 @@
   color: #80501e;
   padding-block: 7px;
 }
-.rp .at-metrics + .at-note {
-  margin: 12px 0;
+.rp .at-metrics {
+  grid-template-columns: 1fr;
 }
 @media (max-width: 900px) {
   .rp-totals {
@@ -300,9 +300,6 @@
   .rp-meter {
     gap: 6px;
     font-size: 14px;
-  }
-  .rp .at-metrics {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

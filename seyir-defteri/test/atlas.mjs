@@ -88,7 +88,7 @@ try {
   await wait('a[href*="whc.unesco.org/en/list/668"]');
   assert.equal(await count('[data-report]'), 9);
   assert.equal(await text('.rp h2'), 'Seyahatname');
-  await checkMetrics(['Yeri belirlenmiş kare', 'Kayıtlı mesafe']);
+  await checkMetrics(['Yeri belirlenmiş kare']);
   assert.equal(await text('.rp-totals span'), 'Ülke');
   assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
     '43',
@@ -138,6 +138,33 @@ try {
   assert.equal(await count('[data-page=plans]'), 0);
   await click('[data-page=map]');
   await details.waitForSelector('#v-harita:not([hidden]) #wmap path');
+  // The two menus live outside the frame. Keep the entire world and zoom tools above the fold.
+  for (const [width, height] of [
+    [1194, 554],
+    [844, 390],
+    [320, 560],
+    [1440, 900],
+  ]) {
+    await page.setViewport({ width, height });
+    await details.waitForFunction(
+      (w) => {
+        const map = document.querySelector('#wmap');
+        const bounds = map.getBoundingClientRect();
+        const tools = document.querySelector('#mapbox .zc').getBoundingClientRect();
+        return (
+          innerWidth === w &&
+          document.querySelector('#tally').getBoundingClientRect().top >= 0 &&
+          bounds.height > 100 &&
+          Math.abs(map.viewBox.baseVal.height - bounds.height) < 2 &&
+          bounds.bottom <= tools.top &&
+          document.querySelector('#coord').getBoundingClientRect().right <= tools.left &&
+          tools.bottom <= innerHeight
+        );
+      },
+      {},
+      width,
+    );
+  }
   await details.click('#b-pins');
   await details.waitForSelector('#b-pins[aria-pressed=true]');
   await details.click('[data-act=cont][data-k=EU]');
@@ -221,6 +248,11 @@ try {
       cells.map((cell) => cell.label),
       expected,
     );
+    if (expected.length === 1) {
+      assert.equal(await count('.rp .at-metrics + .at-note'), 0);
+      assert.equal(cells[0].width, await page.$eval('.rp .at-metrics', (e) => e.clientWidth));
+      return;
+    }
     assert.equal(cells[0].top, cells[1].top);
     assert.ok(Math.abs(cells[0].width - cells[1].width) <= 1);
   }
@@ -259,13 +291,13 @@ try {
   console.log('OK country pages show only stops and regions, desktop and mobile');
   await open('/atlas?dil=tr#stats', '.rp-totals');
   await fits();
-  await checkMetrics(['Yeri belirlenmiş kare', 'Kayıtlı mesafe']);
+  await checkMetrics(['Yeri belirlenmiş kare']);
   await click('nav button[title="English"]');
   await wait('main[lang=en] .rp');
-  await checkMetrics(['Located frames', 'Recorded distance']);
+  await checkMetrics(['Located frames']);
   await click('nav button[title="Türkçe"]');
   await wait('main[lang=tr] .rp');
-  console.log('OK travelogue shows only located frames and distance, TR/EN');
+  console.log('OK travelogue shows only located frames, TR/EN');
   await click('[data-page=album]');
   await wait('.at-album');
   await fits();

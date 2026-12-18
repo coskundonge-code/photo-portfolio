@@ -1,7 +1,8 @@
 // The texture and the pins share the same orthographic camera. The source images
 // are equirectangular, with Greenwich in the middle and north at the top.
 export type View = { lon: number; lat: number; zoom: number };
-export const start: View = { lon: 56, lat: 24, zoom: 1 };
+// North Atlantic, with Türkiye and Brazil in view on either side of the ocean.
+export const start: View = { lon: -37.5, lat: 42.6, zoom: 1 };
 export const rad = Math.PI / 180;
 export const clamp = (x: number, min: number, max: number) => Math.min(max, Math.max(min, x));
 export const wrap = (v: number) => v - 360 * Math.floor((v + 180) / 360);

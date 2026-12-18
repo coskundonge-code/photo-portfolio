@@ -59,11 +59,12 @@ try {
   ];
   assert.deepEqual(await totals(), expected);
   assert.equal(await page.$eval('.eg-jump a[href$="#stats"]', (e) => e.textContent), 'Seyahatname');
-  assert.equal(await count('.eg-feature'), 3);
+  await wait('.eg-feature[data-cc=TR] .eg-photo');
+  await wait('.eg-feature[data-cc=BR] .eg-photo');
+  assert.equal(await count('.eg-feature'), 2);
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.eg-photo img')].every((e) => e.naturalWidth > 0),
   );
-  assert.equal(await count('.eg-feature[data-cc=JP] small'), 1);
   // Sample the actual vector overlay at the centre of Türkiye, away from its border.
   await page.waitForFunction(() => {
     const canvas = document.querySelector('.eg-borders');
@@ -77,6 +78,11 @@ try {
   await shot('harita');
   const [x, y] = await at('.eg-zone');
   const [a, b] = await at('[data-cc=TR] i');
+  const [bx, by] = await at('[data-cc=BR] i');
+  const radius = await page.$eval('.eg-rim', (el) => el.getBoundingClientRect().width / 2);
+  // Match the opening composition in globe radii, independent of the screen size.
+  assert.ok(Math.hypot(a - x - radius * 0.735, b - y + radius * 0.305) < 2, 'Türkiye framing');
+  assert.ok(Math.hypot(bx - x + radius * 0.204, by - y - radius * 0.801) < 2, 'Brazil framing');
   await page.mouse.move(a, b);
   await page.mouse.wheel({ deltaY: -220 });
   await zoomed();
@@ -102,10 +108,10 @@ try {
   await page.mouse.down();
   await page.mouse.move(x + 80, y + 10, { steps: 7 });
   await page.mouse.up();
-  await page.waitForFunction(() => +document.querySelector('.eg-zone').dataset.lon !== 56);
+  await page.waitForFunction(() => +document.querySelector('.eg-zone').dataset.lon !== -37.5);
   assert.equal(new URL(page.url()).pathname, '/');
   await tool('Başlangıca dön');
-  await wait('.eg-zone[data-lon="56.000"]');
+  await wait('.eg-zone[data-lon="-37.500"]');
   await tool('Tam ekran');
   await wait('.eg-full .eg-stats');
   assert.deepEqual(await totals(), expected);
@@ -116,21 +122,21 @@ try {
   await tool('Kapakları göster');
   await page.focus('.eg-zone');
   await page.keyboard.press('ArrowLeft');
-  await page.waitForFunction(() => +document.querySelector('.eg-zone').dataset.lon < 56);
+  await page.waitForFunction(() => +document.querySelector('.eg-zone').dataset.lon < -37.5);
   await page.keyboard.press('Home');
-  await wait('.eg-zone[data-lon="56.000"]');
+  await wait('.eg-zone[data-lon="-37.500"]');
   await page.waitForFunction(
     () => getComputedStyle(document.querySelector('.eg-zone')).cursor !== 'grabbing',
   );
-  await page.mouse.move(x - 190, y + 28);
-  await wait('.eg-tooltip');
+  await page.mouse.move(x - radius * 0.37, y - radius * 0.33);
+  await wait('.eg-tooltip[data-country=CA]');
   await page.waitForFunction(() => document.querySelector('.eg-tooltip img')?.naturalWidth > 0);
   assert.match(
     await page.$eval('.eg-tooltip img', (e) => e.getAttribute('src')),
     /^\/earth\/countries\/[A-Z]{2}\.webp$/,
   );
   await shot('country-hover');
-  await page.mouse.click(x - 190, y + 28);
+  await page.mouse.click(x - radius * 0.37, y - radius * 0.33);
   await page.waitForFunction(() => location.pathname.startsWith('/seyir-defteri'));
   console.log(
     'OK desktop, wheel anchor, dragging a marker, reset, expand, covers, keyboard, country hit',
@@ -157,6 +163,12 @@ try {
   await shot('yakin');
   await tool('Uzaklaş');
   await tool('Başlangıca dön');
+  // Rotate east to reach the Asian covers from the North Atlantic.
+  await page.mouse.move(x + radius * 0.82, y + radius * 0.12);
+  await page.mouse.down();
+  await page.mouse.move(x - radius * 0.81, y - radius * 0.205, { steps: 10 });
+  await page.mouse.up();
+  await wait('.eg-feature[data-cc=JP] small');
   await click('[data-cc=KH] .eg-photo');
   await wait('.at-story');
   await page.waitForFunction(() => document.querySelectorAll('.at-geo path').length > 20);
