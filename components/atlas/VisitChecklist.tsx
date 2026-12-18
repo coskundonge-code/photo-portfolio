@@ -43,7 +43,7 @@ function Cities({
       (!only || (item.place ? !removed.has(item.place.id) : added.has(cityKey(item.source)))) &&
       item.search.includes(term),
   );
-  if (!items.length) return <p>Bu ülke için listede şehir bulunmuyor.</p>;
+  if (!items.length) return <p>Şehir düzeyinde doğrulanmış bir kayıt yok. Ülke adının yanındaki kutuyu işaretleyebilirsin.</p>;
   return (
     <>
       <div className="vc-search">

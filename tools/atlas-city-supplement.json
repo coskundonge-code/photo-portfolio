@@ -1,0 +1,33 @@
+{
+  "AI": [[3573374, "The Valley", 18.217, -63.058, "The Valley"]],
+  "AS": [[5881576, "Pago Pago", -14.278, -170.702, "Eastern District"]],
+  "BL": [[3579132, "Gustavia", 17.895, -62.851, ""]],
+  "BQ": [
+    [3513563, "Kralendijk", 12.15, -68.267, "Bonaire"],
+    [3513426, "Oranjestad", 17.483, -62.986, "Sint Eustatius"]
+  ],
+  "CK": [[4035715, "Avarua", -21.207, -159.775, "Rarotonga"]],
+  "EH": [
+    [2463029, "Boujdour", 26.131, -14.485, ""],
+    [2463447, "Dakhla", 23.685, -15.958, "", "Ad Dakhla"],
+    [2461993, "El Marsa", 27.096, -13.416, ""],
+    [2462881, "Laayoune", 27.142, -13.188, "", "El Aaiún"],
+    [2461874, "Smara", 26.738, -11.672, "", "Es Semara"]
+  ],
+  "FM": [
+    [7648112, "Colonia", 9.516, 138.122, "Yap State"],
+    [4043034, "Kolonia", 6.964, 158.206, "Pohnpei State", "Kolonia Town"],
+    [7648249, "Lelu", 5.334, 163.022, "Kosrae"],
+    [2081986, "Palikir", 6.925, 158.161, "Pohnpei State"],
+    [2081114, "Weno", 7.446, 151.841, "Chuuk"]
+  ],
+  "GG": [[3042287, "Saint Peter Port", 49.46, -2.535, "St Peter Port", "St. Peter Port"]],
+  "JE": [[3042091, "Saint Helier", 49.188, -2.105, "St Helier", "St. Helier"]],
+  "LI": [[3042030, "Vaduz", 47.142, 9.522, "Vaduz"]],
+  "MF": [[3578851, "Marigot", 18.068, -63.083, ""]],
+  "PM": [[3424934, "Saint-Pierre", 46.779, -56.177, "Saint-Pierre"]],
+  "PW": [[1559446, "Koror", 7.34, 134.473, "Koror", "Koror Town"]],
+  "SX": [[3513392, "Philipsburg", 18.026, -63.046, ""]],
+  "TC": [[3576994, "Cockburn Town", 21.461, -71.142, "", "Grand Turk"]],
+  "TV": [[2110394, "Funafuti", -8.524, 179.194, "Funafuti"]]
+}

@@ -147,6 +147,10 @@ for (const p of JSON.parse(fs.readFileSync(process.argv[4], 'utf8'))) {
   if (row && !excluded.has(row[0])) add(cc, row);
 }
 add('CY', [0, 'Lefkoşa (Güney)', 35.166, 33.367, 'Nicosia', 'Nicosia']);
+// Independently verified urban centres absent from the city layer. See docs/atlas-city-sources.md.
+for (const [cc, rows] of Object.entries(require('./atlas-city-supplement.json'))) {
+  for (const row of rows) add(cc, row);
+}
 const order = new Intl.Collator('tr');
 for (const rows of Object.values(cities))
   rows.sort((a, b) => order.compare(a[1], b[1]) || order.compare(a[4], b[4]) || a[0] - b[0]);
