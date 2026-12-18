@@ -147,7 +147,8 @@ for (const p of JSON.parse(fs.readFileSync(process.argv[4], 'utf8'))) {
   if (row && !excluded.has(row[0])) add(cc, row);
 }
 add('CY', [0, 'Lefkoşa (Güney)', 35.166, 33.367, 'Nicosia', 'Nicosia']);
-// Independently verified urban centres absent from the city layer. See docs/atlas-city-sources.md.
+// Only independently verified cities. A capital or an urban area alone does not qualify.
+// See docs/atlas-city-sources.md for the reviewed records.
 for (const [cc, rows] of Object.entries(require('./atlas-city-supplement.json'))) {
   for (const row of rows) add(cc, row);
 }
