@@ -114,16 +114,28 @@ try {
     '%21',
     '14.948 km',
     '8.072 deniz mili',
-    '48',
+    'Gidilmedik Ülkeler · 208',
     '29 resmî dil',
     '25 para birimi',
   ];
   const report = await text('.rp');
   for (const label of checks) assert.ok(report.includes(label), label);
-  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan/);
-  assert.doesNotMatch(await text('[data-report=neighbours]'), /×/);
+  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan|Kapı komşuları/);
   assert.equal(await text('#plan h3'), 'Seyahat Planım');
-  assert.equal(await count('.rp [data-report=neighbours] a'), 48);
+  assert.equal(await count('.rp-routes li'), 12);
+  await click('.rp-expand');
+  const remaining = await page.$$eval('.rp-routes li', (es) => es.map((e) => e.dataset.cc));
+  assert.equal(remaining.length, 208);
+  assert.equal(new Set(remaining).size, 208);
+  assert.ok(!remaining.includes('TR'));
+  assert.equal(remaining[0], 'JO');
+  await page.type('.rp-filters input', 'Petra');
+  assert.equal(await count('.rp-routes li'), 1);
+  assert.match(await text('.rp-routes li[data-cc="JO"]'), /Vadi Rum/);
+  await page.select('.rp-filters select:last-of-type', 'w');
+  assert.equal(await count('.rp-routes li'), 0);
+  await click('.rp-filters button');
+  assert.equal(await count('.rp-routes li'), 12);
   assert.equal(await count('.rp [data-report=coverage] a[href$="ulke-tr"]'), 1);
   assert.equal(await text('[data-report=coverage] h3'), 'Ülkeler');
   const list = await page.$$eval('.rp-countries li a', (items) =>

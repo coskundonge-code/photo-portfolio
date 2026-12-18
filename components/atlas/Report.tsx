@@ -16,7 +16,8 @@ import {
   root,
 } from '@/lib/atlas/model';
 import { travelStats, degrees, visitLevel } from '@/lib/atlas/statistics';
-import type { PublicPlan } from '@/lib/atlas/plans';
+import { calendarOrder, type PublicPlan } from '@/lib/atlas/plans';
+import Destinations from './Destinations';
 import './report.css';
 
 const region = (cc: string) => root + '#ulke-' + cc.toLowerCase();
@@ -54,12 +55,14 @@ export default function Report({
   book,
   l,
   local,
+  owner,
   plans,
 }: {
   log: Log;
   book: Book;
   l: Lang;
   local?: boolean;
+  owner?: boolean;
   plans: PublicPlan[];
 }) {
   const [preview, setPreview] = useState<PublicPlan[]>();
@@ -84,7 +87,8 @@ export default function Report({
       window.removeEventListener('storage', refresh);
     };
   }, [local]);
-  const upcoming = preview ?? plans;
+  const upcoming = calendarOrder(preview ?? plans);
+  const editor = local ? root + '/atolye/plan' : owner ? '/admin/seyir-defteri/plan' : undefined;
   const o = useMemo(() => travelStats(log), [log]);
   const tr = l === 'tr',
     t = (a: string, b: string) => (tr ? a : b);
@@ -327,25 +331,13 @@ export default function Report({
               </article>
             ))
           )}
-          {local && (
-            <a className="rp-edit" href={root + '/atolye/plan'}>
+          {editor && (
+            <a className="rp-edit" href={editor}>
               {t('Planları düzenle', 'Edit plans')} <ArrowUpRight size={15} />
             </a>
           )}
         </section>
-        <section data-report="neighbours" className="rp-wide">
-          <h3>
-            {t('Kapı komşuları', 'Neighbours')} · {o.nb.length}
-          </h3>
-          <p className="at-note">{t('Henüz gitmediğim komşular.', 'Neighbours I haven’t visited yet.')}</p>
-          <div className="rp-tags">
-            {o.nb.map(([cc]) => (
-              <a href={region(cc)} key={cc}>
-                {country(cc)}
-              </a>
-            ))}
-          </div>
-        </section>
+        <Destinations log={log} l={l} plans={upcoming} editor={editor} />
       </div>
       <div className="at-heading">
         <h2>{t('Yolculuklar ve fotoğraflar', 'Journeys and photography')}</h2>
