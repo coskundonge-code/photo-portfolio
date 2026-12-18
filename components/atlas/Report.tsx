@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowUpRight, MapPin, Camera } from 'lucide-react';
 import {
   Book,
@@ -16,7 +16,8 @@ import {
   placeName,
   root,
 } from '@/lib/atlas/model';
-import { travelStats, degrees } from '@/lib/atlas/statistics';
+import { travelStats, degrees, visitLevel } from '@/lib/atlas/statistics';
+import type { PublicPlan } from '@/lib/atlas/plans';
 import './report.css';
 
 const region = (cc: string) => root + '#ulke-' + cc.toLowerCase();
@@ -49,7 +50,42 @@ function Meter({ children, n, max }: { children: ReactNode; n: number; max: numb
     </div>
   );
 }
-export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang }) {
+export default function Report({
+  log,
+  book,
+  l,
+  local,
+  plans,
+}: {
+  log: Log;
+  book: Book;
+  l: Lang;
+  local?: boolean;
+  plans: PublicPlan[];
+}) {
+  const [preview, setPreview] = useState<PublicPlan[]>();
+  useEffect(() => {
+    if (!local) return;
+    let active = true;
+    const refresh = async () => {
+      const { localPlanKey, planChange, sharedPlans } = await import('@/lib/atlas/plans');
+      if (!active) return;
+      try {
+        const stored = JSON.parse(localStorage.getItem(localPlanKey) || '{}');
+        const parsed = planChange.safeParse({ ...stored, kind: 'plans' });
+        setPreview(parsed.success ? sharedPlans(parsed.data.entries) : []);
+      } catch {
+        setPreview([]);
+      }
+    };
+    refresh();
+    window.addEventListener('storage', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', refresh);
+    };
+  }, [local]);
+  const upcoming = preview ?? plans;
   const o = useMemo(() => travelStats(log), [log]);
   const tr = l === 'tr',
     t = (a: string, b: string) => (tr ? a : b);
@@ -88,7 +124,6 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
     [t('En doğu', 'East'), o.east],
     [t('En batı', 'West'), o.west],
   ];
-  const missing = o.az.filter((x) => !x[1]).map((x) => x[0]);
   const mode = {
     air: t('Uçak', 'Air'),
     road: t('Kara', 'Road'),
@@ -97,13 +132,7 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
     mixed: t('Karma', 'Mixed'),
   };
   const pointLink = (p: Place) => href(p.cc) + '?durak=' + encodeURIComponent(p.id) + '#rota';
-  const visit = (cc: string, c: number[]) => (
-    <a key={cc} href={region(cc)}>
-      <Meter n={c[0]} max={c[1]}>
-        {country(cc)} ↗
-      </Meter>
-    </a>
-  );
+  const alphabetical = [...codes].sort((a, b) => country(a).localeCompare(country(b), l));
   return (
     <div className="rp">
       <div className="at-heading">
@@ -125,6 +154,45 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
         ))}
       </div>
       <div className="rp-grid">
+        <section data-report="coverage" className="rp-wide">
+          <div className="rp-country-head">
+            <h3>{t('Ülkeler', 'Countries')}</h3>
+            <div className="rp-levels">
+              {levels.map((v, i) => (
+                <span key={v}>
+                  <i data-level={i + 1} />
+                  {v} <b>{o.lv[i + 1]}</b>
+                </span>
+              ))}
+            </div>
+          </div>
+          <ul className="rp-countries">
+            {alphabetical.map((cc) => {
+              const coverage = log.cache[cc];
+              const level = visitLevel(log, cc);
+              return (
+                <li key={cc}>
+                  <a href={region(cc)} data-cc={cc}>
+                    <i data-level={level} title={levels[level - 1]} />
+                    <span>{country(cc)}</span>
+                    {coverage?.[1] > 0 && (
+                      <b>
+                        {coverage[0]} / {coverage[1]}
+                      </b>
+                    )}
+                    <ArrowUpRight size={13} aria-hidden />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="at-note">
+            {t(
+              'Sayılar gezdiğim il ve eyaletlerin toplam içindeki payını gösterir. Ayrıntılı harita için bir ülke seç.',
+              'Counts show regions visited out of the total. Select a country for its regional map.',
+            )}
+          </p>
+        </section>
         <section data-report="share">
           <h3>{t('Dünyadaki payım', 'My share of the world')}</h3>
           {shares.map(([label, n, d]) => (
@@ -178,37 +246,13 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
         </section>
         <section data-report="continents">
           <h3>{t('Kıtalar', 'Continents')}</h3>
-          {o.conts.map((c) => (
-            <Meter key={c.k} n={c.v} max={c.all}>
-              {continent[c.k][l]}
-            </Meter>
-          ))}
-        </section>
-        <section data-report="coverage">
-          <h3>{t('Tanışıklık', 'Familiarity')}</h3>
-          <div className="rp-levels">
-            {levels.map((v, i) => (
-              <span key={v}>
-                <i />
-                {v} <b>{o.lv[i + 1]}</b>
-              </span>
+          <div className="rp-continents">
+            {o.conts.map((c) => (
+              <Meter key={c.k} n={c.v} max={c.all}>
+                {continent[c.k][l]}
+              </Meter>
             ))}
           </div>
-          {o.cov.slice(0, 7).map((x) => visit(x.cc, x.c))}
-          {o.cov.length > 7 && (
-            <details>
-              <summary>
-                {t('Tüm bölge oranlarını gör', 'All regional ratios')} · {o.cov.length}
-              </summary>
-              {o.cov.slice(7).map((x) => visit(x.cc, x.c))}
-            </details>
-          )}
-          <p className="at-note">
-            {t(
-              'Düzeyler ziyaret edilen il ve eyalet oranına veya elle yapılan seçime göre belirlenir. Ülke adına dokunarak bölge haritasını açabilirsin.',
-              'Levels reflect regional coverage or a manual selection. Choose a country to see its regions.',
-            )}
-          </p>
         </section>
         <section data-report="languages">
           <h3>{t('Diller ve paralar', 'Languages & currencies')}</h3>
@@ -239,24 +283,6 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
             </div>
           </details>
         </section>
-        <section data-report="alphabet">
-          <h3>{t('A’dan Z’ye', 'From A to Z')}</h3>
-          <p>
-            {t('Türkçe ülke adlarındaki baş harfler', 'Initials of country names in Turkish')} ·{' '}
-            <b>{o.az.length - missing.length}/29</b>
-          </p>
-          <div className="rp-letters">
-            {o.az.map(([v, on]) => (
-              <span key={v} data-done={on}>
-                {v}
-              </span>
-            ))}
-          </div>
-          <p className="at-note">
-            {t('Eksik harfler', 'Remaining letters')} · {missing.join(', ')}.{' '}
-            {t('Türkçede Ğ ile başlayan ülke yok.', 'No country name starts with Ğ in Turkish.')}
-          </p>
-        </section>
         {o.big && o.small && o.big.c !== o.small.c && (
           <section data-report="areas">
             <h3>{t('En büyük, en küçük', 'Largest and smallest')}</h3>
@@ -275,31 +301,49 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
             </p>
           </section>
         )}
-        <section data-report="next">
-          <h3>{t('Sıradaki eşik', 'Next milestone')}</h3>
-          <div className="rp-share">
-            <b>{o.next}</b>
-            <span>
-              {o.next - o.n} {t('ülke daha', 'more countries')} · {pct(o.next, o.all)}
-              <progress aria-label={t('Eşik', 'Milestone')} value={o.n} max={o.next} />
-            </span>
-          </div>
+        <section data-report="plans" id="plan">
+          <h3>{t('Seyahat Planım', 'Travel plans')}</h3>
+          {upcoming.length === 0 ? (
+            <p className="at-note">
+              {t('Henüz paylaşılmış bir plan yok.', 'No plans have been shared yet.')}
+            </p>
+          ) : (
+            upcoming.map(({ cc, city, month, note }, i) => (
+              <article className="rp-plan" key={i}>
+                <div>
+                  <a href={codes.includes(cc) ? href(cc) : region(cc)}>
+                    {country(cc)} <ArrowUpRight size={15} />
+                  </a>
+                  {month && (
+                    <time dateTime={month}>
+                      {new Date(month + '-01T12:00:00Z').toLocaleDateString(l, {
+                        month: 'long',
+                        year: 'numeric',
+                        timeZone: 'UTC',
+                      })}
+                    </time>
+                  )}
+                </div>
+                {city && <span>{city}</span>}
+                {note && <p>{note}</p>}
+              </article>
+            ))
+          )}
+          {local && (
+            <a className="rp-edit" href={root + '/atolye/plan'}>
+              {t('Planları düzenle', 'Edit plans')} <ArrowUpRight size={15} />
+            </a>
+          )}
         </section>
         <section data-report="neighbours" className="rp-wide">
           <h3>
             {t('Kapı komşuları', 'Neighbours')} · {o.nb.length}
           </h3>
-          <p className="at-note">
-            {t(
-              'Henüz gitmediğim komşular. Çarpan, ziyaret ettiğim kaç ülkeye sınırları olduğunu gösterir.',
-              'Unvisited neighbours. Each multiplier counts borders with countries visited.',
-            )}
-          </p>
+          <p className="at-note">{t('Henüz gitmediğim komşular.', 'Neighbours I haven’t visited yet.')}</p>
           <div className="rp-tags">
-            {o.nb.map(([cc, n]) => (
+            {o.nb.map(([cc]) => (
               <a href={region(cc)} key={cc}>
                 {country(cc)}
-                {n > 1 && <b> ×{n}</b>}
               </a>
             ))}
           </div>

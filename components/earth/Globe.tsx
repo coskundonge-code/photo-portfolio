@@ -37,6 +37,30 @@ export const destination = (cc: string, visited: boolean, stop?: string) =>
     ? href(cc) + (stop ? '?durak=' + encodeURIComponent(stop) + '#rota' : '')
     : root + '#ulke-' + cc.toLowerCase();
 
+function HoverPhoto({ cc, cover, l }: { cc: string; cover: Covers[string]; l: Lang }) {
+  const [fallback, useFallback] = useState(false);
+  const own = !fallback && cover && !cover.sample;
+  const tr = l === 'tr';
+  return (
+    <>
+      <img
+        src={own ? picture(cover.url, 500) : '/earth/countries/' + cc + '.webp'}
+        alt=""
+        draggable={false}
+        onError={() => useFallback(true)}
+      />
+      {!own ? (
+        <small>{tr ? 'Temsili' : 'Sample'} · Wikimedia Commons</small>
+      ) : !cover.verified ? (
+        <small>{tr ? 'Konum adayı' : 'Provisional'}</small>
+      ) : null}
+      <strong>
+        {byCode[cc][l]} <ArrowUpRight size={17} />
+      </strong>
+    </>
+  );
+}
+
 async function indexWorld() {
   const world = await geography();
   return world.features.filter((f) => byCode[f.properties.cc]).map((f) => ({ f, b: geoBounds(f) }));
@@ -144,6 +168,14 @@ export default function Globe({
     ctx.stroke();
   }, [projection, ready, busy, countries, visited, w, h, zoom]);
   const active = hover && countries.find((c) => c.f.properties.cc === hover.cc);
+  const cardWidth = Math.min(250, Math.max(176, w * 0.32), w - 20, h * 1.18);
+  const cardHeight = Math.round(cardWidth * 0.69);
+  const card = hover && {
+    width: cardWidth,
+    height: cardHeight,
+    left: clamp(hover.x + (hover.x + cardWidth + 32 < w ? 19 : -cardWidth - 19), 10, w - cardWidth - 10),
+    top: clamp(hover.y - cardHeight * 0.66, 10, h - cardHeight - 10),
+  };
   const level = zoom < countryZoom ? 'world' : zoom < cityZoom ? 'countries' : 'cities';
   const featured = useMemo(
     () => [...order, ...Array.from(visited).filter((c) => !order.includes(c) && covers[c])],
@@ -219,10 +251,24 @@ export default function Globe({
             command.current(e.key);
           }
         }}
-        onMouseMove={(e) => {
-          if (!e.buttons && !busy) set(hit(e));
+        onPointerMove={(e) => {
+          if (e.pointerType === 'touch' || e.buttons || busy) return;
+          const pin = (e.target as Element).closest<HTMLAnchorElement>('a[data-cc]');
+          if (pin?.dataset.cc) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            set(
+              level === 'cities'
+                ? undefined
+                : {
+                    cc: pin.dataset.cc,
+                    x: e.clientX - rect.left,
+                    y: e.clientY - rect.top,
+                  },
+            );
+          } else set(hit(e));
         }}
-        onMouseLeave={() => set(undefined)}
+        onPointerLeave={() => set(undefined)}
+        onPointerDown={() => set(undefined)}
         onClick={(e) => {
           const found = hit(e);
           if (found) router.push(destination(found.cc, visited.has(found.cc)));
@@ -232,23 +278,20 @@ export default function Globe({
         <div className="eg-rim" style={ring} />
         <div ref={surface} className="eg-surface" aria-hidden="true" />
         <canvas className="eg-borders" ref={overlay} aria-hidden="true" />
-        {active && hover && (
-          <>
-            <svg width={w} height={h} aria-hidden="true">
-              <path
-                d={geoPath(projection)(active.f) || ''}
-                fill="#f7be6136"
-                stroke="#f5c888"
-                strokeWidth="1.25"
-              />
-            </svg>
-            <div
-              className="eg-tooltip"
-              style={{ left: clamp(hover.x, 90, w - 90), top: hover.y < 66 ? hover.y + 62 : hover.y - 18 }}
-            >
-              {byCode[hover.cc][l]} <ArrowUpRight size={13} />
-            </div>
-          </>
+        {active && (
+          <svg width={w} height={h} aria-hidden="true">
+            <path
+              d={geoPath(projection)(active.f) || ''}
+              fill="#f7be6136"
+              stroke="#f5c888"
+              strokeWidth="1.25"
+            />
+          </svg>
+        )}
+        {hover && (
+          <div className="eg-tooltip" data-country={hover.cc} style={card} aria-hidden="true">
+            <HoverPhoto key={hover.cc} cc={hover.cc} cover={covers[hover.cc]} l={l} />
+          </div>
         )}
         {markers.map(({ x, y, cc, seen, star, point, label }) => {
           const photo = covers[cc];
@@ -270,7 +313,10 @@ export default function Globe({
               }
               style={{ left: x, top: y }}
               draggable={false}
-              onMouseEnter={() => set(undefined)}
+              onFocus={(e) => {
+                if (level !== 'cities' && e.currentTarget.matches(':focus-visible')) set({ cc, x, y });
+              }}
+              onBlur={() => set(undefined)}
             >
               {seen && <i />}
               {star ? (

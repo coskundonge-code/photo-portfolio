@@ -189,7 +189,6 @@ SD.travelStats = function (S, META, visited, level, kmBetween, CONT_ORDER) {
     o.conts = CONT_ORDER.map(function (k) { return ({ k: k, all: META.filter(function (m) { return m.k === k; }).length, v: vis.filter(function (m) { return m.k === k; }).length }); });
     o.lv = [0, 0, 0, 0, 0];
     visited.forEach(function (cc) { o.lv[level(cc)]++; });
-    o.cov = visited.map(function (cc) { return ({ cc: cc, c: S.cache[cc] }); }).filter(function (x) { return x.c && x.c[1] > 1; }).sort(function (a, b) { return b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.c[0] - a.c[0]; });
     var P = S.places;
     if (P.length) {
         o.north = P.reduce(function (a, b) { return (b.lat > a.lat ? b : a); });
@@ -206,9 +205,6 @@ SD.travelStats = function (S, META, visited, level, kmBetween, CONT_ORDER) {
     vis.forEach(function (m) { (m.lg || []).forEach(function (l) { lg[l] = (lg[l] || 0) + 1; }); (m.cu || []).forEach(function (c) { cu[c[0]] = cu[c[0]] || { n: c[1], k: 0 }; cu[c[0]].k++; }); });
     o.lg = Object.keys(lg).map(function (l) { return [l, lg[l]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'tr'); });
     o.cu = Object.keys(cu).map(function (c) { return [c, cu[c].n, cu[c].k]; }).sort(function (a, b) { return b[2] - a[2] || a[1].localeCompare(b[1], 'tr'); });
-    var ABC = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
-    var first = vis.map(function (m) { return m.tr.charAt(0).toLocaleUpperCase('tr'); });
-    o.az = ABC.map(function (l) { return [l, first.indexOf(l) >= 0]; });
     var byArea = vis.filter(function (m) { return m.ar; }).sort(function (a, b) { return b.ar - a.ar; });
     o.big = byArea[0];
     o.small = byArea[byArea.length - 1];
@@ -218,7 +214,6 @@ SD.travelStats = function (S, META, visited, level, kmBetween, CONT_ORDER) {
     o.nb = Object.keys(nb).map(function (b) { return [b, nb[b]]; }).sort(function (a, b) { return b[1] - a[1] || M[a[0]].tr.localeCompare(M[b[0]].tr, 'tr'); });
     var hm = S.owner.home;
     o.near = META.filter(function (m) { return m.ll && visited.indexOf(m.c) < 0 && m.un; }).map(function (m) { return [m.c, kmBetween(hm, { lat: m.ll[0], lng: m.ll[1] })]; }).sort(function (a, b) { return a[1] - b[1]; });
-    o.next = Math.max(5, Math.ceil((o.n + 1) / 5) * 5);
     return o;
 };
 

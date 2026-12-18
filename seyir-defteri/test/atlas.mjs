@@ -86,7 +86,7 @@ try {
   await wait('.at-results a[href*="turkiye?durak=p14"]');
   await click('[data-page=stats]');
   await wait('a[href*="whc.unesco.org/en/list/668"]');
-  assert.equal(await count('[data-report]'), 10);
+  assert.equal(await count('[data-report]'), 9);
   assert.equal(await text('.rp h2'), 'Seyahatname');
   assert.equal(await text('.rp-totals span'), 'Ülke');
   assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
@@ -103,22 +103,34 @@ try {
     '%21',
     '14.948 km',
     '8.072 deniz mili',
-    '15/29',
     '48',
     '29 resmî dil',
     '25 para birimi',
   ];
   const report = await text('.rp');
   for (const label of checks) assert.ok(report.includes(label), label);
+  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan/);
+  assert.doesNotMatch(await text('[data-report=neighbours]'), /×/);
+  assert.equal(await text('#plan h3'), 'Seyahat Planım');
   assert.equal(await count('.rp [data-report=neighbours] a'), 48);
   assert.equal(await count('.rp [data-report=coverage] a[href$="ulke-tr"]'), 1);
-  await click('.rp [data-report=coverage] summary');
+  assert.equal(await text('[data-report=coverage] h3'), 'Ülkeler');
+  const list = await page.$$eval('.rp-countries li a', (items) =>
+    items.map((a) => (a.getBoundingClientRect().height ? a.querySelector('span').innerText : '')),
+  );
+  assert.equal(list.length, 43);
+  assert.ok(list.every(Boolean));
+  assert.deepEqual(
+    list,
+    [...list].sort((a, b) => a.localeCompare(b, 'tr')),
+  );
+  assert.ok(list.includes('Vatikan'));
   assert.match(await text('.rp [data-report=coverage] a[href$="ulke-tr"]'), /12 \/ 81/);
   await click('.rp a[href$="#karne"]');
   await wait('iframe[data-sd-atlas]');
   const details = await (await page.$('iframe')).contentFrame();
   await details.waitForSelector('#v-karne .kc');
-  assert.equal(await details.$$eval('#v-karne .kc', (els) => els.length), 10);
+  assert.equal(await details.$$eval('#v-karne .kc', (els) => els.length), 9);
   const old = await details.$eval('#v-karne', (el) => el.innerText);
   for (const label of checks)
     assert.ok(old.replace('25 ayrı para birimi', '25 para birimi').includes(label), 'classic ' + label);
@@ -147,7 +159,7 @@ try {
   await wait('.at-hero');
   await wait('nav button[title="English"]');
   await wait('.at-hero .at-geo path');
-  console.log('OK classic map tools, region to story, 10 sections and matching statistics');
+  console.log('OK classic map tools, region to story, 9 sections and matching statistics');
   await click('.at-time');
   await click('.at-line button:nth-child(3)');
   await wait('.at-line a');
@@ -174,7 +186,9 @@ try {
   await click('.at-title .at-film-launch');
   await click('.at-filmbar button[aria-label="Duraklat"]');
   await wait('.at-exposure img');
-  await page.waitForFunction(() => document.querySelector('.at-filmbar h3')?.textContent === 'Sudaki kuleler');
+  await page.waitForFunction(
+    () => document.querySelector('.at-filmbar h3')?.textContent === 'Sudaki kuleler',
+  );
   assert.equal(await count('.at-film .at-map'), 0);
   assert.ok(await page.evaluate(() => !document.fullscreenEnabled || !!document.fullscreenElement));
   assert.ok(
@@ -188,7 +202,9 @@ try {
     document.querySelector('.at-filmbar h3')?.textContent.includes('Angkor Wat'),
   );
   await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(() => document.querySelector('.at-filmbar h3')?.textContent === 'Turuncu ve mavi');
+  await page.waitForFunction(
+    () => document.querySelector('.at-filmbar h3')?.textContent === 'Turuncu ve mavi',
+  );
   await escape();
   await page.waitForFunction(() => !document.fullscreenElement);
   console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');

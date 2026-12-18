@@ -87,7 +87,7 @@ export function useGlobe() {
       const w = el.clientWidth,
         h = el.clientHeight;
       if (!w || !h) return;
-      dimensions.current = { w, h, r: Math.min(w * 0.464, h * 0.46) };
+      dimensions.current = { w, h, r: Math.min(w * 0.488, h * 0.49) };
       resize(dimensions.current);
       queue();
     });

@@ -124,6 +124,11 @@ try {
   );
   await page.mouse.move(x - 190, y + 28);
   await wait('.eg-tooltip');
+  await page.waitForFunction(() => document.querySelector('.eg-tooltip img')?.naturalWidth > 0);
+  assert.match(
+    await page.$eval('.eg-tooltip img', (e) => e.getAttribute('src')),
+    /^\/earth\/countries\/[A-Z]{2}\.webp$/,
+  );
   await shot('country-hover');
   await page.mouse.click(x - 190, y + 28);
   await page.waitForFunction(() => location.pathname.startsWith('/seyir-defteri'));
@@ -131,6 +136,18 @@ try {
     'OK desktop, wheel anchor, dragging a marker, reset, expand, covers, keyboard, country hit',
     page.url(),
   );
+  await home();
+  const italy = '.eg-pin[data-cc=IT] i';
+  await wait(italy);
+  await page.hover(italy);
+  await page.waitForFunction(
+    () => document.querySelector('.eg-tooltip[data-country=IT] img')?.naturalWidth > 0,
+  );
+  await shot('italya');
+  await click(italy);
+  await wait('.at-story');
+  assert.match(page.url(), /italya/);
+  console.log('OK visited country photo and single click to Italy');
   await home();
   await tool('Yaklaş');
   await tool('Yaklaş');
@@ -157,7 +174,7 @@ try {
   await click('.eg-jump a[href$="#stats"]');
   await wait('.rp');
   assert.equal(await page.$eval('.rp h2', (e) => e.textContent), 'Seyahatname');
-  assert.equal(await count('[data-report]'), 10);
+  assert.equal(await count('[data-report]'), 9);
   await home();
   await click('.eg-base a');
   await wait('iframe[data-sd-atlas]');

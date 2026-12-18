@@ -16,7 +16,6 @@ type Statistics = {
   popAll: number;
   conts: { k: string; all: number; v: number }[];
   lv: number[];
-  cov: { cc: string; c: number[] }[];
   north?: Place;
   south?: Place;
   east?: Place;
@@ -27,11 +26,9 @@ type Statistics = {
   western: number;
   lg: [string, number][];
   cu: [string, string, number][];
-  az: [string, boolean][];
   big?: Area;
   small?: Area;
   nb: [string, number][];
-  next: number;
 };
 
 const SD = shared as unknown as {
@@ -52,16 +49,20 @@ const SD = shared as unknown as {
   ) => Statistics;
 };
 
-export function travelStats(log: Log) {
-  const level = (cc: string) =>
+export function visitLevel(log: Log, cc: string) {
+  return (
     log.countries[cc]?.lv ||
     log.cache[cc]?.[2] ||
-    SD.autoLevel(byCode[cc].ar, cc === log.owner.home.cc, 0, 0, stops(log, cc).length);
+    SD.autoLevel(byCode[cc].ar, cc === log.owner.home.cc, 0, 0, stops(log, cc).length)
+  );
+}
+
+export function travelStats(log: Log) {
   return SD.travelStats(
     log,
     world,
     ccList(log),
-    level,
+    (cc) => visitLevel(log, cc),
     (a, b) => 6371 * geoDistance([a.lng, a.lat], [b.lng, b.lat]),
     Object.keys(continent),
   );

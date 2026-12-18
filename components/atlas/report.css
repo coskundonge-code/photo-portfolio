@@ -159,18 +159,65 @@
   align-items: center;
   gap: 5px;
 }
-.rp-levels i {
+.rp-country-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-bottom: 14px;
+}
+.rp .rp-grid .rp-country-head h3 {
+  margin: 0;
+}
+.rp-countries {
+  columns: 270px 4;
+  column-gap: clamp(22px, 3.2vw, 56px);
+}
+.rp-countries li {
+  break-inside: avoid;
+}
+.rp-countries a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-block: 8px;
+  font-size: 14px;
+  min-height: 37px;
+  border-bottom: 1px solid var(--rule);
+}
+.rp-countries a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rp-countries b {
+  margin-left: auto;
+  font: 12px var(--mono);
+  white-space: nowrap;
+  color: #385c64;
+}
+.rp-countries svg {
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+.rp-continents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  column-gap: 4vw;
+}
+.rp [data-level] {
+  flex: none;
   height: 9px;
   width: 9px;
   background: #a2c6df;
 }
-.rp-levels span:nth-child(2) i {
+.rp [data-level='2'] {
   background: #699ec5;
 }
-.rp-levels span:nth-child(3) i {
+.rp [data-level='3'] {
   background: #206b9c;
 }
-.rp-levels span:nth-child(4) i {
+.rp [data-level='4'] {
   background: #0a325d;
 }
 .rp-tags b {
@@ -181,23 +228,6 @@
 .rp-tags :is(span, a) {
   padding: 4px 0;
   border-bottom: 1px solid #d9d9d2;
-}
-.rp-letters {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 6px;
-  margin: 20px 0;
-}
-.rp-letters span {
-  text-align: center;
-  line-height: 37px;
-  background: #e7e7e0;
-  color: #647074;
-  border-radius: 3px;
-}
-.rp-letters span[data-done='true'] {
-  background: #225b5b;
-  color: white;
 }
 .rp .rp-wide {
   grid-column: 1/-1;
@@ -267,9 +297,6 @@
   .rp-extreme a {
     font-size: 12px;
   }
-  .rp-letters {
-    grid-template-columns: repeat(7, 1fr);
-  }
   .rp-meter {
     gap: 6px;
     font-size: 14px;
@@ -277,4 +304,40 @@
   .rp .at-metrics {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+.rp #plan {
+  scroll-margin-top: 164px;
+}
+.rp-plan {
+  border-bottom: 1px solid var(--rule);
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+}
+.rp-plan div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.rp-plan a {
+  font-size: 19px;
+  font-weight: 600;
+}
+.rp-plan time,
+.rp-plan span {
+  color: #396967;
+  font-size: 14px;
+}
+.rp-plan p {
+  font-size: 14px;
+  white-space: pre-line;
+  margin-top: 6px;
+}
+.rp .rp-edit {
+  display: inline-block;
+  margin-top: 16px;
+  color: #845323;
+  font-size: 14px;
 }

@@ -243,8 +243,7 @@
     0 0 0 1px #5c340ebb,
     0 0 8px #ffb153;
 }
-.eg-name,
-.eg-tooltip {
+.eg-name {
   position: absolute;
   width: max-content;
   pointer-events: none;
@@ -293,8 +292,7 @@
     font-size: 11px;
   }
 }
-.eg-tooltip,
-.eg-pin:not(.eg-feature, .eg-named):is(:focus-visible, :hover) .eg-name {
+.eg-zone:not(:has(.eg-tooltip)) .eg-pin:not(.eg-feature, .eg-named):is(:focus-visible, :hover) .eg-name {
   display: flex;
   gap: 8px;
   align-items: center;
@@ -306,8 +304,63 @@
   color: white;
 }
 .eg-tooltip {
-  transform: translate(-50%, -100%);
-  z-index: 5;
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a2334;
+  border: 1px solid #fff2d2c4;
+  box-shadow:
+    0 12px 35px #0009,
+    0 2px 8px #0006;
+  animation: eg-appear 125ms ease-out;
+}
+@keyframes eg-appear {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+.eg-tooltip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.eg-tooltip strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 12px 10px;
+  background: linear-gradient(transparent, #02111af5);
+  color: white;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.15;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eg-tooltip strong svg {
+  color: var(--gold);
+  flex: none;
+}
+.eg-tooltip small {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: #071523cc;
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: white;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.eg-zone:has(.eg-tooltip) .eg-flag {
+  opacity: 0.44;
+}
+.eg-zone .eg-feature:hover .eg-flag {
+  opacity: 1;
 }
 .eg-feature {
   z-index: 2;
@@ -771,8 +824,8 @@
     gap: 5px;
   }
   .eg-zone {
-    left: 39%;
-    right: 5%;
+    left: 37%;
+    right: 4%;
   }
   .eg-tools {
     bottom: calc(var(--base) + 10px);
@@ -824,4 +877,25 @@
     height: 30px;
     width: 30px;
   }
+}
+
+.eg-credit {
+  margin: 0 22px 18px;
+  font-size: 13px;
+}
+.eg-credit summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 14px;
+}
+.eg-credit a {
+  color: var(--gold);
+}
+.eg-credit p {
+  padding: 12px 0;
+}
+.eg-credit div {
+  padding: 8px 0;
+  border-top: 1px solid #ffffff24;
+  overflow-wrap: anywhere;
 }

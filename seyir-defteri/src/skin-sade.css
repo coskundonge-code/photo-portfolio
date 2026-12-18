@@ -236,9 +236,6 @@
 :root[data-skin="sade"] .ext div{gap:2px}
 :root[data-skin="sade"] .ext b{font-weight:500}
 :root[data-skin="sade"] .ext small{color:var(--ink2);font-size:13px}
-:root[data-skin="sade"] .az{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}
-:root[data-skin="sade"] .az span{height:32px;border-color:var(--line);border-radius:0;color:var(--ink2);font:400 13px/1 var(--f-b)}
-:root[data-skin="sade"] .az span.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
 :root[data-skin="sade"] .ms{gap:20px}
 :root[data-skin="sade"] .ms b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
 :root[data-skin="sade"] .ms p{color:#404040}

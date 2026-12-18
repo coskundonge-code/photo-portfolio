@@ -1,0 +1,28 @@
+import { z } from 'zod';
+import { byCode } from './model';
+
+// ZZ is reserved for the shared planner. It is not a country in the atlas.
+// Draft and public revisions are written together by save_atlas_chapter.
+export const PLAN_KEY = 'ZZ';
+export const localPlanKey = 'atlas-local-planner-v1';
+const entry = z.object({
+  cc: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .refine((cc) => cc !== PLAN_KEY && !!byCode[cc]),
+  city: z.string().trim().max(96),
+  month: z.string().regex(/^(?:[1-9]\d{3}-(?:0[1-9]|1[0-2]))?$/),
+  note: z.string().trim().max(400),
+  share: z.boolean(),
+});
+export const planChange = z.object({
+  kind: z.literal('plans'),
+  rev: z.number().int().nonnegative().safe(),
+  entries: z.array(entry).max(100),
+});
+export type Plan = z.infer<typeof entry>;
+export type PublicPlan = Omit<Plan, 'share'>;
+export function sharedPlans(entries: Plan[]): PublicPlan[] {
+  return entries.filter((p) => p.share).map(({ cc, city, month, note }) => ({ cc, city, month, note }));
+}
+export const publishedPlans = z.array(entry.omit({ share: true })).max(100);

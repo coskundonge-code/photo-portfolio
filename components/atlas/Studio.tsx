@@ -197,6 +197,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
         <span className="as-logo">
           <Compass size={25} /> SEYİR DEFTERİ
         </span>
+        <Link href={local ? '/seyir-defteri/atolye/plan' : '/admin/seyir-defteri/plan'}>Seyahat Planım</Link>
         <Link href={atlas} target="_blank">
           Atlası aç <ArrowUpRight size={16} />
         </Link>

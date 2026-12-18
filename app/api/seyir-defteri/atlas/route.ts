@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { sessionClient, sameOrigin, MAX_BODY } from '@/lib/travelLog';
 import { ATLAS_ENABLED } from '@/lib/features';
 import { change, publicChapter } from '@/lib/atlas/validation';
+import { PLAN_KEY, planChange, sharedPlans } from '@/lib/atlas/plans';
 import { initial, Log, stops } from '@/lib/atlas/model';
 
 export const dynamic = 'force-dynamic';
@@ -13,9 +14,16 @@ export async function GET(req: Request) {
   if (!ATLAS_ENABLED) return send({ error: 'kapali' }, 404);
   const s = await sessionClient(req);
   if (s?.role !== 'admin') return send({ error: 'yetki' }, 403);
-  const { data, error } = await s.supabase.from('atlas_chapters').select('cc,content,rev').eq('state', 'draft');
+  const { data, error } = await s.supabase
+    .from('atlas_chapters')
+    .select('cc,content,rev')
+    .eq('state', 'draft');
   if (error) return send({ error: 'kurulum' }, 503);
-  return send({ rows: data });
+  const planner = data.find((row) => row.cc === PLAN_KEY);
+  return send({
+    rows: data.filter((row) => row.cc !== PLAN_KEY),
+    planner: { entries: planner?.content?.entries ?? [], rev: planner?.rev ?? 0 },
+  });
 }
 
 export async function PUT(req: Request) {
@@ -32,6 +40,19 @@ export async function PUT(req: Request) {
     body = JSON.parse(text);
   } catch {
     return send({ error: 'json' }, 400);
+  }
+  if (body && typeof body === 'object' && 'kind' in body && body.kind === 'plans') {
+    const parsed = planChange.safeParse(body);
+    if (!parsed.success) return send({ error: 'bicim' }, 400);
+    const { rev, entries } = parsed.data;
+    const { data, error } = await s.supabase.rpc('save_atlas_chapter', {
+      country_code: PLAN_KEY,
+      base_revision: rev,
+      working: { entries },
+      released: { entries: sharedPlans(entries) },
+    });
+    if (error) return send({ error: 'kayit' }, 503);
+    return data === -1 ? send({ error: 'cakisma' }, 409) : send({ rev: data });
   }
   const parsed = change.safeParse(body);
   if (!parsed.success) return send({ error: 'bicim' }, 400);

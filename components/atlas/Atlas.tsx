@@ -40,9 +40,10 @@ import Country, { Album } from './Country';
 import './atlas.css';
 import { TravelNav, groups, useOwnerMenu } from './TravelNav';
 import Report from './Report';
+import type { PublicPlan } from '@/lib/atlas/plans';
 import PhotoFilm from './PhotoFilm';
 
-type Props = { cc?: string; book: Book; log: Log; local?: boolean };
+type Props = { cc?: string; book: Book; log: Log; local?: boolean; plans: PublicPlan[] };
 export function useLang() {
   const { language } = useLanguage();
   const [mounted, setReady] = useState(false);
@@ -50,7 +51,7 @@ export function useLang() {
   return mounted ? language : 'tr';
 }
 
-export default function Atlas({ cc, book, log, local }: Props) {
+export default function Atlas({ cc, book, log, local, plans }: Props) {
   const l = useLang(),
     tr = l === 'tr';
   const [tab, view] = useState(0),
@@ -67,12 +68,14 @@ export default function Atlas({ cc, book, log, local }: Props) {
   useEffect(() => {
     if (cc) return;
     const follow = () => {
-      const n = groups.findIndex((s) => '#' + s === location.hash);
+      const n = location.hash === '#plan' ? 3 : groups.findIndex((s) => '#' + s === location.hash);
       view(Math.max(0, n));
       setScope(false);
       roll(false);
       chooseYear('');
-      if (n >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (location.hash === '#plan') {
+        requestAnimationFrame(() => document.getElementById('plan')?.scrollIntoView());
+      } else if (n >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
     };
     follow();
     window.addEventListener('hashchange', follow);
@@ -416,7 +419,10 @@ export default function Atlas({ cc, book, log, local }: Props) {
                     <ArrowUpRight size={17} />
                   </button>
                 </div>
-                <Album frames={frames.filter((f) => !['web-13', 'web-71'].includes(f.id)).slice(0, 6)} l={l} />
+                <Album
+                  frames={frames.filter((f) => !['web-13', 'web-71'].includes(f.id)).slice(0, 6)}
+                  l={l}
+                />
               </>
             )}
             {tab === 1 && (
@@ -486,7 +492,7 @@ export default function Atlas({ cc, book, log, local }: Props) {
                 <Album frames={photos} l={l} />
               </>
             )}
-            {tab === 3 && <Report log={log} book={book} l={l} />}
+            {tab === 3 && <Report log={log} book={book} l={l} local={local} plans={plans} />}
           </div>
           <dialog
             ref={dialog}

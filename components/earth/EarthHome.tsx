@@ -20,6 +20,55 @@ import { ATLAS_ENABLED } from '@/lib/features';
 import Globe, { destination } from './Globe';
 import './earth.css';
 
+type PhotoCredit = { author: string; file: string; terms: string; license: string };
+function PhotoCredits({ l }: { l: 'tr' | 'en' }) {
+  const [items, setItems] = useState<Record<string, PhotoCredit>>();
+  const tr = l === 'tr';
+  return (
+    <details
+      className="eg-credit"
+      onToggle={(e) => {
+        if (e.currentTarget.open && !items)
+          fetch('/earth/countries/credits.json')
+            .then((r) => r.json())
+            .then(setItems)
+            .catch(() => setItems({}));
+      }}
+    >
+      <summary>{tr ? 'Temsili fotoğraflar ve lisanslar' : 'Sample photos and licences'}</summary>
+      <p>
+        {tr
+          ? 'Wikimedia Commons görselleri boyutlandırılıp WebP biçimine dönüştürüldü. Her görsel kendi lisansıyla sunulur.'
+          : 'Wikimedia Commons images resized and converted to WebP. Each image retains its original licence.'}
+      </p>
+      {items &&
+        Object.keys(items)
+          .sort((a, b) => byCode[a][l].localeCompare(byCode[b][l], l))
+          .map((cc) => {
+            const p = items[cc];
+            return (
+              <div key={cc}>
+                <b>{byCode[cc][l]}</b> ·{' '}
+                <a
+                  href={'https://commons.wikimedia.org/wiki/File:' + p.file}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {p.author}
+                </a>{' '}
+                ·{' '}
+                <a target="_blank" rel="noreferrer" href={p.terms}>
+                  {p.license}
+                </a>
+              </div>
+            );
+          })}
+      <a href="/earth/countries/credits.json" target="_blank" rel="noreferrer">
+        {tr ? 'Kaynak dosyası' : 'Source list'} ↗
+      </a>
+    </details>
+  );
+}
 type Covers = ComponentProps<typeof Globe>['covers'];
 export default function EarthHome({ log, covers, local }: { log: Log; covers: Covers; local: boolean }) {
   const [ready, mount] = useState(false),
@@ -216,8 +265,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           </p>
           <p>
             {t(
-              'Turkuaz alanlar gezdiğim ülkeleri, altın noktalar duraklarımı gösterir. Fotoğraflar ülke seçkilerini açar.',
-              'Turquoise marks the countries I visited. Gold dots show my stops. Select a photo to open the country collection.',
+              'Turkuaz alanlar gezdiğim ülkeleri gösterir. Fotoğrafı görmek için ülkenin üzerine gelin. Ülke sayfasını açmak için bir kez tıklayın.',
+              'Turquoise marks the countries I visited. Hover for a photo. Click once to open the country page.',
             )}
           </p>
           <p>
@@ -229,6 +278,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
             <br />
             Natural Earth · GeoNames
           </p>
+          <PhotoCredits l={l} />
           {ATLAS_ENABLED && (
             <p>
               <Link href={atlas}>
