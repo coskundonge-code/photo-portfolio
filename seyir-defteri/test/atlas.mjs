@@ -114,16 +114,28 @@ try {
     '%21',
     '14.948 km',
     '8.072 deniz mili',
-    '48',
+    'Gidilmedik Ülkeler · 208',
     '29 resmî dil',
     '25 para birimi',
   ];
   const report = await text('.rp');
   for (const label of checks) assert.ok(report.includes(label), label);
-  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan/);
-  assert.doesNotMatch(await text('[data-report=neighbours]'), /×/);
+  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan|Kapı komşuları/);
   assert.equal(await text('#plan h3'), 'Seyahat Planım');
-  assert.equal(await count('.rp [data-report=neighbours] a'), 48);
+  assert.equal(await count('.rp-routes li'), 12);
+  await click('.rp-expand');
+  const remaining = await page.$$eval('.rp-routes li', (es) => es.map((e) => e.dataset.cc));
+  assert.equal(remaining.length, 208);
+  assert.equal(new Set(remaining).size, 208);
+  assert.ok(!remaining.includes('TR'));
+  assert.equal(remaining[0], 'JO');
+  await page.type('.rp-filters input', 'Petra');
+  assert.equal(await count('.rp-routes li'), 1);
+  assert.match(await text('.rp-routes li[data-cc="JO"]'), /Vadi Rum/);
+  await page.select('.rp-filters select:last-of-type', 'w');
+  assert.equal(await count('.rp-routes li'), 0);
+  await click('.rp-filters button');
+  assert.equal(await count('.rp-routes li'), 12);
   assert.equal(await count('.rp [data-report=coverage] a[href$="ulke-tr"]'), 1);
   assert.equal(await text('[data-report=coverage] h3'), 'Ülkeler');
   const list = await page.$$eval('.rp-countries li a', (items) =>
@@ -279,7 +291,7 @@ try {
   console.log('OK country pages omit suggested journeys and keep the journeys menu');
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
-    await open('/' + path + '?dil=tr', path === 'atolye' ? '.as-nav' : '.at-geo .at-hit circle');
+    await open('/' + path + '?dil=tr', path === 'atolye' ? '.vs-toolbar' : '.at-geo .at-hit circle');
     await fits();
     if (path !== 'atlas' && path !== 'atolye') await checkCountryMetrics('tr');
     if (path === 'turkiye') {
@@ -314,7 +326,13 @@ try {
   await page.goBack();
   await wait('.rp');
   await page.setViewport({ width: 1280, height: 900 });
-  await open('/atolye', '.as-save button:not([disabled])');
+  const openWorkshop = async () => {
+    await open('/atolye', '.vs-toolbar');
+    await click('[data-country=KH] .vs-toggle');
+    await click('.vs-body .vs-line button:last-child');
+    await wait('.as-save button:not([disabled])');
+  };
+  await openWorkshop();
   assert.match(await text('.as-status'), /Canlı kayıt kapalı/);
   await click('.as-nav button:nth-child(2)');
   assert.match(await text('.as-import'), /Portföy · 101/);
@@ -326,7 +344,7 @@ try {
   await page.waitForFunction(() =>
     document.querySelector('.as-status').innerText.includes('Taslak kaydedildi'),
   );
-  await open('/atolye', '.as-save button:not([disabled])');
+  await openWorkshop();
   await click('.as-nav button:nth-child(3)');
   assert.match(await page.$eval('textarea', (e) => e.value), /^TEST-local/);
   await click('.as-save button.primary');
@@ -336,6 +354,70 @@ try {
   );
   await open('/kambocya', '.at-story');
   await page.waitForFunction(() => document.querySelector('.at-story').innerText.includes('TEST-local'));
+  // A visit does not require a photo, an atlas chapter, or even a city.
+  await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
+  await open('/atolye', '.vs-toolbar');
+  assert.equal(await count('.vs-country'), 43);
+  await click('.vs .as-head .primary');
+  await page.select('[aria-label="Yeni ülke"]', 'CA');
+  await click('.vs-form .primary');
+  await wait('[data-country=CA] output');
+  await fits();
+  assert.match(await text('.vs-toolbar'), /44 ülke · 127 şehir/);
+  assert.match(await text('.vs-body'), /Henüz şehir eklenmedi/);
+  await click('.vs-body .vs-line .primary');
+  await page.type('[aria-label="Şehir ara"]', 'Toronto');
+  await wait('.vs-results button');
+  assert.match(await text('.vs-results button'), /Toronto/);
+  await click('.vs-results button');
+  await fits();
+  await click('.vs-form .primary');
+  await wait('.vs-place');
+  assert.match(await text('.vs-toolbar'), /44 ülke · 128 şehir/);
+  await fits();
+  await open('/kanada', '.at-stoplist');
+  assert.match(await text('.at-stoplist'), /Toronto/);
+  assert.equal(await count('.at-album button'), 0);
+  await page.setViewport({ width: 1280, height: 900 });
+  await open('/atolye', '.vs-toolbar');
+  await page.type('[aria-label="Ülke veya şehir ara"]', 'Toronto');
+  await click('[data-country=CA] .vs-toggle');
+  await click('.vs-body .vs-line button:nth-child(2)');
+  await wait('.as-target');
+  assert.match(await text('.as-target'), /Kanada · Yalnız ülke/);
+  async function importFirst() {
+    await click('.as-contact button:first-child');
+    await click('.as-import .primary');
+    await wait('.as-selection article');
+  }
+  await importFirst();
+  const location = () => page.$eval('[aria-label="Fotoğraf konumu"]', e => e.selectedOptions[0].text);
+  assert.equal(await location(), 'Yalnız ülke');
+  await click('.as-return');
+  await click('[aria-label="Toronto için fotoğraf ekle"]');
+  await wait('.as-target');
+  assert.match(await text('.as-target'), /Kanada · Toronto/);
+  await importFirst();
+  assert.equal(await count('.as-selection article'), 1);
+  assert.equal(await location(), 'Toronto');
+  assert.equal(await count('.as-selection input:checked'), 0);
+  await click('.as-selection input[type=checkbox]');
+  await click('.as-save button:first-of-type');
+  await page.waitForFunction(() => document.querySelector('.as-status').innerText.includes('Taslak kaydedildi'));
+  await click('.as-return');
+  await click('[aria-label="Toronto şehrini düzenle"]');
+  await page.focus('input[name=city]');
+  await page.keyboard.press('End');
+  await page.keyboard.type(' test');
+  await click('.vs-form .primary');
+  await wait('[aria-label="Toronto test için fotoğraf ekle"]');
+  await open('/atolye', '[data-country=CA]');
+  await click('[data-country=CA] .vs-toggle');
+  await click('.vs-body .vs-line button:last-child');
+  await wait('.as-selection article');
+  assert.equal(await location(), 'Toronto test');
+  assert.equal(await count('.as-selection input:checked'), 1);
+  console.log('OK add country, nested city, optional photo assignment, edit and reload');
   assert.deepEqual(
     writes.filter((x) => !x.startsWith('POST /_next/')),
     [],

@@ -22,7 +22,16 @@ export const planChange = z.object({
 });
 export type Plan = z.infer<typeof entry>;
 export type PublicPlan = Omit<Plan, 'share'>;
+// ISO months sort lexically. Stable ties preserve the editor's order for trips in the same month.
+export function calendarOrder<T extends PublicPlan>(entries: readonly T[]): T[] {
+  return [...entries].sort((a, b) => (a.month || '9999-13').localeCompare(b.month || '9999-13'));
+}
 export function sharedPlans(entries: Plan[]): PublicPlan[] {
-  return entries.filter((p) => p.share).map(({ cc, city, month, note }) => ({ cc, city, month, note }));
+  return calendarOrder(entries.filter((p) => p.share)).map(({ cc, city, month, note }) => ({
+    cc,
+    city,
+    month,
+    note,
+  }));
 }
 export const publishedPlans = z.array(entry.omit({ share: true })).max(100);

@@ -17,6 +17,7 @@ import { useLanguage } from '@/lib/language';
 import {
   Book,
   Log,
+  localVisitPreview,
   byCode,
   ccList,
   continent,
@@ -52,6 +53,8 @@ export function useLang() {
 }
 
 export default function Atlas({ cc, book, log, local, plans }: Props) {
+  const [visits, setVisits] = useState<Log>();
+  if (local && visits) log = visits;
   const l = useLang(),
     tr = l === 'tr';
   const [tab, view] = useState(0),
@@ -68,13 +71,14 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
   useEffect(() => {
     if (cc) return;
     const follow = () => {
-      const n = location.hash === '#plan' ? 3 : groups.findIndex((s) => '#' + s === location.hash);
+      const target = ['#plan', '#gidilmedik'].includes(location.hash) ? location.hash.slice(1) : '';
+      const n = target ? 3 : groups.findIndex((s) => '#' + s === location.hash);
       view(Math.max(0, n));
       setScope(false);
       roll(false);
       chooseYear('');
-      if (location.hash === '#plan') {
-        requestAnimationFrame(() => document.getElementById('plan')?.scrollIntoView());
+      if (target) {
+        requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView());
       } else if (n >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
     };
     follow();
@@ -91,6 +95,7 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
       if (lang === 'tr' || lang === 'en') useLanguage.getState().setLanguage(lang);
       else if (!localStorage.getItem('language-storage')) useLanguage.getState().setLanguage('tr');
       try {
+        setVisits(localVisitPreview());
         const p = localStorage.getItem('atlas-local-public');
         if (p) loadDraft(JSON.parse(p));
       } catch {}
@@ -492,7 +497,7 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
                 <Album frames={photos} l={l} />
               </>
             )}
-            {tab === 3 && <Report log={log} book={book} l={l} local={local} plans={plans} />}
+            {tab === 3 && <Report log={log} book={book} l={l} local={local} owner={owner} plans={plans} />}
           </div>
           <dialog
             ref={dialog}

@@ -147,7 +147,9 @@ export default function Imports({
   add,
   setProcessing,
   saving,
+  target,
 }: {
+  target?: string;
   setProcessing: (value: boolean) => void;
   saving: boolean;
   cc: string;
@@ -171,7 +173,8 @@ export default function Imports({
     mark([]);
     to(0);
     search('');
-  }, [cc]);
+    if (target !== undefined) choose('all');
+  }, [cc, target]);
   const site: Source[] = [
     ...fromSite,
     ...extras
@@ -213,7 +216,11 @@ export default function Imports({
         .includes(q.toLocaleLowerCase('tr')),
   );
   const showing = filtered.slice(page * 12, page * 12 + 12);
-  const existsAlready = (f: Source) => frames.some((k) => k.id === f.id || k.url === f.url);
+  const existing = (f: Source) => frames.find((k) => k.id === f.id || k.url === f.url);
+  const existsAlready = (f: Source) => {
+    const old = existing(f);
+    return !!old && (target === undefined || (old.point || '') === target);
+  };
   const candidates =
     filter === 'files'
       ? filtered
@@ -274,7 +281,7 @@ export default function Imports({
     busy(true);
     setProcessing(true);
     const rows = [...site, ...files].filter((x) => chosen.includes(x.id));
-    if (rows.length + frames.length > 600) {
+    if (rows.filter((x) => !existing(x)).length + frames.length > 600) {
       tell('Bir ülkenin seçkisi en fazla 600 kare olabilir.');
       busy(false);
       setProcessing(false);
@@ -286,6 +293,11 @@ export default function Imports({
       if (cancel.current) break;
       const { original, label, issue, rank, suggested, ...frame } = x;
       try {
+        const prior = existing(x);
+        if (prior) {
+          done.push(prior);
+          continue;
+        }
         const url = original ? await derivative(original, local) : x.url;
         const point =
           x.cc === cc && log.places.some((p) => p.id === x.point && p.cc === cc) ? x.point : undefined;
@@ -386,7 +398,8 @@ export default function Imports({
           )}
           {files.length > 0 && (
             <small>
-              Ülke değiştirince dosyalar bu sekmede kalır. Tekrar ve pozlama uyarıları toplu seçimin dışındadır.
+              Ülke değiştirince dosyalar bu sekmede kalır. Tekrar ve pozlama uyarıları toplu seçimin
+              dışındadır.
             </small>
           )}
         </div>
@@ -426,10 +439,10 @@ export default function Imports({
                     .join(' · ')}
               </small>
               <small>{cardMeta(f)}</small>
-              {(exists || chosen.includes(f.id)) && (
+              {(existing(f) || chosen.includes(f.id)) && (
                 <span>
                   <Check size={16} />
-                  {exists ? 'Eklendi' : 'Seçildi'}
+                  {exists ? 'Eklendi' : chosen.includes(f.id) ? 'Seçildi' : 'Konumu değiştir'}
                 </span>
               )}
             </button>

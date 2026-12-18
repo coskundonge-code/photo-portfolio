@@ -15,7 +15,7 @@ import {
   Route,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/language';
-import { atlas, root, ccList, cover, Log, Book, byCode, norm, placeName, world } from '@/lib/atlas/model';
+import { atlas, root, ccList, cover, Log, Book, byCode, norm, placeName, world, localVisitPreview } from '@/lib/atlas/model';
 import { ATLAS_ENABLED } from '@/lib/features';
 import Globe, { destination } from './Globe';
 import './earth.css';
@@ -74,6 +74,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const [ready, mount] = useState(false),
     [full, expand] = useState(false);
   const [preview, setPreview] = useState(covers);
+  const [visits, setVisits] = useState<Log>();
+  if (local && visits) log = visits;
   const [q, type] = useState('');
   const search = useRef<HTMLDialogElement>(null),
     credits = useRef<HTMLDialogElement>(null);
@@ -92,6 +94,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
     if (preferred === 'tr' || preferred === 'en') useLanguage.getState().setLanguage(preferred);
     if (local) {
       try {
+        setVisits(localVisitPreview());
         const draft = JSON.parse(localStorage.getItem('atlas-local-public') || '{}') as Book;
         setPreview({
           ...covers,

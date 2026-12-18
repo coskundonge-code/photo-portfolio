@@ -52,7 +52,7 @@ try {
   });
   await p.type('.plan-row:nth-of-type(2) textarea', 'Önizleme notu');
   await p.click('.plan-row:nth-of-type(2) .plan-share input');
-  await p.click('.plan-row:nth-of-type(2) button[aria-label*="yukarı"]');
+  assert.equal(await p.$eval('.plan-row:nth-of-type(2) button[aria-label*="yukarı"]', (e) => e.disabled), true);
   await save();
   await go('atlas?dil=tr#plan', '.rp-plan time');
   const text = await p.$eval('#plan', (e) => e.innerText);
@@ -77,6 +77,26 @@ try {
   await edit();
   assert.equal(await p.$$eval('.plan-row select', (es) => es.length), 1);
   assert.equal(await p.$eval('.plan-row select', (el) => el.value), 'IT');
+  for (const [cc, month] of [['ES', '2027-05'], ['TR', '2027-01']]) {
+    await p.click('.plan-editor fieldset > .plan-line button');
+    await p.select('.plan-row:nth-last-of-type(2) select', cc);
+    await p.$eval('.plan-row:nth-last-of-type(2) input[type=month]', (e, value) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, value);
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+      e.dispatchEvent(new Event('change', { bubbles: true }));
+    }, month);
+    await p.click('.plan-row:nth-last-of-type(2) .plan-share input');
+  }
+  await save();
+  assert.deepEqual(await p.$$eval('.plan-row select', (es) => es.map((e) => e.value)), ['TR', 'ES', 'IT']);
+  await go('atlas?dil=tr#plan', '.rp-plan time');
+  assert.deepEqual(await p.$$eval('.rp-plan time', (es) => es.map((e) => e.dateTime)), ['2027-01', '2027-05']);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await p.click('.rp-routes [data-cc="JO"] .rp-add');
+  await wait('.plan-editor fieldset:not([disabled]) select');
+  assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) select', (e) => e.value), 'JO');
+  assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) .plan-share input', (e) => e.checked), false);
+  assert.match(await p.$eval('.plan-row:nth-last-of-type(2) .plan-fields input', (e) => e.value), /Petra/);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);
   assert.deepEqual(errors, []);
   assert.deepEqual(writes, []);

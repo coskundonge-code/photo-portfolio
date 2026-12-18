@@ -106,11 +106,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navItems = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },
     ...(ATLAS_ENABLED ? [
-      { href: '/admin/seyir-defteri', label: 'Seyir Defteri', icon: Globe },
+      { href: '/admin/seyir-defteri', label: 'Ülkeler ve şehirler', icon: Globe },
       { href: '/admin/seyir-defteri/plan', label: 'Seyahat Planım', icon: CalendarDays },
     ] : []),
+    { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },
     { href: '/admin/projects', label: 'Projeler', icon: FolderOpen },
     { href: '/admin/products', label: 'Ürünler', icon: ShoppingBag },
     { href: '/admin/orders', label: 'Siparişler', icon: Package },
@@ -125,19 +125,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 flex">
+    <div className="min-h-screen bg-neutral-950 flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-64 bg-neutral-900 border-r border-neutral-800 flex flex-col fixed h-full">
-        <div className="p-6 border-b border-neutral-800">
+      <aside className="w-full lg:w-64 bg-neutral-900 border-r border-neutral-800 flex flex-col lg:fixed lg:h-full">
+        <div className="hidden lg:block p-6 border-b border-neutral-800">
           <h1 className="font-display text-xl text-white">Admin Panel</h1>
           <p className="text-xs text-neutral-500 mt-1">Site Yönetimi</p>
         </div>
 
-        <nav className="flex-1 p-4 overflow-y-auto">
-          <ul className="space-y-1">
+        <nav className="flex-1 p-2 lg:p-4 overflow-auto">
+          <ul className="flex lg:block lg:space-y-1 whitespace-nowrap">
             {navItems.map((item) => {
               const isActive = pathname === item.href ||
-                (item.href !== '/admin' && pathname.startsWith(item.href));
+                (item.href !== '/admin' && item.href !== '/admin/seyir-defteri' && pathname.startsWith(item.href + '/'));
               const Icon = item.icon;
 
               return (
@@ -145,7 +145,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+                    className={`flex items-center space-x-2 px-3 py-3 text-sm rounded-lg transition-colors ${
                       isActive
                         ? 'bg-white/10 text-white'
                         : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
@@ -161,7 +161,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </ul>
         </nav>
 
-        <div className="p-4 border-t border-neutral-800 space-y-1">
+        <div className="flex justify-between text-sm lg:block p-1 lg:p-4 border-t border-neutral-800 lg:space-y-1">
           <Link
             href="/"
             target="_blank"
@@ -172,7 +172,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-4 py-3 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 rounded-lg transition-colors"
+            className="lg:w-full flex items-center space-x-3 px-4 py-3 text-neutral-400 hover:text-red-400 hover:bg-neutral-800 rounded-lg transition-colors"
           >
             <LogOut className="w-5 h-5" />
             <span>Çıkış Yap</span>
@@ -181,8 +181,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 ml-64 overflow-auto min-h-screen">
-        <div className="p-8">
+      <main className="flex-1 min-w-0 lg:ml-64 overflow-auto min-h-screen">
+        <div className={pathname.startsWith('/admin/seyir-defteri') ? 'lg:p-8' : 'p-8'}>
           {children}
         </div>
       </main>

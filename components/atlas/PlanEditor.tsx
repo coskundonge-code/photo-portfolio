@@ -3,7 +3,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowLeft, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
 import { atlas, world } from '@/lib/atlas/model';
-import { localPlanKey, planChange, sharedPlans, type Plan } from '@/lib/atlas/plans';
+import { suggestedRoute } from '@/lib/atlas/destinations';
+import { calendarOrder, localPlanKey, planChange, sharedPlans, type Plan } from '@/lib/atlas/plans';
 import './plans.css';
 
 const countries = [...world].sort((a, b) => a.tr.localeCompare(b.tr, 'tr'));
@@ -32,7 +33,29 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
         const data = planChange.parse({ ...source, kind: 'plans' });
         if (!active) return;
         version(data.rev);
-        setEntries(data.entries.length ? data.entries : [empty()]);
+        const ordered = calendarOrder(data.entries);
+        const cc = new URLSearchParams(location.search).get('ulke');
+        if (cc && countries.some((c) => c.c === cc)) {
+          const existing = ordered.findIndex((p) => p.cc === cc);
+          if (existing >= 0) {
+            message('Bu ülke zaten planlarında. Mevcut planını açtım.');
+          } else if (ordered.length >= 100) {
+            message('Plan sınırına ulaştın. Yeni bir ülke eklemek için önce bir satırı kaldır.');
+          } else {
+            ordered.push({ ...empty(), cc, city: suggestedRoute(cc, 'tr') });
+            edit(true);
+            message('Önerilen rota özel taslakta. Rotayı düzenleyip ay seçerek kaydedebilirsin.');
+          }
+          setEntries(ordered);
+          const index = existing >= 0 ? existing : ordered.length - 1;
+          requestAnimationFrame(() => {
+            if (!active) return;
+            history.replaceState(history.state, '', location.pathname);
+            document.querySelectorAll<HTMLInputElement>('.plan-row input[type="month"]')[index]?.focus();
+          });
+          return;
+        }
+        setEntries(ordered.length ? ordered : [empty()]);
         message(data.entries.length ? 'Kayıtlı planlar yüklendi.' : 'İlk planını ekleyebilirsin.');
       } catch {
         if (active) message('Planlar okunamadı. Kaydetmeden önce sayfayı yenile.');
@@ -72,6 +95,7 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
       message('Her plan için ülke seç ve varsa tarihi yıl-ay biçiminde gir.');
       return;
     }
+    data.data.entries = calendarOrder(data.data.entries);
     const conflict =
       'Planlar başka bir pencerede güncellendi. Bu değişiklikler kaydedilmedi. Sayfayı yenile.';
     busy(true);
@@ -122,7 +146,8 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
         <h1>Seyahat Planım</h1>
         <p>
           {local ? 'Bu önizleme yalnızca bu tarayıcıya kaydedilir. ' : ''}Yeni planlar özeldir. Paylaşmayı
-          seçtiğin satırlar, notlarıyla birlikte kaydettiğinde Seyahatname’de görünür.
+          seçtiğin satırlar, notlarıyla birlikte kaydettiğinde Seyahatname’de görünür. Kaydedince planlar
+          takvim sırasına girer. Ayı belli olmayanlar en sona gelir.
         </p>
         <fieldset disabled={saving || rev === undefined}>
           {entries.map((entry, i) => (
@@ -131,7 +156,8 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
                 <strong>Plan {i + 1}</strong>
                 <button
                   type="button"
-                  disabled={!i}
+                  disabled={!i || entry.month !== entries[i - 1].month}
+                  title="Aynı aydaki planları sırala"
                   aria-label={`Plan ${i + 1} yukarı`}
                   onClick={() => move(i, i - 1)}
                 >
@@ -139,7 +165,8 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
                 </button>
                 <button
                   type="button"
-                  disabled={i === entries.length - 1}
+                  disabled={i === entries.length - 1 || entry.month !== entries[i + 1].month}
+                  title="Aynı aydaki planları sırala"
                   aria-label={`Plan ${i + 1} aşağı`}
                   onClick={() => move(i, i + 1)}
                 >
