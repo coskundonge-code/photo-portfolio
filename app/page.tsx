@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import EarthHome from '@/components/earth/EarthHome';
 import { getSettings } from '@/lib/supabase';
@@ -5,11 +6,18 @@ import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import { readAtlas } from '@/lib/atlas/server';
 import { ccList, cover } from '@/lib/atlas/model';
 import { redirect } from 'next/navigation';
+import { SHARE_IMAGES, SITE_NAME, SITE_URL } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Seyir Defteri · Fotoğraf Atlası',
-  description: 'Coşkun Dönge’nin dünya haritasından yolculuklara, şehirlere ve fotoğraf hikâyelerine ulaşın.',
+// Ana sayfa kök şablonun dışında kalır (aynı bölüm), bu yüzden başlık burada tam yazılır: adı Google'da öne çıksın.
+const homeTitle = 'Coşkun Dönge · Fotoğraf Atlası ve Seyir Defteri';
+const homeDescription =
+  'Coşkun Dönge’nin dünya haritasından yolculuklara, şehirlere ve fotoğraf hikâyelerine ulaşın.';
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
   alternates: { canonical: '/' },
+  openGraph: { type: 'website', url: SITE_URL, siteName: SITE_NAME, title: homeTitle, description: homeDescription, images: SHARE_IMAGES },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription, images: SHARE_IMAGES },
 };
 export const revalidate = 60;
 export default async function HomePage() {

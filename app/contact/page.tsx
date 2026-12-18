@@ -1,15 +1,17 @@
 'use client';
 
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { getSettings } from '@/lib/supabase';
-import { emailDraft, instagramHandle } from '@/lib/contact';
+import { contactSubjects, emailDraft, instagramHandle } from '@/lib/contact';
 import { useLanguage } from '@/lib/language';
 import type { Settings } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 
-const subjects = ['photography', 'travel', 'permission', 'collaboration', 'other'];
+const subjects = contactSubjects;
+// idle: form · sending: gönderiliyor · sent: ulaştı · limit: çok sık · failed: gönderilemedi (e-posta taslağı önerilir)
+type Status = 'idle' | 'sending' | 'sent' | 'limit' | 'failed';
 
 export default function ContactPage() {
   const { t, language } = useLanguage();
@@ -27,13 +29,51 @@ export default function ContactPage() {
   const email = settings?.email?.trim();
   const instagram = instagramHandle(settings?.instagram);
 
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>('idle');
+  const [draft, setDraft] = useState('');
+  const shownAt = useRef(Date.now());
+
+  // Mesaj sunucuya gider ve yönetim panelindeki "Mesajlar" bölümüne düşer. Mesaj kaydı henüz
+  // kurulmadıysa (veritabanı adımı yapılmadıysa) form eskisi gibi e-posta taslağı açar.
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!email) return;
-    const fields = new FormData(event.currentTarget);
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
     const field = (name: string) => String(fields.get(name) || '').trim();
-    const subject = t('contact.' + field('subject'));
-    window.location.href = emailDraft(email, subject, field('message'), field('name'), field('email'));
+    const mailto = email
+      ? emailDraft(email, t('contact.' + field('subject')), field('message'), field('name'), field('email'))
+      : '';
+    setDraft(mailto);
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: field('name'),
+          email: field('email'),
+          subject: field('subject'),
+          message: field('message'),
+          lang: language === 'en' ? 'en' : 'tr',
+          website: field('website'),
+          elapsed: Date.now() - shownAt.current,
+        }),
+      });
+      if (response.ok) {
+        form.reset();
+        setStatus('sent');
+        return;
+      }
+      if (response.status === 503 && mailto) {
+        setStatus('idle');
+        window.location.href = mailto;
+        return;
+      }
+      setStatus(response.status === 429 ? 'limit' : 'failed');
+    } catch {
+      setStatus('failed');
+    }
   }
 
   if (loading) {
@@ -119,7 +159,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-lg font-medium mb-6">{t('contact.sendMessage')}</h2>
 
-              <form className="space-y-5" onSubmit={openDraft}>
+              <form className="space-y-5" onSubmit={send} hidden={status === 'sent'}>
                 <div>
                   <label htmlFor="contact-name" className="block text-sm text-neutral-600 mb-2">
                     {t('contact.yourName')}
@@ -182,18 +222,52 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {/* Botlar için tuzak alan: insanlar görmez, doldurulursa mesaj kaydedilmez. */}
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label htmlFor="contact-website">Website</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+
                 <button
                   type="submit"
-                  disabled={!email}
+                  disabled={status === 'sending'}
                   aria-describedby="contact-hint"
                   className="w-full py-4 bg-black text-white text-sm tracking-wide hover:bg-neutral-800 transition-colors disabled:opacity-50"
                 >
-                  {t('contact.openDraft')}
+                  {t(status === 'sending' ? 'contact.sending' : 'contact.send')}
                 </button>
+                <div role="status" aria-live="polite">
+                  {status === 'limit' && <p className="text-sm text-red-700 leading-relaxed">{t('contact.limit')}</p>}
+                  {status === 'failed' && (
+                    <p className="text-sm text-red-700 leading-relaxed">
+                      {t('contact.failed')}{' '}
+                      {draft && (
+                        <a href={draft} className="underline text-black">
+                          {t('contact.failedDraft')}
+                        </a>
+                      )}
+                    </p>
+                  )}
+                </div>
                 <p id="contact-hint" className="text-sm text-neutral-500 leading-relaxed">
-                  {t(email ? 'contact.draftHint' : 'contact.unavailable')}
+                  {t('contact.hint')}
                 </p>
               </form>
+              {status === 'sent' && (
+                <div role="status" className="border border-neutral-200 p-6">
+                  <p className="text-neutral-700 leading-relaxed mb-4">{t('contact.sent')}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      shownAt.current = Date.now();
+                      setStatus('idle');
+                    }}
+                    className="text-sm underline"
+                  >
+                    {t('contact.sendAnother')}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

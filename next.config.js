@@ -14,21 +14,31 @@ const SEYIR_CSP = [
   "frame-ancestors 'self'",
 ].join('; ');
 
+// Next'in resim küçültme servisi (/_next/image) yalnızca bu sitenin kendi resimlerini işler.
+// Eskiden her adrese açıktı ("**"): başka biri, herhangi bir sitenin resmini bu sitenin
+// Vercel kotasıyla küçültebiliyordu. Yeni bir resim kaynağı eklenirse buraya yazılmalı.
+const SUPABASE_HOST = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || '').hostname;
+  } catch {
+    return '';
+  }
+})();
+const IMAGE_SOURCES = [
+  // Galeri ve ürün fotoğrafları (sitenin Cloudinary hesabı)
+  { protocol: 'https', hostname: 'res.cloudinary.com', pathname: '/dgiak1uhc/**' },
+  // Yönetim panelinden Supabase deposuna yüklenen herkese açık görseller
+  ...(SUPABASE_HOST.endsWith('.supabase.co')
+    ? [{ protocol: 'https', hostname: SUPABASE_HOST, pathname: '/storage/v1/object/public/**' }]
+    : []),
+  // Giriş penceresinin süs görseli (tek bir dosya)
+  { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/photo-1506905925346-21bda4d32df4' },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-    // Alternatif olarak spesifik domainler:
-    // domains: [
-    //   'res.cloudinary.com',
-    //   'images.unsplash.com',
-    //   // Supabase storage domain'iniz varsa ekleyin
-    // ],
+    remotePatterns: IMAGE_SOURCES,
   },
 
   async redirects() {

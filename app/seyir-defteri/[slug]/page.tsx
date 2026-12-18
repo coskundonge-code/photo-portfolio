@@ -7,6 +7,7 @@ import { getProjects, getSettings } from '@/lib/supabase';
 import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import { byCode, cover, href, atlas, picture, slug, ccList } from '@/lib/atlas/model';
 import { readAtlas, localPreview } from '@/lib/atlas/server';
+import { SHARE_IMAGES } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: { slug: string } };
@@ -27,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'Coşkun Dönge’nin seyahatlerinden seçtiği fotoğraflar, şehirler ve gezi rotaları.';
   const canonical = cc ? href(cc) : atlas;
   const ph = cover(chapter);
+  // Kendi fotoğrafı olmayan ülke de paylaşılınca boş görünmesin: sitenin paylaşım görseli kullanılır.
+  const images = ph && !ph.sample ? [picture(ph.url, 1200)] : SHARE_IMAGES;
   return {
     title,
     description,
@@ -37,13 +40,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: canonical,
       type: 'article',
-      images: ph && !ph.sample ? [picture(ph.url, 1200)] : [],
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ph && !ph.sample ? [picture(ph.url, 1200)] : [],
+      images,
     },
   };
 }

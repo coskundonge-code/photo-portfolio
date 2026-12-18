@@ -1,30 +1,33 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import Providers from '@/components/Providers'
+import { SHARE_IMAGES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.coskundonge.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Coşkun Dönge — Fine Art Photography',
+    default: 'Coşkun Dönge · Fotoğraf',
     template: '%s | Coşkun Dönge Photography',
   },
-  description: 'Fine art photography by Coşkun Dönge. Limited edition prints, framed artwork, and photography collections. Portrait, landscape, street, and documentary photography.',
-  keywords: ['photography', 'fine art', 'limited edition prints', 'Coşkun Dönge', 'fotoğraf', 'sanat fotoğrafı', 'çerçeveli baskı'],
+  description: SITE_DESCRIPTION,
+  keywords: ['Coşkun Dönge', 'fotoğraf', 'seyahat fotoğrafçılığı', 'belgesel fotoğraf', 'portre', 'photography', 'travel photography'],
   authors: [{ name: 'Coşkun Dönge' }],
   creator: 'Coşkun Dönge',
   openGraph: {
     type: 'website',
     locale: 'tr_TR',
     alternateLocale: 'en_US',
-    url: 'https://www.coskundonge.com',
-    siteName: 'Coşkun Dönge Photography',
-    title: 'Coşkun Dönge — Fine Art Photography',
-    description: 'Fine art photography by Coşkun Dönge. Limited edition prints, framed artwork, and photography collections.',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: 'Coşkun Dönge · Fotoğraf',
+    description: SITE_DESCRIPTION,
+    images: SHARE_IMAGES,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Coşkun Dönge — Fine Art Photography',
-    description: 'Fine art photography by Coşkun Dönge. Limited edition prints and framed artwork.',
+    title: 'Coşkun Dönge · Fotoğraf',
+    description: SITE_DESCRIPTION,
+    images: SHARE_IMAGES,
   },
   robots: {
     index: true,
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://www.coskundonge.com',
+    canonical: SITE_URL,
   },
 }
 
@@ -47,17 +50,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  // Arama motorları için: sitenin sahibi bir fotoğrafçı (mağaza kapalı olduğu için fiyat bilgisi yok).
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Coşkun Dönge Photography',
-    url: 'https://www.coskundonge.com',
-    description: 'Fine art photography by Coşkun Dönge. Limited edition prints and framed artwork.',
-    priceRange: '$$',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'TR',
-    },
+    '@type': 'Person',
+    name: 'Coşkun Dönge',
+    jobTitle: 'Fotoğrafçı',
+    url: SITE_URL,
+    image: SITE_URL + '/portrait.webp',
+    description: SITE_DESCRIPTION,
     sameAs: [
       'https://www.instagram.com/coskundonge',
     ],

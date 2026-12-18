@@ -122,7 +122,15 @@
     "messagePlaceholder": "Write your message here...",
     "openDraft": "Create email draft",
     "draftHint": "Your draft opens in your email app. You can review and send it there.",
-    "unavailable": "The email address could not be loaded. Please try again later."
+    "unavailable": "The email address could not be loaded. Please try again later.",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Thank you, your message has reached me. I will reply to the address you entered as soon as I can.",
+    "sendAnother": "Write another message",
+    "limit": "Too many messages were sent in a short time. Please try again a little later.",
+    "failed": "The message could not be sent right now.",
+    "failedDraft": "Send with your email app",
+    "hint": "Your message comes straight to me. Your email address is used only to reply to you."
   },
   "cart": {
     "title": "Shopping Cart",
@@ -230,5 +238,11 @@
     "loading": "Loading...",
     "error": "An error occurred",
     "close": "Close"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for may have moved or never existed. Start a journey from the map or browse the gallery.",
+    "map": "Back to the map",
+    "gallery": "Open the gallery"
   }
 }
