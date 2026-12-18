@@ -121,7 +121,15 @@
     "messagePlaceholder": "Mesajınızı buraya yazın...",
     "openDraft": "E-posta taslağı oluştur",
     "draftHint": "Taslak e-posta uygulamanızda açılır. Mesajı oradan gönderebilirsiniz.",
-    "unavailable": "E-posta adresi şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin."
+    "unavailable": "E-posta adresi şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "sent": "Teşekkürler, mesajınız bana ulaştı. En kısa sürede yazdığınız adrese dönerim.",
+    "sendAnother": "Yeni mesaj yaz",
+    "limit": "Kısa sürede çok sayıda mesaj gönderildi. Lütfen biraz sonra tekrar deneyin.",
+    "failed": "Mesaj şu anda gönderilemedi.",
+    "failedDraft": "E-posta uygulamasıyla gönder",
+    "hint": "Mesajınız doğrudan bana ulaşır. E-posta adresiniz yalnızca size dönmek için kullanılır."
   },
   "cart": {
     "title": "Alışveriş Sepeti",
@@ -229,5 +237,11 @@
     "loading": "Yükleniyor...",
     "error": "Bir hata oluştu",
     "close": "Kapat"
+  },
+  "notFound": {
+    "title": "Bu sayfa bulunamadı",
+    "text": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Haritadan bir yolculuğa başlayabilir ya da galeriye göz atabilirsiniz.",
+    "map": "Haritaya dön",
+    "gallery": "Galeriye git"
   }
 }

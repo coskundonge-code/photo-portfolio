@@ -194,7 +194,9 @@ export default function Navigation({ settings, actions }: NavigationProps) {
                     </div>
                   )}
                 </div>
-              ) : (
+              ) : SHOP_ENABLED ? (
+                // Üyelik yalnızca mağaza için var: mağaza kapalıyken ziyaretçiye giriş/üye ol simgesi gösterilmez.
+                // Sahibinin girişi /admin üzerinden aynen çalışır.
                 <button
                   onClick={() => setIsAuthOpen(true)}
                   className="p-2 hover:opacity-60 transition-opacity"
@@ -202,7 +204,7 @@ export default function Navigation({ settings, actions }: NavigationProps) {
                 >
                   <User className="w-5 h-5" strokeWidth={1.5} />
                 </button>
-              )}
+              ) : null}
 
               {SHOP_ENABLED && (
                 <button
@@ -272,7 +274,7 @@ export default function Navigation({ settings, actions }: NavigationProps) {
       </nav>
 
       {SHOP_ENABLED && <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />}
-      <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+      {SHOP_ENABLED && <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />}
     </>
   );
 }

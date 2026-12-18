@@ -7,6 +7,7 @@ import Entry from './Entry';
 import { localPreview } from '@/lib/atlas/server';
 import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import TravelLogFrame from './TravelLogFrame';
+import { SHARE_IMAGES } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     title: 'Seyir Defteri | Coşkun Dönge Photography',
     description: DESCRIPTION,
     url: 'https://www.coskundonge.com/seyir-defteri',
+    images: SHARE_IMAGES,
   },
   alternates: {
     canonical: 'https://www.coskundonge.com/seyir-defteri',

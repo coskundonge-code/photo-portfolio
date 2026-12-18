@@ -18,6 +18,8 @@ import {
   CalendarDays,
   Package,
   Users,
+  Mail,
+  MapPin,
   Loader2
 } from 'lucide-react';
 
@@ -28,6 +30,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const isLoginPage = pathname === LOGIN_PATH;
   const [guard, setGuard] = useState<'checking' | 'ok' | 'error'>('checking');
+  // Okunmamış iletişim mesajı sayısı (mesaj tablosu kurulmadıysa 0 kalır).
+  const [unread, setUnread] = useState(0);
 
   // Asıl kapı sunucudadır (middleware.ts). Buradaki kontrol, sayfa açıkken oturumun
   // bitmesi ya da tarayıcının sayfayı ara bellekten geri getirmesi durumları içindir.
@@ -72,6 +76,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     };
   }, [isLoginPage, verify]);
 
+  useEffect(() => {
+    if (guard !== 'ok') return;
+    const count = async () => {
+      const { count: n, error } = await supabase
+        .from('contact_messages')
+        .select('id', { count: 'exact', head: true })
+        .is('read_at', null);
+      setUnread(error ? 0 : n || 0);
+    };
+    count();
+    window.addEventListener('contact-messages-changed', count);
+    return () => window.removeEventListener('contact-messages-changed', count);
+  }, [guard]);
+
   // Login sayfası için layout yok
   if (isLoginPage) {
     return <>{children}</>;
@@ -108,8 +126,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     ...(ATLAS_ENABLED ? [
       { href: '/admin/seyir-defteri', label: 'Ülkeler ve şehirler', icon: Globe },
+      { href: '/admin/seyir-defteri/fotograflar', label: 'Fotoğrafların ülkeleri', icon: MapPin },
       { href: '/admin/seyir-defteri/plan', label: 'Seyahat Planım', icon: CalendarDays },
     ] : []),
+    { href: '/admin/messages', label: unread ? `Mesajlar (${unread})` : 'Mesajlar', icon: Mail },
     { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },
     { href: '/admin/projects', label: 'Projeler', icon: FolderOpen },
     { href: '/admin/products', label: 'Ürünler', icon: ShoppingBag },
