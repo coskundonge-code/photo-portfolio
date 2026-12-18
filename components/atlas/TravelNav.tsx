@@ -12,7 +12,7 @@ const links: Item[] = [
   ['map', 'Haritam', 'My map', root + '#harita', Map],
   ['countries', 'Yolculuklar', 'Journeys', atlas + '#countries', Route],
   ['album', 'Fotoğraflar', 'Photographs', atlas + '#album', Camera],
-  ['stats', 'Karnem', 'My stats', atlas + '#stats', BarChart3],
+  ['stats', 'Seyahatname', 'Travelogue', atlas + '#stats', BarChart3],
   ['plans', 'Planlarım', 'My plans', root + '#planlar', LockKeyhole],
 ];
 export function useOwnerMenu() {

@@ -70,7 +70,7 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
     ? ['Uğradım', 'Gördüm', 'Gezdim', 'Avucumun içi']
     : ['Passed through', 'Visited', 'Explored', 'Know by heart'];
   const features: [string, number, number?][] = [
-    [t('Ülke ve bölge', 'Countries & territories'), o.n, o.all],
+    [t('Ülke', 'Countries'), o.n, o.all],
     [t('BM üyesi ülke', 'UN member states'), o.un, o.unAll],
     [t('Kıta', 'Continents'), o.conts.filter((c) => c.v).length, 7],
     [t('Şehir', 'Cities'), o.cities],
@@ -78,7 +78,7 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
     [t('Başkent', 'Capitals'), capitals.length],
   ];
   const shares: [string, number, number][] = [
-    [t('Ülkeler ve bölgeler', 'Countries & territories'), o.n, o.all],
+    [t('Ülkeler', 'Countries'), o.n, o.all],
     [t('Gittiğim ülkelerin karalardaki payı', 'Share of world land area'), o.area, o.areaAll],
     [t('Bu ülkelerde yaşayan dünya nüfusu', 'Share of world population'), o.pop, o.popAll],
   ];
@@ -107,7 +107,7 @@ export default function Report({ log, book, l }: { log: Log; book: Book; l: Lang
   return (
     <div className="rp">
       <div className="at-heading">
-        <h2>{t('Seyahat karnem', 'My travel statistics')}</h2>
+        <h2>{t('Seyahatname', 'Travelogue')}</h2>
         <a href={root + '#karne'}>
           {t('Klasik görünüm', 'Classic view')}
           <ArrowUpRight size={16} />

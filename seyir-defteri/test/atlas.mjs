@@ -45,6 +45,12 @@ try {
   await open('/atlas?dil=tr', '.at-geo path');
   await wait('nav button[title="English"]');
   assert.equal(await count('.at-cards a'), 3);
+  assert.equal(await text('[data-page=stats] span'), 'Seyahatname');
+  assert.match(await text('.at-counts button'), /^43\s*Ülke$/);
+  await click('.at-tools button:first-child');
+  await wait('.at-country-label text');
+  assert.equal(await count('.at-hit[aria-label="İstanbul"]'), 0);
+  await click('.at-tools button:nth-child(3)');
   assert.match(await text('.at-cards'), /Kamboçya[\s\S]*Türkiye[\s\S]*Japonya/);
   await click('.at-switch button:nth-child(2)');
   await wait('.at-switch button:nth-child(2)[aria-pressed=true]');
@@ -81,6 +87,8 @@ try {
   await click('[data-page=stats]');
   await wait('a[href*="whc.unesco.org/en/list/668"]');
   assert.equal(await count('[data-report]'), 10);
+  assert.equal(await text('.rp h2'), 'Seyahatname');
+  assert.equal(await text('.rp-totals span'), 'Ülke');
   assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
     '43',
     '36',

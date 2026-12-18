@@ -1129,7 +1129,7 @@ a.btn{text-decoration:none}
       </div>
     </section>
     <section class="view" id="v-ulkeler" aria-label="Ülkeler" hidden></section>
-    <section class="view" id="v-karne" aria-label="Karne" hidden></section>
+    <section class="view" id="v-karne" aria-label="Seyahatname" hidden></section>
     <section class="view" id="v-planlar" aria-label="Planlar" hidden></section>
     <section class="view" id="v-album" aria-label="Albüm" hidden></section>
     <section class="view" id="v-ulke" aria-label="Ülke sayfası" hidden></section>
@@ -1137,7 +1137,7 @@ a.btn{text-decoration:none}
   <nav class="tabs" aria-label="Bölümler">
     <button class="tab" data-tab="harita"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Harita</button>
     <button class="tab" data-tab="ulkeler"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Ülkeler</button>
-    <button class="tab" data-tab="karne"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Karne</button>
+    <button class="tab" data-tab="karne"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Seyahatname</button>
     <button class="tab" data-tab="planlar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" stroke-dasharray="2.5 2.5"/></svg>Planlar</button>
     <button class="tab" data-tab="album"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.3"/></svg>Albüm</button>
   </nav>
@@ -1801,6 +1801,7 @@ millerRaw.invert = (x, y) => [x, 2.5 * Math.atan(Math.exp(0.8 * y)) - 0.625 * Ma
 const flatBox = () => ({ type: 'MultiPoint', coordinates: [[-179.999, FLAT_LAT[0]], [179.999, FLAT_LAT[1]], [0, FLAT_LAT[0]], [0, FLAT_LAT[1]]] });
 /* şehir ve yer işaretleri dünya görünümünde gizli: bu yakınlıktan sonra ya da "işaretler" düğmesiyle görünür */
 const PIN_K = 2.5;
+const CITY_LABEL_K = 5;
 const CONT_BOX = { EU: [-24, 34, 45, 71.5], AS: [26, -11, 150, 76], AF: [-19, -35.5, 52, 38], NA: [-168, 7, -52, 73], SA: [-82, -56, -34, 13], OC: [110, -48, 180, 2] };
 
 /* etiketleri üst üste bindirmeden göster: önceliğe göre sırayla yerleştir */
@@ -1969,8 +1970,8 @@ function wmLabels() {
   for (const d of WM.lbl) {
     d.tw = (d.text.length + (d.snd ? d.snd.length + 1 : 0)) * (d.kind === 'p' ? 6 : 6.6 * lw) + 4;
     d.anchor = d.kind === 'p' ? 'start' : 'middle';
-    if (d.kind === 'c') d.ok = d.tiny ? k >= 5 : k >= 1.6 && d.bw * k >= d.tw * 0.62;
-    else d.ok = k >= 9;
+    if (d.kind === 'c') d.ok = d.tiny ? k >= 5 : k >= 1.06 && d.bw * k >= d.tw * 0.52;
+    else d.ok = k >= CITY_LABEL_K;
   }
   declutter(WM.lbl, WM.t, WM.w, WM.h);
 }
@@ -2026,7 +2027,7 @@ function renderTally() {
   $('#tally').setAttribute('lang', L === BAND.en ? 'en' : 'tr');
   $('#t-p').textContent = L.pct(pw);
   $('#t-cl').textContent = L.c(w.v); $('#t-sl').textContent = L.s(cities); $('#t-yl').textContent = L.y(sights); $('#t-pl').textContent = L.w;
-  $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülke ve bölgenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
+  $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülkenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);
   $('#conts').innerHTML = '<button class="chip" data-act="cont" data-k="">Dünya</button>' + Object.keys(CONT_BOX).map((k) => '<button class="chip" data-act="cont" data-k="' + k + '">' + CONT[k] + '</button>').join('');
@@ -2327,18 +2328,18 @@ function stats() {
 }
 function renderKarne() {
   const v = $('#v-karne');
-  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Karne, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
+  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Seyahatname, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
   const o = stats();
   const pl = (p) => '<b>' + esc(p.n) + '</b><small>' + esc(M[p.cc].tr) + ' · <span class="mono num">' + dms(p.lat, p.lng) + '</span></small>';
   let h = '<div class="wrap"><div class="kgrid">';
   h += '<div class="kc"><h2>Özet</h2><div class="tiles">' +
-    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>ülke ve bölge</span></div>' +
+    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>Ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.un + '<small>/ ' + o.unAll + '</small></b><span>BM üyesi ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.conts.filter((c) => c.v).length + '<small>/ 7</small></b><span>kıta</span></div>' +
     '<div class="tile"><b class="num">' + o.cities + '</b><span>şehir</span></div>' +
     '<div class="tile"><b class="num">' + o.sights + '</b><span>yer</span></div></div></div>';
   h += '<div class="kc h"><h2>Dünyadaki payım</h2><div class="share">' +
-    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Ülke ve bölgelerin ' + o.n + ' tanesi<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
+    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Gezdiğim ' + o.n + ' ülke<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.area, o.areaAll) + '</b><div>Gittiğim ülkelerin karalardaki payı<div class="bar"><i style="width:' + (o.area / o.areaAll) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.pop, o.popAll) + '</b><div>Dünya nüfusunun bu ülkelerde yaşayan kısmı<div class="bar"><i style="width:' + (o.pop / o.popAll) * 100 + '%"></i></div></div></div>' +
     '</div><p class="note">Kara payı Antarktika hariç ülke yüzölçümlerinden, nüfus payı Natural Earth tahminlerinden hesaplanır.</p></div>';

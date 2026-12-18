@@ -33,8 +33,8 @@ export default function Entry() {
   const Icon = report ? BarChart3 : list ? Globe2 : List;
   const text = report
     ? tr
-      ? 'Birleşik karne'
-      : 'Full report'
+      ? 'Seyahatname’ye dön'
+      : 'Back to Travelogue'
     : list
       ? tr
         ? 'Dünya haritası'

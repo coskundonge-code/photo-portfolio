@@ -24,6 +24,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import Link from 'next/link';
+import { cityLabelSpace, countryLabels, countryZoom, cityZoom } from '@/lib/atlas/mapLabels';
 import {
   Book,
   Lang,
@@ -174,25 +175,27 @@ export default function MapView({
   const known = (c: string) => visited.includes(c) && (!years || years.includes(c));
   const at = (coords: XY) =>
     globe && geoDistance(proj.invert!([500, 255])!, coords) > Math.PI / 2 ? null : proj(coords);
+  const showCountries = !compact && !photo && zoom >= countryZoom && zoom < cityZoom;
+  const labels = showCountries ? countryLabels(l, at, known, w, h, 21, zoom) : [];
   const icon = (c: string) => cover(book[c]);
   const marks = useMemo(() => {
-    if (compact) return [];
+    if (compact || (!photo && zoom < cityZoom)) return [];
     const frames = certified(book, log);
     const dated = year ? frames.filter((f) => f.date?.startsWith(year)) : frames;
     const pins = log.places.filter((p) => known(p.cc) && (!photo || dated.some((f) => f.point === p.id)));
-    const points: { p: Place; xy: XY; n: number; image?: string }[] = [];
+    const fits = cityLabelSpace(w, 21);
+    const points: { p: Place; xy: XY; n: number; label: boolean; image?: string }[] = [];
     for (const p of pins) {
       const xy = at([p.lng, p.lat]);
       if (!xy || xy[0] < 0 || xy[0] > w || xy[1] < 0 || xy[1] > h) continue;
-      const near = points.find(
-        (q) => Math.hypot(q.xy[0] - xy[0], q.xy[1] - xy[1]) < (photo ? 62 : zoom > 2 ? 20 : 9),
-      );
+      const near = points.find((q) => Math.hypot(q.xy[0] - xy[0], q.xy[1] - xy[1]) < (photo ? 62 : 20));
       const photos = photo ? dated.filter((f) => f.point === p.id) : [];
       if (near) {
         near.n += photo ? photos.length : 1;
         continue;
       }
-      points.push({ p, xy, n: photo ? photos.length : 1, image: photos[0]?.url });
+      const label = !photo && fits(xy[0], xy[1], placeName(p, l));
+      points.push({ p, xy, label, n: photo ? photos.length : 1, image: photos[0]?.url });
     }
     return points;
   }, [book, log, proj, photo, zoom, year, years, compact]);
@@ -212,6 +215,7 @@ export default function MapView({
     const k = Math.max(1, Math.min(12, n));
     if (k === 1 && !globe) pan([0, 0]);
     else if (!globe) pan([(shift[0] * k) / zoom, (shift[1] * k) / zoom]);
+    if (k < cityZoom && !photo) choose(undefined);
     setZoom(k);
   };
   const open = (cc: string, p?: Place) => {
@@ -356,7 +360,9 @@ export default function MapView({
                   : sat
                     ? focus === cc
                       ? '#deb87488'
-                      : 'transparent'
+                      : seen
+                        ? '#10c9b288'
+                        : 'transparent'
                     : focus === cc
                       ? '#e7bd78'
                       : seen
@@ -373,7 +379,32 @@ export default function MapView({
           );
         })}
         {globe && <circle cx="500" cy="255" r={236 * zoom} fill={`url(#${id}shade)`} pointerEvents="none" />}
-        {marks.map(({ p, xy, n, image }) => (
+        {labels.map(({ cc, x, y, seen, label }) => (
+          <g
+            key={cc}
+            transform={`translate(${rounded(x)},${rounded(y)})`}
+            className={seen ? 'at-hit at-country-label' : 'at-country-label'}
+            pointerEvents={seen ? 'auto' : 'none'}
+            role={seen ? 'button' : undefined}
+            tabIndex={seen ? 0 : undefined}
+            aria-label={byCode[cc][l]}
+            onClick={() => seen && open(cc)}
+            onKeyDown={(e) => {
+              if (seen && e.key === 'Enter') {
+                drag.current = null;
+                open(cc);
+              }
+            }}
+          >
+            {seen && <circle r="5" fill="#f3cf8e" stroke="#142c37" strokeWidth="1.5" />}
+            {label && (
+              <text textAnchor="middle" y={seen ? -11 : 0} className="at-pintext" opacity={seen ? 1 : 0.74}>
+                {byCode[cc][l]}
+              </text>
+            )}
+          </g>
+        ))}
+        {marks.map(({ p, xy, n, image, label }) => (
           <g
             key={p.id}
             transform={`translate(${xy.map(rounded).join(',')})`}
@@ -411,8 +442,8 @@ export default function MapView({
               </>
             ) : (
               <>
-                <circle r={zoom > 2 ? 7 : 3.25} fill="#f3cf8e" stroke="#142c37" strokeWidth={1.4} />
-                {zoom > 3 && (
+                <circle r={7} fill="#f3cf8e" stroke="#142c37" strokeWidth={1.4} />
+                {label && (
                   <text x="11" y="4" className="at-pintext">
                     {placeName(p, l)}
                   </text>
@@ -423,7 +454,7 @@ export default function MapView({
         ))}
         {!compact &&
           !photo &&
-          zoom < 2.5 &&
+          zoom < countryZoom &&
           order.map((c, i) => {
             const point =
               log.places.find(

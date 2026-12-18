@@ -60,6 +60,9 @@
   line-height: 0.88;
   margin: 0 0 35px;
 }
+.at-intro h1 {
+  font-size: clamp(65px, 6.3vw, 118px);
+}
 .at h1 em {
   display: block;
   color: var(--gold);
@@ -962,6 +965,9 @@ body:has(.at-dialog[open]) {
   .at h1 {
     font-size: 68px;
   }
+  .at-intro h1 {
+    font-size: 58px;
+  }
   .at-counts button {
     font-size: 12px;
     padding: 0 11px;
@@ -1019,7 +1025,7 @@ body:has(.at-dialog[open]) {
   .at-intro h1 {
     grid-column: 1;
     grid-row: 2;
-    font-size: clamp(40px, 7.5vw, 58px);
+    font-size: clamp(36px, 6.5vw, 51px);
     margin: 0;
   }
   .at-counts {
@@ -1161,7 +1167,7 @@ body:has(.at-dialog[open]) {
   }
   .at-intro h1 {
     grid-column: 1/-1;
-    font-size: clamp(49px, 12.7vw, 66px);
+    font-size: clamp(42px, 11vw, 57px);
   }
   .at-search {
     font-size: 0;

@@ -8,6 +8,7 @@ millerRaw.invert = (x, y) => [x, 2.5 * Math.atan(Math.exp(0.8 * y)) - 0.625 * Ma
 const flatBox = () => ({ type: 'MultiPoint', coordinates: [[-179.999, FLAT_LAT[0]], [179.999, FLAT_LAT[1]], [0, FLAT_LAT[0]], [0, FLAT_LAT[1]]] });
 /* şehir ve yer işaretleri dünya görünümünde gizli: bu yakınlıktan sonra ya da "işaretler" düğmesiyle görünür */
 const PIN_K = 2.5;
+const CITY_LABEL_K = 5;
 const CONT_BOX = { EU: [-24, 34, 45, 71.5], AS: [26, -11, 150, 76], AF: [-19, -35.5, 52, 38], NA: [-168, 7, -52, 73], SA: [-82, -56, -34, 13], OC: [110, -48, 180, 2] };
 
 /* etiketleri üst üste bindirmeden göster: önceliğe göre sırayla yerleştir */
@@ -176,8 +177,8 @@ function wmLabels() {
   for (const d of WM.lbl) {
     d.tw = (d.text.length + (d.snd ? d.snd.length + 1 : 0)) * (d.kind === 'p' ? 6 : 6.6 * lw) + 4;
     d.anchor = d.kind === 'p' ? 'start' : 'middle';
-    if (d.kind === 'c') d.ok = d.tiny ? k >= 5 : k >= 1.6 && d.bw * k >= d.tw * 0.62;
-    else d.ok = k >= 9;
+    if (d.kind === 'c') d.ok = d.tiny ? k >= 5 : k >= 1.06 && d.bw * k >= d.tw * 0.52;
+    else d.ok = k >= CITY_LABEL_K;
   }
   declutter(WM.lbl, WM.t, WM.w, WM.h);
 }
@@ -233,7 +234,7 @@ function renderTally() {
   $('#tally').setAttribute('lang', L === BAND.en ? 'en' : 'tr');
   $('#t-p').textContent = L.pct(pw);
   $('#t-cl').textContent = L.c(w.v); $('#t-sl').textContent = L.s(cities); $('#t-yl').textContent = L.y(sights); $('#t-pl').textContent = L.w;
-  $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülke ve bölgenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
+  $('#t-sub').innerHTML = 'Dünyadaki ' + w.all + ' ülkenin <b>%' + pw + '</b>’' + iyelik(pw) + ' · 7 kıtanın <b>' + w.conts + '</b>’' + iyelik(w.conts);
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);
   $('#conts').innerHTML = '<button class="chip" data-act="cont" data-k="">Dünya</button>' + Object.keys(CONT_BOX).map((k) => '<button class="chip" data-act="cont" data-k="' + k + '">' + CONT[k] + '</button>').join('');

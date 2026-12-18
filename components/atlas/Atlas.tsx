@@ -320,14 +320,11 @@ export default function Atlas({ cc, book, log, local }: Props) {
                     </h1>
                     <div className="at-counts">
                       {[
-                        [codes.length, tr ? 'Ülke ve bölge' : 'Countries & territories'],
+                        [codes.length, tr ? 'Ülke' : 'Countries'],
                         [log.places.filter((p) => p.k === 'c').length, tr ? 'Şehir' : 'Cities'],
                         [log.places.filter((p) => p.k !== 'c').length, tr ? 'Yer' : 'Places'],
-                      ].map(([n, t]) => (
-                        <button
-                          key={t}
-                          onClick={() => jump(t === (tr ? 'Ülke ve bölge' : 'Countries & territories') ? 1 : 3)}
-                        >
+                      ].map(([n, t], i) => (
+                        <button key={t} onClick={() => jump(i === 0 ? 1 : 3)}>
                           <b>{n}</b>
                           {t}
                         </button>

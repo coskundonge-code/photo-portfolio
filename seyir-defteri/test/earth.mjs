@@ -48,19 +48,55 @@ try {
     'Hakkında',
     'İletişim',
   ]);
+  const totals = () =>
+    page.$$eval('.eg-stats span', (es) =>
+      es.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]),
+    );
+  const expected = [
+    ['43', 'Ülke'],
+    ['127', 'Şehir'],
+    ['6', 'Kıta'],
+  ];
+  assert.deepEqual(await totals(), expected);
+  assert.equal(await page.$eval('.eg-jump a[href$="#stats"]', (e) => e.textContent), 'Seyahatname');
   assert.equal(await count('.eg-feature'), 3);
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.eg-photo img')].every((e) => e.naturalWidth > 0),
   );
   assert.equal(await count('.eg-feature[data-cc=JP] small'), 1);
+  // Sample the actual vector overlay at the centre of Türkiye, away from its border.
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('.eg-borders');
+    const r = canvas.getBoundingClientRect();
+    const m = document.querySelector('.eg-pin[data-cc=TR] i').getBoundingClientRect();
+    const x = ((m.left + m.width / 2 - r.left) * canvas.width) / r.width;
+    const y = ((m.top + m.height / 2 - r.top) * canvas.height) / r.height;
+    const [red, green, blue, alpha] = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+    return green > 150 && blue > 130 && red < 60 && alpha > 90 && alpha < 200;
+  });
   await shot('harita');
   const [x, y] = await at('.eg-zone');
   const [a, b] = await at('[data-cc=TR] i');
   await page.mouse.move(a, b);
   await page.mouse.wheel({ deltaY: -220 });
   await zoomed();
+  await wait('.eg-zone[data-level=countries] .eg-named[data-cc=TR]');
+  assert.equal(await page.$eval('.eg-named[data-cc=TR]', (e) => e.textContent), 'Türkiye');
+  assert.equal(await count('.eg-pin[href*="durak="]'), 0);
   const [u, v] = await at('[data-cc=TR] i');
   assert.ok(Math.hypot(u - a, v - b) < 4, 'zoom anchor changed');
+  for (const zoom of [2, 4, 6]) {
+    await page.mouse.wheel({ deltaY: -240 });
+    await page.waitForFunction((z) => +document.querySelector('.eg-zone').dataset.zoom > z, {}, zoom);
+  }
+  await wait('.eg-zone[data-level=cities] .eg-named[href*="durak="]');
+  assert.ok(await count('.eg-pin[aria-label="İstanbul"][href*="durak=p7"]'));
+  await shot('sehirler');
+  for (const zoom of [6, 4, 2]) {
+    await page.mouse.wheel({ deltaY: 240 });
+    await page.waitForFunction((z) => +document.querySelector('.eg-zone').dataset.zoom < z, {}, zoom);
+  }
+  await wait('.eg-zone[data-level=countries] .eg-named');
   await page.mouse.wheel({ deltaY: 220 });
   await wait('.eg-zone[data-zoom="1.000"]');
   await page.mouse.down();
@@ -71,7 +107,8 @@ try {
   await tool('Başlangıca dön');
   await wait('.eg-zone[data-lon="56.000"]');
   await tool('Tam ekran');
-  await wait('.eg-full');
+  await wait('.eg-full .eg-stats');
+  assert.deepEqual(await totals(), expected);
   await close();
   await page.waitForSelector('.eg-full', { hidden: true });
   await tool('Kapakları gizle');
@@ -98,7 +135,8 @@ try {
   await tool('Yaklaş');
   await tool('Yaklaş');
   await tool('Yaklaş');
-  await wait('.eg-named');
+  await wait('.eg-zone[data-level=countries] .eg-named');
+  assert.equal(await count('.eg-pin[href*="durak="]'), 0);
   await shot('yakin');
   await tool('Uzaklaş');
   await tool('Başlangıca dön');
@@ -118,6 +156,7 @@ try {
   await home();
   await click('.eg-jump a[href$="#stats"]');
   await wait('.rp');
+  assert.equal(await page.$eval('.rp h2', (e) => e.textContent), 'Seyahatname');
   assert.equal(await count('[data-report]'), 10);
   await home();
   await click('.eg-base a');
@@ -186,6 +225,8 @@ try {
   await touch('touchMove', 56);
   await touch('touchEnd', 0);
   await zoomed();
+  await wait('.eg-zone[data-level=countries] .eg-named');
+  assert.equal(await count('.eg-pin[href*="durak="]'), 0);
   await page.tap('button[aria-label="Başlangıca dön"]');
   await wait('.eg-zone[data-zoom="1.000"]');
   await page.tap('[data-cc=TR] .eg-photo');

@@ -683,6 +683,8 @@ await part('9. gece haritası: düz harita, sayı bandı ve dili, işaretler dü
     const k = () => page.evaluate(() => { const m = /scale\(([\d.]+)/.exec(document.querySelector('#wmap .pins').parentNode.getAttribute('transform') || ''); return m ? +m[1] : 1; });
     await click(page, '[data-act="zin"]'); await until(async () => (await k()) > 1.85, 3000);
     ok((await look(page)).far === true, 'bir kez yakınlaşınca (×1,9) işaretler hâlâ gizli → ölçek ' + (await k()));
+    const labels = await page.evaluate(() => Array.from(document.querySelectorAll('#wmap text.lb')).filter((t) => t.style.display !== 'none').map((t) => t.classList.contains('city')));
+    ok(labels.length > 0 && !labels.some(Boolean), 'ilk yakınlaşmada yalnız ülke adları görünüyor');
     await click(page, '[data-act="zin"]');
     const near = await until(async () => ((await look(page)).far === false ? true : false), 4000);
     ok(near === true, 'iki kez yakınlaşınca işaretler kendiliğinden görünüyor → ölçek ' + (await k()));

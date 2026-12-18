@@ -421,7 +421,7 @@ export default function Country(props: Context) {
         <div className="at-heading">
           <h2>{tr ? 'Gezi defteri' : 'Travel notes'}</h2>
           <a href={atlas + '#stats'}>
-            {tr ? 'Karnem' : 'My stats'} <ArrowUpRight size={17} />
+            {tr ? 'Seyahatname' : 'Travelogue'} <ArrowUpRight size={17} />
           </a>
         </div>
         <div className="at-metrics">

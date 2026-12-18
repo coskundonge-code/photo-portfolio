@@ -17,12 +17,21 @@ import {
   type Frame,
 } from '@/lib/atlas/model';
 import { ATLAS_ENABLED } from '@/lib/features';
+import { cityLabelSpace, cityZoom, countryLabels, countryZoom } from '@/lib/atlas/mapLabels';
 import { geography } from '@/lib/atlas/geography';
 import { useGlobe, geographic, XY } from './useGlobe';
 import { clamp } from './terrain';
 
 type Covers = Record<string, Pick<Frame, 'url' | 'sample' | 'verified'> | undefined>;
-const mainPoint: Record<string, string> = { KH: 'p118', TR: 'p7', JP: 'p86', BR: 'p63' };
+type Marker = {
+  x: number;
+  y: number;
+  cc: string;
+  point?: Place;
+  seen: boolean;
+  star: boolean;
+  label: boolean;
+};
 export const destination = (cc: string, visited: boolean, stop?: string) =>
   ATLAS_ENABLED && visited
     ? href(cc) + (stop ? '?durak=' + encodeURIComponent(stop) + '#rota' : '')
@@ -99,8 +108,8 @@ export default function Globe({
     )?.f.properties.cc;
     return cc ? { cc, x, y } : undefined;
   };
-  // Vector borders stay crisp as the satellite raster is enlarged. Draw them
-  // separately from the textures and keep them out of the gesture hot path.
+  // Keep the travel overlay attached to the globe during gestures. Defer
+  // the remaining borders until idle so dragging stays responsive.
   useEffect(() => {
     const el = overlay.current;
     if (!el || !w || !h) return;
@@ -112,60 +121,72 @@ export default function Globe({
     const ctx = el.getContext('2d')!;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    if (busy && ready) return;
     const draw = geoPath(projection, ctx);
-    ctx.lineWidth = zoom > 2 ? 0.85 : 0.52;
-    ctx.strokeStyle = zoom > 2 ? '#cbdfe26e' : '#c2d9e438';
+    if (!busy || !ready) {
+      ctx.lineWidth = zoom > 2 ? 0.85 : 0.52;
+      ctx.strokeStyle = zoom > 2 ? '#cbdfe26e' : '#c2d9e438';
+      ctx.beginPath();
+      for (const { f } of countries) draw(f);
+      if (!ready) {
+        ctx.fillStyle = '#355867';
+        ctx.fill();
+      }
+      ctx.stroke();
+    }
     ctx.beginPath();
-    for (const { f } of countries) draw(f);
-    if (!ready) {
-      ctx.fillStyle = '#355867';
-      ctx.fill();
+    for (const { f } of countries) {
+      if (visited.has(f.properties.cc)) draw(f);
     }
+    ctx.fillStyle = '#10c9b288';
+    ctx.fill();
+    ctx.lineWidth = zoom > 2 ? 1.15 : 0.85;
+    ctx.strokeStyle = '#92ffdfc9';
     ctx.stroke();
-  }, [projection, ready, busy, countries, w, h, zoom]);
+  }, [projection, ready, busy, countries, visited, w, h, zoom]);
   const active = hover && countries.find((c) => c.f.properties.cc === hover.cc);
-  const pins = useMemo(() => {
-    const byCountry = new Map<string, Place[]>();
-    for (const p of log.places) {
-      if (!visited.has(p.cc)) continue;
-      const list = byCountry.get(p.cc) ?? [];
-      list.push(p);
-      byCountry.set(p.cc, list);
-    }
-    const featured = [...order, ...Object.keys(covers).filter((c) => !order.includes(c) && covers[c])];
-    const all: Array<{ point: Place; lead: boolean }> = [];
-    for (const cc of Array.from(visited)) {
-      const ps = byCountry.get(cc) ?? [];
-      const first = ps.find((p) => p.id === mainPoint[cc]) || ps[0];
-      const [lat, lng] = byCode[cc].ll;
-      all.push({ point: first || { id: '', cc, n: '', k: '', lat, lng }, lead: true });
-      for (const p of ps) if (p !== first) all.push({ point: p, lead: false });
-    }
-    return all
-      .map((item) => ({ ...item, star: item.lead && featured.includes(item.point.cc) }))
-      .sort((a, b) => Number(b.star) - Number(a.star) || Number(b.lead) - Number(a.lead));
-  }, [log, visited, covers]);
+  const level = zoom < countryZoom ? 'world' : zoom < cityZoom ? 'countries' : 'cities';
+  const featured = useMemo(
+    () => [...order, ...Array.from(visited).filter((c) => !order.includes(c) && covers[c])],
+    [visited, covers],
+  );
   const markers = useMemo(() => {
-    const shown: { x: number; y: number; star: boolean; point: Place; label: boolean }[] = [];
+    const shown: Marker[] = [];
     const small = w < 520;
-    for (const { point, star, lead } of pins) {
-      if (!lead && zoom < 1.7) continue;
-      const coord: XY = [point.lng, point.lat];
-      if (geoDistance([lon, lat], coord) > Math.PI / 2 - 0.014) continue;
-      const [x, y] = projection(coord)!;
-      if (x < 3 || x > w - 3 || y < 4 || y > h - 3) continue;
-      const feature = photos && star && zoom < 2.25;
-      const gap = feature ? (small ? 59 : 94) : zoom >= 2 ? 14 : small ? 8 : 11;
-      if (shown.some((p) => Math.hypot(x - p.x, y - p.y) < gap)) continue;
-      const label =
-        zoom >= 2.25 &&
-        x < w - 86 &&
-        !shown.some((p) => p.label && Math.abs(p.y - y) < 22 && Math.abs(p.x - x) < 106);
-      shown.push({ x, y, star: feature, point, label });
+    const project = (coord: XY) =>
+      geoDistance([lon, lat], coord) > Math.PI / 2 - 0.014 ? null : projection(coord);
+    if (level === 'countries') {
+      return countryLabels(l, project, (cc) => visited.has(cc), w, h, small ? 12 : 14, zoom)
+        .map((m): Marker => ({ ...m, star: false }))
+        .reverse();
+    }
+    if (level === 'world') {
+      for (const cc of Array.from(new Set([...featured, ...Array.from(visited)]))) {
+        if (!visited.has(cc)) continue;
+        const [lat, lng] = byCode[cc].ll;
+        const xy = project([lng, lat]);
+        if (!xy) continue;
+        const [x, y] = xy;
+        const star = photos && featured.includes(cc);
+        const gap = star ? (small ? 59 : 94) : small ? 8 : 11;
+        if (shown.some((p) => Math.hypot(x - p.x, y - p.y) < gap)) continue;
+        shown.push({ x, y, star, cc, seen: true, label: false });
+      }
+    } else {
+      const fits = cityLabelSpace(w, 13);
+      for (const point of log.places) {
+        const { cc, lng, lat } = point;
+        if (!visited.has(cc)) continue;
+        const xy = project([lng, lat]);
+        if (!xy) continue;
+        const [x, y] = xy;
+        if (x < 4 || x > w - 4 || y < 4 || y > h - 4) continue;
+        if (shown.some((p) => Math.hypot(x - p.x, y - p.y) < 14)) continue;
+        const label = fits(x, y, placeName(point, l));
+        shown.push({ x, y, cc, star: false, point, seen: true, label });
+      }
     }
     return shown.reverse();
-  }, [projection, pins, zoom, lon, lat, w, h, photos]);
+  }, [projection, l, log, visited, featured, level, zoom, lon, lat, w, h, photos]);
   const ring = {
     width: Math.min(radius * 2, Math.hypot(w, h) + 4),
     height: Math.min(radius * 2, Math.hypot(w, h) + 4),
@@ -184,12 +205,13 @@ export default function Globe({
         ref={zone}
         data-zoom={zoom.toFixed(3)}
         data-lon={lon.toFixed(3)}
+        data-level={level}
         tabIndex={0}
         role="region"
         aria-label={
           tr
-            ? 'Dünya haritası. Oklarla döndürün, artı ve eksi ile yakınlaştırıp uzaklaştırın.'
-            : 'World map. Use arrow keys to rotate, plus and minus to zoom.'
+            ? 'Dünya haritası. Turkuaz renk, gezdiğim ülkeleri gösterir. Oklarla döndürün, artı ve eksi ile yakınlaştırıp uzaklaştırın.'
+            : 'World map. Visited countries are turquoise. Use arrow keys to rotate, plus and minus to zoom.'
         }
         onKeyDown={(e) => {
           if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', '+', '=', '-'].includes(e.key)) {
@@ -228,26 +250,29 @@ export default function Globe({
             </div>
           </>
         )}
-        {markers.map(({ x, y, star, point: p, label }) => {
-          const cc = p.cc,
-            photo = covers[cc];
-          const city = zoom >= 2.25 && p.id;
-          const name = city ? placeName(p, l) : byCode[cc][l];
+        {markers.map(({ x, y, cc, seen, star, point, label }) => {
+          const photo = covers[cc];
+          const name = point ? placeName(point, l) : byCode[cc][l];
           const below =
             cc === 'KH' ? y < h * 0.73 : y < Math.min(h * 0.35, Math.max(92, Math.min(171, h * 0.203)));
           const offset = clamp(x, Math.min(72, w * 0.16), w - Math.min(72, w * 0.16)) - x;
           return (
             <a
-              key={p.id || cc}
-              href={destination(cc, true, city || undefined)}
+              key={point?.id || cc}
+              href={destination(cc, seen, point?.id)}
               aria-label={name}
               data-cc={cc}
-              className={'eg-pin' + (star ? ' eg-feature' : '') + (label ? ' eg-named' : '')}
+              className={
+                'eg-pin' +
+                (star ? ' eg-feature' : '') +
+                (label ? ' eg-named' : '') +
+                (seen ? '' : ' eg-other')
+              }
               style={{ left: x, top: y }}
               draggable={false}
               onMouseEnter={() => set(undefined)}
             >
-              <i />
+              {seen && <i />}
               {star ? (
                 <span
                   className={'eg-flag ' + (below ? 'eg-south' : 'eg-north')}
@@ -281,9 +306,12 @@ export default function Globe({
       <div className="eg-tools">
         <button
           type="button"
+          disabled={level !== 'world'}
           aria-label={visibility}
           aria-pressed={photos}
-          title={visibility}
+          title={
+            level === 'world' ? visibility : tr ? 'Kapaklar dünya görünümünde' : 'Covers appear in world view'
+          }
           onClick={() => show((v) => !v)}
         >
           {photos ? <Camera size={18} /> : <CameraOff size={18} />}

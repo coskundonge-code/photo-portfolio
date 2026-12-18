@@ -33,18 +33,18 @@ function stats() {
 }
 function renderKarne() {
   const v = $('#v-karne');
-  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Karne, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
+  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Seyahatname, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
   const o = stats();
   const pl = (p) => '<b>' + esc(p.n) + '</b><small>' + esc(M[p.cc].tr) + ' · <span class="mono num">' + dms(p.lat, p.lng) + '</span></small>';
   let h = '<div class="wrap"><div class="kgrid">';
   h += '<div class="kc"><h2>Özet</h2><div class="tiles">' +
-    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>ülke ve bölge</span></div>' +
+    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>Ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.un + '<small>/ ' + o.unAll + '</small></b><span>BM üyesi ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.conts.filter((c) => c.v).length + '<small>/ 7</small></b><span>kıta</span></div>' +
     '<div class="tile"><b class="num">' + o.cities + '</b><span>şehir</span></div>' +
     '<div class="tile"><b class="num">' + o.sights + '</b><span>yer</span></div></div></div>';
   h += '<div class="kc h"><h2>Dünyadaki payım</h2><div class="share">' +
-    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Ülke ve bölgelerin ' + o.n + ' tanesi<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
+    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Gezdiğim ' + o.n + ' ülke<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.area, o.areaAll) + '</b><div>Gittiğim ülkelerin karalardaki payı<div class="bar"><i style="width:' + (o.area / o.areaAll) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.pop, o.popAll) + '</b><div>Dünya nüfusunun bu ülkelerde yaşayan kısmı<div class="bar"><i style="width:' + (o.pop / o.popAll) * 100 + '%"></i></div></div></div>' +
     '</div><p class="note">Kara payı Antarktika hariç ülke yüzölçümlerinden, nüfus payı Natural Earth tahminlerinden hesaplanır.</p></div>';

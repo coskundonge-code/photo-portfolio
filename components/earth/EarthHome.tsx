@@ -34,7 +34,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const t = (a: string, b: string) => (tr ? a : b);
   const codes = useMemo(() => ccList(log), [log]);
   const continents = new Set(codes.map((c) => byCode[c].k)).size;
-  const cities = log.places.filter((p) => p.k === 'c' && codes.includes(p.cc)).length;
+  const cities = log.places.filter((p) => p.k === 'c').length;
   const stats = ATLAS_ENABLED ? atlas + '#stats' : root + '#karne',
     trips = ATLAS_ENABLED ? atlas + '#countries' : root + '#ulkeler';
   useEffect(() => {
@@ -79,11 +79,29 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
       : [];
     return [...countries, ...places];
   }, [query, codes, log, l]);
+  const totals = (
+    <Link href={stats} className="eg-stats">
+      <span>
+        <b>{codes.length}</b>
+        <small>{t('Ülke', 'Countries')}</small>
+      </span>
+      <span>
+        <b>{cities}</b>
+        <small>{t('Şehir', 'Cities')}</small>
+      </span>
+      <span>
+        <b>{continents}</b>
+        <small>{t('Kıta', 'Continents')}</small>
+      </span>
+    </Link>
+  );
   return (
     <main className={'eg' + (full ? ' eg-full' : '')} lang={l}>
       <div className="eg-stars" aria-hidden="true" />
       <Globe log={log} covers={preview} l={l} full={full} toggle={() => expand(!full)} />
-      {!full && (
+      {full ? (
+        totals
+      ) : (
         <section className="eg-title">
           <div className="eg-kicker">
             <Compass size={22} strokeWidth={1.25} />
@@ -93,20 +111,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           <h1>
             {t('Seyir', 'Travel')} <em>{t('Defteri', 'Log')}</em>
           </h1>
-          <Link href={stats} className="eg-stats">
-            <span>
-              <b>{continents}</b>
-              {t('Kıta', 'Continents')}
-            </span>
-            <span>
-              <b>{codes.length}</b>
-              {t('Ülke ve bölge', 'Countries & regions')}
-            </span>
-            <span>
-              <b>{cities}</b>
-              {t('Şehir', 'Cities')}
-            </span>
-          </Link>
+          {totals}
           <button
             className="eg-find"
             onClick={() => {
@@ -125,7 +130,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
             </Link>
             <Link href={stats}>
               <BarChart3 size={17} />
-              {t('Karnem', 'My stats')}
+              {t('Seyahatname', 'Travelogue')}
             </Link>
           </div>
         </section>
@@ -211,8 +216,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           </p>
           <p>
             {t(
-              'Altın noktalar ziyaret edilen yerleri gösterir. Kapaklar ülke seçkisidir.',
-              'Gold points indicate visited places. Covers represent country selections.',
+              'Turkuaz alanlar gezdiğim ülkeleri, altın noktalar duraklarımı gösterir. Fotoğraflar ülke seçkilerini açar.',
+              'Turquoise marks the countries I visited. Gold dots show my stops. Select a photo to open the country collection.',
             )}
           </p>
           <p>
