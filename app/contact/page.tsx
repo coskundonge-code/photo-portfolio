@@ -1,31 +1,40 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { getSettings, getProjects } from '@/lib/supabase';
+import { getSettings } from '@/lib/supabase';
+import { emailDraft, instagramHandle } from '@/lib/contact';
 import { useLanguage } from '@/lib/language';
-import { Settings, Project } from '@/lib/types';
+import type { Settings } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 
+const subjects = ['photography', 'travel', 'permission', 'collaboration', 'other'];
+
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadData = async () => {
-      const [settingsData, projectsData] = await Promise.all([
-        getSettings(),
-        getProjects()
-      ]);
-      setSettings(settingsData);
-      setProjects(projectsData);
+      setSettings(await getSettings());
       setLoading(false);
     };
     loadData();
   }, []);
+
+  const email = settings?.email?.trim();
+  const instagram = instagramHandle(settings?.instagram);
+
+  function openDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!email) return;
+    const fields = new FormData(event.currentTarget);
+    const field = (name: string) => String(fields.get(name) || '').trim();
+    const subject = t('contact.' + field('subject'));
+    window.location.href = emailDraft(email, subject, field('message'), field('name'), field('email'));
+  }
 
   if (loading) {
     return (
@@ -36,8 +45,8 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-white">
-      <Navigation projects={projects} settings={settings} />
+    <main className="min-h-screen bg-white" lang={language}>
+      <Navigation settings={settings} />
 
       <section className="pt-28 pb-20">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
@@ -57,28 +66,28 @@ export default function ContactPage() {
               <h2 className="text-lg font-medium mb-6">{t('contact.contactInfo')}</h2>
 
               <div className="space-y-6">
-                {settings?.email && (
+                {email && (
                   <div>
                     <p className="text-sm text-neutral-500 mb-1">{t('contact.email')}</p>
                     <a
-                      href={`mailto:${settings.email}`}
-                      className="text-black hover:underline"
+                      href={`mailto:${email}`}
+                      className="text-black hover:underline break-words"
                     >
-                      {settings.email}
+                      {email}
                     </a>
                   </div>
                 )}
 
-                {settings?.instagram && (
+                {instagram && (
                   <div>
                     <p className="text-sm text-neutral-500 mb-1">Instagram</p>
                     <a
-                      href={`https://instagram.com/${settings.instagram.replace('@', '')}`}
+                      href={`https://instagram.com/${instagram}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-black hover:underline"
                     >
-                      {settings.instagram}
+                      @{instagram}
                     </a>
                   </div>
                 )}
@@ -99,9 +108,9 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-10 pt-8 border-t border-neutral-200">
-                <h3 className="font-medium mb-4">{t('contact.orderInfo')}</h3>
+                <h3 className="font-medium mb-4">{t('contact.photoInfo')}</h3>
                 <p className="text-sm text-neutral-500 leading-relaxed">
-                  {t('contact.orderInfoText')}
+                  {t('contact.photoInfoText')}
                 </p>
               </div>
             </div>
@@ -110,12 +119,15 @@ export default function ContactPage() {
             <div>
               <h2 className="text-lg font-medium mb-6">{t('contact.sendMessage')}</h2>
 
-              <form className="space-y-5">
+              <form className="space-y-5" onSubmit={openDraft}>
                 <div>
-                  <label className="block text-sm text-neutral-600 mb-2">
+                  <label htmlFor="contact-name" className="block text-sm text-neutral-600 mb-2">
                     {t('contact.yourName')}
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
                     type="text"
                     required
                     className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors"
@@ -124,10 +136,13 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm text-neutral-600 mb-2">
+                  <label htmlFor="contact-email" className="block text-sm text-neutral-600 mb-2">
                     {t('contact.email')}
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors"
@@ -136,25 +151,30 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm text-neutral-600 mb-2">
+                  <label htmlFor="contact-subject" className="block text-sm text-neutral-600 mb-2">
                     {t('contact.subject')}
                   </label>
                   <select
+                    id="contact-subject"
+                    name="subject"
+                    required
+                    defaultValue=""
                     className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors bg-white"
                   >
-                    <option value="">{t('contact.selectSubject')}</option>
-                    <option value="order">{t('contact.aboutOrder')}</option>
-                    <option value="custom">{t('contact.customRequest')}</option>
-                    <option value="collab">{t('contact.collaboration')}</option>
-                    <option value="other">{t('contact.other')}</option>
+                    <option value="" disabled>{t('contact.selectSubject')}</option>
+                    {subjects.map((subject) => (
+                      <option key={subject} value={subject}>{t('contact.' + subject)}</option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm text-neutral-600 mb-2">
+                  <label htmlFor="contact-message" className="block text-sm text-neutral-600 mb-2">
                     {t('contact.yourMessage')}
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={5}
                     className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors resize-none"
@@ -164,10 +184,15 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 bg-black text-white text-sm tracking-wide hover:bg-neutral-800 transition-colors"
+                  disabled={!email}
+                  aria-describedby="contact-hint"
+                  className="w-full py-4 bg-black text-white text-sm tracking-wide hover:bg-neutral-800 transition-colors disabled:opacity-50"
                 >
-                  {t('contact.send')}
+                  {t('contact.openDraft')}
                 </button>
+                <p id="contact-hint" className="text-sm text-neutral-500 leading-relaxed">
+                  {t(email ? 'contact.draftHint' : 'contact.unavailable')}
+                </p>
               </form>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { Instagram, Mail, X, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Settings } from '@/lib/types';
 import { useAdminStore, type AdminLoginError } from '@/lib/store';
 import { useLanguage } from '@/lib/language';
+import { instagramHandle } from '@/lib/contact';
 import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
 
 interface FooterProps {
@@ -30,8 +31,8 @@ export default function Footer({ settings }: FooterProps) {
   const t = (key: string) => translate(key, ready ? language : 'tr');
 
   const siteName = settings?.site_name || 'COSKUN DONGE';
-  const email = settings?.email || 'info@coskundunge.com';
-  const instagram = settings?.instagram;
+  const email = settings?.email;
+  const instagram = instagramHandle(settings?.instagram);
 
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
@@ -83,7 +84,7 @@ export default function Footer({ settings }: FooterProps) {
             <div className="md:col-span-2">
               <h3 className="text-xl font-semibold tracking-wider mb-4 text-black">{siteName}</h3>
               <p className="text-neutral-600 text-sm leading-relaxed max-w-md">
-                {t('footer.description')}
+                {t(SHOP_ENABLED ? 'footer.description' : 'footer.portfolioDescription')}
               </p>
             </div>
 
@@ -120,16 +121,18 @@ export default function Footer({ settings }: FooterProps) {
             <div>
               <h4 className="text-sm font-semibold mb-4 text-black tracking-wide">{t('footer.contact')}</h4>
               <div className="space-y-3">
-                <a 
-                  href={`mailto:${email}`} 
-                  className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  {email}
-                </a>
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    {email}
+                  </a>
+                )}
                 {instagram && (
                   <a 
-                    href={instagram}
+                    href={`https://instagram.com/${instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"

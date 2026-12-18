@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useMemo } from 'react';
-import { LayoutGrid, Frame as FrameIcon } from 'lucide-react';
+import { LayoutGrid, Frame as FrameIcon, SlidersHorizontal } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import GalleryGrid from '@/components/GalleryGrid';
@@ -28,7 +28,8 @@ export default function GalleryClient({
 }) {
   const [ready, mount] = useState(false),
     [filter, pick] = useState(''),
-    [framed, frame] = useState(false);
+    [framed, frame] = useState(true),
+    [showTools, setShowTools] = useState(false);
   const { language, t } = useLanguage(),
     l = ready ? language : 'tr',
     tr = l === 'tr';
@@ -52,7 +53,9 @@ export default function GalleryClient({
     const sync = () => {
       const q = new URLSearchParams(location.search);
       const value = q.has('project') ? 'project:' + q.get('project') : q.get('filter');
-      pick(options.find((o) => o.id === value)?.id || '');
+      const id = options.find((o) => o.id === value)?.id || '';
+      pick(id);
+      if (id) setShowTools(true);
     };
     sync();
     window.addEventListener('popstate', sync);
@@ -95,14 +98,49 @@ export default function GalleryClient({
       }),
     [selection],
   );
+  const toolsLabel = tr ? 'Galeri seçenekleri' : 'Gallery options';
   return (
     <>
-      <Navigation settings={settings} />
-      <main className="gl-wall" lang={l}>
-        <header>
-          <h1>
-            {t('nav.work', l)} <sup>{selection.length}</sup>
-          </h1>
+      <Navigation
+        settings={settings}
+        actions={
+          <button
+            type="button"
+            aria-label={toolsLabel}
+            title={toolsLabel}
+            aria-controls="gallery-tools"
+            aria-expanded={showTools}
+            className="relative p-2 hover:opacity-60"
+            onClick={() => setShowTools(!showTools)}
+          >
+            <SlidersHorizontal size={20} strokeWidth={1.5} />
+            {filter && <span className="absolute top-1 right-0 w-1.5 h-1.5 rounded-full bg-amber-700" />}
+          </button>
+        }
+      />
+      <main className="gl-wall min-h-screen pt-20 lg:pt-24" lang={l}>
+        <h1 className="sr-only">{t('nav.work', l)}</h1>
+        <div
+          id="gallery-tools"
+          className="gl-filters sticky top-16 lg:top-20 z-30"
+          hidden={!showTools}
+          role="group"
+          aria-label={toolsLabel}
+        >
+          <label>
+            <select
+              aria-label={tr ? 'Fotoğrafları filtrele' : 'Filter photographs'}
+              value={filter}
+              onChange={(e) => select(e.target.value)}
+            >
+              {options.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.title}
+                </option>
+              ))}
+            </select>
+            <output aria-live="polite">{selection.length}</output>
+          </label>
           <PhotoFilm
             key={filter}
             frames={frames}
@@ -110,15 +148,6 @@ export default function GalleryClient({
             label={tr ? 'Slayt gösterisi' : 'Slideshow'}
             l={l}
           />
-        </header>
-        <div className="gl-filters">
-          <div>
-            {options.map((o) => (
-              <button key={o.id} onClick={() => select(o.id)} aria-pressed={o.id === filter}>
-                {o.title}
-              </button>
-            ))}
-          </div>
           <button
             aria-label={tr ? 'Izgara' : 'Grid'}
             title={tr ? 'Izgara' : 'Grid'}

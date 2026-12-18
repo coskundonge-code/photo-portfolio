@@ -187,14 +187,21 @@ try {
     ids,
     fixtures.map((p) => p.id),
   );
-  assert.equal(await count('.gl-plain img'), ids.length);
+  const framed = '.gl-framed [data-photo-id] .border-black';
+  assert.equal(await count(framed), ids.length);
+  assert.equal(await page.$eval(framed, (e) => getComputedStyle(e).borderWidth), '8px');
+  assert.equal(await count('.gl-filters[hidden]'), 1);
   await page.waitForFunction(() =>
-    [...document.querySelectorAll('.gl-plain img')].every(
+    [...document.querySelectorAll('.gl-framed img')].every(
       (i) => i.getBoundingClientRect().top > innerHeight || i.naturalWidth > 0,
     ),
   );
+  await page.$eval('.gl-framed', (e) =>
+    Promise.all(e.getAnimations().map((a) => a.finished)).then(() => true),
+  );
   await shot('galeri');
-  await click('.gl-filters>div button:nth-child(2)');
+  await click('[aria-controls="gallery-tools"]');
+  await page.select('.gl-filters select', 'featured');
   assert.equal(await count('[data-photo-id]'), fixtures.filter((p) => p.is_featured).length);
   await page.goBack();
   await page.waitForFunction(
@@ -202,13 +209,18 @@ try {
     {},
     ids.length,
   );
-  await click('.gl-filters>div button:nth-child(3)');
+  await page.select('.gl-filters select', 'clean');
   assert.equal(await count('[data-photo-id]'), 85);
-  await click('.gl-filters>div button:first-child');
+  await page.select('.gl-filters select', '');
   assert.equal(await count('[data-photo-id]'), ids.length);
-  await click('.gl-filters>button:last-child');
+  await click('.gl-filters button[aria-label="Izgara"]');
+  assert.equal(await count('.gl-plain img'), ids.length);
+  await click('.gl-filters button[aria-label="Çerçeveli"]');
+  assert.equal(await count(framed), ids.length);
   await click('[data-photo-id]');
   await wait('button[aria-label="Sonraki"]');
+  await page.waitForFunction(() => document.querySelector('.gl-wall .fixed img')?.naturalWidth > 0);
+  await shot('galeri-buyuk');
   await close();
   await page.waitForSelector('button[aria-label="Sonraki"]', { hidden: true });
   await click('.at-film-launch');
@@ -218,8 +230,38 @@ try {
   await click('.site-links a[href="/about"]');
   await wait('section h1');
   await click('.site-links a[href="/contact"]');
-  await wait('section h1');
-  console.log('OK Gallery, all ' + ids.length + ' items, filter, back, frames, film, About and Contact');
+  await wait('select[name="subject"]');
+  const verifyContact = async (lang) => {
+    await wait('main[lang="' + lang + '"] #contact-subject');
+    const contact = await page.$eval('main', (e) => e.innerText);
+    assert.doesNotMatch(contact, /sipariş|teslimat|kargo|baskılar|orders?|delivery|prints|shipping/i);
+    assert.match(contact, lang === 'tr' ? /Bir fotoğraf hakkında/ : /About a photograph/);
+    assert.deepEqual(await page.$$eval('#contact-subject option', (els) => els.map((e) => e.value)), [
+      '',
+      'photography',
+      'travel',
+      'permission',
+      'collaboration',
+      'other',
+    ]);
+    assert.equal(await count('form button[type="submit"]:enabled'), 1);
+    assert.equal(await count('section a[href^="mailto:"]'), 1);
+    assert.equal(await count('section a[href="https://instagram.com/coskundonge"]'), 1);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  };
+  await verifyContact('tr');
+  await page.select('#contact-subject', 'permission');
+  await shot('iletisim');
+  await click('.site-nav button[title="English"]');
+  await verifyContact('en');
+  assert.equal(
+    await page.$eval('#contact-subject', (e) => e.selectedOptions[0].textContent),
+    'Permission to use a photograph',
+  );
+  await shot('contact');
+  console.log(
+    'OK Gallery, all ' + ids.length + ' items, filter, back, frames, film, About and TR/EN Contact',
+  );
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await home();
   await page.waitForFunction(() =>
@@ -252,9 +294,20 @@ try {
   await home();
   await page.tap('button[aria-label="Menü"]');
   await page.tap('nav a.block[href="/gallery"]');
-  await wait('.gl-plain');
+  await wait('.gl-framed');
   assert.equal(await count('[data-photo-id]'), ids.length);
+  assert.equal(await count(framed), ids.length);
+  await page.waitForFunction(() => document.querySelector('.gl-framed img')?.naturalWidth > 0);
+  await page.$eval('.gl-framed', (e) =>
+    Promise.all(e.getAnimations().map((a) => a.finished)).then(() => true),
+  );
+  await shot('galeri-mobil');
+  await page.tap('[aria-controls="gallery-tools"]');
+  await wait('.gl-filters select');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await visit('/contact', '#contact-subject');
+  await verifyContact('tr');
+  await shot('iletisim-mobil');
   console.log('OK phone pinch, tap, menu and gallery');
   assert.deepEqual(errors, []);
 } catch (error) {

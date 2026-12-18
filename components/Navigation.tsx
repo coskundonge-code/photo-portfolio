@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, User, ShoppingBag, Globe, LogOut } from 'lucide-react';
@@ -14,9 +14,10 @@ import AuthModal from './AuthModal';
 interface NavigationProps {
   projects?: Project[];
   settings?: SettingsType | null;
+  actions?: ReactNode;
 }
 
-export default function Navigation({ settings }: NavigationProps) {
+export default function Navigation({ settings, actions }: NavigationProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { language: saved, setLanguage, t: translate } = useLanguage();
@@ -142,7 +143,8 @@ export default function Navigation({ settings }: NavigationProps) {
             </div>
 
             {/* Sağ: User, Cart, Language & Mobile Menu */}
-            <div className="flex items-center gap-3">
+            <div className={actions ? 'flex items-center gap-0 sm:gap-3' : 'flex items-center gap-3'}>
+              {actions}
               {/* User Account */}
               {user ? (
                 <div
@@ -169,13 +171,15 @@ export default function Navigation({ settings }: NavigationProps) {
                       >
                         {t('auth.myAccount')}
                       </Link>
-                      <Link
-                        href="/account"
-                        className="block px-4 py-2 text-sm hover:bg-neutral-50 transition-colors"
-                        onClick={() => setIsUserDropdownOpen(false)}
-                      >
-                        {t('auth.myOrders')}
-                      </Link>
+                      {SHOP_ENABLED && (
+                        <Link
+                          href="/account"
+                          className="block px-4 py-2 text-sm hover:bg-neutral-50 transition-colors"
+                          onClick={() => setIsUserDropdownOpen(false)}
+                        >
+                          {t('auth.myOrders')}
+                        </Link>
+                      )}
                       <button
                         onClick={async () => {
                           await signOut();

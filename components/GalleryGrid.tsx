@@ -142,7 +142,7 @@ export default function GalleryGrid({ photos, framed, tr }: GalleryGridProps) {
   return (
     <>
       {/* Gallery Grid */}
-      <div className={framed ? 'bg-[#f5f5f5] py-8' : 'gl-plain'}>
+      <div className={framed ? 'gl-framed px-4 md:px-6 lg:px-8 bg-[#f5f5f5] py-8' : 'gl-plain px-4 lg:px-8'}>
         <MasonryGrid
           items={photos}
           getKey={photoKey}
@@ -223,7 +223,7 @@ export default function GalleryGrid({ photos, framed, tr }: GalleryGridProps) {
                             alt={photo.title || 'Photo'}
                             width={800}
                             height={600}
-                            quality={80}
+                            quality={90}
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="w-full h-auto block"
                           />
@@ -325,7 +325,7 @@ export default function GalleryGrid({ photos, framed, tr }: GalleryGridProps) {
                       alt={currentPhoto.title || ''}
                       width={isPortrait ? 1280 : 1920}
                       height={isPortrait ? 1920 : 1280}
-                      quality={90}
+                      quality={95}
                       sizes="100vw"
                       className="block w-auto h-auto object-contain max-w-[calc(100vw-100px)] sm:max-w-[calc(100vw-164px)] md:max-w-[calc(100vw-196px)] max-h-[calc(100vh-168px)] sm:max-h-[calc(100vh-252px)] md:max-h-[calc(100vh-284px)]"
                       priority

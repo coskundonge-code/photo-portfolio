@@ -11,7 +11,12 @@ const photos = portfolio.map((f) => ({
   url: 'https://res.cloudinary.com/dgiak1uhc/image/upload/' + f.src,
 }));
 const fixtures = {
-  settings: { id: 'main', site_name: 'Coşkun Dönge' },
+  settings: {
+    id: 'main',
+    site_name: 'Coşkun Dönge',
+    email: 'coskun.donge@gmail.com',
+    instagram: 'https://instagram.com/coskundonge',
+  },
   projects: [],
   photos,
   travel_log: null,
