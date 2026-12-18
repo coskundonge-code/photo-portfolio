@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Asmara",
+    "text": "Yüksek platodaki başkentte Art Deco sinemalar ve kıvrımlı modernist cepheler korunur.",
+    "photos": [
+      {
+        "id": "5014f3d3643f726d",
+        "author": "John Beso",
+        "license": "CC BY-SA 3.0",
+        "file": "Asmara_panorama,_Eritrea.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "fb4eac5cae1bfa3b",
+        "author": "Greca Wright",
+        "license": "CC BY-SA 2.0",
+        "file": "An_old_house_in_the_European_quarter_built_during_Italian_Eritrea_in_the_early_19th_century_in_Asmara,_Eritrea.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Massawa",
+    "text": "Kızıldeniz kıyısında mercan taşından eski evler kemerli sokaklara açılır.",
+    "photos": [
+      {
+        "id": "26d17caa81707d8c",
+        "author": "Reinhard Dietrich",
+        "license": "CC0",
+        "file": "Massawa_harbour.JPG",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "0903fb49b33badb8",
+        "author": "Reinhard Dietrich",
+        "license": "CC0",
+        "file": "Massawa_-_Hamal_al-Ansari_Mosque.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

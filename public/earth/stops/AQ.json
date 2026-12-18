@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Lemaire Kanalı",
+    "text": "Antarktika Yarımadası ile Booth Adası arasındaki dar geçitte buzullar denize iner.",
+    "photos": [
+      {
+        "id": "dd6d9e6c789539bb",
+        "author": "Christof46",
+        "license": "CC BY-SA 4.0",
+        "file": "Cruise_ship_in_Lemaire_Channel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "371f1cd02ce52a9c",
+        "author": "Liam Quinn",
+        "license": "CC BY-SA 2.0",
+        "file": "Icebergs_in_the_Lemaire_Channel,_Antarctica.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Deception Adası",
+    "text": "Volkanın suyla dolmuş kraterine dar bir deniz geçidinden girilir.",
+    "photos": [
+      {
+        "id": "fdd7fd39fc6c35ec",
+        "author": "Jerzy Strzelecki",
+        "license": "CC BY 3.0",
+        "file": "Antarctic,_Deception_Island_(js)_43.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "14c60186b9804e4b",
+        "author": "No machine-readable author provided. Apcbg assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "file": "Deception-Base.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

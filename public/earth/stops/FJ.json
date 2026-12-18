@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Yasawa Adaları",
+    "text": "Volkanik adaların kuru sırtları, beyaz kumsallar ve mavi koylarla çevrilidir.",
+    "photos": [
+      {
+        "id": "e0a9a9fa100fa63e",
+        "author": "Schnop79",
+        "license": "CC BY-SA 3.0",
+        "file": "Nanuya.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "304458a4ed157482",
+        "author": "User:Doron",
+        "license": "CC BY-SA 3.0",
+        "file": "WayaYalobi.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Taveuni",
+    "text": "Yağmur ormanları ve şelaleler adaya Fiji’nin bahçesi adını kazandırmış.",
+    "photos": [
+      {
+        "id": "b7a5033c8bfc8f42",
+        "author": "Barry Peters`",
+        "license": "CC BY 2.0",
+        "file": "Taveuni,_Fiji_looking_toward_Matagi.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f2355a7abbfb2a32",
+        "author": "User:Doron",
+        "license": "CC BY-SA 3.0",
+        "file": "BoumaFalls.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  }
+]

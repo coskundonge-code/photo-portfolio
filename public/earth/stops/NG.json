@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Lagos",
+    "text": "Lagün üzerindeki köprüler hareketli pazarları ve iş merkezlerini birbirine bağlar.",
+    "photos": [
+      {
+        "id": "30d7e00b8feb871a",
+        "author": "FrankvEck",
+        "license": "CC BY-SA 4.0",
+        "file": "Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "e77cc6cf633af889",
+        "author": "Kwadoskii",
+        "license": "CC BY-SA 4.0",
+        "file": "Sunset_at_Landmark_Beach.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Osun-Osogbo",
+    "text": "Osun Nehri kıyısındaki kutsal ormanda heykeller ve tapınaklar yer alır.",
+    "photos": [
+      {
+        "id": "f52923f9b2a682dc",
+        "author": "ABORISADEADETONA",
+        "license": "CC BY-SA 4.0",
+        "file": "Osun_groove_Osogbo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "b070e878285a6154",
+        "author": "Oloyedejuwonlo",
+        "license": "CC BY-SA 4.0",
+        "file": "Osun_Osogbo_forest,_river_and_sacred_groove_08.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

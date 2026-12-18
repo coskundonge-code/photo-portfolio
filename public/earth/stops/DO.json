@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Santo Domingo",
+    "text": "Ozama Nehri’nin kıyısındaki tarihî merkezde taş yapılar ve kemerli geçitler sıralanır.",
+    "photos": [
+      {
+        "id": "7826ac81e5c3d888",
+        "author": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "file": "Fortaleza_Ozama_CCSD_11_2017_7145.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d3dd2b120e7be8f3",
+        "author": "-wuppertaler",
+        "license": "CC BY 4.0",
+        "file": "DOM_Santo_Domingo,_Ciudad_Colonial,_Pant%C3%A9on_de_la_Patria_0008.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Samaná",
+    "text": "Yarımadanın palmiye kıyılarına kış aylarında kambur balinalar yaklaşır.",
+    "photos": [
+      {
+        "id": "c000876a5ea0a6d4",
+        "author": "Danu Widjajanto",
+        "license": "CC BY-SA 4.0",
+        "file": "Playa_Front%C3%B3n_December_2020_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "ed2b759f78f74dd9",
+        "author": "Максим Улитин",
+        "license": "CC BY 3.0",
+        "file": "El_Millon,_Samana_32000,_Dominican_Republic_-_panoramio_(8).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

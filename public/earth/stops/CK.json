@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Aitutaki Lagünü",
+    "text": "Mercan adacıkları, sığ sularda beyaz kumdan ince çizgilerle birbirine yaklaşır.",
+    "photos": [
+      {
+        "id": "3b68095826c76c62",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "AST-01-039_Aituctaki_Atoll.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "60ae8dc35e4a828f",
+        "author": "Ian Sewell",
+        "license": "CC BY 2.5",
+        "file": "Aitutaki-Beach-1.JPG",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  },
+  {
+    "name": "Rarotonga",
+    "text": "Adanın içindeki sivri yeşil zirveleri kıyıda bir resif halkası çevreler.",
+    "photos": [
+      {
+        "id": "f575c9c7b915bcac",
+        "author": "Mr Bullitt",
+        "license": "CC BY 2.5",
+        "file": "Avarua,_february_2006.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "0bd5ac74ffe20aff",
+        "author": "Photo by Marcus Gleinig ( Suwarrow )",
+        "license": "CC BY-SA 3.0",
+        "file": "CookIslands-Rarotonga-TeManga-mgl20030609-01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

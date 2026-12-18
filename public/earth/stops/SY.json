@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Şam eski kenti",
+    "text": "Emeviye Camii çevresinde kapalı çarşılar ve avlulu evler sıralanır.",
+    "photos": [
+      {
+        "id": "1b043f56ae79ad1c",
+        "author": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "file": "Damascus,_Syria,_The_Umayyad_Mosque,_The_Great_Mosque_of_Damascus_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "99dfa30812faa423",
+        "author": "Ai@ce",
+        "license": "CC BY 2.0",
+        "file": "The_Jupiter_temple_in_Damascus.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Palmira",
+    "text": "Suriye çölündeki vaha, antik kervan kentinin sütunlu yollarını barındırır.",
+    "photos": [
+      {
+        "id": "92c00243339f2f50",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "file": "Palmyra_03.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "f41f40b3d636d024",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "file": "Temple_of_Baal-Shamin,_Palmyra.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

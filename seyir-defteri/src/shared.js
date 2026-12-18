@@ -130,6 +130,7 @@ SD._clean = function (raw, hasCountry) {
     c = raw.places[i]; x = spot(c);
     if (!x) continue;
     e = { id: take(c.id, seenP), cc: x.cc, n: x.n, lat: x.lat, lng: x.lng, k: c.k === 's' ? 's' : 'c' };
+    if (e.k === 'c' && num(c.geoId, 1, 1e9) && Math.floor(c.geoId) === c.geoId) e.geoId = c.geoId;
     s = text(c.kind, 40); if (s) e.kind = s;
     s = codes(c.also, x.cc); if (s.length) e.also = s;
     P.push(e);

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Ohri Gölü",
+    "text": "Dağlarla çevrili gölün kıyısında tarihî kiliseler suya bakan kayalıklara kurulmuştur.",
+    "photos": [
+      {
+        "id": "f906e634fb930a26",
+        "author": "idobi",
+        "license": "CC BY-SA 3.0",
+        "file": "Pogradec,_Lake_Ohrid_-_Albania.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "763a2adef15175ae",
+        "author": "Apcbg",
+        "license": "Public domain",
+        "file": "Ohrid-Lake.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Üsküp",
+    "text": "Taş Köprü, Vardar üzerindeki meydanı eski çarşıya bağlar.",
+    "photos": [
+      {
+        "id": "71b611c353ce151d",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "file": "Skopje_view_from_Kale_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "c7b972e514f6a8fc",
+        "author": "METOKARA",
+        "license": "CC BY-SA 3.0",
+        "file": "Centar,_Skopje_1000,_Macedonia_(FYROM)_-_panoramio_(151).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

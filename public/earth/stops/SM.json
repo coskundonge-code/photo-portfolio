@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Guaita",
+    "text": "San Marino’nun eski kulesi dik uçurumun kenarında yükselir.",
+    "photos": [
+      {
+        "id": "2d7f67952f7a2d57",
+        "author": "Terragio67",
+        "license": "CC BY-SA 4.0",
+        "file": "Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_(details).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "7fd66c984c8e8f6d",
+        "author": "Terragio67",
+        "license": "CC BY-SA 4.0",
+        "file": "San_Marino_-_Cloudy_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Titano Dağı",
+    "text": "Dar sırt boyunca üç kale kuleleriyle birbirini izler.",
+    "photos": [
+      {
+        "id": "4f0136a0acbb3d69",
+        "author": "Francesco Bini",
+        "license": "CC BY-SA 4.0",
+        "file": "San_marino,_veduta_del_monte_titano_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "9193b0500f4bc8e8",
+        "author": "Commonists",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_Mount_Titano_-_San_Marino.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

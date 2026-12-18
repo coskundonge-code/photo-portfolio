@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Kurtuluş Adaları",
+    "text": "Kourou açıklarındaki üç tropik adada eski ceza kolonisine ait yapılar korunur.",
+    "photos": [
+      {
+        "id": "e7ca3242e7e19c2a",
+        "author": "User:Spooky",
+        "license": "CC BY-SA 3.0",
+        "file": "%C3%8Eles_du_Salut.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "236b0de9ecb60715",
+        "author": "Christian F5UII",
+        "license": "CC BY-SA 4.0",
+        "file": "Ile_du_Diable_-_Iles_du_Salut_-_Guyane_Fran%C3%A7aise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kaw bataklıkları",
+    "text": "Sazlık kanalların çevresinde balıkçıllar ve kaymanlar yaşar.",
+    "photos": [
+      {
+        "id": "a19aed2d38aeeb49",
+        "author": "Bernard DUPONT from FRANCE",
+        "license": "CC BY-SA 2.0",
+        "file": "Evening_on_Kaw_River_..._(38623638705).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      },
+      {
+        "id": "387bc224dec5487e",
+        "author": "Bernard DUPONT from FRANCE",
+        "license": "CC BY-SA 2.0",
+        "file": "Night-scented_Orchid_(Epidendrum_nocturnum)_(10642092294).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

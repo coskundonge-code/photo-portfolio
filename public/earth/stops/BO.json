@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Uyuni Tuz Gölü",
+    "text": "Yağmurdan sonra ince bir su tabakası tuz düzlüğünü gökyüzünün aynasına dönüştürür.",
+    "photos": [
+      {
+        "id": "a422f2c9815eba9f",
+        "author": "rodoluca",
+        "license": "CC BY-SA 3.0",
+        "file": "Parvas_de_sal,_Salar_de_Uyuni,_Bolivia_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "812339d7b3c7bf78",
+        "author": "Mario Falcetti",
+        "license": "CC BY-SA 4.0",
+        "file": "Bolivia_-_Salar_de_Uyuni_-_Wiki_Commons.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "La Paz",
+    "text": "Teleferik hatları, derin çanağın yamaçlarına yayılan tuğla evlerin üzerinden geçer.",
+    "photos": [
+      {
+        "id": "bfc4e54009bc803d",
+        "author": "Parallelepiped09",
+        "license": "CC BY-SA 4.0",
+        "file": "Vista_del_centro_de_La_Paz.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d0747c368ff77c1d",
+        "author": "EEJCC",
+        "license": "CC BY-SA 4.0",
+        "file": "La_Paz_Skyline.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Laguna Colorada",
+    "text": "Kızıl sığlıklar, beyaz boraks adacıkları ve flamingolar yüksek And platosunda buluşur.",
+    "photos": [
+      {
+        "id": "cb8363fa6a3fb654",
+        "author": "madras91",
+        "license": "CC BY 2.0",
+        "file": "Laguna_Colorada_(15764090609).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "dd8138b842818a1b",
+        "author": "Havardtl",
+        "license": "CC BY-SA 4.0",
+        "file": "James%27s_Flamingoes_in_Laguna_Colorada,_Bolivia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

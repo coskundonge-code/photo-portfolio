@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Múlafossur",
+    "text": "Gásadalur köyünün altındaki şelale bazalt duvardan doğrudan okyanusa düşer.",
+    "photos": [
+      {
+        "id": "6ca4917145ec342e",
+        "author": "Mike Maguire",
+        "license": "CC BY 2.0",
+        "file": "G%C3%A1sadalur_(51256491640).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "a6f92a631056bfa3",
+        "author": "Erik Christensen",
+        "license": "CC BY-SA 3.0",
+        "file": "Village_idyll_in_Gasadalur,_Faroe_Islands.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Kalsoy",
+    "text": "Kallur Feneri, iki yanı uçuruma inen dar ve yeşil bir sırtın ucundadır.",
+    "photos": [
+      {
+        "id": "5975d2451fc28273",
+        "author": "Monika Mejza",
+        "license": "CC BY 3.0",
+        "file": "Kalsoy_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "626ed03e2d523e90",
+        "author": "Sietse Snel",
+        "license": "Public domain",
+        "file": "Kalsoyarfjordur,_Faroe_Islands.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Saksun",
+    "text": "Çim çatılı evlerin altındaki koy gelgitte geniş bir kum düzlüğüne dönüşür.",
+    "photos": [
+      {
+        "id": "e442b2eb3e98d96f",
+        "author": "Erik Christensen , Porkeri ( Contact at the Danish Wikipedia )",
+        "license": "CC BY-SA 3.0",
+        "file": "Saksun,_Faroe_Islands_(2).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "6413f724e613f2ae",
+        "author": "Erik Christensen , Porkeri ( Contact at the Danish Wikipedia )",
+        "license": "CC BY-SA 3.0",
+        "file": "Off_Saksun,_Faroe_Islands_(3).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

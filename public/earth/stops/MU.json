@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Le Morne",
+    "text": "Sarp bazalt dağı, kaçan kölelerin sığındığı bir özgürlük simgesidir.",
+    "photos": [
+      {
+        "id": "a59f0b1c8687bc88",
+        "author": "\"dronepicr\"",
+        "license": "CC BY 2.0",
+        "file": "Le_Morne_Peninsula_in_Mauritius_(53697779236).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "5e22373f1964d14e",
+        "author": "\"dronepicr\"",
+        "license": "CC BY 2.0",
+        "file": "Le_Morne_Beach_with_Le_Morne_Brabant_Mountain_in_the_background,_Mauritius_(53698223315).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Chamarel",
+    "text": "Dalgalı toprak katmanları yan yana kızıl, mor ve sarı tonlar gösterir.",
+    "photos": [
+      {
+        "id": "aed5653d3207275c",
+        "author": "Hansueli Krapf",
+        "license": "CC BY-SA 3.0",
+        "file": "2006-10-02_Chamarel_Waterfalls.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "1b2a18ff43f3314f",
+        "author": "Lukas von Daeniken from Schweiz",
+        "license": "CC BY-SA 2.0",
+        "file": "Night_Sky_over_Chamarel_(23456038142).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

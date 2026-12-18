@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Saint-Pierre",
+    "text": "Renkli ahşap evler Newfoundland açıklarındaki Fransız limanını çevreler.",
+    "photos": [
+      {
+        "id": "9f868cff03c2116a",
+        "author": "Keizers",
+        "license": "CC BY-SA 4.0",
+        "file": "SPM_Ferries%27_Nordet,_serving_the_Fortune%E2%80%93Saint-Pierre_route,_in_port_at_Saint-Pierre.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "285ab032b71aea6a",
+        "author": "Marie975",
+        "license": "CC BY-SA 4.0",
+        "file": "Saint-Pierre-et-Miquelon_Chez_Julien.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Miquelon",
+    "text": "Kum şeritleriyle birleşen kara parçalarının arasına lagünler yerleşmiştir.",
+    "photos": [
+      {
+        "id": "1b2e0bce9169a7e8",
+        "author": "Murzabov",
+        "license": "CC BY-SA 4.0",
+        "file": "Vue_de_Miquelon.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "2d6c02c3afbf83ee",
+        "author": "Ndorfsman",
+        "license": "CC BY-SA 4.0",
+        "file": "De_Miquelon_vers_Langlade.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

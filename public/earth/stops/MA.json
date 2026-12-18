@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Marakeş",
+    "text": "Akşam olunca Cemâ el-Fenâ Meydanı’nda yemek tezgâhlarından duman yükselir.",
+    "photos": [
+      {
+        "id": "cc3a40c82a47fdd1",
+        "author": "Holger Uwe Schmitt",
+        "license": "CC BY-SA 4.0",
+        "file": "%22Ein_lebendiger_Ort,_der_von_Touristen_und_Einheimischen_gleicherma%C3%9Fen_gesch%C3%A4tzt_wird%22._08.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "2a4669f7d2a88329",
+        "author": "Ben Bender",
+        "license": "CC BY-SA 3.0",
+        "file": "Gueliz,_Marrakesh,_Morocco_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Fes",
+    "text": "Medinanın dar geçitleri bakırcılar, tabakhaneler ve çinili medreselere açılır.",
+    "photos": [
+      {
+        "id": "7ed53aba5e9c6a30",
+        "author": "AdilElouarti",
+        "license": "CC0",
+        "file": "The_public_garden_next_to_Abi_al-Junud_Mosque_during_sunset,_Fes._(77503).jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "c9517007222ec486",
+        "author": "Michal Osmenda from Brussels, Belgium",
+        "license": "Public domain",
+        "file": "Inside_of_a_mosque_in_Fes_(5364764412).jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Şafşavan",
+    "text": "Rif Dağları’nın yamacındaki basamaklı sokaklar mavinin farklı tonlarına boyanmıştır.",
+    "photos": [
+      {
+        "id": "0d6b14fcb36a6f3e",
+        "author": "Badr Rachadi",
+        "license": "CC BY-SA 4.0",
+        "file": "Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "bb2eee6fb790568c",
+        "author": "Adrian Farwell",
+        "license": "CC BY 3.0",
+        "file": "Blue_Alley_at_Chefchaouen_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

@@ -291,7 +291,7 @@ try {
   console.log('OK country pages omit suggested journeys and keep the journeys menu');
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
-    await open('/' + path + '?dil=tr', path === 'atolye' ? '.vs-toolbar' : '.at-geo .at-hit circle');
+    await open('/' + path + '?dil=tr', path === 'atolye' ? '.vc-summary' : '.at-geo .at-hit circle');
     await fits();
     if (path !== 'atlas' && path !== 'atolye') await checkCountryMetrics('tr');
     if (path === 'turkiye') {
@@ -326,8 +326,13 @@ try {
   await page.goBack();
   await wait('.rp');
   await page.setViewport({ width: 1280, height: 900 });
+  const openVisits = async () => {
+    await open('/atolye', '.vc-summary');
+    await click('.vc .as-head button');
+    await wait('.vs-toolbar');
+  };
   const openWorkshop = async () => {
-    await open('/atolye', '.vs-toolbar');
+    await openVisits();
     await click('[data-country=KH] .vs-toggle');
     await click('.vs-body .vs-line button:last-child');
     await wait('.as-save button:not([disabled])');
@@ -356,7 +361,18 @@ try {
   await page.waitForFunction(() => document.querySelector('.at-story').innerText.includes('TEST-local'));
   // A visit does not require a photo, an atlas chapter, or even a city.
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
-  await open('/atolye', '.vs-toolbar');
+  await open('/atolye', '.vc-summary');
+  assert.equal(await count('.vc-country'), 251);
+  await page.type('[aria-label="Ülke ara"]', 'Kanada');
+  await click('.vc-open');
+  await click('.vc-cities label:nth-child(1) input');
+  await click('.vc-cities label:nth-child(2) input');
+  assert.match(await text('.vc-summary'), /44 ülke · 129 şehir/);
+  assert.equal(await page.$eval('.vc-line input', (el) => el.checked), true);
+  await fits();
+  await click('.vc-save button:not(.primary)');
+  assert.match(await text('.vc-summary'), /43 ülke · 127 şehir/);
+  await openVisits();
   assert.equal(await count('.vs-country'), 43);
   await click('.vs .as-head .primary');
   await page.select('[aria-label="Yeni ülke"]', 'CA');
@@ -379,7 +395,7 @@ try {
   assert.match(await text('.at-stoplist'), /Toronto/);
   assert.equal(await count('.at-album button'), 0);
   await page.setViewport({ width: 1280, height: 900 });
-  await open('/atolye', '.vs-toolbar');
+  await openVisits();
   await page.type('[aria-label="Ülke veya şehir ara"]', 'Toronto');
   await click('[data-country=CA] .vs-toggle');
   await click('.vs-body .vs-line button:nth-child(2)');
@@ -411,7 +427,7 @@ try {
   await page.keyboard.type(' test');
   await click('.vs-form .primary');
   await wait('[aria-label="Toronto test için fotoğraf ekle"]');
-  await open('/atolye', '[data-country=CA]');
+  await openVisits();
   await click('[data-country=CA] .vs-toggle');
   await click('.vs-body .vs-line button:last-child');
   await wait('.as-selection article');
@@ -435,8 +451,16 @@ try {
   await egypt.click('.guide-stop[data-stop="1"]');
   await egypt.waitForFunction(() => document.querySelector('#cmap > g')?.getAttribute('transform')?.includes('scale(2.8)'));
   assert.match(await egypt.$eval('.guide-stop[aria-pressed=true]', (el) => el.innerText), /Luksor/);
+  await egypt.waitForFunction(() => document.querySelector('.stop-photo')?.naturalWidth > 0);
+  assert.match(await egypt.$eval('.stop-desc', (el) => el.innerText), /Karnak/);
+  await egypt.click('.stop-arrows button:last-child');
+  await egypt.waitForFunction(() => document.querySelector('.stop-arrows span')?.textContent === '2 / 2');
+  await egypt.click('.stop-add');
+  await egypt.waitForFunction(() => document.querySelector('.stop-status')?.textContent.includes('kaydedildi'));
+  assert.match(await egypt.$eval('.stop-editor', (a) => a.href), /ulke=EG&durak=1$/);
   await egypt.click('[data-act="cfit"]');
   await egypt.waitForFunction(() => document.querySelector('#cmap > g')?.getAttribute('transform')?.includes('scale(1)'));
+  assert.equal(await egypt.$('.stop-card'), null);
   await page.setViewport({ width: 390, height: 844 });
   await egypt.waitForFunction(() => document.querySelector('#cmap').viewBox.baseVal.width <= 390);
   assert.equal(await egypt.evaluate(() => document.querySelector('#v-ulke').scrollWidth <= innerWidth), true);

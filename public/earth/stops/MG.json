@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Baobab Yolu",
+    "text": "Morondava yakınlarındaki toprak yolun iki yanında dev baobablar yükselir.",
+    "photos": [
+      {
+        "id": "7c119f7f4ba73ccd",
+        "author": "Gavinevans",
+        "license": "CC BY-SA 3.0",
+        "file": "After_Sunset_on_Avenue_of_the_Baobabs.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "f15ab760363815e0",
+        "author": "Gavinevans",
+        "license": "CC BY-SA 3.0",
+        "file": "Avenue_of_the_Baobabs_at_Sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Tsingy de Bemaraha",
+    "text": "Aşınmış kireçtaşı, ormanın üzerinde keskin taş kulelerden bir labirent oluşturur.",
+    "photos": [
+      {
+        "id": "442770bb4116ba4f",
+        "author": "ASMaloney at English Wikipedia",
+        "license": "Public domain",
+        "file": "Tsingy_de_Bemaraha_Strict_Nature_Reserve.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "9822eea704f92589",
+        "author": "My father (who approves of its use)",
+        "license": "CC BY-SA 3.0",
+        "file": "Tsingy_de_Bemaraha.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  }
+]

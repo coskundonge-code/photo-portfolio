@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Milford Sound",
+    "text": "Fiyordun sarp yamaçlarından yağmur sonrasında sayısız şelale dökülür.",
+    "photos": [
+      {
+        "id": "f80ebbe7d1ec94c1",
+        "author": "Maros M r a z ( Maros )",
+        "license": "CC BY-SA 3.0",
+        "file": "Milford_Sound_(New_Zealand).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "9b24f6dc1c917ee0",
+        "author": "Pseudopanax@Wikimedia",
+        "license": "CC BY 3.0",
+        "file": "Tour_boat_%27Milford_Wanderer%27_below_Stirling_Falls_in_Milford_Sound.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Aoraki",
+    "text": "Güney Alpleri’nin en yüksek doruğu Hooker Vadisi’nin üzerinde belirir.",
+    "photos": [
+      {
+        "id": "58d1d7c199b9ef22",
+        "author": "C.M. Lynch ( talk · contribs )",
+        "license": "CC BY-SA 3.0",
+        "file": "Aoraki_Mount_Cook.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "6d0845b6ce1daae2",
+        "author": "Pseudopanax@Wikimedia",
+        "license": "CC BY 3.0",
+        "file": "Hooker_Valley_towards_Aoraki_Mount_Cook_at_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Rotorua",
+    "text": "Jeotermal kaynaklar ve kaynayan çamur havuzları Māori kültürünün merkezlerinden birini çevreler.",
+    "photos": [
+      {
+        "id": "d1d903cad4268597",
+        "author": "Krzysztof Golik",
+        "license": "CC BY-SA 4.0",
+        "file": "Government_Gardens_in_Rotorua_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "bb368a34bab937b6",
+        "author": "W. Bulach",
+        "license": "CC BY-SA 4.0",
+        "file": "00_2009_03_20_1526_Lake_Rotorua_-_Neuseeland.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

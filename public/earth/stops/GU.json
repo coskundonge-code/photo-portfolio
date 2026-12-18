@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Two Lovers Point",
+    "text": "Dik kireçtaşı uçurumundan Tumon Körfezi’nin turkuaz kıyısı izlenir.",
+    "photos": [
+      {
+        "id": "933ed5b0cc0c6ca2",
+        "author": "Abasaa",
+        "license": "Public domain",
+        "file": "Two_Lovers_Point_from_Tumon_Bay.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "946ee419e42c2903",
+        "author": "白士 李",
+        "license": "CC BY 2.0",
+        "file": "Sunset_at_the_Two_Lovers_Point_(29400040953).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Tumon",
+    "text": "Mercan resifinin koruduğu sığ koy boyunca beyaz bir kumsal uzanır.",
+    "photos": [
+      {
+        "id": "edff0083dcad294e",
+        "author": "Scott Cameron",
+        "license": "CC BY 3.0",
+        "file": "Tumon_Bay_-_panoramio_-_Scott_Cameron.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "f9abb46dec6be09f",
+        "author": "Mathwizard44",
+        "license": "CC BY-SA 4.0",
+        "file": "RockandsquaretunnelTumon.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

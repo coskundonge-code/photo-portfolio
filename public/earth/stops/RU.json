@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Kremlin",
+    "text": "Kızıl surların gerisinde altın kubbeli katedraller ve saraylar bulunur.",
+    "photos": [
+      {
+        "id": "e133095168d3cdae",
+        "author": "Pavel Kazachkov from Moscow, Russia",
+        "license": "CC BY 2.0",
+        "file": "Moscow_Kremlin_(8281675670).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f7eb5049c1b15f00",
+        "author": "Kremlin.ru",
+        "license": "CC BY 4.0",
+        "file": "Kremlin_birds_eye_view-1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Baykal Gölü",
+    "text": "Kışın saydam buzun içinde uzun çatlaklar ve hava kabarcıkları belirir.",
+    "photos": [
+      {
+        "id": "8b9a8a4b7a0d0660",
+        "author": "Aerohod",
+        "license": "CC BY-SA 4.0",
+        "file": "Baikal_lake_Crack_in_the_ice.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "444026b4ee3b7e3e",
+        "author": "Image provided by the ISS Crew Earth Observations experiment and Image Science & Analysis Laboratory, Johnson Space Center.",
+        "license": "Public domain",
+        "file": "Circles_in_Thin_Ice,_Lake_Baikal,_Russia.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Sankt Petersburg",
+    "text": "Neva kıyısındaki saray cephelerini kanallar ve açılır köprüler birbirine bağlar.",
+    "photos": [
+      {
+        "id": "0da991c3d5d399a3",
+        "author": "Ninara from Helsinki, Finland",
+        "license": "CC BY 2.0",
+        "file": "4A7A3069_Moika,_Saint_Petersburg_(35468573803).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "d9ee8a97c39da41a",
+        "author": "Ninara from Helsinki, Finland",
+        "license": "CC BY 2.0",
+        "file": "Saint_Petersburg,_Russia_(43506287930).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

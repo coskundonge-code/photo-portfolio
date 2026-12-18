@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Saipan",
+    "text": "Adanın batı kıyısında mercan resifiyle çevrili geniş bir lagün bulunur.",
+    "photos": [
+      {
+        "id": "f0b179e82d84de99",
+        "author": "MICHAELeDILLEY",
+        "license": "CC BY-SA 4.0",
+        "file": "Saipan_at_Night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d226866a67c27b6b",
+        "author": "rambler.panoramio",
+        "license": "CC BY-SA 3.0",
+        "file": "Saipan,_Commonwealth_of_the_Northern_Mariana_Islands_-_panoramio_(8).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Tinian",
+    "text": "Kireçtaşı kıyılardaki doğal deliklerden dalgalarla birlikte su püskürür.",
+    "photos": [
+      {
+        "id": "6be1083aa43721c0",
+        "author": "kajikawa",
+        "license": "CC BY 3.0",
+        "file": "Blowhole_-_Tinian_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "c3136da379cf939b",
+        "author": "kajikawa",
+        "license": "CC BY 3.0",
+        "file": "Broadway_-_Tinian_-_panoramio_(10).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

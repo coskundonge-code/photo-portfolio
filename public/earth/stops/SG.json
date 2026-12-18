@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gardens by the Bay",
+    "text": "Dev ağaç biçimli bahçeler, cam seralar ve yükseltilmiş yürüyüş yolları kıyıda buluşur.",
+    "photos": [
+      {
+        "id": "4e5ca30b3904ecb1",
+        "author": "Shiny Things .",
+        "license": "CC BY 2.0",
+        "file": "Supertree_Grove,_Gardens_by_the_Bay,_Singapore_-_20120712-02.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "502f09dfce078ba7",
+        "author": "Chensiyuan .",
+        "license": "CC BY-SA 4.0",
+        "file": "Singapore_skyline_at_sunset_viewed_from_Gardens_by_the_Bay_East_-_20120426.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kampong Gelam",
+    "text": "Sultan Camii’nin altın kubbesi, kumaşçıların ve boyalı dükkânların üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "ebb119309712c440",
+        "author": "Robert Sim",
+        "license": "CC BY-SA 4.0",
+        "file": "Kampong_Glam_aerial_shot_-_20250628_-_RSKY.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "05e09614fb561c88",
+        "author": "ScribblingGeek",
+        "license": "CC BY-SA 4.0",
+        "file": "Kampong_Glam_Bussorah_Pedestrian_Mall_(Night).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

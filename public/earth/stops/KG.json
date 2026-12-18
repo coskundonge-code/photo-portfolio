@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Song-Kul",
+    "text": "Yüksek yayladaki gölü yazın keçe çadırlar ve at sürüleri çevreler.",
+    "photos": [
+      {
+        "id": "f9406836524c3961",
+        "author": "I, Ondřej Žváček",
+        "license": "CC BY 2.5",
+        "file": "Song-K%C3%B6l.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "c736a916f55d4d8a",
+        "author": "ElPrismaDeFer - [1]",
+        "license": "CC BY 4.0",
+        "file": "Horse_standing_by_Song_Kul_Lake_-_Kyrgyztan.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Issık Göl",
+    "text": "Tanrı Dağları’nın karlı sırtları geniş gölün iki kıyısı boyunca uzanır.",
+    "photos": [
+      {
+        "id": "930e54f8965f36ac",
+        "author": "Қайырқан Әсем",
+        "license": "CC BY-SA 4.0",
+        "file": "Issykkul_plyag.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "0d1b4f61f23864ab",
+        "author": "Dan Lundberg",
+        "license": "CC BY-SA 2.0",
+        "file": "20141010_Kyrgyzstan_1169_Lake_Issyk-Kul_(15635724474).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

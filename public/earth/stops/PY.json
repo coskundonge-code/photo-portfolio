@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Trinidad Cizvit kalıntıları",
+    "text": "Kızıl taş kemerler eski Cizvit yerleşiminin meydanına bakar.",
+    "photos": [
+      {
+        "id": "82d963e007341c4a",
+        "author": "Maurice Chédel",
+        "license": "CC BY-SA 3.0",
+        "file": "General_view_-_Trinidad_(Paraguay).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "1ea40c0da394efe3",
+        "author": "Josep M. Gracia",
+        "license": "CC BY-SA 4.0",
+        "file": "Decorated_doorway_in_the_indigenous_leaders%27_residences_at_La_Sant%C3%ADsima_Trinidad_de_Paran%C3%A1,_Paraguay.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Asunción",
+    "text": "Paraguay Nehri kıyısındaki tarihî merkezde revaklı evler ve saraylar bulunur.",
+    "photos": [
+      {
+        "id": "8c3092260587218d",
+        "author": "MosheA",
+        "license": "CC0",
+        "file": "Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_2.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "c78230e99bc31c2e",
+        "author": "Steve Morgan",
+        "license": "CC BY-SA 4.0",
+        "file": "Asunci%C3%B3n_tram_(ex-Brussels_9003)_on_Calle_M_Estigarribia_in_1986.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

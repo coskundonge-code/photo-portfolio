@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Büyük Mavi Çukur",
+    "text": "Lighthouse Resifi’nin turkuaz sığlıkları içinde koyu mavi bir deniz çukuru açılır.",
+    "photos": [
+      {
+        "id": "cd6d979764498291",
+        "author": "U.S. Geological Survey (USGS)",
+        "license": "Public domain",
+        "file": "Great_Blue_Hole.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "64bd6862ef54ae48",
+        "author": "Axelspace Corporation",
+        "license": "CC BY-SA 4.0",
+        "file": "Great_Blue_Hole_Belize.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Xunantunich",
+    "text": "Maya kentinin El Castillo yapısı Mopan Vadisi’nin ağaçları üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "5d8a0dee892f49d0",
+        "author": "Denis Barthel",
+        "license": "CC BY-SA 4.0",
+        "file": "Xunantunich_Belize_1_19.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "aeffcaef8de10075",
+        "author": "cjuneau",
+        "license": "CC BY 2.0",
+        "file": "Friese,_El_Castillo,_Xunantunich_(7981048802).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kampong Ayer",
+    "text": "Brunei Nehri’ndeki ahşap iskeleler su üzerindeki mahalleleri birbirine bağlar.",
+    "photos": [
+      {
+        "id": "01401b6e1be9e360",
+        "author": "the Tourism Development Department of Brunei",
+        "license": "CC BY 4.0",
+        "file": "Kampong_Ayer_Brunei_Darussalam.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "7706068a28f0a531",
+        "author": "Mstyslav Chernov",
+        "license": "CC BY-SA 3.0",
+        "file": "Kampong_Ayer,_Water_Village,_Mosque._Brunei,_Southeast_Asia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Ömer Ali Seyfeddin Camii",
+    "text": "Altın kubbe ve mermer minare, caminin önündeki lagüne yansır.",
+    "photos": [
+      {
+        "id": "de73031518db06d5",
+        "author": "Abdullah Geelah at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "Sultan_Omar_Ali_Saifuddin_Mosque_with_the_ceremonial_ship.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "1e0ad0868b7444ab",
+        "author": "Bernard Spragg. NZ",
+        "license": "CC0",
+        "file": "Omar_Ali_Saifuddien_Mosque,_Bandar_Seri_Begawan;_March_2009.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

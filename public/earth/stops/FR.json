@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Eyfel Kulesi",
+    "text": "Seine kıyısındaki demir kulenin kafes dokusu en iyi ayaklarının arasından görülür.",
+    "photos": [
+      {
+        "id": "a9168e4a241acb5f",
+        "author": "Photo: © Giles Laurent / Illumination: © Pierre Bideau, concepteur Lumière, pour l’éclairage de la tour Eiffel",
+        "license": "CC BY-SA 4.0",
+        "file": "1000_Eiffel_tower_night_illumination_by_Pierre_Bideau_in_Paris_Photo_by_Giles_Laurent.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "50f89324618a68b4",
+        "author": "Benh LIEU SONG",
+        "license": "Public domain",
+        "file": "Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Mont-Saint-Michel",
+    "text": "Kayalık adanın tepesindeki manastıra, gelgitle değişen geniş bir körfez eşlik eder.",
+    "photos": [
+      {
+        "id": "b905cb35654ff6c6",
+        "author": "Amaustan",
+        "license": "CC BY-SA 4.0",
+        "file": "Mont-Saint-Michel_vu_du_ciel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "399a96a127e0e6c4",
+        "author": "Mathias Neveling",
+        "license": "CC BY-SA 4.0",
+        "file": "Mont_St_Michel_%2B_Jet%C3%A9e_par_Mar%C3%A9e_haute.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

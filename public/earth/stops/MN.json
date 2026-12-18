@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Gobi",
+    "text": "Kum tepeleri ve kızıl kayalıklar geniş taşlık düzlüklerle değişir.",
+    "photos": [
+      {
+        "id": "cac0fa8f32789328",
+        "author": "Zoharby",
+        "license": "CC BY-SA 3.0",
+        "file": "Khongoryn_Els_sand_dunes.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "bef9a540e90d38ab",
+        "author": "Bernard Gagnon",
+        "license": "CC0",
+        "file": "Camels_in_Gobi_Desert_02.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Orhun Vadisi",
+    "text": "Orhun Nehri bozkırda kıvrılarak eski Türk ve Moğol yerleşimlerinin yanından geçer.",
+    "photos": [
+      {
+        "id": "b67fedbb257fdfa3",
+        "author": "He-ba-mue",
+        "license": "CC BY-SA 2.5",
+        "file": "Orchon-mongolei.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+      },
+      {
+        "id": "0090463c5f0d8cc3",
+        "author": "Bernard Gagnon",
+        "license": "CC0",
+        "file": "Gol_Zuu_Temple_04.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Hövsgöl",
+    "text": "Kuzey Moğolistan’ın dağ gölünü karaçam ormanları kuşatır.",
+    "photos": [
+      {
+        "id": "ee91e39dbbb010e3",
+        "author": "Zoharby",
+        "license": "CC BY-SA 3.0",
+        "file": "Panoramic_view_of_Lake_Kh%C3%B6vsg%C3%B6l.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "513c0d9382c587b1",
+        "author": "Damiano Luchetti",
+        "license": "Public domain",
+        "file": "Hovsgol.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  }
+]

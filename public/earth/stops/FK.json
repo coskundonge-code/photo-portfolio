@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Volunteer Point",
+    "text": "Beyaz kumsalın gerisindeki çayırlarda kral penguenleri bir araya gelir.",
+    "photos": [
+      {
+        "id": "fa729de4f32e6458",
+        "author": "Ben Tubby",
+        "license": "CC BY 2.0",
+        "file": "Shantyvolunteerpoint.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "5dc03d4c13415c5b",
+        "author": "laverymike",
+        "license": "CC BY 4.0",
+        "file": "Charadrius_falklandicus,_Volunteer_Point,_East_Falkland,_Falkland_Islands_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Stanley",
+    "text": "Renkli çatılı evler ve katedral limanın kıyısına sıralanır.",
+    "photos": [
+      {
+        "id": "cf214ee472623c91",
+        "author": "Travellers & Tinkers",
+        "license": "CC BY-SA 3.0",
+        "file": "WhaleboneArchCathedral.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "02395e3b9a84178a",
+        "author": "RAYANDBEE from United Kingdom",
+        "license": "CC BY 2.0",
+        "file": "Post_office_(Stanley,_Falkland_Islands).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

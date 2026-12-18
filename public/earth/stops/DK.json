@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Nyhavn",
+    "text": "Eski yelkenliler, Kopenhag’ın renkli kanal evlerinin önünde demirler.",
+    "photos": [
+      {
+        "id": "dfd0300673f49df9",
+        "author": "© European Union, 2026",
+        "license": "CC BY 4.0",
+        "file": "The_Nyhavn_Canal_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "036eef5cc0ed5e9d",
+        "author": "Leif Jørgensen",
+        "license": "CC BY-SA 4.0",
+        "file": "Harbour_bus_stop_Nyhavn.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Kronborg",
+    "text": "Hamlet’in Elsinore’u olarak bilinen kale, Öresund’un dar geçidini gözetler.",
+    "photos": [
+      {
+        "id": "75c818bc68e702e0",
+        "author": "ArildV",
+        "license": "CC BY-SA 4.0",
+        "file": "Kronborg_April_2026_10.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "338598949e910198",
+        "author": "Christoffer Wilhelm Eckersberg",
+        "license": "Public domain",
+        "file": "Eckersberg_Udsigt_fra_Kronborg_Vold.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

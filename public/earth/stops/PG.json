@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Sepik Nehri",
+    "text": "Nehrin kıvrımlarındaki köylerde oymalı ahşap tören evleri bulunur.",
+    "photos": [
+      {
+        "id": "01a2006e60e14e4f",
+        "author": "The original uploader was John Hill at English Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "file": "Sepik_River_chief_1975.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "1579e6854ad2e992",
+        "author": "Mheberger",
+        "license": "CC BY-SA 4.0",
+        "file": "Sepik_River_watershed.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Tari Vadisi",
+    "text": "Papua Yeni Gine’nin yüksek vadisi Huli topluluklarının yurdudur.",
+    "photos": [
+      {
+        "id": "dde77bc96dcfaaf1",
+        "author": "Nomadtales",
+        "license": "CC BY 2.1 au",
+        "file": "Huli_wigman.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.1/au/deed.en",
+        "fit": true
+      },
+      {
+        "id": "5a33ae7682cf489c",
+        "author": "sussexbirder",
+        "license": "CC BY 2.0",
+        "file": "Huli_wigman%27s_house.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

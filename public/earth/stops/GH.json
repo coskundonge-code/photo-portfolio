@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Cape Coast",
+    "text": "Kıyıdaki beyaz kale Atlantik köle ticaretinin izlerini taşır.",
+    "photos": [
+      {
+        "id": "3ab2bfd3df5ecd36",
+        "author": "David Stanley from Nanaimo, Canada",
+        "license": "CC BY 2.0",
+        "file": "Beach_at_Cape_Coast_(22060640680).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "a8f967ae8a7b0a9d",
+        "author": "Rijksdienst voor het Cultureel Erfgoed",
+        "license": "CC BY-SA 4.0",
+        "file": "Overzicht_-_Cape_Coast_-_20373114_-_RCE.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Elmina",
+    "text": "Tarihî kalenin dibindeki lagünde boyalı balıkçı tekneleri bir araya gelir.",
+    "photos": [
+      {
+        "id": "3a15b8ded3bd126f",
+        "author": "Mwintirew",
+        "license": "CC BY-SA 4.0",
+        "file": "Benya_lagoon_and_it_surroundings_located_in_Elmina.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "76e21afd8ff9079d",
+        "author": "Rjruiziii",
+        "license": "CC BY-SA 3.0",
+        "file": "St._George_Castle,_Elmina,_Ghana.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Vall de Madriu",
+    "text": "Buzulların açtığı vadide taş çoban kulübeleri yüksek dağ çayırlarına serpilir.",
+    "photos": [
+      {
+        "id": "597d137e41b3fa45",
+        "author": "Aliento Más Allá",
+        "license": "CC BY 2.0",
+        "file": "Refuge_perafita_andorra.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "3f2f982e06b0e3dc",
+        "author": "EliziR",
+        "license": "CC BY-SA 3.0",
+        "file": "Vall_de_Madriu_(novembre_2011)_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Sant Joan de Caselles",
+    "text": "Romanesk kilisenin ince çan kulesi, Pireneler’in yamaçları önünde yükselir.",
+    "photos": [
+      {
+        "id": "0f6966a1b814bac9",
+        "author": "fer55.",
+        "license": "CC BY-SA 2.0",
+        "file": "Esgl%C3%A9sia_de_Sant_Joan_de_Caselles_-_10.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "5816e402cb45a0dd",
+        "author": "simonjoan",
+        "license": "CC BY-SA 3.0",
+        "file": "Sant_Joan_de_Caselles_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

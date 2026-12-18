@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Matterhorn",
+    "text": "Piramidi andıran zirvenin keskin silueti Zermatt Vadisi’nden izlenir.",
+    "photos": [
+      {
+        "id": "c39e590319a5f4f8",
+        "author": "Photo: chil, on Camptocamp.org Derivative work: Zacharie Grossen",
+        "license": "CC BY-SA 3.0",
+        "file": "Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "710c67351a476f1f",
+        "author": "CaramelizedOnions",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_the_Matterhorn_from_Zermatt.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Lauterbrunnen",
+    "text": "Buzul vadisinin dik duvarlarından çayırlara ince şelaleler süzülür.",
+    "photos": [
+      {
+        "id": "8b8411bfc70c8328",
+        "author": "Chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "file": "1_lauterbrunnen_valley_wengen_2022.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a350f8a61621cfd5",
+        "author": "chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "file": "1_lauterbrunnen_valley_2012b.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Pico Cão Grande",
+    "text": "Ormanın ortasından neredeyse dik bir volkanik kaya sütunu yükselir.",
+    "photos": [
+      {
+        "id": "b9938e4440b1edc0",
+        "author": "Philippe Bourachot",
+        "license": "CC BY-SA 3.0",
+        "file": "Pico_C%C3%A3o_Grande.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "1c0f12179465372b",
+        "author": "Moriyama Kenichi",
+        "license": "CC BY-SA 4.0",
+        "file": "Japanese_team_on_the_way_to_Pico_C%C3%A3o_Grande.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Príncipe",
+    "text": "Gine Körfezi’ndeki küçük adada kakao bahçeleri ve sık ormanlar koylara iner.",
+    "photos": [
+      {
+        "id": "dc3756f82cdb04b9",
+        "author": "unknown author",
+        "license": "Public domain",
+        "file": "Principe.jpeg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "dc7396b558063fa8",
+        "author": "César J. Pollo",
+        "license": "CC BY-SA 4.0",
+        "file": "Principe_1220.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

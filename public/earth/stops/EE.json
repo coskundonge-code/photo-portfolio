@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Tallinn",
+    "text": "Surlar içindeki dar sokaklar, Toompea tepesi ile eski pazar meydanını bağlar.",
+    "photos": [
+      {
+        "id": "42f9047de8385a11",
+        "author": "Jorge Franganillo",
+        "license": "CC BY 2.0",
+        "file": "Raekoja_plats_at_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "3eeca5b8faa8ae39",
+        "author": "Port of Tallinn / Tallinna Sadam",
+        "license": "CC BY-SA 3.0",
+        "file": "Old_City_Harbour,_Tallinn.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Lahemaa",
+    "text": "Baltık kıyısındaki parkta çam ormanları, turbalıklar ve kayalık koylar birbirini izler.",
+    "photos": [
+      {
+        "id": "5e13f07e53705bca",
+        "author": "Abrget47j",
+        "license": "CC BY-SA 3.0",
+        "file": "Viru_Bog_at_winter.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "912b516d59c78bca",
+        "author": "Abrget47j",
+        "license": "CC BY-SA 3.0",
+        "file": "Sunrise_at_viru_bog.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

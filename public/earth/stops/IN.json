@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Tac Mahal",
+    "text": "Yamuna kıyısındaki beyaz mermer anıt sabah ışığında soluk pembe görünür.",
+    "photos": [
+      {
+        "id": "0cf5579c5e78b1bd",
+        "author": "This file is not in the public domain. Therefore you are requested to use the following next to the image if you reuse this file: © Yann Forget / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "file": "Taj_Mahal_(Edited).jpeg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "29d1bc46636e74c3",
+        "author": "© Asitjain / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "file": "Taj_Mahal_N-UP-A28-a_(cropped_2).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Varanasi",
+    "text": "Ganj’a inen geniş basamaklarda gün, kayıklar ve sabah ritüelleriyle başlar.",
+    "photos": [
+      {
+        "id": "4724509a56399a6d",
+        "author": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "file": "Varanasi,_India,_Ghats,_Cremation_ceremony_in_progress.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "bf174835b52a0572",
+        "author": "Man",
+        "license": "CC BY 2.0",
+        "file": "Alamgir_Mosque_by_the_Ganges_ghats,_Varanasi.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Jaipur",
+    "text": "Pembe şehrin eski merkezinde Hava Mahal’in yüzlerce küçük penceresi sokağa bakar.",
+    "photos": [
+      {
+        "id": "74da8fe3720a326e",
+        "author": "Chainwit.",
+        "license": "CC BY-SA 4.0",
+        "file": "East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "6bfa1ea343412cf0",
+        "author": "Srshiva2",
+        "license": "CC BY-SA 4.0",
+        "file": "Amber_palace,_Jaipur.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Odzala-Kokoua",
+    "text": "Kongo Havzası’nın bu bölümünde orman içi açıklıklar bataklıklara bağlanır.",
+    "photos": [
+      {
+        "id": "df5be1c11ef609ed",
+        "author": "(c) John P Friel, some rights reserved (CC BY)",
+        "license": "CC BY 4.0",
+        "file": "Loxodonta_cyclotis,_Odzala-Kokoua_National_Park,_Republic_of_the_Congo_53146541.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "644b4fba6aec950e",
+        "author": "Matt Muir",
+        "license": "CC BY 4.0",
+        "file": "Loxodonta_cyclotis_3970045.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kongo Nehri",
+    "text": "Geniş nehir, iki yakadaki Brazzaville ve Kinşasa’yı karşı karşıya getirir.",
+    "photos": [
+      {
+        "id": "136a2d700eb78cb8",
+        "author": "MONUSCO/Myriam Asmani",
+        "license": "CC BY-SA 2.0",
+        "file": "Aerial_view_of_the_Congo_River_near_Kisangani.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "7ef85c998ea56e60",
+        "author": "Dicklyon",
+        "license": "CC BY-SA 4.0",
+        "file": "Congo_River_with_upstream_half_of_Pool_Malebo_and_Mbamu.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

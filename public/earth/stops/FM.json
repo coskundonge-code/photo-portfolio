@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Nan Madol",
+    "text": "Bazalt sütunlardan örülü yapay adaları dar su kanalları ayırır.",
+    "photos": [
+      {
+        "id": "3b21724df684c281",
+        "author": "NOAA",
+        "license": "Public domain",
+        "file": "Nan_madol.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "e94bfc76a44febc3",
+        "author": "CT Snow",
+        "license": "CC BY 2.0",
+        "file": "NanMadol2.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Chuuk Lagünü",
+    "text": "Lagünün sakin yüzeyinin altında İkinci Dünya Savaşı’ndan gemi batıkları bulunur.",
+    "photos": [
+      {
+        "id": "f2e209a0ab550856",
+        "author": "w:en:Aquaimages ( talk | contribs )",
+        "license": "CC BY-SA 2.5",
+        "file": "Bow_gun_of_the_Fujikawa_Maru_wreck,_Truk_Lagoon,_Micronesia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+      },
+      {
+        "id": "579e170aec45de87",
+        "author": "w:en:Aquaimages ( talk | contribs )",
+        "license": "CC BY-SA 2.5",
+        "file": "Diver_and_soft_corals_next_to_the_mast_of_the_Hoki_Maru_wreck,_Truk_Lagoon,_Micronesia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5",
+        "fit": true
+      }
+    ]
+  }
+]

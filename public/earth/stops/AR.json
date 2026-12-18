@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Iguazú Şelaleleri",
+    "text": "Arjantin kıyısındaki yürüyüş yolları, Şeytan Boğazı’nın yükselen su bulutuna yaklaşır.",
+    "photos": [
+      {
+        "id": "403f342720ed300c",
+        "author": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "file": "Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Iguazú Şelaleleri"
+      },
+      {
+        "id": "f70e1fb114e8d3cc",
+        "author": "DINOCBA",
+        "license": "CC BY 3.0",
+        "file": "Cataratas_Iguazu_vista_general.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "label": "Temsili · Iguazú Şelaleleri"
+      }
+    ]
+  },
+  {
+    "name": "Perito Moreno",
+    "text": "Buzulun mavi çatlaklarla örülü cephesi Argentino Gölü’ne uzanır.",
+    "photos": [
+      {
+        "id": "5959af08399bea69",
+        "author": "Fernando",
+        "license": "CC BY-SA 4.0",
+        "file": "Perito_Moreno_Glacier_2023.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "082a01f333e9f309",
+        "author": "Makelelecba",
+        "license": "CC BY-SA 4.0",
+        "file": "Perito_Moreno_Glacier_panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

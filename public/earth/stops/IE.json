@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Moher Falezleri",
+    "text": "Atlantik dalgaları, katmanlı dik kaya duvarlarının tabanına çarpar.",
+    "photos": [
+      {
+        "id": "0e58023633d4fdcb",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "file": "Cliffs-Of-Moher-OBriens-From-South.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "616a67e48132f65f",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "file": "Cliffs-of-Moher-From-Beach-2012.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Kerry",
+    "text": "Iveragh kıyı yolu dağ geçitleri ile okyanusa açılan koyları bağlar.",
+    "photos": [
+      {
+        "id": "18dc14744dcb79d3",
+        "author": "Robert Linsdell from St. Andrews, Canada",
+        "license": "CC BY 2.0",
+        "file": "Atlantic_Ocean,_Ring_of_Kerry_(506559)_(27964189752).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "1254aacd4e7f1a5c",
+        "author": "Florian Fuchs",
+        "license": "CC BY 3.0",
+        "file": "Ring_of_Kerry-Scenic_view_southwest.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Skellig Michael",
+    "text": "Kayalık adanın tepesinde arı kovanı biçiminde eski keşiş hücreleri bulunur.",
+    "photos": [
+      {
+        "id": "7c638e8dae1f1489",
+        "author": "Jerzy Strzelecki",
+        "license": "CC BY-SA 3.0",
+        "file": "Skellig_Michael03(js).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "df836e66bd934cc6",
+        "author": "Stinglehammer",
+        "license": "CC BY-SA 4.0",
+        "file": "The_monastery_at_Skellig_Michael_04.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

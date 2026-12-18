@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Kastelholm",
+    "text": "Su kıyısındaki Orta Çağ kalesi Åland’ın İsveç dönemini hatırlatır.",
+    "photos": [
+      {
+        "id": "f95d52d9c6521cde",
+        "author": "Vermario at English Wikipedia",
+        "license": "Public domain",
+        "file": "Castleholm.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "005ea9a4f6df93ab",
+        "author": "Jukka",
+        "license": "CC BY 2.0",
+        "file": "Kastelholm2.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Mariehamn",
+    "text": "İki liman arasındaki kentte Pommern yelkenlisi denizcilik geçmişini yaşatır.",
+    "photos": [
+      {
+        "id": "58f4965df0af261a",
+        "author": "CedarGlen86",
+        "license": "CC0",
+        "file": "Aerial_photo_of_Mariehamn_2026.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "068ad71c596fdf4a",
+        "author": "Veeti Davidsson",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_Mariehamn,_2022.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Kyoto Kiyomizu-dera",
+    "text": "Ahşap tapınak terası Kyoto’nun doğu tepelerinden şehre bakar. İlkbaharda kiraz çiçekleri, sonbaharda akçaağaçlar manzarayı değiştirir.",
+    "photos": [
+      {
+        "id": "90d17206121cf91c",
+        "author": "lumoplank",
+        "license": "CC0",
+        "file": "Kiyomizu-dera_autumn_night.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "718bb1a34cba2cb8",
+        "author": "Jordy Meow",
+        "license": "CC BY-SA 3.0",
+        "file": "Kiyomizu.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Fuji Dağı",
+    "text": "Yanardağın simetrik konisi açık sabahlarda Beş Göller bölgesindeki sulara yansır.",
+    "photos": [
+      {
+        "id": "f525abba2efdf486",
+        "author": "Suicasmo",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1670815d583dca76",
+        "author": "Bob Tan",
+        "license": "CC BY 4.0",
+        "file": "Aerial_panorama_of_Mount_Fuji_from_Lake_Saiko._June_2023.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Tokyo",
+    "text": "Asakusa’nın tapınak sokaklarından Shinjuku’nun ışıklı geçitlerine uzanan bir metropol.",
+    "photos": [
+      {
+        "id": "6d495f9758beb06c",
+        "author": "Kakidai",
+        "license": "CC BY-SA 3.0",
+        "file": "Tokyo_Skytree_at_night_(Iki)_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "d15eb43ec0e5d677",
+        "author": "Morio",
+        "license": "CC BY-SA 3.0",
+        "file": "Skyscrapers_of_Shinjuku_2009_January.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

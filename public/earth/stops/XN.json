@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Girne Limanı",
+    "text": "Yarım ay biçimli eski limanın girişinde taş kale yükselir.",
+    "photos": [
+      {
+        "id": "ad56f26eb54c9d3e",
+        "author": "Xenophon",
+        "license": "CC BY-SA 3.0",
+        "file": "Kyrenia_-_Blick_vom_Kastell_2c_Hafen.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "a3836523548488e2",
+        "author": "Ira Goldstein",
+        "license": "CC BY-SA 3.0",
+        "file": "Girne_Kalesi.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Bellapais",
+    "text": "Beşparmak Dağları eteğindeki Gotik manastırın kemerleri Akdeniz’e bakar.",
+    "photos": [
+      {
+        "id": "0eebf87746784e3b",
+        "author": "NeoCy",
+        "license": "CC BY-SA 3.0",
+        "file": "Bellapais_Abbey.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "fe43a687944db199",
+        "author": "Hizirardacan",
+        "license": "CC BY-SA 4.0",
+        "file": "Bellapais_abbey220569.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

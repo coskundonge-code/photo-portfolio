@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Exuma",
+    "text": "Sığ denizdeki kum adacıklarının biçimi gelgitle birlikte değişir.",
+    "photos": [
+      {
+        "id": "be46e666afb3369a",
+        "author": "James St. John",
+        "license": "CC BY 2.0",
+        "file": "Ship_Channel_Cay_(Exuma_Islands,_Bahamas).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "75d2a97ad8245e55",
+        "author": "Rüdiger Stehn from Kiel, Deutschland",
+        "license": "CC BY-SA 2.0",
+        "file": "Bahamas_1989_(535)_Little_Exuma_Williamstown_(24569757813).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Harbour Island",
+    "text": "Doğu kıyısında ince pembe kumlu uzun bir plaj Atlantik’e açılır.",
+    "photos": [
+      {
+        "id": "ee6bbb2c940d5199",
+        "author": "Larry Deack",
+        "license": "Public domain",
+        "file": "Beachsunsetdog.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "1611383bcf03c0b4",
+        "author": "Oscar Flowers",
+        "license": "CC BY-SA 3.0",
+        "file": "Romara_Bay,_Sunset_Bar_N_Grill_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

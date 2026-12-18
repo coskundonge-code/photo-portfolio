@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Kaieteur Şelalesi",
+    "text": "Potaro Nehri ormanlık platonun kenarından tek hamlede derin bir boğaza düşer.",
+    "photos": [
+      {
+        "id": "ae8e339c52374551",
+        "author": "Sorenriise at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "GuyanaKaieteurFalls2004.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "1630634e3c564891",
+        "author": "Not home at English Wikipedia",
+        "license": "Public domain",
+        "file": "Kaieteur-falls.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Rupununi",
+    "text": "Güney Guyana’nın geniş savanlarını nehirler ve orman şeritleri böler.",
+    "photos": [
+      {
+        "id": "ff3dd53802921a77",
+        "author": "Treez44est",
+        "license": "CC BY-SA 2.0",
+        "file": "Rupununi_Savannah.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "label": "Rupununi savanı"
+      },
+      {
+        "id": "3ae3dd8d9350e4d8",
+        "author": "Jonathan Wilkins",
+        "license": "CC BY-SA 3.0",
+        "file": "Rupununi_River.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "label": "Rupununi Nehri"
+      }
+    ]
+  }
+]

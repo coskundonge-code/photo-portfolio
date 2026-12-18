@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Elhamra",
+    "text": "Nasrî saraylarının avlularında oyma alçı bezemeler durgun havuzlara yansır.",
+    "photos": [
+      {
+        "id": "dc0304108d375438",
+        "author": "Slaunger",
+        "license": "CC BY-SA 3.0",
+        "file": "Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "a511e709c6eda052",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Córdoba",
+    "text": "Kurtuba’nın tarihî merkezinde kemerli cami-katedralin sütunları bir ormanı andırır.",
+    "photos": [
+      {
+        "id": "4cf3097e430a8dcf",
+        "author": "Toni Castillo Quero",
+        "license": "CC BY-SA 2.0",
+        "file": "Mezquita_de_C%C3%B3rdoba_desde_el_aire_(C%C3%B3rdoba,_Espa%C3%B1a).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "456237bfc05a5adb",
+        "author": "Kent Wang from Barcelona, Spain",
+        "license": "CC BY-SA 2.0",
+        "file": "Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba_(52003090824).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Barselona",
+    "text": "Eixample’nin düzenli ada planı ile Gaudí’nin kıvrımlı cepheleri aynı sokaklarda buluşur.",
+    "photos": [
+      {
+        "id": "2a5fa6d94511ab8d",
+        "author": "M McBey",
+        "license": "CC BY 2.0",
+        "file": "Evening_light_over_Barcelona.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "88c3460b9cada9e6",
+        "author": "Oliver-Bonjoch",
+        "license": "CC BY-SA 3.0",
+        "file": "Barcelona._View_from_Tibidabo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

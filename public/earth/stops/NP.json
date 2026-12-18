@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Annapurna parkuru",
+    "text": "Yol, pirinç teraslarından Thorong La’nın yüksek geçidine kadar farklı iklim kuşaklarını aşar.",
+    "photos": [
+      {
+        "id": "ed84a1a5f62ee5bd",
+        "author": "Ummidnp",
+        "license": "CC BY-SA 4.0",
+        "file": "Under_stars_and_snows.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4dda4592552726d4",
+        "author": "Thapaliyashreeram",
+        "license": "CC BY-SA 4.0",
+        "file": "Thorong-trail.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Bhaktapur",
+    "text": "Tuğla meydanların çevresinde pagodalar ve oymalı ahşap pencereler sıralanır.",
+    "photos": [
+      {
+        "id": "604d2a9bdec19a8e",
+        "author": "Saroj Pandey",
+        "license": "CC BY-SA 3.0",
+        "file": "Nyatpola_%26_Bhairav_Temple.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "5100b8b5a4dcc771",
+        "author": "Pritush.m",
+        "license": "CC BY-SA 4.0",
+        "file": "Street_of_Bhaktapur_at_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Pokhara",
+    "text": "Açık sabahlarda Annapurna sırtları Phewa Gölü’ne yansır.",
+    "photos": [
+      {
+        "id": "2b8bd7de4bce2f5e",
+        "author": "Utsab Raj Giri",
+        "license": "CC BY-SA 4.0",
+        "file": "Pokhara_Valley.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "7b7786388791c98c",
+        "author": "Saddam19",
+        "license": "CC BY-SA 4.0",
+        "file": "Aerial_Night_View_of_Pokhara_from_Sarangkot_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Lizbon",
+    "text": "Tepeli sokaklarda sarı tramvaylar, çinili evlerin arasından Tejo’ya iner.",
+    "photos": [
+      {
+        "id": "c6a6c5d47c1c53fc",
+        "author": "Deensel",
+        "license": "CC BY 2.0",
+        "file": "Lisbon_(36831596786)_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "c9f553c64c62d160",
+        "author": "Hugo Schneider",
+        "license": "CC BY 2.0",
+        "file": "Aerial_view_of_Augusta_Street,_Lisbon_(50644280948).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Porto",
+    "text": "Ribeira’nın dar evleri Douro üzerindeki demir köprünün altına sıralanır.",
+    "photos": [
+      {
+        "id": "7e51d4d326d5d46a",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "file": "Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "985414549fedbab9",
+        "author": "Peter K Burian",
+        "license": "CC BY 4.0",
+        "file": "Lu%C3%ADs_I_Bridge,_Porto,_Portugal.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Sintra",
+    "text": "Ormanlık tepeler üzerinde Pena Sarayı’nın sarı ve kırmızı kuleleri belirir.",
+    "photos": [
+      {
+        "id": "ed96f4543df02df4",
+        "author": "Singa Hitam",
+        "license": "CC BY 2.0",
+        "file": "Sintra_-_Palacio_da_Pena_(20332995770)_(cropped2).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "bf5af9ad28ee2010",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "file": "Views_from_Pal%C3%A1cio_Nacional_de_Sintra_500.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

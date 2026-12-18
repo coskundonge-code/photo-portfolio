@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kingston",
+    "text": "Eski ceza kolonisine ait taş yapılar Norfolk çamları arasında sıralanır.",
+    "photos": [
+      {
+        "id": "a99fa954332023f5",
+        "author": "Steve Daggar",
+        "license": "CC BY 3.0",
+        "file": "Norfolk_Island_jail1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "e3f1d254f2daf7f5",
+        "author": "Steve Daggar",
+        "license": "CC BY 3.0",
+        "file": "Norfolk_Island_Kingston.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Emily Bay",
+    "text": "Korunaklı koyda mercan resifi açık okyanusun dalgalarını keser.",
+    "photos": [
+      {
+        "id": "cca9eb5bbf4afb7b",
+        "author": "Inas",
+        "license": "CC BY-SA 4.0",
+        "file": "Emily_Bay_Norfolk_Island.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "79906636838b3e7b",
+        "author": "(c) Leon Perrie, some rights reserved (CC BY)",
+        "license": "CC BY 4.0",
+        "file": "Norfolk_Island_Grassy_Beach.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

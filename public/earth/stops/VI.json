@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Trunk Bay",
+    "text": "Mercan adacığının kıyısında işaretli bir sualtı parkuru bulunur.",
+    "photos": [
+      {
+        "id": "9be9c5513c5c0a19",
+        "author": "Ben Whitney",
+        "license": "Public domain",
+        "file": "StJohnTrunkBay.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "90b1c2297def51f3",
+        "author": "Fred Hsu ( Wikipedia:User:Fred Hsu on en.wikipedia )",
+        "license": "CC BY-SA 3.0",
+        "file": "St_John_Trunk_Bay_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Charlotte Amalie",
+    "text": "Kırmızı çatılı liman kenti, taş merdivenlerle arka yamaçlara tırmanır.",
+    "photos": [
+      {
+        "id": "73f1e19b8062febf",
+        "author": "Roger Wollstadt from Sarasota, Florida",
+        "license": "CC BY-SA 2.0",
+        "file": "Charlotte_Amalie_Downtown.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "9cb2d736741070c1",
+        "author": "Gruepig",
+        "license": "CC BY-SA 4.0",
+        "file": "FortChristian.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

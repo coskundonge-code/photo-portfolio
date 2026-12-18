@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Lalibela",
+    "text": "Kiliseler yerin altına doğru tek parça kayadan oyulmuş, aralarına geçitler açılmıştır.",
+    "photos": [
+      {
+        "id": "6d82a83e5b4d1aca",
+        "author": "Sailko",
+        "license": "CC BY 3.0",
+        "file": "Lalibela,_san_giorgio,_esterno_24.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "90d01be208503691",
+        "author": "MarcD.",
+        "license": "CC BY-SA 3.0",
+        "file": "Bet_Maryam,_Lalibela,_Ethiopia_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Simien Dağları",
+    "text": "Keskin uçurumlarla çevrili yüksek otlaklarda gelada sürüleri dolaşır.",
+    "photos": [
+      {
+        "id": "1561559408d7f6f3",
+        "author": "Florian Fell",
+        "license": "CC BY-SA 3.0",
+        "file": "Bwahit,_view_onto_Kidis_Yared_4453m.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "44c9ae774c98893d",
+        "author": "Hulivili",
+        "license": "CC BY 2.0",
+        "file": "Semien_Mountains_4.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Danakil",
+    "text": "Tuz düzlükleri ve renkli mineral birikintileri volkanik çöküntüyü kaplar.",
+    "photos": [
+      {
+        "id": "cd54436193a55c39",
+        "author": "Val Rime",
+        "license": "CC BY-SA 4.0",
+        "file": "Danakil_Landscape.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "300649a7e2e805b6",
+        "author": "Val Rime",
+        "license": "CC BY-SA 4.0",
+        "file": "Danakil_Salt_Plain.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

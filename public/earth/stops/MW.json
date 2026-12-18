@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Malavi Gölü",
+    "text": "Kayalık kıyılarda birbirinden renkli çiklit balıkları yaşar.",
+    "photos": [
+      {
+        "id": "1a41a1110278a600",
+        "author": "National Aeronautics and Space Administration (NASA)",
+        "license": "Public domain",
+        "file": "Lake_Malawi_seen_from_orbit.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "5b9c0f3a7e199b47",
+        "author": "SarahDepper",
+        "license": "CC BY 2.0",
+        "file": "Catfish_in_Lake_Malawi.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Liwonde",
+    "text": "Shire Nehri’nin sazlıklarında filler, timsahlar ve suaygırları görülür.",
+    "photos": [
+      {
+        "id": "5bec96c88abfb5df",
+        "author": "Brian Dell",
+        "license": "Public domain",
+        "file": "Liwonde_Park_-_view_of_Shire_River.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "aaca90ac81b3f8fe",
+        "author": "No machine-readable author provided. Moongateclimber assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "file": "Liwonde_NP_crocodiles.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Loango",
+    "text": "Atlantik kıyısındaki parkta orman, savan ve kumsal yan yana uzanır.",
+    "photos": [
+      {
+        "id": "5e7ca2d03fc81d62",
+        "author": "Kurt Dundy at English Wikipedia",
+        "license": "CC BY 3.0",
+        "file": "Gabon_Loango_National_Park_Southern_Camping_Ground_bar_with_a_view.jpeg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "89105d1cc7bda28e",
+        "author": "Kurt Dundy at English Wikipedia",
+        "license": "CC BY 3.0",
+        "file": "Gabon_Loango_National_Park_View_of_Lodge_from_water.jpeg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Lopé",
+    "text": "Ogooué Nehri yakınında savan açıklıkları yağmur ormanının içine girer.",
+    "photos": [
+      {
+        "id": "d1905579209f2950",
+        "author": "Ngangorica",
+        "license": "CC BY-SA 4.0",
+        "file": "Elephants_in_Lop%C3%A9_National_Park.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1e2c2560f562c07c",
+        "author": "FX",
+        "license": "CC BY-SA 3.0",
+        "file": "Lop%C3%A9_National_Park_river_crop.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

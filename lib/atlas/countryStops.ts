@@ -1,5 +1,5 @@
 // Approximate photography stops (latitude, longitude), in the order of the editorial routes.
-// These are suggestions only. They never enter the visit log, coverage totals or private plans.
+// Suggestions do not count as visits. Only explicit picks enter the owner's planner.
 import { suggestedRoute } from './destinations';
 
 const positions: Record<string, [number, number][]> = {

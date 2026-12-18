@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Galápagos Adaları",
+    "text": "Volkanik adalarda deniz iguanaları ve dev kaplumbağalar farklı yaşam alanlarını paylaşır.",
+    "photos": [
+      {
+        "id": "d21356ff678d375d",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Lobo_marino_(Zalophus_californianus_wollebaeki),_Punta_Pitt,_isla_de_San_Crist%C3%B3bal,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-24,_DD_11.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "0633594d3288543a",
+        "author": "David Adam Kess",
+        "license": "CC BY-SA 4.0",
+        "file": "(Pelecanus_occidentalis)_Tortuga_Bay_on_the_Island_of_Santa_Cruz,_Gal%C3%A1pagos.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Cotopaxi",
+    "text": "Karla örtülü volkan konisi And dağlarının yüksek otlakları üzerinden yükselir.",
+    "photos": [
+      {
+        "id": "aa3efc02e2390010",
+        "author": "Gerard Prins",
+        "license": "CC BY-SA 3.0",
+        "file": "Cotopaxi_volcano_2008-06-27T1322.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "d5dec4181425e5f4",
+        "author": "NASA Earth Observatory",
+        "license": "Public domain",
+        "file": "Cotopaxi_Volcano_dem.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Quito",
+    "text": "Ekvator’un başkentinde tarihî meydanlar ve kubbeler dağların arasına yerleşir.",
+    "photos": [
+      {
+        "id": "d1b53027c6628d50",
+        "author": "Asamblea Nacional del Ecuador",
+        "license": "CC BY-SA 2.0",
+        "file": "FACHADA_ASAMBLEA_NACIONAL._QUITO,_20_DE_FEBRERO_2020._01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "75ba58b85fb6ddb0",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Vista_de_Quito_desde_El_Panecillo,_Ecuador,_2015-07-22,_DD_34-37_PAN.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

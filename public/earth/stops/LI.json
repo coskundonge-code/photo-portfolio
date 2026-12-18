@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Vaduz Kalesi",
+    "text": "Prenslik ailesinin kalesi Ren Vadisi’ni gören kayalık bir terastadır.",
+    "photos": [
+      {
+        "id": "bb39d029c6ea7b1d",
+        "author": "Asknine2",
+        "license": "Public domain",
+        "file": "ViewFromVaduzCastle.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "4557e2a9ec0ffb62",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Castillo,_Vaduz,_Liechtenstein,_2022-10-23,_DD_30.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Malbun",
+    "text": "Alp köyünü yazın çayırlar, kışın kayak pistleri çevreler.",
+    "photos": [
+      {
+        "id": "1082306a6c9e7475",
+        "author": "Valo139",
+        "license": "CC BY-SA 4.0",
+        "file": "Malbun_seen_from_Augstenberg_(valo139).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "99203df40fa5fbb3",
+        "author": "Николай Максимович",
+        "license": "CC BY 3.0",
+        "file": "Malbun,_Liechtenstein_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

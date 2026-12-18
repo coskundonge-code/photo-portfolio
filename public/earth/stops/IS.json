@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Jökulsárlón",
+    "text": "Buzuldan kopan mavi buz parçaları lagünden okyanusa sürüklenir.",
+    "photos": [
+      {
+        "id": "3cbdc3e7d7b838d9",
+        "author": "Molechaser",
+        "license": "CC BY-SA 2.0",
+        "file": "J%C3%B6kuls%C3%A1rl%C3%B3n_lagoon_in_southeastern_Iceland.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "e9e2fc0af523f60e",
+        "author": "Alexander Vershinin",
+        "license": "CC BY-SA 4.0",
+        "file": "J%C3%B6kuls%C3%A1rl%C3%B3n_glacier_lagoon_at_night,_Iceland.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Vík",
+    "text": "Siyah volkanik kumun açığında Reynisdrangar kayalıkları yükselir.",
+    "photos": [
+      {
+        "id": "cdd8475790f58ab6",
+        "author": "Andrea Schaffer",
+        "license": "CC BY 2.0",
+        "file": "V%C3%ADk_%C3%AD_M%C3%BDrdal,_Iceland.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "2a0d43dc1f4a9690",
+        "author": "Alexander Grebenkov",
+        "license": "CC BY 3.0",
+        "file": "V%C3%ADk_%C3%AD_M%C3%BDrdal_campsite_and_V%C3%ADkurkirkja_at_night,_July_2019.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kirkjufell",
+    "text": "Tek başına yükselen dağın konik silueti yakındaki şelalelerle aynı kareye girer.",
+    "photos": [
+      {
+        "id": "b2cb771710a638d6",
+        "author": "Anjali Kiggal",
+        "license": "CC BY-SA 4.0",
+        "file": "Kirkjufell_in_Iceland.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "77408fc63fda5c87",
+        "author": "Jon Gretarsson",
+        "license": "CC BY-SA 3.0",
+        "file": "Kirkjufell_At_Sunset_in_Iceland_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

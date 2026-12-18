@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Ayasofya",
+    "text": "İstanbul’un tarihî yarımadasında büyük kubbenin altına pencerelerden ışık süzülür. Bizans mozaikleri ve Osmanlı hat levhaları aynı mekânı paylaşır.",
+    "photos": [
+      {
+        "id": "c4e41ebc05c65fb7",
+        "author": "Adli Wahid",
+        "license": "CC BY-SA 3.0",
+        "file": "Hagia_Sophia_(228968325).jpeg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "5833c08d36fbd867",
+        "author": "Osama Shukir Muhammed Amin FRCP(Glasg)",
+        "license": "CC BY-SA 4.0",
+        "file": "3._Part_of_the_domes_of_Hagia_Sophia,_Istanbul,_Turkey.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kapadokya",
+    "text": "Volkanik tüfün aşınmasıyla oluşan vadilerde peri bacaları, güvercinlikler ve kayaya oyulmuş kiliseler sıralanır.",
+    "photos": [
+      {
+        "id": "c015d3bd63f8e1bb",
+        "author": "Arian Zwegers from Brussels, Belgium",
+        "license": "CC BY 2.0",
+        "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f7f357e1c2ce2561",
+        "author": "Ivankazaryan",
+        "license": "CC BY-SA 4.0",
+        "file": "Cappadociasunrise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mardin",
+    "text": "Sarı kalker evler Mezopotamya Ovası’na doğru basamak basamak iner. Dar sokaklar taş kemerli abbaralardan geçer.",
+    "photos": [
+      {
+        "id": "8b829e3a98d04ac0",
+        "author": "Ben Bender",
+        "license": "CC BY-SA 3.0",
+        "file": "Mardin,_Mardin_Merkez-Mardin,_Turkey_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "fcc7992e8ed93d14",
+        "author": "Doron",
+        "license": "CC BY-SA 3.0",
+        "file": "MardinSultanIsaDomes.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

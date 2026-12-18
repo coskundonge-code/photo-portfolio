@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Gize Piramitleri",
+    "text": "Keops, Kefren ve Mikerinos piramitleri çöl platosunda yükselir. Sfenks’in yanından bakınca taş blokların ölçeği belirginleşir.",
+    "photos": [
+      {
+        "id": "79a350406c4894ec",
+        "author": "Ricardo Liberato",
+        "license": "CC BY-SA 2.0",
+        "file": "All_Gizah_Pyramids.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "855072e1f0410230",
+        "author": "Robster1983 at English Wikipedia",
+        "license": "CC0",
+        "file": "Giza-pyramids.JPG",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Luksor",
+    "text": "Nil’in doğu yakasında Karnak’ın dev sütunları yükselir. Batıda, çölün kıyısında Krallar Vadisi başlar.",
+    "photos": [
+      {
+        "id": "2d8da28c143649c6",
+        "author": "David Broad",
+        "license": "CC BY 3.0",
+        "file": "Luxor_Temple,_Thebes,_Egypt_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      },
+      {
+        "id": "245795ad82f3a6c9",
+        "author": "Spitfire ch",
+        "license": "Public domain",
+        "file": "LuxorTemple1.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Nil",
+    "text": "Asvan çevresinde felukaların üçgen yelkenleri granit adaların arasından süzülür. Akşam ışığı kıyıdaki kum tepelerini altın rengine boyar.",
+    "photos": [
+      {
+        "id": "79e3aaf0ff8f6f1d",
+        "author": "Fiktube",
+        "license": "CC BY-SA 4.0",
+        "file": "Beautiful_nature_along_Nile_River_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "36474829bb877129",
+        "author": "Marc Ryckaert",
+        "license": "CC BY-SA 4.0",
+        "file": "Nile_Barge_R08.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

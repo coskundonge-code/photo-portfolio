@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Hicr",
+    "text": "Nabatî mezarlarının anıtsal cepheleri tek tek kumtaşı kayalara oyulmuştur.",
+    "photos": [
+      {
+        "id": "e8de1c250a80ae16",
+        "author": "archive.aramcoworld.com",
+        "license": "CC0",
+        "file": "Hegra_Inscription_Marcus_Aurelius.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "5c56ab0b5da0fffd",
+        "author": "Carole Raddato from FRANKFURT, Germany",
+        "license": "CC BY-SA 2.0",
+        "file": "Qasr_al-Bint_necropolis,_IGN_45,_Hegra_(Mada%27in_Salih),_the_kingdom%27s_second_Nabatean_capital_after_Petra,_Saudi_Arabia_-_53533897287.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "El-Ula",
+    "text": "Hurma bahçeleri ile aşınmış kaya oluşumları eski kervan yolunu çevreler.",
+    "photos": [
+      {
+        "id": "3dac8ab3aa6b3b3e",
+        "author": "Sammy Six",
+        "license": "CC BY 2.0",
+        "file": "Al_Ula_(6748577917).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "05258860f624c9fe",
+        "author": "Uhooep",
+        "license": "CC BY-SA 4.0",
+        "file": "Banyan_Tree_AlUla_pool.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Cidde",
+    "text": "Kızıldeniz kıyısındaki eski mahallelerde ahşap kafesli cumbalar sokağa taşar.",
+    "photos": [
+      {
+        "id": "62601bd33e7566b7",
+        "author": "Unknown author Unknown author",
+        "license": "CC BY-SA 4.0",
+        "file": "Jeddah_Waterfront,_Western_Saudi_Arabia_(2026).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1140344c57717b34",
+        "author": "Sammy Six",
+        "license": "CC BY 2.0",
+        "file": "Jeddah_(6573541511).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  }
+]

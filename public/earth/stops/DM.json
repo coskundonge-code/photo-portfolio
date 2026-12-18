@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Boiling Lake",
+    "text": "Volkanik gazların ısıttığı gölün üstünü sürekli bir buhar perdesi örter.",
+    "photos": [
+      {
+        "id": "9ad1f55870513da6",
+        "author": "Bayukjdr",
+        "license": "CC BY-SA 4.0",
+        "file": "Dominica_Boiling_Lake.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "f5360b8b6f9d5822",
+        "author": "giggel",
+        "license": "CC BY 3.0",
+        "file": "Dominica,_Karibik_-_Starting_in_the_Treetops_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Trafalgar Şelaleleri",
+    "text": "Tropik bitkilerin arasından yan yana iki şelale kayalık havuzlara iner.",
+    "photos": [
+      {
+        "id": "80e81cf72a712699",
+        "author": "Nelro ( talk )",
+        "license": "Public domain",
+        "file": "Trafalgar_Falls_at_Morne_Trois_Pitons_National_Park.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "800cbe6197ac5474",
+        "author": "Reinhard Link from Germany",
+        "license": "CC0",
+        "file": "Dominica_(Caribbean)_-_Trafalgar_Falls_-_double-falls_(32724044870).jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

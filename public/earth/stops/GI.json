@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Cebelitarık Kayası",
+    "text": "Boğaza hâkim kireçtaşı kayalığının yükseklerinde Berberi makakları yaşar.",
+    "photos": [
+      {
+        "id": "4b6b2595aa11bef3",
+        "author": "Mac Dor",
+        "license": "CC BY-SA 2.0",
+        "file": "Clouds_covering_the_walls_of_Gibraltar_Rock.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      },
+      {
+        "id": "ad41ab5b575e815f",
+        "author": "Gibnews.net",
+        "license": "Public domain",
+        "file": "Rock_of_Gibraltar_northwest.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Gorham Mağarası",
+    "text": "Denize açılan mağara Neandertal yaşamına ait arkeolojik izler barındırır.",
+    "photos": [
+      {
+        "id": "0fb77a75fe70ec63",
+        "author": "John Cummings",
+        "license": "CC BY-SA 3.0",
+        "file": "View_from_Gorham%27s_Cave,_Gibraltar.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "a564d355a5969760",
+        "author": "Gibmetal77",
+        "license": "CC BY 3.0",
+        "file": "Gorham%27s_Cave.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

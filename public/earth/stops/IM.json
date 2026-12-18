@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Laxey",
+    "text": "Dev kırmızı su çarkı, vadinin madencilik geçmişinin simgesidir.",
+    "photos": [
+      {
+        "id": "20f9b3ac9c9b8d87",
+        "author": "Nigel Homer",
+        "license": "CC BY-SA 2.0",
+        "file": "Old-Laxey.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "fa155f3383a589b2",
+        "author": "Gregory J Kingsley",
+        "license": "CC BY-SA 3.0",
+        "file": "Laxey_Bay_-_Isle_of_Man_-_kingsley_-_26-APR-09.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Peel Kalesi",
+    "text": "St Patrick Adası’nın taş surları İrlanda Denizi’ne bakar.",
+    "photos": [
+      {
+        "id": "3ba5c8abfb96c083",
+        "author": "Finn Bjorklid",
+        "license": "Public domain",
+        "file": "Isle_of_Man_Peel_Castle.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "b1ef4a8dd60ed402",
+        "author": "Gregory J Kingsley",
+        "license": "CC BY-SA 3.0",
+        "file": "Cathedral_of_St_German_Ruins_-_Peel_Castle_-_Isle_of_Man_-_25-APR-09.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

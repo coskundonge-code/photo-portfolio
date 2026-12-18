@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Atina Akropolü",
+    "text": "Parthenon’un sütunları Atina’nın ortasındaki kayalık tepeye hâkimdir.",
+    "photos": [
+      {
+        "id": "258372ad6ff102a8",
+        "author": "Giles Laurent",
+        "license": "CC BY-SA 4.0",
+        "file": "1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "e6890f1ee48c4187",
+        "author": "Stymphal",
+        "license": "CC BY-SA 4.0",
+        "file": "Acropolis_of_Athens_at_dusk.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Meteora",
+    "text": "Manastırlar Tesalya Ovası üzerindeki sarp kaya kulelerinin üstüne kurulmuş.",
+    "photos": [
+      {
+        "id": "04ed3c98772c3109",
+        "author": "Stathis floros",
+        "license": "CC BY-SA 4.0",
+        "file": "Meteora%27s_monastery_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "04c920bda64c10eb",
+        "author": "Ava babili",
+        "license": "CC BY-SA 4.0",
+        "file": "Meteora_-_Rousanou_Monastery_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

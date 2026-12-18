@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Île des Pins",
+    "text": "İnce sütun çamları beyaz kumsalların gerisinden yükselir.",
+    "photos": [
+      {
+        "id": "1f49e10708628a02",
+        "author": "Speddie23",
+        "license": "CC BY-SA 4.0",
+        "file": "Isle_of_Pines.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "cf1c69e9d4ab98d6",
+        "author": "Torbenbrinker",
+        "license": "CC BY-SA 3.0",
+        "file": "IleDesPinsBagne.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Ouvéa",
+    "text": "Dar mercan adasının lagün kıyısı boyunca beyaz kumlar uzanır.",
+    "photos": [
+      {
+        "id": "1e7b0c3f5f6e713f",
+        "author": "Marietrip 27",
+        "license": "CC BY-SA 4.0",
+        "file": "Le_pont_de_mouli.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "0c2fdf6abc0008fb",
+        "author": "gérard from Nouméa, (Nouvelle-Calédonie)",
+        "license": "CC BY-SA 2.0",
+        "file": "Four_oc%C3%A9anien_%C3%A0_Ouv%C3%A9a.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

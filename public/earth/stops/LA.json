@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Luang Prabang",
+    "text": "Mekong ile Nam Khan’ın birleştiği yarımadada altın bezemeli tapınaklar yer alır.",
+    "photos": [
+      {
+        "id": "f2fdca03fa77d18a",
+        "author": "松岡明芳",
+        "license": "CC BY-SA 3.0",
+        "file": "Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "3c5a887ea4e92a49",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "file": "Front_view_of_Wat_Mai_Suwannaphumaham_Buddhist_temple_at_blue_hour_in_Luang_Prabang_Laos.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kuang Si",
+    "text": "Kireçtaşı basamaklarından inen su ormanda turkuaz havuzlar oluşturur.",
+    "photos": [
+      {
+        "id": "ebee3b9eab81f68a",
+        "author": "NruasPaoYPP",
+        "license": "CC BY-SA 4.0",
+        "file": "The_river_of_Kuang_si_waterfalls.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "66c318332408e13e",
+        "author": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "file": "Kuang_Si_Falls_and_a_turquoise_water_pool_in_Luang_Prabang_province_Laos.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Nong Khiaw",
+    "text": "Nam Ou üzerindeki köprünün iki yanında dik karst dağları yükselir.",
+    "photos": [
+      {
+        "id": "a7f338a4baa0f10c",
+        "author": "Ekrem Canli",
+        "license": "CC BY-SA 4.0",
+        "file": "Nong_Khiaw_pano(4).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "157450fca4f22e1f",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "file": "Nong_Khiaw_at_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

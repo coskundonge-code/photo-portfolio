@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Flying Fish Cove",
+    "text": "Ormanlık yamaçların dibindeki küçük liman Christmas Adası’nın merkezidir.",
+    "photos": [
+      {
+        "id": "585219ac042fa05b",
+        "author": "David Stanley",
+        "license": "CC BY 2.0",
+        "file": "Flying_Fish_Cove_at_Christmas_Island.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "8abe1be583680e43",
+        "author": "Paul McFarlane",
+        "license": "CC BY-SA 2.0",
+        "file": "Flying_Fish_Cove.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Kızıl yengeç göçü",
+    "text": "Yağmur mevsiminde kırmızı kara yengeçleri üremek için ormandan denize iner.",
+    "photos": [
+      {
+        "id": "7aa01e6aafc3da7a",
+        "author": "DIAC images",
+        "license": "CC BY 2.0",
+        "file": "Christmas_Island_(5774532171).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "a3a1484ff7fa0433",
+        "author": "Ian Usher",
+        "license": "CC BY-SA 3.0",
+        "file": "Christmas_Island_Crabs_on_annual_migration.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

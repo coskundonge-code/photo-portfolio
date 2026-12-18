@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Cossies Plajı",
+    "text": "Direction Adası’nda palmiye gölgeleri beyaz mercan kumuna düşer.",
+    "photos": [
+      {
+        "id": "e94a6f433278ecc1",
+        "author": "Taken from Perry-Castañeda Library (PCL), originally from CIA Indian Ocean Atlas",
+        "license": "Public domain",
+        "file": "Cocos(keeling)_76.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "59a3ec7cf1ddc4ad",
+        "author": "David Stanley from Nanaimo, Canada",
+        "license": "CC BY 2.0",
+        "file": "Direction_Island_Beach_(25264455845).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Home Island",
+    "text": "Cocos Malay topluluğunun yaşadığı adada iskele ve evler lagüne bakar.",
+    "photos": [
+      {
+        "id": "f71b6c9e63d41a93",
+        "author": "ja:利用者:MUK",
+        "license": "CC BY-SA 3.0",
+        "file": "Cocos(Keeling)Islands_HomeIsland02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "d8aa28c4f5def2da",
+        "author": "David Stanley",
+        "license": "CC BY 2.0",
+        "file": "Home_Island_Mosque.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

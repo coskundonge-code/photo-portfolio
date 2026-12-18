@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Baf",
+    "text": "Antik villaların zemin mozaikleri mitolojik sahneleri günümüze taşır.",
+    "photos": [
+      {
+        "id": "b828ac47cbc8708f",
+        "author": "Dmitry Panov",
+        "license": "CC BY 3.0",
+        "file": "Paphos_Marine,_Cyprus_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "647fbd0e2bf1085d",
+        "author": "Sergey Galyonkin from Kyiv, Ukraine",
+        "license": "CC BY-SA 2.0",
+        "file": "Paphos_panorama_-_Cyprus_-_3_May_2015.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Trodos",
+    "text": "Çam ormanları arasındaki köylerde dik çatılı kiliselerin içi fresklerle kaplıdır.",
+    "photos": [
+      {
+        "id": "91c974979dbb2e7c",
+        "author": "Chneophytou",
+        "license": "CC BY-SA 3.0",
+        "file": "Chionistra_winter_1.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "0fd71ce4522c15f7",
+        "author": "Ulrich Leininger",
+        "license": "CC BY-SA 3.0",
+        "file": "Troodos_Mountains_(Cyprus).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Pitcairn",
+    "text": "Kayalık kıyının üstündeki Adamstown Pasifik’in en uzak küçük yerleşimlerinden biridir.",
+    "photos": [
+      {
+        "id": "d7bd527873f3c317",
+        "author": "Published by U.S. government, public domain",
+        "license": "Public domain",
+        "file": "Pitcairn_Island_shoreline.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "dc09a76af823e0e5",
+        "author": "Gabriele Giuseppini",
+        "license": "CC BY 3.0",
+        "file": "Pitcairn_Island_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Bounty Bay",
+    "text": "Bounty gemisinin yakıldığı küçük koy adanın denizle bağlantısını sağlar.",
+    "photos": [
+      {
+        "id": "309ab033d4e00688",
+        "author": "Makemake",
+        "license": "CC BY-SA 3.0",
+        "file": "Bounty_bay.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "13fb0904e4f76e12",
+        "author": "Henning Axt",
+        "license": "CC BY-SA 3.0",
+        "file": "Approaching_Bounty_Bay_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

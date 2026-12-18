@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Budapeşte",
+    "text": "Tuna’nın iki yakasında Buda tepeleri ile Peşte’nin geniş bulvarları karşılaşır.",
+    "photos": [
+      {
+        "id": "3af3abcedac0c2e9",
+        "author": "Visions of Domino",
+        "license": "CC BY 2.0",
+        "file": "View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_(28493220635).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "074111658e61962e",
+        "author": "Random photos 1989",
+        "license": "CC BY-SA 4.0",
+        "file": "Budapest,_Bajcsy-Zsilinszki_%C3%BAt,_panor%C3%A1ma,_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Hollókő",
+    "text": "Beyaz badanalı köy evlerinin önünde ahşap sundurmalar uzanır.",
+    "photos": [
+      {
+        "id": "88682cc85e7281a9",
+        "author": "Kfbs06",
+        "license": "CC BY-SA 3.0",
+        "file": "Holloko_Village_Center.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "6135268687169164",
+        "author": "Ramirez HUN",
+        "license": "Public domain",
+        "file": "Castle_of_Holloko_with_Panorama.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

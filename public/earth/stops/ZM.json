@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Victoria Şelaleleri",
+    "text": "Zambiya kıyısındaki geçitlerden Zambezi’nin boğaza döküldüğü doğu kesimi izlenir.",
+    "photos": [
+      {
+        "id": "62829796a6d21169",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true,
+        "label": "Temsili · Victoria Şelaleleri"
+      },
+      {
+        "id": "0777b3090fdd435c",
+        "author": "lumoplank",
+        "license": "CC0",
+        "file": "Victoria_Falls_-_VicFalls3452.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fit": true,
+        "label": "Temsili · Victoria Şelaleleri"
+      }
+    ]
+  },
+  {
+    "name": "Güney Luangwa",
+    "text": "Luangwa’nın kıvrımlarındaki göletler suaygırları ve timsahlarla doludur.",
+    "photos": [
+      {
+        "id": "1c22b3ed493cd10c",
+        "author": "Geoff Gallice",
+        "license": "CC BY 2.0",
+        "file": "Luangwa_River_crossing.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "1cae36f695665957",
+        "author": "Thomas Fuhrmann",
+        "license": "CC BY-SA 4.0",
+        "file": "Sunrise_in_South_Luangwa_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

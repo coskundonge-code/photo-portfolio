@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Jeita Mağarası",
+    "text": "Yeraltı nehrinin açtığı galerilerde dev sarkıtlar ve dikitler bulunur.",
+    "photos": [
+      {
+        "id": "b173bcc2f855bb94",
+        "author": "kcakduman",
+        "license": "CC BY 2.0",
+        "file": "Upper_Jeita_Grotto.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "0dac3e2838bca2cd",
+        "author": "Dennis Chanter",
+        "license": "CC BY 4.0",
+        "file": "Jeita_Grotto_ITH041.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Baalbek",
+    "text": "Roma tapınaklarının dev sütunları Bekaa Vadisi’nde hâlâ ayaktadır.",
+    "photos": [
+      {
+        "id": "51b4ee081bde06b8",
+        "author": "Lodo from Moscow, Russia",
+        "license": "CC BY-SA 2.0",
+        "file": "Temple_of_Bacchus,_Baalbek,_Lebanon_(49890013476).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "a74e913967ee325a",
+        "author": "Aza161",
+        "license": "CC BY-SA 4.0",
+        "file": "Baalbek_Old_Souk_at_Night_in_June_of_2024.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Biblos",
+    "text": "Eski Fenike limanının üstünde arkeolojik katmanlar ve Orta Çağ kalesi görülür.",
+    "photos": [
+      {
+        "id": "c3c0f6f930f4dc4f",
+        "author": "Orient at de.wikipedia",
+        "license": "CC BY-SA 2.0 de",
+        "file": "Byblos_Libanon_2003.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+      },
+      {
+        "id": "609e1b6fd29cb302",
+        "author": "Heretiq",
+        "license": "CC BY-SA 2.5",
+        "file": "ByblosObeliskTemple.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    ]
+  }
+]

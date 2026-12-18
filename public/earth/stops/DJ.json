@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Assal Gölü",
+    "text": "Deniz seviyesinin altındaki gölü beyaz bir tuz kuşağı çevreler.",
+    "photos": [
+      {
+        "id": "2e2fcdf981c61404",
+        "author": "Fishercd",
+        "license": "Public domain",
+        "file": "Lake_Assal_1-Djibouti.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "a159091c38049484",
+        "author": "Fishercd",
+        "license": "Public domain",
+        "file": "Lake_Assal_3-Djibouti.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Abbe Gölü",
+    "text": "Göl kıyısındaki kireçtaşı bacalarının arasından sıcak buhar yükselir.",
+    "photos": [
+      {
+        "id": "6872790f1c2b34d8",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "East_Africa-Lake_Abbe.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "8179a639d4b49e5e",
+        "author": "Jbcombes",
+        "license": "CC BY-SA 3.0",
+        "file": "Abbe-8.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

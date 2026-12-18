@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Dja",
+    "text": "Dja Nehri’nin geniş kıvrımı, sık yağmur ormanını üç yandan sarar.",
+    "photos": [
+      {
+        "id": "5b3558521cfb95f7",
+        "author": "Amcaja",
+        "license": "CC BY-SA 3.0",
+        "file": "Dja_River_and_pirogue.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "f98be8c2ac0e6afb",
+        "author": "C. Hance",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Dja_Faunal_Reserve-109434.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Kamerun Dağı",
+    "text": "Gine Körfezi yakınlarında orman kuşağının üzerinde çıplak lav yamaçları başlar.",
+    "photos": [
+      {
+        "id": "8c9404b09719a596",
+        "author": "Yona Tientcheu",
+        "license": "CC BY-SA 4.0",
+        "file": "Mount_Cameroon_view_from_Buea_(Soppo).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "902eba63fc1c8788",
+        "author": "Blaizo 237",
+        "license": "CC BY-SA 4.0",
+        "file": "DOWN_BEACH_LIMBE_CAMEROON.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

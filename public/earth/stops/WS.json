@@ -1,0 +1,43 @@
+[
+  {
+    "name": "To Sua",
+    "text": "Volkanik kaya içindeki derin doğal havuza uzun bir merdiven iner.",
+    "photos": [
+      {
+        "id": "ee8d7be8793a7ef1",
+        "author": "Neil",
+        "license": "CC BY 2.0",
+        "file": "To_Sua_Ocean_Trench_-_Lotofaga_village_-_Samoa.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "fc056d0d9cd9c511",
+        "author": "Rickard Törnblad",
+        "license": "CC BY-SA 4.0",
+        "file": "To_Sua_Ocean_Trench,_Upolu,_Samoa_-_August_2016.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Lalomanu",
+    "text": "Saz çatılı açık kulübeler mercan kumlu sahil boyunca dizilir.",
+    "photos": [
+      {
+        "id": "d9a9abd75a6b409b",
+        "author": "Neil",
+        "license": "CC BY 2.0",
+        "file": "Lalomanu_Beach_-_Samoa.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "72db0fcd85f23027",
+        "author": "AusAID",
+        "license": "CC BY 2.0",
+        "file": "The_remains_of_Lalomanu_village_(10729795903).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

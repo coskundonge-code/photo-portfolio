@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bonaire tuzlaları",
+    "text": "Beyaz tuz yığınları ve pembe buharlaşma havuzları adanın güney kıyısını kaplar.",
+    "photos": [
+      {
+        "id": "af37a8faef055c45",
+        "author": "Serge Melki from Indianapolis, USA",
+        "license": "CC BY 2.0",
+        "file": "Salt_City_Bonaire_(339352494).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f206f89a33f631c9",
+        "author": "Utilisateur:Bel Adone",
+        "license": "Public domain",
+        "file": "Bonaire_Salt_Pier.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Saba",
+    "text": "Sarp volkanik yamaçlardaki kırmızı çatılı evlerin üzerinde bulut ormanı yükselir.",
+    "photos": [
+      {
+        "id": "4c02eb5db2ea965f",
+        "author": "NASA World Wind, Screenshot by Carport",
+        "license": "Public domain",
+        "file": "Saba_World_Wind.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "4faf9f3711850ad0",
+        "author": "Photocapy",
+        "license": "CC BY-SA 2.0",
+        "file": "Typical_Saba_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Jeju Adası",
+    "text": "Lav tünelleri ve tüf kraterleri adanın volkanik geçmişini gösterir.",
+    "photos": [
+      {
+        "id": "e62697fd7a8f0369",
+        "author": "Robert Simmon, using Landsat data provided by the United States Geological Survey.",
+        "license": "Public domain",
+        "file": "Jeju_Island.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "810cdf8d24f19b9c",
+        "author": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "file": "Bomunsa_temple_view_jeju.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Gyeongju",
+    "text": "Silla krallarının çimen kaplı höyükleri kentin parkları arasında yükselir.",
+    "photos": [
+      {
+        "id": "a96894ef8f2e7a66",
+        "author": "by Pachinee Buathong",
+        "license": "CC BY-SA 2.0",
+        "file": "Korea-Gyeongju-Gampo.port-01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "c4adc7fb57d46e93",
+        "author": "User:85 At",
+        "license": "CC BY-SA 4.0",
+        "file": "Korea-Gyeongju-Hyeongsan_River-1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Seul",
+    "text": "Saray avlularının ve ahşap hanok evlerinin arkasında çağdaş kent yükselir.",
+    "photos": [
+      {
+        "id": "3fc96f3fff33ff1a",
+        "author": "Eugene Lim",
+        "license": "CC BY 2.0",
+        "file": "Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "4fa4d4eeeb6a91d3",
+        "author": "Tristan Surtel",
+        "license": "CC BY-SA 4.0",
+        "file": "Namdaemun-ro_and_Aloft_Seoul_Myeongdong_by_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Panama Kanalı",
+    "text": "Dev havuz kapakları gemileri iki okyanus arasında farklı su seviyelerine taşır.",
+    "photos": [
+      {
+        "id": "838dcaa3f9d44163",
+        "author": "US DOT",
+        "license": "Public domain",
+        "file": "New_Panama_Canal.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "df523c8b152eb173",
+        "author": "Gualberto107",
+        "license": "CC BY-SA 3.0",
+        "file": "Administration_Building,_Panama_Canal.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Casco Viejo",
+    "text": "Eski kentin balkonlu sokaklarından körfezin karşısındaki gökdelenler görülür.",
+    "photos": [
+      {
+        "id": "bab2a1a5347ffd0f",
+        "author": "Garcia.dennis",
+        "license": "CC BY-SA 4.0",
+        "file": "Casco_Antiguo_(San_Felipe)_-_Pamama.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "94d57c05a9dd48ac",
+        "author": "Ayaita",
+        "license": "CC BY 3.0",
+        "file": "CasaG%C3%B3ngoraCascoViejo.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Guna Yala",
+    "text": "Guna topluluğunun yaşadığı kıyıda palmiyeli küçük adalar sıralanır.",
+    "photos": [
+      {
+        "id": "fa62c6fb36293d4a",
+        "author": "Olosipu at English Wikipedia",
+        "license": "Public domain",
+        "file": "Kuna_Yala_beach_2003.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "86e0a61e19603690",
+        "author": "Mónica J. Mora",
+        "license": "CC BY-SA 3.0",
+        "file": "Isla_Perro_en_la_Comarca_Guna_Yala.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

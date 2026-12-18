@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Colonia del Sacramento",
+    "text": "Taş sokakların sonundan Río de la Plata’nın geniş suları görünür.",
+    "photos": [
+      {
+        "id": "501c34fa480e4219",
+        "author": "Flc1980",
+        "license": "CC BY-SA 3.0",
+        "file": "ColoniaDelSacramentoCalleMisionesDeLosTapesDeNoche.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "2d0e8da5b33eb2c2",
+        "author": "Flc1980",
+        "license": "CC BY-SA 3.0",
+        "file": "ColoniaDelSacramentoCalleReal.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Montevideo",
+    "text": "Rambla sahil yolu başkentin mahallelerini kıyı boyunca birbirine bağlar.",
+    "photos": [
+      {
+        "id": "7c352c932602a395",
+        "author": "Eduardo Ruggieri",
+        "license": "CC BY-SA 3.0",
+        "file": "PALACIO_LEGISLATIVO_01.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "487e77ffc4eba7ed",
+        "author": "Andrés Franchi Ugart…",
+        "license": "CC BY-SA 3.0",
+        "file": "Crucero_en_el_Puerto_de_Montevideo_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

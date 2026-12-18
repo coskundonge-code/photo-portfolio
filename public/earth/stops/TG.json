@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Koutammakou",
+    "text": "Batammariba halkının kule biçimli toprak evleri küçük kaleleri andırır.",
+    "photos": [
+      {
+        "id": "e048191d1ae6dbc2",
+        "author": "Erik Kristensen",
+        "license": "CC BY 2.0",
+        "file": "Togo_Taberma_house_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "eed937f319c368eb",
+        "author": "Kalyss",
+        "license": "CC BY-SA 4.0",
+        "file": "Alyssa_K._Barry_Koutammakou,Togo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Lomé",
+    "text": "Gine Körfezi kıyısındaki başkentte kumaş pazarları ve palmiyeli sahil yolu bulunur.",
+    "photos": [
+      {
+        "id": "6ee8c3631dbcf25f",
+        "author": "Reich geck",
+        "license": "CC BY 4.0",
+        "file": "C%E2%80%99est_Lom%C3%A9.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      },
+      {
+        "id": "f70684839cf3e1cc",
+        "author": "Edison McCullen",
+        "license": "CC BY 4.0",
+        "file": "Blue_Turtle_Beach_%E2%80%93_Lom%C3%A9.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Lofoten",
+    "text": "Kırmızı balıkçı evlerinin hemen arkasında sivri dağlar denizden yükselir.",
+    "photos": [
+      {
+        "id": "5789038484c0548c",
+        "author": "Lukas Beck",
+        "license": "CC BY 4.0",
+        "file": "Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "664e471b1b7b2990",
+        "author": "Simo Räsänen",
+        "license": "CC BY-SA 4.0",
+        "file": "Hamn%C3%B8ya,_Topp%C3%B8ya,_Olenils%C3%B8ya_and_other_islands_of_Reinefjorden_in_Moskenes,_Nordland,_Norway,_2022_June.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Geirangerfjord",
+    "text": "Fiyordun dik duvarlarından Yedi Kız Kardeş şelaleleri süzülür.",
+    "photos": [
+      {
+        "id": "72f59e08cdb551ea",
+        "author": "Andreas Trepte",
+        "license": "CC BY-SA 2.5",
+        "file": "Geirangerfjord_.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+      },
+      {
+        "id": "b44085272926a5bd",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "file": "GeirangerFjordNorwayFjord.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Tromsø",
+    "text": "Kuzey Kutup Dairesi’nin ötesindeki ada kentini köprüler ve karlı dağlar kuşatır.",
+    "photos": [
+      {
+        "id": "26976c74c278ad32",
+        "author": "The Municipality of Tromsø from Tromsø, Norway",
+        "license": "CC BY 2.0",
+        "file": "Troms%C3%B8_sentrum_(5835702754).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "c46668eb9bf1b60d",
+        "author": "Rritvos",
+        "license": "CC BY 3.0",
+        "file": "Tromssa_and_mountains_in_midnight_sun.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

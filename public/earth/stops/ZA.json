@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Masa Dağı",
+    "text": "Düz tepeli dağ Cape Town ile Atlantik kıyısı üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "d93b06e34d544dab",
+        "author": "Danie van der Merwe from Cape Town, South Africa",
+        "license": "CC BY 2.0",
+        "file": "Table_Mountain_DanieVDM.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "accd276676e3c23e",
+        "author": "Brendon Wainwright",
+        "license": "CC BY-SA 3.0",
+        "file": "BRENDON_WAINWRIGHT_-_Table_Mountain_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kruger",
+    "text": "Savan yolları boyunca zürafalar, zebralar ve filler su başlarında toplanır.",
+    "photos": [
+      {
+        "id": "6a614461e3349428",
+        "author": "Nithin bolar k",
+        "license": "CC BY-SA 3.0",
+        "file": "Kruger_Zebra.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "40e3d65e7f3686c9",
+        "author": "Robert Cutts",
+        "license": "CC BY 2.0",
+        "file": "A_Kruger_landscape.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Blyde Kanyonu",
+    "text": "Nehir, yeşil yamaçların arasında derin kıvrımlar çizerek ilerler.",
+    "photos": [
+      {
+        "id": "cba9076c63d0fe9a",
+        "author": "Ptosio",
+        "license": "CC BY-SA 3.0",
+        "file": "BlydeRiverCanyonViewOfaSideofACliff.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "c70bd4c44b561138",
+        "author": "Claidheamhmor",
+        "license": "CC BY-SA 4.0",
+        "file": "Blyde_River_Canyon,_Mpumalanga.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

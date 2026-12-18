@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Saint Peter Port",
+    "text": "Granit evlerle kaplı yamaçlar Manş kıyısındaki yat limanına iner.",
+    "photos": [
+      {
+        "id": "9f14568ddd55c4b8",
+        "author": "Man vyi",
+        "license": "Public domain",
+        "file": "Alb%C3%A8rt_%C3%89glyise_Saint_Pi%C3%A8rre_Port_Dg%C3%A8rn%C3%A9sy.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "0bcf6126a7d0faab",
+        "author": "Robert Powell",
+        "license": "CC BY-SA 3.0",
+        "file": "Castle_Pier_Lighthouse,_St._Peter_Port._-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Castle Cornet",
+    "text": "Liman girişindeki kale, denizden gelen gemileri yüzyıllar boyunca gözetmiş.",
+    "photos": [
+      {
+        "id": "4caa5158d65f2af8",
+        "author": "TheKaphox",
+        "license": "CC0",
+        "file": "Castle_Cornet,_Guernsey.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "c63a5fba9480df17",
+        "author": "Pawel Owsinski",
+        "license": "CC0",
+        "file": "Castle_Cornet_St_Peter_Port_Guernsey_Channel_Islands_(181530869).jpeg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

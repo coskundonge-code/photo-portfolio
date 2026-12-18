@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Petite-Terre",
+    "text": "Dzaoudzi yakınlarında yeşil krater gölü ile lagün kıyısı birbirine yaklaşır.",
+    "photos": [
+      {
+        "id": "27ed4895a8588d4a",
+        "author": "mwanasimba from La Réunion",
+        "license": "CC BY-SA 2.0",
+        "file": "Petite_Terre_Grande_Terre_(3060478305).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "64d521480205b3b4",
+        "author": "franek2",
+        "license": "CC BY-SA 3.0",
+        "file": "Badamiers_%C3%A0_mar%C3%A9e_basse_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Saziley",
+    "text": "Mayotte’un güneyindeki kuru ormanlar deniz kaplumbağalarının uğradığı kumsallara iner.",
+    "photos": [
+      {
+        "id": "dd53060aa910471c",
+        "author": "Christophe Laborderie",
+        "license": "CC BY 2.0",
+        "file": "%C3%8Elot-Sable-Blanc-pointe-Saziley.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "1d388dc4c4169205",
+        "author": "Frédéric Ducarme",
+        "license": "CC BY-SA 4.0",
+        "file": "Dapani.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

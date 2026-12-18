@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Sighișoara",
+    "text": "Saat Kulesi’nin altında Sakson evleri ve taş döşeli sokaklar sıralanır.",
+    "photos": [
+      {
+        "id": "83f8347d3dab123b",
+        "author": "Fridolin68",
+        "license": "CC BY-SA 4.0",
+        "file": "Casa_cu_cerbi.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "c2702ad9bcf4a5c8",
+        "author": "MarculescuEugenIancuD60Alaska from Anchorage, Alaska, USA",
+        "license": "CC BY-SA 2.0",
+        "file": "Romania_Transylvania_Sighisoara_Medieval_Fortress_Panorama_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Brașov",
+    "text": "Kara Kilise ve renkli meydan, ormanlık Tâmpa Dağı’nın eteğindedir.",
+    "photos": [
+      {
+        "id": "24e56b3d06391bb7",
+        "author": "Jorge Franganillo",
+        "license": "CC BY 2.0",
+        "file": "Bra%C8%99ov,_Pia%C8%9Ba_Sfatului_-_Flickr_-_Jorge_Franganillo.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "032d312f2f94b6d2",
+        "author": "ThE cRaCkEr",
+        "license": "CC BY-SA 3.0",
+        "file": "Brasov_Panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Tuna Deltası",
+    "text": "Karadeniz’e açılan sazlık kanallar pelikanlara ve su kuşlarına yuva olur.",
+    "photos": [
+      {
+        "id": "be45bc615c84a0d4",
+        "author": "Cody escadron delta",
+        "license": "CC BY-SA 3.0",
+        "file": "Dalmatian_Pelican_and_Great_Cormorant_in_danube_delta.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "e85915417cb40f18",
+        "author": "Iryna Bondar",
+        "license": "CC BY-SA 4.0",
+        "file": "Danube_Delta_Distributary.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

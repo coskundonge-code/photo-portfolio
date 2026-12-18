@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Prag",
+    "text": "Vltava üzerindeki taş köprülerden eski kentin kuleleri ve kale görünür.",
+    "photos": [
+      {
+        "id": "3c50833e72967529",
+        "author": "Moyan Brenn from Italy",
+        "license": "CC BY 2.0",
+        "file": "Prague_(6365119737).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "ad71b983ffcb0092",
+        "author": "© Jorge Royan / http://www.royan.com.ar",
+        "license": "CC BY-SA 3.0",
+        "file": "Night_view_of_the_Castle_and_Charles_Bridge,_Prague_-_8034.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Český Krumlov",
+    "text": "Kalenin altındaki kırmızı çatılı mahalleyi Vltava’nın keskin kıvrımı çevreler.",
+    "photos": [
+      {
+        "id": "3fef4e4417199fcb",
+        "author": "donald judge",
+        "license": "CC BY 2.0",
+        "file": "5.9.15_Cesky_Krumlov_Monastery_03_(20593062084).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "1b29f087d90cbd87",
+        "author": "Danijel Mihajlovic",
+        "license": "CC BY-SA 4.0",
+        "file": "Panorama-of-cesky-krumlov-tower-castle-old-town-and-latran.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

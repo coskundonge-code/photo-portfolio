@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Angel Şelalesi",
+    "text": "Su, Auyán-tepui’nin dik duvarından düşerken ince bir sis hâline gelir.",
+    "photos": [
+      {
+        "id": "5eda0883af921da4",
+        "author": "Rich Childs",
+        "license": "CC BY 2.0",
+        "file": "SaltoAngel1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "fc6bd8497ba5d3dc",
+        "author": "Jlazovskis at en.wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "Angel_falls_panoramic_20080314.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Canaima",
+    "text": "Masa dağları ve şelaleler kırmızımsı lagünlerin gerisinde yükselir.",
+    "photos": [
+      {
+        "id": "b554c639407396c3",
+        "author": "Paolo Costa Baldi",
+        "license": "CC BY-SA 3.0",
+        "file": "Wadakapiapo_Yuruani_tepuy_2010.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "6f5bbe0cb7d769ce",
+        "author": "Eduardo Manchon",
+        "license": "CC BY-SA 3.0",
+        "file": "Way_to_Salto_del_Angel,_Canaima_-_panoramio_(24).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Roraima",
+    "text": "Bulutların üzerindeki düz zirvede aşınmış kumtaşları sıra dışı biçimler alır.",
+    "photos": [
+      {
+        "id": "e308076398fa69c7",
+        "author": "Paolo Costa Baldi",
+        "license": "CC BY-SA 3.0",
+        "file": "Roraima3_(79).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "b29a6ebb0c806986",
+        "author": "Carlos Santos Colorado",
+        "license": "CC BY-SA 3.0",
+        "file": "Panor%C3%A1mica_del_Tepuy_Roraima.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

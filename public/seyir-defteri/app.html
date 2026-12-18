@@ -1575,6 +1575,144 @@ a.btn{text-decoration:none}
   }
 }
 
+/* Stop detail replaces the country photograph, keeping the route and map in reach. */
+.viewing-stop > .cp-head,
+.viewing-stop > .guide-caption,
+.viewing-stop > .guide-trip > .guide-plan,
+.stop-arrows[hidden] {
+  display: none !important;
+}
+.stop-media {
+  position: relative;
+  height: clamp(202px, 44cqh, 470px);
+  background: #092d34;
+}
+.stop-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.stop-media.unavailable {
+  height: 76px;
+}
+.stop-media.unavailable img {
+  visibility: hidden;
+}
+.stop-close,
+.stop-arrows {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #061a21bf;
+  color: white;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff55;
+}
+.stop-close,
+.stop-arrows button {
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  color: white;
+  font: 300 29px/1 Arial;
+}
+.stop-close {
+  top: 15px;
+  left: 17px;
+}
+.stop-arrows {
+  right: 16px;
+  bottom: 14px;
+  gap: 3px;
+}
+.stop-arrows span {
+  font: 500 12px var(--f-m);
+}
+.stop-close:hover,
+.stop-arrows button:hover {
+  color: #ffde98;
+}
+.stop-info {
+  padding: 16px clamp(22px, 2.8vw, 52px) 6px;
+}
+.stop-country {
+  font: 500 11px/1.4 var(--f-m);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86551f;
+}
+#v-ulke.guided .stop-info h2 {
+  margin: 5px 0 8px;
+  font:
+    400 clamp(30px, 3.4vw, 48px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  color: #0e2931;
+}
+#v-ulke.guided .stop-info h2:focus {
+  outline: none;
+}
+.stop-desc {
+  font: 400 16px/1.5 var(--f-b);
+  color: #30474b;
+  margin: 0;
+  text-wrap: pretty;
+}
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.stop-actions .guide-plan {
+  margin: 0;
+  cursor: pointer;
+}
+.stop-actions .guide-plan:disabled {
+  background: #d8e8de;
+  color: #154644;
+}
+.stop-editor {
+  font: 500 14px var(--f-b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #144c4b;
+}
+.stop-status:not(:empty) {
+  display: block;
+  margin-top: 9px;
+  font-size: 14px;
+}
+#v-ulke.guided .viewing-stop .guide-trip {
+  padding-block: 14px;
+}
+#v-ulke.guided .viewing-stop .guide-trip h2 {
+  font-size: 19px;
+}
+@media (max-width: 520px) {
+  .stop-info {
+    padding: 12px 16px 4px;
+  }
+  .stop-media {
+    height: clamp(180px, 36cqh, 280px);
+  }
+  .stop-desc {
+    font-size: 15px;
+  }
+  .stop-actions .guide-plan {
+    display: inline-flex;
+    width: auto;
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1782,6 +1920,7 @@ SD._clean = function (raw, hasCountry) {
     c = raw.places[i]; x = spot(c);
     if (!x) continue;
     e = { id: take(c.id, seenP), cc: x.cc, n: x.n, lat: x.lat, lng: x.lng, k: c.k === 's' ? 's' : 'c' };
+    if (e.k === 'c' && num(c.geoId, 1, 1e9) && Math.floor(c.geoId) === c.geoId) e.geoId = c.geoId;
     s = text(c.kind, 40); if (s) e.kind = s;
     s = codes(c.also, x.cc); if (s.length) e.also = s;
     P.push(e);
@@ -2555,6 +2694,160 @@ function countrySheet(cc) {
   ui.sheetCC = cc;
 }
 
+// One small, attributed gallery per country. Only a selected stop requests images.
+const stopCatalogs = new Map();
+function stopCatalog(cc) {
+  if (!stopCatalogs.has(cc)) {
+    stopCatalogs.set(
+      cc,
+      fetch('/earth/stops/' + cc + '.json')
+        .then((res) => {
+          if (!res.ok) throw Error();
+          return res.json();
+        })
+        .catch(() => {
+          stopCatalogs.delete(cc);
+          return null;
+        }),
+    );
+  }
+  return stopCatalogs.get(cc);
+}
+
+function closeStopCard() {
+  const card = $('.stop-card');
+  if (card) card.remove();
+  $('.guide-intro')?.classList.remove('viewing-stop');
+}
+
+function openStopCard(cc, d) {
+  const intro = $('.guide-intro');
+  if (!intro) return;
+  closeStopCard();
+  const card = document.createElement('section');
+  card.className = 'stop-card';
+  card.setAttribute('aria-label', d.n);
+  const planner = intro.querySelector('.guide-plan');
+  const ownerAction = planner
+    ? '<div class="stop-actions"><button class="guide-plan stop-add" type="button">＋ Seyahat planıma ekle</button><a class="stop-editor" target="_top">Planımı aç ↗</a></div><output class="stop-status" aria-live="polite"></output>'
+    : '';
+  card.innerHTML =
+    '<div class="stop-media"><img class="stop-photo" alt=""><button class="stop-close" aria-label="Ülkeye dön" type="button">×</button>' +
+    '<div class="stop-arrows" hidden><button type="button" aria-label="Önceki fotoğraf">‹</button><span aria-live="polite"></span><button type="button" aria-label="Sonraki fotoğraf">›</button></div></div>' +
+    '<div class="stop-credit guide-caption"></div><div class="stop-info"><div class="stop-country"></div>' +
+    '<h2 tabindex="-1"></h2><p class="stop-desc" aria-live="polite">Durak yükleniyor…</p>' +
+    ownerAction +
+    '</div>';
+  intro.classList.add('viewing-stop');
+  intro.prepend(card);
+  const el = (selector) => card.querySelector(selector);
+  el('.stop-country').textContent = M[cc].tr + '  /  Durak 0' + (d.i + 1);
+  el('h2').textContent = d.n;
+  el('.stop-close').onclick = () => {
+    cpZoom(0);
+    $('.guide-stop[data-stop="' + d.i + '"]')?.focus({ preventScroll: true });
+  };
+  if (planner) {
+    const add = el('.stop-add'),
+      status = el('.stop-status');
+    el('.stop-editor').href = planner.href + '&durak=' + d.i;
+    add.onclick = async () => {
+      if (add.disabled) return;
+      add.disabled = true;
+      status.textContent = 'Kaydediliyor…';
+      try {
+        const result = await window.frameElement.saveStop(cc, d.i);
+        add.textContent = '✓ Planımda';
+        status.textContent =
+          result === 'existing'
+            ? 'Bu durak zaten planında.'
+            : 'Özel planına kaydedildi. Tarihi planında seçebilirsin.';
+      } catch (error) {
+        add.disabled = false;
+        status.textContent = error?.message?.match(/^[A-ZÇŞÜÖĞİ].*\.$/)
+          ? error.message
+          : 'Kaydedilemedi. Bağlantını kontrol edip tekrar dene.';
+      }
+    };
+  }
+  const panel = $('#v-ulke');
+  panel.scrollTop = 0;
+  el('h2').focus({ preventScroll: true });
+  stopCatalog(cc).then((rows) => {
+    if (!card.isConnected) return;
+    const row = rows?.find((item) => item.name === d.n);
+    const credit = el('.stop-credit');
+    const image = el('.stop-photo');
+    const arrows = el('.stop-arrows');
+    function missing() {
+      el('.stop-media').classList.add('unavailable');
+      credit.textContent = 'Fotoğraf yüklenemedi.';
+    }
+    if (!row) {
+      missing();
+      el('.stop-desc').textContent = 'Durak bilgisi alınamadı. ';
+      const retry = document.createElement('button');
+      retry.textContent = 'Tekrar dene';
+      retry.onclick = () => {
+        stopCatalogs.delete(cc);
+        openStopCard(cc, d);
+      };
+      el('.stop-desc').append(retry);
+      return;
+    }
+    el('.stop-desc').textContent = row.text;
+    const photos = row.photos;
+    if (!photos.length) {
+      missing();
+      return;
+    }
+    arrows.hidden = photos.length <= 1;
+    let current = 0;
+    function show(pos) {
+      current = (pos + photos.length) % photos.length;
+      const pic = photos[current];
+      image.onerror = missing;
+      el('.stop-media').classList.remove('unavailable');
+      image.src = '/earth/stops/img/' + pic.id + '.webp';
+      image.alt = (pic.label || d.n) + ' · ' + (current + 1);
+      image.style.objectFit = pic.fit ? 'contain' : 'cover';
+      el('.stop-arrows span').textContent = current + 1 + ' / ' + photos.length;
+      credit.innerHTML =
+        esc(pic.label || 'Temsili fotoğraf') +
+        ' · <a href="https://commons.wikimedia.org/wiki/File:' +
+        esc(pic.file) +
+        '" target="_blank" rel="noreferrer">' +
+        esc(pic.author) +
+        '</a> · <a href="' +
+        esc(pic.terms) +
+        '" target="_blank" rel="noreferrer">' +
+        esc(pic.license) +
+        '</a>';
+    }
+    el('.stop-arrows button:first-child').onclick = () => show(current - 1);
+    el('.stop-arrows button:last-child').onclick = () => show(current + 1);
+    card.onkeydown = (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        event.stopPropagation();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    };
+    let start;
+    image.ontouchstart = (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    };
+    image.ontouchend = (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX,
+        dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    };
+    show(0);
+  });
+}
+
 /* The hosted atlas supplies only public place names and approximate coordinates.
    Suggestions are separate from visited pins, personal plans, and coverage. */
 function countryGuide(cc) {
@@ -2771,6 +3064,7 @@ function guidePlot(g, points, proj, box, w, h, cc) {
     .catch(() => {});
   const layer = g.append('g').attr('class', 'guide-points');
   const controls = $$('.guide-stop');
+  const selected = controls.findIndex(button => button.getAttribute('aria-pressed')==='true');
   const marks = layer.selectAll('g').data(stops).join('g').attr('class', 'guide-marker');
   const leaders = layer
     .insert('g', ':first-child')
@@ -2797,11 +3091,12 @@ function guidePlot(g, points, proj, box, w, h, cc) {
   });
   let active = -1;
   CP.clearFocus = () => {
+    closeStopCard();
     active = -1;
     controls.forEach((b) => b.setAttribute('aria-pressed', 'false'));
     marks.classed('active', false);
   };
-  function focus(d) {
+  function focus(d, restore = false) {
     if (CP.pick) return;
     active = d.i;
     controls.forEach((b, i) => b.setAttribute('aria-pressed', String(i === d.i)));
@@ -2816,7 +3111,7 @@ function guidePlot(g, points, proj, box, w, h, cc) {
       .translate(-d.xy[0], -d.xy[1]);
     const target = CP.svg.interrupt();
     (reduced() ? target : target.transition().duration(550)).call(CP.zoom.transform, to);
-    if (!wide()) box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
+    if (!restore) openStopCard(cc,d);
   }
   controls.forEach((b, i) => {
     b.setAttribute('aria-pressed', 'false');
@@ -2826,6 +3121,9 @@ function guidePlot(g, points, proj, box, w, h, cc) {
     if (CP.pick) return;
     e.stopPropagation();
     focus(d);
+  });
+  if(selected>=0) requestAnimationFrame(()=>{
+    if (marks.node()?.isConnected && $('.stop-card')) focus(stops[selected],true);
   });
   return (t, labels) => {
     const bounds = [];
@@ -3903,7 +4201,7 @@ function onChange(ev) {
 }
 function onKey(ev) {
   const lb = $('#lightbox');
-  if (ev.key === 'Escape') { if (lb) lb.remove(); else if ($('#layer').firstChild) { ui.sheetCC = null; closeSheet(); } else if (CP.pick) pickToggle(false); }
+  if (ev.key === 'Escape') { if (lb) lb.remove(); else if ($('#layer').firstChild) { ui.sheetCC = null; closeSheet(); } else if (CP.pick) pickToggle(false); else if (ui.cc && $('.stop-close')) $('.stop-close').click(); }
   else if (lb && ev.key === 'ArrowLeft') lb._go(-1);
   else if (lb && ev.key === 'ArrowRight') lb._go(1);
 }

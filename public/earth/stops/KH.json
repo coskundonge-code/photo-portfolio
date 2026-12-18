@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Angkor",
+    "text": "Angkor Vat’ın lotus biçimli kuleleri şafakta havuzlara yansır. Ormanın içinde taş kabartmalar Khmer dünyasını anlatır.",
+    "photos": [
+      {
+        "id": "437b47cf8c50dbcb",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "file": "Angkor_Wat.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "cdf12cdd83e88269",
+        "author": "Photo: Marcin Konsek / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "file": "2016_Angkor,_Angkor_Wat,_G%C5%82%C3%B3wna_%C5%9Bwi%C4%85tynia_(27).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Tonlé Sap",
+    "text": "Musonla genişleyen gölde yüzen köyler ve uzun kazıklar üzerine kurulmuş evler görülür.",
+    "photos": [
+      {
+        "id": "b83b005ca3db4937",
+        "author": "Deror_avi",
+        "license": "CC BY-SA 3.0",
+        "file": "Cambodia,_Tonle_Sap_IMG_3285.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "81f18787b6a439a4",
+        "author": "lumoplank",
+        "license": "CC0",
+        "file": "Tonle_Sap_Lake_-_Tonle1114.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

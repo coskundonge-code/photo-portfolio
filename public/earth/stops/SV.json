@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Joya de Cerén",
+    "text": "Volkanik kül, bir Maya tarım köyünün evlerini ve gündelik eşyalarını korumuş.",
+    "photos": [
+      {
+        "id": "d47e42837e473867",
+        "author": "Mariordo (Mario Roberto Duran Ortiz)",
+        "license": "CC BY-SA 3.0",
+        "file": "ES_Joya_Ceren_05_2012_Estructura_9_Area_2_Tamazcal_wide_angle_1479.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "ba260d0850883460",
+        "author": "Mariordo (Mario Roberto Duran Ortiz)",
+        "license": "CC BY-SA 3.0",
+        "file": "ES_Estructura_1_Area_1_Joya_Ceren_05_2012_1513.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Santa Ana Yanardağı",
+    "text": "Kraterin dibindeki asitli göl sarp kaya katmanlarıyla çevrilidir.",
+    "photos": [
+      {
+        "id": "ab308c1eb06af80e",
+        "author": "Emberlifi",
+        "license": "CC BY-SA 4.0",
+        "file": "Crat%C3%A8re_du_Volcan_de_Santa_Ana,_Salvador.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "adbabe1af15b91b0",
+        "author": "JMRAFFi",
+        "license": "CC BY 4.0",
+        "file": "Complejo_Los_Volcanes.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

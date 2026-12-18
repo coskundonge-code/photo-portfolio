@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Sossusvlei",
+    "text": "Namib Çölü’nde rüzgârın biçimlendirdiği kızıl kumullar tuz düzlüğünü çevreler.",
+    "photos": [
+      {
+        "id": "c64adb64c2517571",
+        "author": "Moongateclimber",
+        "license": "Public domain",
+        "file": "Sossusvlei-view-from-above.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "c838710a790e801e",
+        "author": "© Hans Hillewaert",
+        "license": "CC BY-SA 3.0",
+        "file": "Sossusvlei_south_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Deadvlei",
+    "text": "Kurumuş akasya gövdeleri beyaz kil zeminde koyu siluetler çizer.",
+    "photos": [
+      {
+        "id": "b2761eaa8db443b0",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "file": "Deadvlei_in_the_morning.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "95c9b49b55700751",
+        "author": "Olga Ernst & Hp.Baumeler",
+        "license": "CC BY-SA 4.0",
+        "file": "Deadvlei_Vogelperspektive.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Etosha",
+    "text": "Dev tuz düzlüğünün çevresindeki su başlarına zebra ve fil sürüleri gelir.",
+    "photos": [
+      {
+        "id": "bb14e59d91d0edb4",
+        "author": "Yathin S Krishnappa",
+        "license": "CC BY-SA 3.0",
+        "file": "Dust_Cloud_in_Etosha_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "62f7f2e88da385f4",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "file": "Etosha_salt_pan_broken_during_winter.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

@@ -56,7 +56,7 @@ export function withVisit(log: VisitLog, cc: string, city?: CityData): VisitLog 
   const updated = { ...log, cache: { ...log.cache } };
   if (!city) {
     if (visited) throw new Error('Bu ülke zaten kayıtlı.');
-    updated.countries = { ...log.countries, [cc]: { s: 'v' } };
+    updated.countries = { ...log.countries, [cc]: { ...log.countries[cc], s: 'v' } };
   } else {
     const n = city.n.trim().replace(/\s+/g, ' ');
     if (
@@ -83,7 +83,8 @@ export function withVisit(log: VisitLog, cc: string, city?: CityData): VisitLog 
     if (city.id) {
       const old = log.places.find((p) => p.id === city.id && p.cc === cc && p.k === 'c');
       if (!old) throw new Error('Şehir bulunamadı.');
-      updated.places = log.places.map((p) => (p === old ? { ...p, ...values } : p));
+      const geoId = old.lat === values.lat && old.lng === values.lng ? old.geoId : undefined;
+      updated.places = log.places.map((p) => (p === old ? { ...p, ...values, geoId } : p));
     } else {
       const id = 'p' + updated.nextId++;
       updated.places = [...log.places, { ...values, cc, id, k: 'c' }];
@@ -119,7 +120,19 @@ async function refreshCoverage(log: VisitLog, cc: string) {
 export async function saveVisit(record: VisitRecord, local: boolean, cc: string, city?: CityData) {
   const data = withVisit(record.data, cc, city);
   const affected = city?.id ? (data.places.find((p) => p.id === city.id)?.also ?? []) : [];
-  for (const code of [cc, ...affected]) await refreshCoverage(data, code);
+  return saveVisitChanges(record, local, data, [cc, ...affected]);
+}
+
+export async function saveVisitChanges(
+  record: VisitRecord,
+  local: boolean,
+  data: VisitLog,
+  affected: string[],
+) {
+  for (const code of affected) {
+    if (data.countries[code]?.s === 'v') await refreshCoverage(data, code);
+    else delete data.cache[code];
+  }
   const conflict = 'Defter başka bir pencerede değişti. Listeyi yenileyip tekrar dene.';
   if (local) {
     if ((await readVisits(true)).rev !== record.rev) throw new Error(conflict);

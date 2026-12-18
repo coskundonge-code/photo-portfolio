@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Brugge",
+    "text": "Kanallar boyunca basamaklı çatılar, taş köprüler ve tuğla cepheler sıralanır.",
+    "photos": [
+      {
+        "id": "e03193a195ef1fd3",
+        "author": "Zairon",
+        "license": "CC BY-SA 4.0",
+        "file": "Br%C3%BCgge_Blick_vom_Belfried_4.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "80b2b1d604aeb250",
+        "author": "Cmglee",
+        "license": "CC BY-SA 4.0",
+        "file": "Cmglee_Bruges_Boudewijnkanaal_aerial.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Grand-Place",
+    "text": "Brüksel’in ana meydanını yaldızlı lonca evleri ve belediye kulesi çevreler.",
+    "photos": [
+      {
+        "id": "898cb16e9a975822",
+        "author": "Celuici",
+        "license": "CC BY-SA 4.0",
+        "file": "Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a03c6c69469f0c5b",
+        "author": "Anonymous Unknown author",
+        "license": "Public domain",
+        "file": "A_market_scene_on_the_Grand_Place_in_Brussels,_oil_on_canvas,_81x101_cm,_c._1670.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

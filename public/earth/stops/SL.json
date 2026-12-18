@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Tiwai Adası",
+    "text": "Moa Nehri’nin ormanlık adasında çok sayıda primat türü yaşar.",
+    "photos": [
+      {
+        "id": "ae79c503053b3353",
+        "author": "Stephanie Zito",
+        "license": "CC BY-SA 1.0",
+        "file": "Tiwai_Island_River.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/1.0"
+      },
+      {
+        "id": "2f80145a0e9affa1",
+        "author": "Dorothy Voorhees",
+        "license": "CC BY-SA 2.0",
+        "file": "Tiwa_Island_-_flickr.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Tacugama",
+    "text": "Freetown’un ormanlık tepelerinde bakıma muhtaç şempanzeler için bir koruma merkezi bulunur.",
+    "photos": [
+      {
+        "id": "04ca4b86ad69c724",
+        "author": "Ghassan Mroue",
+        "license": "CC BY-SA 3.0",
+        "file": "Sunset_over_atalanitic_-_Freetown_Nov_2010_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "label": "Temsili · Freetown çevresi"
+      },
+      {
+        "id": "512167fd63227bbf",
+        "author": "BigMikeSndTech",
+        "license": "CC BY 2.0",
+        "file": "West_African_Chimpanzee.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "label": "Batı Afrika şempanzesi"
+      }
+    ]
+  }
+]

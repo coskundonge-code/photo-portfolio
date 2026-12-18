@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Laas Geel",
+    "text": "Kaya sığınaklarında binlerce yıllık renkli sığır ve insan resimleri korunur.",
+    "photos": [
+      {
+        "id": "98368ac56a646663",
+        "author": "Abdullah Geelah",
+        "license": "CC BY-SA 3.0",
+        "file": "Laas_Geel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "3ae87e1bfb066f8e",
+        "author": "najeeb",
+        "license": "CC BY-SA 2.0",
+        "file": "Laas_Geel_alcove.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Berbera",
+    "text": "Aden Körfezi kıyısındaki eski limanda ticaret evleri sıralanır.",
+    "photos": [
+      {
+        "id": "543bc729ace9087f",
+        "author": "Photographer's Name: Gunnery Sgt. R. W. Hower",
+        "license": "Public domain",
+        "file": "Berbera_Port_in_1983.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "88325de053e3b95b",
+        "author": "Seepsimon",
+        "license": "CC BY-SA 4.0",
+        "file": "Berbera34.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

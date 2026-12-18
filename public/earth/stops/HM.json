@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Heard Adası",
+    "text": "Güney Okyanusu’ndaki volkanik adada buzullar dalgalı kıyıya kadar iner.",
+    "photos": [
+      {
+        "id": "87a2926fc189ed56",
+        "author": "Tristannew (original) Derivative: SHB2000 (cropped)",
+        "license": "CC BY-SA 4.0",
+        "file": "Heard_Island_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "6085ae99c9158cc5",
+        "author": "laikolosse",
+        "license": "CC BY 2.0",
+        "file": "Azorella_selago_and_Kerguelen_Cabbage_Heard_Island_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Mawson Zirvesi",
+    "text": "Big Ben volkanının buzlu doruğu adanın üzerine yükselir.",
+    "photos": [
+      {
+        "id": "87a2926fc189ed56",
+        "author": "Tristannew (original) Derivative: SHB2000 (cropped)",
+        "license": "CC BY-SA 4.0",
+        "file": "Heard_Island_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4d6839360fdee76a",
+        "author": "NASA Earth Observatory",
+        "license": "Public domain",
+        "file": "Lava_Flow_on_Mawson_Peak,_Heard_Island.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  }
+]

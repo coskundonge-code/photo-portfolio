@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Kazbegi",
+    "text": "Kazbek Dağı’nın eteklerindeki Gergeti Kilisesi vadiye yüksek bir sırttan bakar.",
+    "photos": [
+      {
+        "id": "5933c7cf79a9839b",
+        "author": "Аліна Семенець",
+        "license": "CC BY-SA 4.0",
+        "file": "%D0%93%D0%BE%D1%80%D0%B0_%D0%9A%D0%B0%D0%B7%D0%B1%D0%B5%D0%BA,_%D0%93%D1%80%D1%83%D0%B7%D0%B8%D1%8F.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "8aa86615991a2a3b",
+        "author": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "file": "Kazbegi,_Stepantsminda,_Panoramic_view,_Georgia.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Svaneti",
+    "text": "Kafkas köylerinde taş savunma kuleleri aile evlerinin arasından yükselir.",
+    "photos": [
+      {
+        "id": "02cb37d13c7f3ca5",
+        "author": "Unknown photographer, restored by Adam Cuerden",
+        "license": "Public domain",
+        "file": "Old_peasant_with_dagger_and_long_smoking_pipe,_Mestia,_Svanetia,_Georgia_(Republic).jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "d247a2172c72403a",
+        "author": "T.Dept Original uploader was Polscience at en.wikipedia",
+        "license": "Public domain",
+        "file": "Svaneti,_georgia.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Tiflis",
+    "text": "Kura kıyısındaki eski mahallelerde ahşap balkonlar ve kubbeli hamamlar yan yanadır.",
+    "photos": [
+      {
+        "id": "85001253574728d2",
+        "author": "LeontinaVarlamonva",
+        "license": "CC0",
+        "file": "Fortress_and_Old_Town_of_Tbilisi_at_dusk,_Tbilisi,_Georgia.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fit": true
+      },
+      {
+        "id": "3a5a2cbca9ef1d50",
+        "author": "Alexey Komarov",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

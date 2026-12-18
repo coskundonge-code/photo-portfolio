@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Monte Carlo",
+    "text": "Belle Époque yapıları ve teraslı bahçeler Akdeniz’e bakar.",
+    "photos": [
+      {
+        "id": "6d93aa71cdead8f7",
+        "author": "File:Monte-Carlo at night from the pier - panoramio.jpg : Santiago Puig Vilado… derivative work: Georgfotoart",
+        "license": "CC BY-SA 3.0",
+        "file": "Monte-Carlo_at_night_from_the_pier_-_panoramio_b.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "f487bed964307587",
+        "author": "Tobi 87",
+        "license": "CC BY-SA 3.0",
+        "file": "Panorama_von_Monaco-La_Turbie.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Port Hercule",
+    "text": "Dik yamaçlardaki apartmanlar yatlarla dolu derin limanı çevreler.",
+    "photos": [
+      {
+        "id": "e3547e982a403935",
+        "author": "Uhooep",
+        "license": "CC BY-SA 4.0",
+        "file": "Port_Hercules,_Monaco.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "86786bd72e106d1e",
+        "author": "jeffwarder",
+        "license": "CC BY-SA 3.0",
+        "file": "Monaco_-_port_lights_-_2006_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

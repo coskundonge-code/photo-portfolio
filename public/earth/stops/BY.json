@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Mir Kalesi",
+    "text": "Kırmızı tuğlalı kuleler ve beyaz sıvalı duvarlar gölete yansır.",
+    "photos": [
+      {
+        "id": "b3fa5be2b8643eb5",
+        "author": "Вадзім Новикаў",
+        "license": "CC BY-SA 3.0",
+        "file": "%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9C%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "77cc3293f2a7586c",
+        "author": "Mahufi",
+        "license": "CC BY-SA 3.0",
+        "file": "Mir_Castle_Complex_107.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Belovezhskaya Pushcha",
+    "text": "Yaşlı ağaçlarla kaplı bu sınır ormanı Avrupa bizonlarına ev sahipliği yapar.",
+    "photos": [
+      {
+        "id": "c0c7d1470d4dbf9a",
+        "author": "Jacek Karczmarz",
+        "license": "CC BY-SA 3.0",
+        "file": "Bialowieza_National_Park_in_Poland0029.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "7d90dda90f4ac8db",
+        "author": "Robert Wielgórski a.k.a. Barry Kent",
+        "license": "CC BY-SA 3.0",
+        "file": "Bialowieza_Deby_rzeka_Barry_Kent.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

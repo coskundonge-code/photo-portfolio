@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Arikok",
+    "text": "Aruba’nın kurak iç kesimlerindeki kaktüsler yerini dalgaların aşındırdığı kayalıklara bırakır.",
+    "photos": [
+      {
+        "id": "c77c242981b1663b",
+        "author": "Misty Johnson",
+        "license": "CC BY 2.0",
+        "file": "Arikok_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "b9587396870591cc",
+        "author": "Brell64",
+        "license": "CC BY-SA 4.0",
+        "file": "Limestone_Hole_Arikok_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Oranjestad",
+    "text": "Pastel renkli Hollanda cepheleri Karayip limanının çarşı sokaklarına açılır.",
+    "photos": [
+      {
+        "id": "2c3be3c41b21988f",
+        "author": "Arthur Meiners / Cc-by-sa-4.0",
+        "license": "CC BY-SA 4.0",
+        "file": "BNA-DIG-MEINERS-0154_-_Luchtfoto%27s_27_-_640900_-_Oranjestad_c.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1c3a00de73f55529",
+        "author": "Choinowski",
+        "license": "CC BY-SA 4.0",
+        "file": "Oranjestad_Aruba_in_2015.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

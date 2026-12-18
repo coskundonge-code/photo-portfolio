@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Baa Atolü",
+    "text": "Mercan adaları ve resifler, planktonla beslenen mantaların uğradığı lagünleri çevreler.",
+    "photos": [
+      {
+        "id": "08cf83c7b82cf488",
+        "author": "Ahmed Abdul Rahman",
+        "license": "CC BY-SA 4.0",
+        "file": "Baa_Atoll_(Voavah).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "adf07210266e95b8",
+        "author": "Ahmed Abdul Rahman",
+        "license": "CC BY-SA 4.0",
+        "file": "Baa_Atoll_Maldives.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Hanifaru Körfezi",
+    "text": "Akıntılar planktonu koyda topladığında mantalar birlikte dönerek beslenir.",
+    "photos": [
+      {
+        "id": "5aab16747b11bc94",
+        "author": "Ben Shoshana",
+        "license": "CC BY-SA 4.0",
+        "file": "Reef_Manta_in_the_Maldives_09347.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Hanifaru Körfezi"
+      },
+      {
+        "id": "a0cb2a855ec539dc",
+        "author": "Светлана Царахова",
+        "license": "CC0",
+        "file": "Hemitaurichthys_zoster_162109456.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "label": "Temsili · Maldivler resifleri"
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "name": "İsfahan",
+    "text": "Nakş-ı Cihan Meydanı’nı çinili kubbeler, bir saray ve çarşı çevreler.",
+    "photos": [
+      {
+        "id": "d40f543ffadc1060",
+        "author": "Pedram forouzanfar",
+        "license": "CC BY-SA 4.0",
+        "file": "Naghshe_jahan_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1e71ae86a65412a4",
+        "author": "Stefano Vigorelli",
+        "license": "CC BY-SA 4.0",
+        "file": "Ali_Qapu_Palace_-_Isfahan,_Iran.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Persepolis",
+    "text": "Ahameniş saraylarının taş merdivenlerinde armağan taşıyan elçilerin kabartmaları sıralanır.",
+    "photos": [
+      {
+        "id": "11051b69336eacdf",
+        "author": "Laurens R. Krol",
+        "license": "CC BY 4.0",
+        "file": "2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "65e7a9b04c0b3e28",
+        "author": "درفش کاویانی",
+        "license": "CC BY-SA 3.0",
+        "file": "Apadana_palace_persepolis.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Yezd",
+    "text": "Kerpiç evlerin üzerindeki rüzgâr kuleleri çöl havasını avlulara taşır.",
+    "photos": [
+      {
+        "id": "58f5c171a737ebf5",
+        "author": "Ninara from Helsinki, Finland",
+        "license": "CC BY 2.0",
+        "file": "Iran_1343_Yazd_(8665215641).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "49beaa73c2b2b74e",
+        "author": "Andrehmarouti",
+        "license": "CC BY-SA 4.0",
+        "file": "Early_morning_view_of_Yazd._many_wind_catchers_and_domes_are_visible.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

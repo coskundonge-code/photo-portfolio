@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Atafu",
+    "text": "Hindistan cevizi palmiyeleriyle kaplı dar adacıklar lagünü çevreler.",
+    "photos": [
+      {
+        "id": "97c62b0a34637f62",
+        "author": "NASA Johnson Space Center",
+        "license": "Public domain",
+        "file": "Atafu.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "9b94f0c36bd68215",
+        "author": "CloudSurfer at en.wikipedia",
+        "license": "CC BY 2.5",
+        "file": "Atafu_street_dawn_20070715.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  },
+  {
+    "name": "Nukunonu",
+    "text": "Köy evleri lagünle okyanus arasındaki ince kara şeridine dizilir.",
+    "photos": [
+      {
+        "id": "afc3794a8fae8629",
+        "author": "NASA Johnson Space Center",
+        "license": "Public domain",
+        "file": "Nukunonu.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "7dad121769b0a02f",
+        "author": "CloudSurfer at English Wikipedia",
+        "license": "CC BY 2.5",
+        "file": "Nukunonu_Lagoon20070716.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  }
+]

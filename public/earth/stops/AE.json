@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Al Fahidi",
+    "text": "Dar sokaklar ve rüzgâr kuleleri Dubai’nin eski liman mahallesini anlatır.",
+    "photos": [
+      {
+        "id": "165cb95de39611b8",
+        "author": "Phil6007",
+        "license": "CC BY-SA 4.0",
+        "file": "Al_Bastakiya_of_Dubai.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "de7e4759952e6fb8",
+        "author": "Mawalser",
+        "license": "CC BY-SA 4.0",
+        "file": "Bastikaya_District_of_Old_Dubai_at_Night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Sheikh Zayed Camii",
+    "text": "Beyaz mermer kubbeler ve kemerli revaklar avlunun çevresindeki havuzlara yansır.",
+    "photos": [
+      {
+        "id": "d9812051d316134d",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "file": "Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15424395673).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "d26e1d2295eb1ec9",
+        "author": "Guilhem Vellut from Annecy, France",
+        "license": "CC BY 2.0",
+        "file": "Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

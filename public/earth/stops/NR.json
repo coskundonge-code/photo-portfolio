@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Anibare Körfezi",
+    "text": "Pasifik dalgaları beyaz kumsaldaki sivri mercan kayalarına çarpar.",
+    "photos": [
+      {
+        "id": "abb260abe35cbd7e",
+        "author": "Hadi Zaher from Melbourne, Australia",
+        "license": "CC BY 2.0",
+        "file": "Living_on_a_Blue_Planet_-_Nauru.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "bad13b940e350fb5",
+        "author": "Sean Kelleher from Melbourne, Australia",
+        "license": "CC BY-SA 2.0",
+        "file": "Sunrises_at_the_Menen_(15222014908).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Buada Lagünü",
+    "text": "Adanın iç kesimlerindeki küçük gölet yoğun tropik bitkilerle çevrilidir.",
+    "photos": [
+      {
+        "id": "2c09c8892b193bf6",
+        "author": "Lorrie Graham/AusAID",
+        "license": "CC BY 2.0",
+        "file": "Buada_Lagoon,_Nauru_2007.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "5f1756abfff18589",
+        "author": "Department of Foreign Affairs and Trade",
+        "license": "CC BY 2.0",
+        "file": "Vegetable_patch_Buada_Lagoon._Nauru_2007._Photo-_Lorrie_Graham_(10679895855).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

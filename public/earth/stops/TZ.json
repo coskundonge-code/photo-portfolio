@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Kilimanjaro",
+    "text": "Afrika’nın en yüksek dağında ormandan buzlu doruğa farklı bitki kuşakları uzanır.",
+    "photos": [
+      {
+        "id": "970596e078ff7bbc",
+        "author": "© Sergey Pesterev / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "file": "Kilimanjaro_from_Amboseli.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "13997fbd0cb9156a",
+        "author": "Esculapio",
+        "license": "CC BY-SA 3.0",
+        "file": "Kilimanjaro_sunrise_at_GillmanPoint(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Serengeti",
+    "text": "Antilop ve zebralar yağışları izleyerek geniş otlaklarda göç eder.",
+    "photos": [
+      {
+        "id": "57749eeebee0560f",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "file": "Serengeti-Landscape-2012.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "9792c2225617e214",
+        "author": "tommorphy",
+        "license": "CC BY 2.0",
+        "file": "Serengeti_-_plains.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Ngorongoro",
+    "text": "Dev volkanik çanağın tabanında göl, savan ve orman bir araya gelir.",
+    "photos": [
+      {
+        "id": "00cc3fecc116533c",
+        "author": "Grahampurse",
+        "license": "CC BY-SA 4.0",
+        "file": "Ngorongoro-1001-2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "8d79d07e3bd067ec",
+        "author": "gailhampshire from Cradley, Malvern, U.K",
+        "license": "CC BY 2.0",
+        "file": "Wildebeest_and_Zebra_near_Ngorongoro_Crater_lake_-_Flickr_-_gailhampshire.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

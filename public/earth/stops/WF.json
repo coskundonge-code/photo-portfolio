@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Wallis Lagünü",
+    "text": "Resiflerle korunan lagünün içinde palmiyeli adacıklar yer alır.",
+    "photos": [
+      {
+        "id": "329f8e6e24e33195",
+        "author": "United States",
+        "license": "Public domain",
+        "file": "Wallis_Island.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "e75b3148f69abc51",
+        "author": "Tauʻolunga",
+        "license": "CC BY-SA 2.5",
+        "file": "Lano_Lalolalo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Futuna",
+    "text": "Dağlık adanın dar kıyı şeridinde köyler ve kiliseler sıralanır.",
+    "photos": [
+      {
+        "id": "a36ba344e69645ae",
+        "author": "Admiralty. Naval Intelligence Division. Taken from the University of Texas Library",
+        "license": "Public domain",
+        "file": "Futuna_alofi.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "f3023495305c25e6",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "Futuna_and_Alofi.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  }
+]

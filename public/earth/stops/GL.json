@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ilulissat Buz Fiyordu",
+    "text": "Buzuldan kopan dev buzdağları dar fiyort boyunca ağır ağır ilerler.",
+    "photos": [
+      {
+        "id": "9e18c4c509374c49",
+        "author": "Quintin Soloviev",
+        "license": "CC BY 4.0",
+        "file": "Ilulissat_Icefjord.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "ec261995f414ea71",
+        "author": "Christoph Strässler from Oberdorf BL, Schweiz",
+        "license": "CC BY-SA 2.0",
+        "file": "Boat_in_front_of_an_iceberg_in_the_Ilulissat_Icefjord,_Greenland_(54067583959).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Disko Körfezi",
+    "text": "Grönland’ın batı kıyısında yüzen buz kütleleri alçak güneşle renk değiştirir.",
+    "photos": [
+      {
+        "id": "cb48092dd3cf3614",
+        "author": "Algkalv ( talk )",
+        "license": "CC BY-SA 3.0",
+        "file": "Disko-bay-icebergs.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "1c281b4680c50ca0",
+        "author": "Algkalv ( talk )",
+        "license": "CC BY-SA 3.0",
+        "file": "Disko-bay-rays.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

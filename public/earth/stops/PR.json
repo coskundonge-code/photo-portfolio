@@ -1,0 +1,42 @@
+[
+  {
+    "name": "El Yunque",
+    "text": "Dağlık yağmur ormanında ağaç eğreltileri şelaleleri kuşatır.",
+    "photos": [
+      {
+        "id": "1434e6123a3d67e4",
+        "author": "Shannon McGee",
+        "license": "CC BY-SA 2.0",
+        "file": "Hike_to_La_Mina_Falls_in_El_Yunque_National_Forest,_Puerto_Rico.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "2611d89b2f72a0de",
+        "author": "Edgar Torres",
+        "license": "CC BY 3.0",
+        "file": "Radar_towers_atop_a_mountain_at_El_Yunque_rain_forest_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Eski San Juan",
+    "text": "Pastel cepheler ve mavi taşlı sokaklar Atlantik’e bakan surlara açılır.",
+    "photos": [
+      {
+        "id": "05b455e2242c2191",
+        "author": "Nils Huenerfuerst",
+        "license": "CC BY 4.0",
+        "file": "Castillo_San_Felipe_del_Morro_aerial,_May_2024_-_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "1f20c178d336aa94",
+        "author": "Coolcaesar",
+        "license": "CC BY-SA 4.0",
+        "file": "Aerial_View_Of_Old_San_Juan.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

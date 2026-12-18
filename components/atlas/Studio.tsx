@@ -31,6 +31,7 @@ import {
 } from '@/lib/atlas/model';
 import { publicChapter, change } from '@/lib/atlas/validation';
 import { readVisits, VisitRecord } from '@/lib/atlas/visits';
+import { chapterPoints } from '@/lib/atlas/checklist';
 import { getPhotos, Photo } from '@/lib/supabase';
 import Country from './Country';
 import Imports from './Imports';
@@ -58,6 +59,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
     [loadError, setLoadError] = useState(''),
     [attempt, retry] = useState(0),
     [book, update] = useState<Book>(baseBook),
+    [publishedPoints, protectPublished] = useState<Record<string, string[]>>({}),
     [version, revise] = useState<Revision>({});
   const [cc, setCC] = useState('KH'),
     [tab, view] = useState(0),
@@ -94,6 +96,8 @@ export default function Studio({ local = false }: { local?: boolean }) {
       try {
         if (local) {
           const saved = JSON.parse(localStorage.getItem(draftKey) || '{}');
+          const published: Book = JSON.parse(localStorage.getItem(publicKey) || '{}');
+          protectPublished(Object.fromEntries(Object.entries(published).map(([cc, ch]) => [cc, chapterPoints(ch)])));
           update({ ...baseBook, ...saved });
           status('Yalnızca bu tarayıcıda · Canlı kayıt kapalı');
           setReady(true);
@@ -104,7 +108,9 @@ export default function Studio({ local = false }: { local?: boolean }) {
         if (!rs.ok) throw new Error();
         const drafts: Book = {},
           versions: Revision = {};
-        for (const row of (await rs.json()).rows) {
+        const data = await rs.json();
+        protectPublished(data.publishedPoints);
+        for (const row of data.rows) {
           drafts[row.cc] = row.content;
           versions[row.cc] = row.rev;
         }
@@ -215,6 +221,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
         const saved = await r.json();
         revise((v) => ({ ...v, [cc]: saved.rev }));
       }
+      if (publish) protectPublished((prev) => ({ ...prev, [cc]: chapterPoints(confirmed) }));
       flag((old) => old.filter((k) => k !== cc));
       setCheck(false);
       status(
@@ -263,7 +270,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
       {record && (
         <section hidden={!directory}>
           {!ready && <output>{state}</output>}
-          <Visits {...{ local, record, book, ready, pending }} change={setRecord} open={openWorkshop} />
+          <Visits {...{ local, record, book, ready, pending, publishedPoints }} change={setRecord} open={openWorkshop} />
         </section>
       )}
       <section hidden={directory}>

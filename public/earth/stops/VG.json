@@ -1,0 +1,42 @@
+[
+  {
+    "name": "The Baths",
+    "text": "Dev granit bloklar kumsal boyunca küçük havuzlar ve dar geçitler oluşturur.",
+    "photos": [
+      {
+        "id": "49c00f26b087582b",
+        "author": "Jaro Nemčok",
+        "license": "CC BY-SA 3.0",
+        "file": "TheBaths_VirginGorda_BVI.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "1128df8ae012f925",
+        "author": "Bnordlund",
+        "license": "Public domain",
+        "file": "CaveAtTheBaths01.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Jost Van Dyke",
+    "text": "White Bay’in açık renkli kumları turkuaz koyun çevresine yayılır.",
+    "photos": [
+      {
+        "id": "f951c0eb2984261d",
+        "author": "Legis auf English Wikipedia",
+        "license": "Public domain",
+        "file": "Jost_van_Dyke.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "64fb10859a76cdab",
+        "author": "Cemerp",
+        "license": "CC BY 3.0",
+        "file": "White_Bay_Jost_Van_Dyke.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

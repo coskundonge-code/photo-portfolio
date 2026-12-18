@@ -5,6 +5,7 @@ import { Camera, ChevronDown, Image, Pencil, Plus, Search, X } from 'lucide-reac
 import { Book, byCode, ccList, norm, Place, stops, world } from '@/lib/atlas/model';
 import { CityData, readVisits, saveVisit, VisitRecord } from '@/lib/atlas/visits';
 import './visits.css';
+import VisitChecklist from './VisitChecklist';
 
 type City = [string, number, number, number?, string?];
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
   book: Book;
   ready: boolean;
   pending: string[];
+  publishedPoints: Record<string, string[]>;
   open: (cc: string, point?: string) => void;
 };
 
@@ -150,7 +152,8 @@ function CityForm({
   );
 }
 
-export default function Visits({ local, record, change, book, ready, pending, open }: Props) {
+export default function Visits({ local, record, change, book, ready, pending, publishedPoints, open }: Props) {
+  const [checklist, showChecklist] = useState(true);
   const { data: log } = record;
   const [expanded, expand] = useState('');
   const [q, search] = useState('');
@@ -204,6 +207,21 @@ export default function Visits({ local, record, change, book, ready, pending, op
       wait(false);
     }
   }
+  if (checklist)
+    return (
+      <div className="vs">
+        <VisitChecklist
+          {...{ local, record, change, book, ready, pending, publishedPoints }}
+          visits={(cc) => {
+            reset();
+            expand(cc);
+            search(cc ? byCode[cc].tr : '');
+            showChecklist(false);
+            window.scrollTo(0, 0);
+          }}
+        />
+      </div>
+    );
   const failure = error && (
     <div role="alert" className="vs-line">
       {error}
@@ -215,7 +233,10 @@ export default function Visits({ local, record, change, book, ready, pending, op
   return (
     <div className="vs">
       <div className="as-head">
-        <h1>Ülkeler ve şehirler</h1>
+        <h1>Ziyaretlerim</h1>
+        <button type="button" disabled={busy} onClick={() => showChecklist(true)}>
+          Tüm ülkeler ve şehirler
+        </button>
         <button
           className="primary"
           aria-expanded={adding}

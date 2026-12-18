@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Torres del Paine",
+    "text": "Üç granit kule, Patagonya’nın rüzgârlı bozkırlarından bir duvar gibi yükselir.",
+    "photos": [
+      {
+        "id": "72b1751728da1b76",
+        "author": "Karen Chan 16",
+        "license": "CC BY 2.0",
+        "file": "Torres_del_Paine,_Chile_by_Karen_Chan_16.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "14af3f2a8137a08e",
+        "author": "Martin St-Amant ( S23678 )",
+        "license": "CC BY-SA 3.0",
+        "file": "175_-_Torres_del_Paines_-_Janvier_2010.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Atacama",
+    "text": "Tuz düzlükleri, volkanlar ve oyulmuş kaya sırtları gün batımında renk değiştirir.",
+    "photos": [
+      {
+        "id": "b6f95c807090875f",
+        "author": "Frodosleveland",
+        "license": "CC BY-SA 4.0",
+        "file": "AtacamaDesertByFrode.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "b0b66e0fcf240e42",
+        "author": "Leon Petrosyan",
+        "license": "CC BY-SA 3.0",
+        "file": "Atacama_Desert.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Rapa Nui Moai",
+    "text": "Volkanik taştan yontulan dev heykeller kıyıdaki tören platformlarında sıralanır.",
+    "photos": [
+      {
+        "id": "906fb80ea55b8a54",
+        "author": "Ian Sewell",
+        "license": "CC BY 2.5",
+        "file": "AhuTongariki.JPG",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "a5d0c244f5ef44c7",
+        "author": "Dropus",
+        "license": "CC BY-SA 4.0",
+        "file": "Cantera_de_moais.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

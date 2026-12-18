@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Pelée Dağı",
+    "text": "Martinik’in kuzeyinde volkanın dik yamaçları Karayip Denizi’ne iner.",
+    "photos": [
+      {
+        "id": "c4755a5fc95a83ee",
+        "author": "Rehcral",
+        "license": "CC BY-SA 4.0",
+        "file": "Ville_de_Saint-Pierre.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "f10a0f54f595f9b4",
+        "author": "www.sklepik-maja.com",
+        "license": "CC BY 3.0",
+        "file": "Montagne_Pel%C3%A9e_-_panoramio_(7).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Saint-Pierre",
+    "text": "1902 patlamasının izleri liman kentinin eski tiyatro kalıntılarında görülür.",
+    "photos": [
+      {
+        "id": "51ffaad31c31a7ca",
+        "author": "Ze Moudong",
+        "license": "CC BY-SA 4.0",
+        "file": "Baie_de_Saint_Pierre.jpeg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "257ca0a60beca683",
+        "author": "Jean & Nathalie",
+        "license": "CC BY-SA 2.0",
+        "file": "Saint-Pierre,_Martinique_(seen_from_the_harbor_-_2005-06-15).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

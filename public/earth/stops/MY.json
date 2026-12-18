@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Kinabalu",
+    "text": "Granit zirve, Borneo’nun tropik ormanlarının üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "c789caaef56c8f21",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "file": "Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "c68991c5cbe13a3e",
+        "author": "LotteMae",
+        "license": "CC BY-SA 3.0",
+        "file": "Borneo_Mount_Kinabalu_Moutain_Squirrel_Rat.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "George Town",
+    "text": "Penang’ın eski liman mahallesinde dükkân evleri ve duvar resimleri sıralanır.",
+    "photos": [
+      {
+        "id": "0a1d4ee849eec6a6",
+        "author": "HundenvonPenang",
+        "license": "CC BY-SA 4.0",
+        "file": "Skyline_of_George_Town,_Penang_at_night_Nov2024-29-17.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a9d6b9966e58df0c",
+        "author": "HundenvonPenang",
+        "license": "CC BY-SA 4.0",
+        "file": "Skyline_of_George_Town,_Penang_at_dusk_May_2025.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mulu",
+    "text": "Yağmur ormanının altındaki dev mağaralardan akşamları yarasa sürüleri çıkar.",
+    "photos": [
+      {
+        "id": "2cd0077ff02164c7",
+        "author": "Juanita",
+        "license": "CC BY-SA 3.0",
+        "file": "Mulu.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "eb0891072f1c8d84",
+        "author": "NH 53",
+        "license": "CC BY 2.5",
+        "file": "Camp_5_Gunung_Mulu_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  }
+]

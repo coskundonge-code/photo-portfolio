@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bazaruto",
+    "text": "Mozambik açıklarındaki kum adalarını sığ turkuaz kanallar ayırır.",
+    "photos": [
+      {
+        "id": "bf7606784868172e",
+        "author": "Brian Dell Bdell555 ( talk )",
+        "license": "Public domain",
+        "file": "View_east_towards_a_Bazaruto_Archipelago_island.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "1398f076ffe7122e",
+        "author": "FrogsLegs71",
+        "license": "CC BY-SA 3.0",
+        "file": "A_boat_on_Bazaruto_Island_Mozambique.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Mozambik Adası",
+    "text": "Eski ticaret limanında mercan taşından yapılar Hint Okyanusu’na bakar.",
+    "photos": [
+      {
+        "id": "427a9e056381c2e8",
+        "author": "Stig Nygaard from Copenhagen, Denmark",
+        "license": "CC BY 2.0",
+        "file": "Ilha_de_Mocambique.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "78a259a08009e22b",
+        "author": "Michael Jack",
+        "license": "CC BY 2.0",
+        "file": "Mozambique_Island_Bridge.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

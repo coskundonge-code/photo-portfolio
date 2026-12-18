@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Masai Mara",
+    "text": "Geniş otlaklarda antilop sürüleri mevsimsel göç sırasında Mara Nehri’ni geçer.",
+    "photos": [
+      {
+        "id": "07210fe07c8bda30",
+        "author": "Thomas Fuhrmann",
+        "license": "CC BY-SA 4.0",
+        "file": "Masai_Mara_National_Reserve_20_-_Mara_river_crossing.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "72f6983428087586",
+        "author": "Key45",
+        "license": "CC BY 2.0",
+        "file": "GnusAndZebrasInMaraMasai.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Amboseli",
+    "text": "Bataklıklarda toplanan fil sürülerinin arkasında Kilimanjaro yükselir.",
+    "photos": [
+      {
+        "id": "61426fa79a2f0436",
+        "author": "Amoghavarsha JS amoghavarsha.com",
+        "license": "CC BY-SA 3.0",
+        "file": "Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "e62a678b6c92de3b",
+        "author": "caustico",
+        "license": "CC BY-SA 3.0",
+        "file": "Sunset_in_amboseli,_kenya_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

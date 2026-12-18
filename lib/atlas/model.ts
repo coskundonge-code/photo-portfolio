@@ -7,6 +7,7 @@ export type Words = Record<Lang, string>;
 export const word = (tr: string, en: string): Words => ({ tr, en });
 export interface Place {
   id: string;
+  geoId?: number;
   cc: string;
   n: string;
   lat: number;
