@@ -208,8 +208,24 @@ try {
   await escape();
   await page.waitForFunction(() => !document.fullscreenElement);
   console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');
+  const checkCountryMetrics = async (lang) => {
+    const cells = await page.$$eval('.at-metrics > div', (items) =>
+      items.map((item) => ({
+        label: item.lastChild.textContent.trim(),
+        top: item.offsetTop,
+        width: item.offsetWidth,
+      })),
+    );
+    assert.deepEqual(
+      cells.map((cell) => cell.label),
+      lang === 'tr' ? ['Kayıtlı durak', 'Bölge'] : ['Recorded stops', 'Regions'],
+    );
+    assert.equal(cells[0].top, cells[1].top);
+    assert.ok(Math.abs(cells[0].width - cells[1].width) <= 1);
+  };
   for (const lang of ['en', 'tr']) {
     await open('/antigua-ve-barbuda?dil=' + lang, '.at[lang=' + lang + '] .at-allstops');
+    await checkCountryMetrics(lang);
     assert.match(await text('.at-allstops'), /St\. John/);
     assert.equal(await count('.at-next'), 0);
     assert.doesNotMatch(await text('.at'), /More journeys|Diğer yolculuklar/i);
@@ -220,6 +236,7 @@ try {
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
     await open('/' + path + '?dil=tr', path === 'atolye' ? '.as-nav' : '.at-geo .at-hit circle');
     await fits();
+    if (path !== 'atlas' && path !== 'atolye') await checkCountryMetrics('tr');
     if (path === 'turkiye') {
       assert.match(await text('.at-story'), /onay bekleyen/);
       assert.equal(await count('.at-album button'), 8);
@@ -236,6 +253,7 @@ try {
       assert.equal(await count('.at-album button'), 0);
     }
   }
+  console.log('OK country pages show only stops and regions, desktop and mobile');
   await open('/atlas?dil=tr#stats', '.rp-totals');
   await fits();
   await click('[data-page=album]');

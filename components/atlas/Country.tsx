@@ -30,7 +30,6 @@ import {
   stops,
   placeName,
   orderedStops,
-  days,
   distance,
   tags,
   emptyChapter,
@@ -425,8 +424,6 @@ export default function Country(props: Context) {
           {[
             [tr ? 'Kayıtlı durak' : 'Recorded stops', list.length],
             [tr ? 'Bölge' : 'Regions', log.cache[cc]?.slice(0, 2).join(' / ') || '—'],
-            [tr ? 'Tarihli gezi' : 'Dated trips', ch.trips.length || '—'],
-            [tr ? 'Seyahatte geçen gün' : 'Travel days', days(ch.trips) || '—'],
           ].map(([key, val]) => (
             <div key={key}>
               <b>{val}</b>
