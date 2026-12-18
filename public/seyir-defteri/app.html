@@ -2032,7 +2032,7 @@ const BAND = {
 function siteLang() {
   if (!SITE) return 'tr';
   try { const j = JSON.parse(localStorage.getItem('language-storage') || 'null'); const l = j && j.state && j.state.language; if (l === 'tr' || l === 'en') return l; } catch (e) { /* yok */ }
-  return 'en'; // sitenin varsayılanı
+  return document.documentElement.classList.contains('sd-atlas') ? 'tr' : 'en';
 }
 function renderTally() {
   const cities = S.places.filter((p) => p.k === 'c').length, sights = S.places.length - cities;
