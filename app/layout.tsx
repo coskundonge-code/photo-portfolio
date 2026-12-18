@@ -6,7 +6,7 @@ import { SHARE_IMAGES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Coşkun Dönge · Fotoğraf',
+    default: 'Coşkun Dönge · Photography',
     template: '%s | Coşkun Dönge Photography',
   },
   description: SITE_DESCRIPTION,
@@ -15,17 +15,17 @@ export const metadata: Metadata = {
   creator: 'Coşkun Dönge',
   openGraph: {
     type: 'website',
-    locale: 'tr_TR',
-    alternateLocale: 'en_US',
+    locale: 'en_US',
+    alternateLocale: 'tr_TR',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: 'Coşkun Dönge · Fotoğraf',
+    title: 'Coşkun Dönge · Photography',
     description: SITE_DESCRIPTION,
     images: SHARE_IMAGES,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Coşkun Dönge · Fotoğraf',
+    title: 'Coşkun Dönge · Photography',
     description: SITE_DESCRIPTION,
     images: SHARE_IMAGES,
   },
@@ -55,7 +55,7 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Coşkun Dönge',
-    jobTitle: 'Fotoğrafçı',
+    jobTitle: 'Photographer',
     url: SITE_URL,
     image: SITE_URL + '/portrait.webp',
     description: SITE_DESCRIPTION,
@@ -65,7 +65,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="tr">
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"

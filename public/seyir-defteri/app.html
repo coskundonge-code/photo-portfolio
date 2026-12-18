@@ -2639,15 +2639,15 @@ function world() {
   const conts = new Set(D.visited.map((cc) => M[cc].k));
   return { all, v, conts: conts.size };
 }
-/* sayı bandının dili: sitenin dil seçimi (site localStorage'ta tutar; çerçeve aynı kökendedir). Uygulamanın geri kalanı Türkçedir. */
+/* sayı bandının dili: sitenin dil seçimi (site sessionStorage'da tutar; çerçeve aynı kökendedir). Uygulamanın geri kalanı Türkçedir. */
 const BAND = {
   tr: { c: () => 'ülke', s: () => 'şehir', y: () => 'yer', w: 'dünyanın', pct: (n) => '%' + n },
   en: { c: (n) => (n === 1 ? 'country' : 'countries'), s: (n) => (n === 1 ? 'city' : 'cities'), y: (n) => (n === 1 ? 'place' : 'places'), w: 'of the world', pct: (n) => n + '%' },
 };
 function siteLang() {
   if (!SITE) return 'tr';
-  try { const j = JSON.parse(localStorage.getItem('language-storage') || 'null'); const l = j && j.state && j.state.language; if (l === 'tr' || l === 'en') return l; } catch (e) { /* yok */ }
-  return document.documentElement.classList.contains('sd-atlas') ? 'tr' : 'en';
+  try { const j = JSON.parse(sessionStorage.getItem('language-storage') || 'null'); const l = j && j.state && j.state.language; if (l === 'tr' || l === 'en') return l; } catch (e) { /* yok */ }
+  return 'en';
 }
 function renderTally() {
   const cities = S.places.filter((p) => p.k === 'c').length, sights = S.places.length - cities;

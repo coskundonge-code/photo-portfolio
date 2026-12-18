@@ -670,7 +670,7 @@ await part('9. gece haritası: düz harita, sayı bandı ve dili, işaretler dü
     ok(L.h === 'gece' && !L.sphere && !L.grat && L.fill >= 0.97 && L.ratio >= 1.95, 'masaüstü: data-harita="gece", düz harita kutuyu dolduruyor (ekran alçaksa yüksekliğe sığar), çerçeve ve enlem-boylam ağı yok → ' + J({ h: L.h, sphere: L.sphere, grat: L.grat, fill: L.fill, ratio: L.ratio }));
     ok(L.pv && !L.sv && L.above && (await tally(page)) === '43/127/14', 'masaüstü: sayı bandı haritanın üstünde, dört sayı görünüyor, alt satır gizli → ' + J({ pv: L.pv, sv: L.sv, above: L.above }) + ' ' + (await tally(page)));
     ok(L.lang === 'en' && L.n === 'countries/cities/places/of the world' && L.p === L.sub.replace('%', '') + '%', 'dil seçimi yokken bant İngilizce (sitenin varsayılanı), yüzde alt satırdakiyle aynı → ' + L.lang + ' ' + L.n + ' ' + L.p + ' (alt satır ' + L.sub + ')');
-    await page.evaluate((v) => { localStorage.setItem('language-storage', v); dispatchEvent(new StorageEvent('storage', { key: 'language-storage', newValue: v })); }, TR);
+    await page.evaluate((v) => { sessionStorage.setItem('language-storage', v); dispatchEvent(new StorageEvent('storage', { key: 'language-storage', newValue: v })); }, TR);
     L = await until(async () => { const x = await look(page); return x.lang === 'tr' ? x : false; }, 3000) || (await look(page));
     ok(L.lang === 'tr' && L.n === 'ülke/şehir/yer/dünyanın' && L.p === L.sub, 'site Türkçeye geçince bant da Türkçe → ' + L.lang + ' ' + L.n + ' ' + L.p);
     ok(L.far === true && L.pb && L.pressed === 'false' && L.pins === PINS, 'dünya görünümünde işaretler gizli, “işaretler” düğmesi görünüyor → ' + J({ far: L.far, pb: L.pb, pressed: L.pressed, pins: L.pins }));
@@ -708,10 +708,10 @@ await part('9. gece haritası: düz harita, sayı bandı ve dili, işaretler dü
     const t = await inner(page);
     await ready(t);
     ok((await look(t)).lang === 'en', 'çerçevede, dil seçimi yokken bant İngilizce');
-    await page.evaluate((v) => localStorage.setItem('language-storage', v), TR);
+    await page.evaluate((v) => sessionStorage.setItem('language-storage', v), TR);
     let L = await until(async () => { const x = await look(t); return x.lang === 'tr' ? x : false; }, 4000);
     ok(!!L && L.n === 'ülke/şehir/yer/dünyanın', 'ana sayfada dil Türkçe yapılınca çerçevedeki bant Türkçe → ' + (L ? L.n : (await look(t)).n));
-    await page.evaluate((v) => localStorage.setItem('language-storage', v), EN);
+    await page.evaluate((v) => sessionStorage.setItem('language-storage', v), EN);
     L = await until(async () => { const x = await look(t); return x.lang === 'en' ? x : false; }, 4000);
     ok(!!L && L.n === 'countries/cities/places/of the world', 'İngilizceye dönünce bant da döner → ' + (L ? L.n : (await look(t)).n));
     clean(page, ok, 'gece haritası, çerçevede');

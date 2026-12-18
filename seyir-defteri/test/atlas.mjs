@@ -42,16 +42,16 @@ try {
       page.url() + ' overflows',
     );
   await page.setViewport({ width: 1440, height: 900 });
-  // A direct visit from a fresh browser must match the Turkish navigation.
+  // A direct visit from a fresh browser must match the English navigation.
   await open('#harita', 'iframe[data-sd-atlas]');
   const firstMap = await (await page.$('iframe[data-sd-atlas]')).contentFrame();
-  await firstMap.waitForSelector('#tally[lang=tr] #t-cl');
-  assert.equal(await firstMap.$eval('#t-cl', (el) => el.textContent), 'ülke');
-  await click('nav button[title="English"]');
-  await firstMap.waitForSelector('#tally[lang=en]');
+  await firstMap.waitForSelector('#tally[lang=en] #t-cl');
   assert.equal(await firstMap.$eval('#t-cl', (el) => el.textContent), 'countries');
   await click('nav button[title="Türkçe"]');
   await firstMap.waitForSelector('#tally[lang=tr]');
+  assert.equal(await firstMap.$eval('#t-cl', (el) => el.textContent), 'ülke');
+  await click('nav button[title="English"]');
+  await firstMap.waitForSelector('#tally[lang=en]');
   await open('/atlas?dil=tr', '.at-geo path');
   await wait('nav button[title="English"]');
   assert.equal(await count('.at-cards a'), 3);
@@ -357,7 +357,7 @@ try {
   await page.waitForFunction(() =>
     document.querySelector('.as-status').innerText.includes('Canlı siteye gönderilmedi'),
   );
-  await open('/kambocya', '.at-story');
+  await open('/kambocya?dil=tr', '.at-story');
   await page.waitForFunction(() => document.querySelector('.at-story').innerText.includes('TEST-local'));
   // A visit does not require a photo, an atlas chapter, or even a city.
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });

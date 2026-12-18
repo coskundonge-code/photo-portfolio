@@ -34,7 +34,7 @@ app/seyir-defteri/             ← sitenin sayfası: menüyü çizer, uygulamay�
     `data-harita="gece"` kaldırılır (CSS'e dokunmak gerekmez).
   - Şehir ve yer işaretleri dünya görünümünde gizlidir; yakınlaşınca (×2,5) ya da haritadaki **işaretler**
     düğmesiyle görünür.
-  - Bandın dili sitenin dil seçimini izler (sitenin `language-storage` kaydı; seçim yoksa sitenin varsayılanı
+  - Bandın dili sitenin dil seçimini izler (sekmedeki `sessionStorage` içinde `language-storage` kaydı; seçim yoksa sitenin varsayılanı
     İngilizce). Uygulamanın geri kalanı Türkçedir.
 - `public/seyir-defteri/app.html` adresi doğrudan açılırsa menülü sayfaya yönlendirilir
   (`next.config.js`); hata ayıklamak için `app.html?yalniz=1`.

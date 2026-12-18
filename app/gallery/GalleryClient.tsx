@@ -26,12 +26,10 @@ export default function GalleryClient({
   projects: Project[];
   photos: Photo[];
 }) {
-  const [ready, mount] = useState(false),
-    [filter, pick] = useState(''),
+  const [filter, pick] = useState(''),
     [framed, frame] = useState(true),
     [showTools, setShowTools] = useState(false);
-  const { language, t } = useLanguage(),
-    l = ready ? language : 'tr',
+  const { language: l, t } = useLanguage(),
     tr = l === 'tr';
   const options = useMemo(() => {
     const choices = [{ id: '', title: tr ? 'Tümü' : 'All' }];
@@ -49,7 +47,6 @@ export default function GalleryClient({
     return choices;
   }, [tr, l, t, projects, photos]);
   useEffect(() => {
-    mount(true);
     const sync = () => {
       const q = new URLSearchParams(location.search);
       const value = q.has('project') ? 'project:' + q.get('project') : q.get('filter');

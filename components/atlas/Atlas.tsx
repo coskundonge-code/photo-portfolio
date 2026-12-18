@@ -46,10 +46,7 @@ import PhotoFilm from './PhotoFilm';
 
 type Props = { cc?: string; book: Book; log: Log; local?: boolean; plans: PublicPlan[] };
 export function useLang() {
-  const { language } = useLanguage();
-  const [mounted, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  return mounted ? language : 'tr';
+  return useLanguage((s) => s.language);
 }
 
 export default function Atlas({ cc, book, log, local, plans }: Props) {
@@ -93,7 +90,6 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
     if (local) {
       const lang = new URLSearchParams(location.search).get('dil');
       if (lang === 'tr' || lang === 'en') useLanguage.getState().setLanguage(lang);
-      else if (!localStorage.getItem('language-storage')) useLanguage.getState().setLanguage('tr');
       try {
         setVisits(localVisitPreview());
         const p = localStorage.getItem('atlas-local-public');

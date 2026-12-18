@@ -41,6 +41,19 @@ try {
   const zoomed = () =>
     page.waitForFunction(() => Number(document.querySelector('.eg-zone').dataset.zoom) > 1.2);
   await page.setViewport({ width: 1440, height: 900 });
+  const labels = () => page.$eval('.eg-stats small', (nodes) => nodes.map((el) => el.textContent));
+  const english = ['Continents', 'Countries', 'Cities'];
+  await visit('/', '.eg[lang=en] .eg-surface canvas');
+  assert.deepEqual(await labels(), english);
+  await page.evaluate(() =>
+    localStorage.setItem('language-storage', JSON.stringify({ state: { language: 'tr' }, version: 0 })),
+  );
+  await click('.site-nav button[title="Türkçe"]');
+  await wait('html[lang=tr] .eg[lang=tr]');
+  assert.deepEqual(await labels(), ['Kıta', 'Ülke', 'Şehir']);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await wait('html[lang=en] .eg[lang=en] .eg-surface canvas');
+  assert.deepEqual(await labels(), english);
   await home();
   assert.deepEqual(await page.$$eval('.site-links a', (a) => a.map((p) => p.textContent)), [
     'Harita',
@@ -53,9 +66,9 @@ try {
       es.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]),
     );
   const expected = [
+    ['6', 'Kıta'],
     ['43', 'Ülke'],
     ['127', 'Şehir'],
-    ['6', 'Kıta'],
   ];
   assert.deepEqual(await totals(), expected);
   assert.equal(await page.$eval('.eg-jump a[href$="#stats"]', (e) => e.textContent), 'Seyahatname');
@@ -192,6 +205,8 @@ try {
   await wait('iframe[data-sd-atlas]');
   console.log('OK detailed map and report, film, city search and direct links');
   await visit('/work', '.gl-wall [data-photo-id]');
+  await click('.site-nav button[title="Türkçe"]');
+  await wait('html[lang=tr]');
   assert.equal(new URL(page.url()).pathname, '/gallery');
   const fixtures = await (await fetch('http://127.0.0.1:48631/rest/v1/photos')).json();
   const ids = await page.$$eval('[data-photo-id]', (es) => es.map((e) => e.dataset.photoId));
@@ -275,6 +290,9 @@ try {
     'OK Gallery, all ' + ids.length + ' items, filter, back, frames, film, About and TR/EN Contact',
   );
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await visit('/', '.eg[lang=en] .eg-surface canvas');
+  assert.deepEqual(await labels(), english);
+  assert.equal(await page.$eval('.eg-stats', (el) => el.getBoundingClientRect().right <= innerWidth), true);
   await home();
   await page.waitForFunction(() =>
     [...document.querySelectorAll('.eg-photo img')].every((e) => e.naturalWidth > 0),
