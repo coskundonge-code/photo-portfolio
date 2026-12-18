@@ -64,7 +64,7 @@ function render(cur, fresh) {
   else if (cur === 'album') renderAlbum();
   else if (cur === 'ulke') {
     if (fresh) renderCountry();
-    else { const q = () => (wide() ? $('.cp-body') : $('#v-ulke')); const y = q() ? q().scrollTop : 0; renderCountry(); if (q()) q().scrollTop = y; }
+    else { const q = () => (wide() && !CP.guide ? $('.cp-body') : $('#v-ulke')); const y = q() ? q().scrollTop : 0; renderCountry(); if (q()) q().scrollTop = y; }
   }
 }
 function refresh() {

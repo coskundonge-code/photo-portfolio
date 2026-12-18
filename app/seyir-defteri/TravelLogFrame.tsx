@@ -3,9 +3,11 @@
 import { Suspense, useEffect, useReducer, useRef, type MutableRefObject, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
+import { countryStops } from '@/lib/atlas/countryStops';
 
 // public/seyir-defteri/app.html — elle düzenlenmez; seyir-defteri/ klasöründen üretilir.
 const APP_SRC = '/seyir-defteri/app.html';
+const routeData = JSON.stringify(countryStops);
 
 // Adresteki bölüm (#karne, #ulke-tr …). Boş ile yalnız "#" aynıdır: bölüm yok, yani harita.
 const sectionOf = (hash: string) => (hash.length > 1 ? hash : '');
@@ -101,9 +103,9 @@ function UrgentWork({
   return null;
 }
 
-type FrameProps = { journeys?: string; onSection?: (hash: string) => void };
+type FrameProps = { journeys?: string; onSection?: (hash: string) => void; local?: boolean };
 
-export default function TravelLogFrame({ journeys, onSection }: FrameProps) {
+export default function TravelLogFrame({ journeys, onSection, local }: FrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   // The embedded map pushes history entries itself. A parent hashchange alone misses these.
@@ -165,6 +167,8 @@ export default function TravelLogFrame({ journeys, onSection }: FrameProps) {
         title="Seyir Defteri"
         data-sd-host=""
         data-sd-atlas={journeys}
+        data-sd-routes={journeys ? routeData : undefined}
+        data-sd-studio={local ? 'local' : undefined}
         className="block w-full h-full border-0"
       />
       {/* Suspense: bu küçük parça yalnızca tarayıcıda çalışır; çerçeve sunucudan gelen sayfada kalır */}

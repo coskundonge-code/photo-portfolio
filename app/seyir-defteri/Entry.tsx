@@ -9,7 +9,7 @@ import TravelLogFrame from './TravelLogFrame';
 
 const journeys = JSON.stringify(Object.fromEntries(world.map((m) => [m.c, href(m.c)])));
 // Retain the original iframe and its URL/history bridge throughout map, region, plan and classic report navigation.
-export default function Entry() {
+export default function Entry({ local = false }: { local?: boolean }) {
   const [section, select] = useState<string>();
   const owner = useOwnerMenu();
   const router = useRouter();
@@ -56,7 +56,7 @@ export default function Entry() {
           <span>{text}</span>
         </a>
       </TravelNav>
-      <TravelLogFrame journeys={journeys} onSection={select} />
+      <TravelLogFrame journeys={journeys} onSection={select} local={local} />
     </div>
   );
 }
