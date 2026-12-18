@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bwindi",
+    "text": "Sık dağ ormanında eğreltiler ve sarmaşıkların arasında goril aileleri yaşar.",
+    "photos": [
+      {
+        "id": "b3ff64a311cc17f5",
+        "author": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "file": "Mountain_gorilla_(Gorilla_beringei_beringei)_female_eating_root.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "b99e6ef584020cc4",
+        "author": "tajai from malaysia",
+        "license": "CC BY 2.0",
+        "file": "Bwindi_mountains.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Murchison Şelaleleri",
+    "text": "Nil’in suları dar bir kaya yarığından köpürerek geçer.",
+    "photos": [
+      {
+        "id": "1e5ddb8ace235ba9",
+        "author": "Rod Waddington",
+        "license": "CC BY-SA 2.0",
+        "file": "Murchison_Twin_Falls,_Uganda_(16093084916).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "d6f67a9261f58caf",
+        "author": "Chapelle musa",
+        "license": "CC BY-SA 4.0",
+        "file": "The_Sun_Falling_during_the_dawn_on_Top_of_Murchision_Falls.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

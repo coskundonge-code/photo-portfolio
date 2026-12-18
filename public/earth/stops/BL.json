@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gustavia",
+    "text": "Kırmızı çatılı evler, yelkenlilerle dolu limanın çevresinde yükselir.",
+    "photos": [
+      {
+        "id": "2265855bbde0e388",
+        "author": "Originally uploaded at en.wikipedia by en:User:Evaneggers as en:Image:Stb.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "Gustavia_Harbor,_Saint-Barth%C3%A9lemy.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "a79e2f5beceb1dbd",
+        "author": "Germanramos",
+        "license": "Public domain",
+        "file": "Gustavia_San_Barth_001.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Colombier",
+    "text": "Adanın kuzeybatısındaki koy, kayalık burunların arasında saklı kalır.",
+    "photos": [
+      {
+        "id": "b710e854f9dfa604",
+        "author": "David Broad",
+        "license": "CC BY 3.0",
+        "file": "St._Barthelemy_from_Ile_Forchue_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "685cd14fb5bb11c5",
+        "author": "David Stanley from Nanaimo, Canada",
+        "license": "CC BY 2.0",
+        "file": "Colombier_Beach_(46845329694).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kuveyt Kuleleri",
+    "text": "Küre biçimli mozaik kaplı kuleler Körfez kıyısındaki silueti belirler.",
+    "photos": [
+      {
+        "id": "55eb9c12a1873e22",
+        "author": "Ahmed Al Baqami",
+        "license": "CC BY 2.0",
+        "file": "Remote_view_of_night_in_Kuwait_City.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "ff0ca7eacd458e6c",
+        "author": "User: (WT-shared) Theavidtraveler at wts wikivoyage",
+        "license": "CC BY-SA 4.0",
+        "file": "Aqua_Park_near_Kuwait_Towers.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mubarakiya Çarşısı",
+    "text": "Örtülü geçitlerde hurma, baharat ve geleneksel kumaş tezgâhları sıralanır.",
+    "photos": [
+      {
+        "id": "9d2808264bf3d834",
+        "author": "Zairon",
+        "license": "CC BY 4.0",
+        "file": "Kuwait_City_Souq_al-Mubarakeya_at_Night_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "a294291e4d4a93bd",
+        "author": "me",
+        "license": "Public domain",
+        "file": "Elmubarakiya-market-kuwait.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

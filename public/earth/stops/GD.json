@@ -1,0 +1,43 @@
+[
+  {
+    "name": "St. George’s",
+    "text": "Limanın çevresindeki yokuşlarda baharat dükkânları ve kiremitli evler sıralanır.",
+    "photos": [
+      {
+        "id": "034aef6f2a2f8b85",
+        "author": "cwi.aida",
+        "license": "CC BY-SA 3.0",
+        "file": "St_Georges_Grenada_Fort_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "6b1e68f48dbf0c22",
+        "author": "dpursoo",
+        "license": "CC BY-SA 3.0",
+        "file": "2009_07-28_St._George%27s_Bay_(4).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Grand Anse",
+    "text": "Uzun beyaz kumsal, adanın batı kıyısında geniş bir yay çizer.",
+    "photos": [
+      {
+        "id": "3e4c99c251c33105",
+        "author": "Rein Ketelaars",
+        "license": "CC BY-SA 2.0",
+        "file": "Sunset,_Grand_Anse_beach,_Grenada.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "e72cfb268e3642f2",
+        "author": "madmack66",
+        "license": "CC BY 2.0",
+        "file": "Grande_Anse_at_dusk.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

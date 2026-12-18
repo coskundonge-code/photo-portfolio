@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Pyongyang",
+    "text": "Taedong Nehri kıyısında geniş meydanlar ve anıtsal yapılar uzanır.",
+    "photos": [
+      {
+        "id": "39228e9d3a52936d",
+        "author": "Mark Scott Johnson from Sydney, Australia",
+        "license": "CC BY 2.0",
+        "file": "Kumsusan_Memorial_Palace,_Pyongyang.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "16f635c9f850d85f",
+        "author": "Uri Tours ( uritours.com )",
+        "license": "CC BY-SA 2.0",
+        "file": "Pyongyang_aerial_view_(15124608601).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Kaesong",
+    "text": "Koryo hanedanının eski başkentinde taş köprüler ve geleneksel evler korunur.",
+    "photos": [
+      {
+        "id": "49ff8d1cbc1577c8",
+        "author": "Uri Tours ( uritours.com )",
+        "license": "CC BY-SA 2.0",
+        "file": "Fall_Foliage_in_Kaesong,_North_Korea_(15035686873).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "7c3d2f9957915ab1",
+        "author": "Chris",
+        "license": "CC BY 2.0",
+        "file": "Kaesong_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  }
+]

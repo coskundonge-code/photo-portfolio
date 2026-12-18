@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Hlane",
+    "text": "Düzlüklerdeki su başlarına gergedanlar ve filler gelir.",
+    "photos": [
+      {
+        "id": "0775129acefb6f75",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "file": "Hlane-Basic-Hide-At-Hippo-Pool.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "321dc293ad214e81",
+        "author": "Matt Adkins",
+        "license": "CC BY-SA 3.0",
+        "file": "Unnamed_Road,_Swaziland_-_panoramio_(41).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Mlilwane",
+    "text": "Yeşil tepelerin eteklerinde zebra ve antiloplar otlar.",
+    "photos": [
+      {
+        "id": "a96aebc373d17e8f",
+        "author": "Vaiz Ha",
+        "license": "CC BY 2.0",
+        "file": "Zabras_in_Mlilwane_Wildlife_Sanctuary.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "9a37c39584e4fe06",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "file": "Mlilwane_Wildlife_Sanctuary_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

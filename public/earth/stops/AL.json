@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Berat",
+    "text": "Osum kıyısında üst üste sıralanan pencereler Berat’a “bin pencereli şehir” adını vermiş.",
+    "photos": [
+      {
+        "id": "84e1baaec93e39e7",
+        "author": "Arianit",
+        "license": "CC BY-SA 4.0",
+        "file": "Berat_57.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "e80ebbcd0b0ded59",
+        "author": "Pero Kvrzica - @Flickr: https://www.flickr.com/photos/pero_kvrzica/",
+        "license": "CC BY 2.0",
+        "file": "Old_town_of_berat_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Theth Vadisi",
+    "text": "Arnavutluk Alpleri’nin sivri dorukları köyün taş kilisesini çevreler.",
+    "photos": [
+      {
+        "id": "d163fc368191a083",
+        "author": "peter_h",
+        "license": "CC0",
+        "file": "Theth_Church_Albania.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "4a2d77e79d556612",
+        "author": "Pasztilla aka Attila Terbócs",
+        "license": "CC BY-SA 4.0",
+        "file": "Theth,_Fush%C3%AB-Theth_%E2%80%93_Cemetery_04_Robert_Elsie.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

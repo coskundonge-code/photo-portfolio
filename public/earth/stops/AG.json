@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Nelson Tersanesi",
+    "text": "English Harbour kıyısında eski tersane binaları bugün yelkenlilere bakar.",
+    "photos": [
+      {
+        "id": "f029ce7425cccb07",
+        "author": "David Stanley",
+        "license": "CC BY 2.0",
+        "file": "Nelson%27s_Dockyard.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "1f2af61b1901beed",
+        "author": "Dr. Thomas Liptak",
+        "license": "CC BY 4.0",
+        "file": "Antigua_English_Harbour_Nelson%27s_Dockyard_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Shirley Heights",
+    "text": "Eski gözetleme noktasından English Harbour ve Falmouth limanları birlikte görünür.",
+    "photos": [
+      {
+        "id": "9d007a75eab69261",
+        "author": "giggel",
+        "license": "CC BY 3.0",
+        "file": "Antigua_-_View_from_Shirley_Heights_-_Galleon_Beach_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      },
+      {
+        "id": "ffe410492fe66a29",
+        "author": "giggel",
+        "license": "CC BY 3.0",
+        "file": "Antigua_-_View_from_Shirley_Heights_-_English_Harbor_-_Falmouth_Harbor_-_Galleon_Beach_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

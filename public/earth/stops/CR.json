@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Monteverde",
+    "text": "Bulut ormanında yosunlar ve orkideler, ağaçların dallarını kat kat sarar.",
+    "photos": [
+      {
+        "id": "4b6af35cd377cca0",
+        "author": "Haakon S. Krohn",
+        "license": "CC BY-SA 3.0",
+        "file": "Monteverde_bosque.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "8ba1e2c6bafc0cf1",
+        "author": "Hanna5ilva",
+        "license": "CC BY-SA 4.0",
+        "file": "Hummingbird_Biodiversity_in_the_Costa_Rican_Cloud_Forest.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Arenal",
+    "text": "Düzgün konili yanardağ, kendi adını taşıyan gölün üzerinden yükselir.",
+    "photos": [
+      {
+        "id": "f52c5f918a134fb2",
+        "author": "Rhododendrites",
+        "license": "CC BY-SA 4.0",
+        "file": "Arenal_volcano_(70785p)_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "29feb60c5460d72e",
+        "author": "Christophe Meneboeuf",
+        "license": "CC BY-SA 3.0",
+        "file": "CostaRica_Arenal_Volcano_(pixinn.net).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Corcovado",
+    "text": "Osa Yarımadası’nda yağmur ormanı, Pasifik kumsallarına kadar uzanır.",
+    "photos": [
+      {
+        "id": "3f2425d2af735f0c",
+        "author": "Julio-César Chávez",
+        "license": "CC BY 4.0",
+        "file": "Sirena_Station_at_Corcovado_National_Park_Costa_Rica.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "d24ee9796535fdf2",
+        "author": "Miguel Vieira",
+        "license": "CC BY 2.0",
+        "file": "Claro_River._Corcovado_National_Park._Costa_Rica.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  }
+]

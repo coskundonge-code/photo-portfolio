@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Rock Islands",
+    "text": "Aşınmış kireçtaşı adacıkları lagünden mantar biçiminde yükselir.",
+    "photos": [
+      {
+        "id": "cf157e70b62e1fa3",
+        "author": "Luka Peternel",
+        "license": "CC BY-SA 4.0",
+        "file": "Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "17ad7d47373dedb4",
+        "author": "Luka Peternel",
+        "license": "CC BY-SA 4.0",
+        "file": "Rock-Islands-Palau-1-2016-aerial-view-Luka-Peternel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Jellyfish Lake",
+    "text": "Denizle dar bağlantıları olan gölde altın renkli denizanaları ışığı izler.",
+    "photos": [
+      {
+        "id": "e694e01613b4c8ce",
+        "author": "Lukas from Munich, Germany",
+        "license": "CC BY 2.0",
+        "file": "Jellyfish_Lake_aerial_(March_2008).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "cbdaadfb7500758a",
+        "author": "National Park Service",
+        "license": "Public domain",
+        "file": "Jellyfish_Lake_aerial_nps.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  }
+]

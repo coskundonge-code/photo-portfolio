@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Komodo",
+    "text": "Kurak tepeler ve korunaklı koylar dünyanın en iri kertenkelelerinin yaşam alanıdır.",
+    "photos": [
+      {
+        "id": "cc93f2a3cc1ad4c7",
+        "author": "Adhi Rachdian from Indonesia",
+        "license": "CC BY 2.0",
+        "file": "Komodo_dragon_at_Komodo_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f3085d14e1e831a2",
+        "author": "Mats Stafseng Einarsen",
+        "license": "CC BY 2.5",
+        "file": "Komodo_Dragon_Eating_Rinca.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      }
+    ]
+  },
+  {
+    "name": "Borobudur",
+    "text": "Budist anıtın kabartmalı terasları delikli taş stupalara doğru yükselir.",
+    "photos": [
+      {
+        "id": "40f1b98d494f3ad5",
+        "author": "Heri nugroho",
+        "license": "CC BY-SA 4.0",
+        "file": "Pradaksina.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d11c8f2fe4d191f0",
+        "author": "Gunawan Kartapranata",
+        "license": "Public domain",
+        "file": "Borobudur-Nothwest-view.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Bromo Dağı",
+    "text": "Tengger kalderasının kül düzlüğünde tüten kraterler gün doğumunda belirginleşir.",
+    "photos": [
+      {
+        "id": "d5102498a1a15794",
+        "author": "Riza Nugraha ? from Utrecht, The Netherlands",
+        "license": "CC BY 2.0",
+        "file": "Bromo-Semeru-Batok-Widodaren.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "cd965de55148e440",
+        "author": "Thomas Hirsch (= user Ravn )",
+        "license": "CC BY-SA 3.0",
+        "file": "Mount_Bromo_at_sunrise,_showing_its_volcanoes_and_Mount_Semeru_(background).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

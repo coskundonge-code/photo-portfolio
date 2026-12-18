@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Ölü Deniz",
+    "text": "Tuz kristalleri gölün çöl kıyılarında beyaz desenler oluşturur.",
+    "photos": [
+      {
+        "id": "0e71fd0e2789ecb5",
+        "author": "لا روسا",
+        "license": "CC BY-SA 4.0",
+        "file": "Dead_Sea_beach_00.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Ölü Deniz"
+      },
+      {
+        "id": "4de73ff056b881e1",
+        "author": "Grauesel",
+        "license": "CC BY-SA 3.0",
+        "file": "Dead_Sea_Sunrise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "Temsili · Ölü Deniz"
+      }
+    ]
+  },
+  {
+    "name": "Masada",
+    "text": "Kral Hirodes’in saray kalıntıları, Ölü Deniz üzerindeki bir platoyu taçlandırır.",
+    "photos": [
+      {
+        "id": "239804491b81b954",
+        "author": "Andrew Shiva / Wikipedia",
+        "license": "CC BY-SA 4.0",
+        "file": "Israel-2013-Aerial_21-Masada.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "e8c4d03e9ca77aa5",
+        "author": "Holyland2026",
+        "license": "CC BY-SA 4.0",
+        "file": "Masada_West_View.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Akka",
+    "text": "Surların çevrelediği limanda Osmanlı çarşıları ve Haçlı dönemi salonları yan yanadır.",
+    "photos": [
+      {
+        "id": "26f9c81adbfdc64e",
+        "author": "israeltourism from Israel",
+        "license": "CC BY 2.0",
+        "file": "Acre_-_Akko_6_-_the_fishing_port_(6658890981).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "a88eb18546035259",
+        "author": "Oren Rozen",
+        "license": "CC BY-SA 4.0",
+        "file": "Acre_201016_Port_03.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

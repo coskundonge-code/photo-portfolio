@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Kurtarıcı İsa",
+    "text": "Corcovado’nun zirvesindeki heykelin altında Rio’nun koyları ve dağları uzanır.",
+    "photos": [
+      {
+        "id": "ec2ccfc38647ba4b",
+        "author": "Arne Müseler / www.arne-mueseler.com",
+        "license": "CC BY-SA 3.0 de",
+        "file": "Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+        "fit": true
+      },
+      {
+        "id": "b2789d8d50a59c73",
+        "author": "Donatas Dabravolskas",
+        "license": "CC BY-SA 4.0",
+        "file": "Unique_Moment_with_the_Moon_and_Christ_the_Redeemer_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Iguazú Şelaleleri",
+    "text": "Brezilya kıyısından, karşı yamaç boyunca uzanan şelaleler bir bütün olarak görünür.",
+    "photos": [
+      {
+        "id": "403f342720ed300c",
+        "author": "Mariordo (Mario Roberto Durán Ortiz)",
+        "license": "CC BY-SA 4.0",
+        "file": "Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Iguazú Şelaleleri"
+      },
+      {
+        "id": "f70e1fb114e8d3cc",
+        "author": "DINOCBA",
+        "license": "CC BY 3.0",
+        "file": "Cataratas_Iguazu_vista_general.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "label": "Temsili · Iguazú Şelaleleri"
+      }
+    ]
+  }
+]

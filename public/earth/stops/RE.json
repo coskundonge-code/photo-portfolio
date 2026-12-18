@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Piton de la Fournaise",
+    "text": "Lav akıntılarının izleri geniş volkanik çanağın tabanına yayılır.",
+    "photos": [
+      {
+        "id": "e44d8e88809df6ee",
+        "author": "Brian Iannone",
+        "license": "CC BY 3.0",
+        "file": "Piton_de_la_Fournaise,_R%C3%A9union_Island_(High_Resolution).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "f9a2950386a410e2",
+        "author": "Sebastian Appelt",
+        "license": "CC BY-SA 4.0",
+        "file": "Gate_to_Piton_de_La_Fournaise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mafate",
+    "text": "Sarp dağların içindeki küçük köyleri yürüyüş patikaları bağlar.",
+    "photos": [
+      {
+        "id": "e79df75bcc1ac687",
+        "author": "B.navez",
+        "license": "CC BY-SA 3.0",
+        "file": "R%C3%A9union_Mafate_TamarinsToMarla_PassingTheFence.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      },
+      {
+        "id": "f9f180a5e5312fe4",
+        "author": "David Monniaux",
+        "license": "CC BY-SA 3.0",
+        "file": "Airlift_Mafate_Roche_plate_dsc00928.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

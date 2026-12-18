@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Fundy Körfezi",
+    "text": "Güçlü gelgit, kayalık kıyıda deniz tabanını günde iki kez açığa çıkarır.",
+    "photos": [
+      {
+        "id": "ec272dedcd3d4935",
+        "author": "© Samuel Wantman / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "file": "Bay_of_Fundy_High_Tide.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "143816869ae9b4f8",
+        "author": "© Samuel Wantman / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "file": "Bay_of_Fundy_Low_Tide.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Banff",
+    "text": "Kanada Kayalıkları’nda buzul göllerini çam ormanları ve keskin sırtlar çevreler.",
+    "photos": [
+      {
+        "id": "787fff01d78ab213",
+        "author": "Gorgo",
+        "license": "Public domain",
+        "file": "Moraine_Lake_17092005.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "8b0a17f5de78f10d",
+        "author": "Ethan Sahagun",
+        "license": "CC BY-SA 4.0",
+        "file": "Banff_from_Sulphur_Mountain_2020.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Jasper",
+    "text": "Athabasca Vadisi’ni izleyen yollar göller, şelaleler ve buzullar arasından geçer.",
+    "photos": [
+      {
+        "id": "58556a53739589a7",
+        "author": "Ethan Sahagun",
+        "license": "CC BY 4.0",
+        "file": "Mount_Andromeda_at_dusk,_Jasper_National_Park,_Alberta,_Canada.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "75abacc6105af4cb",
+        "author": "Guavila",
+        "license": "CC BY-SA 4.0",
+        "file": "Sunwapta_Falls_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

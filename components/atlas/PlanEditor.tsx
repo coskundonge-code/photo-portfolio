@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowLeft, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
 import { atlas, world } from '@/lib/atlas/model';
 import { suggestedRoute } from '@/lib/atlas/destinations';
+import { countryStops } from '@/lib/atlas/countryStops';
+import { hasStop } from '@/lib/atlas/stopPlan';
 import { calendarOrder, localPlanKey, planChange, sharedPlans, type Plan } from '@/lib/atlas/plans';
 import './plans.css';
 
@@ -34,17 +36,23 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
         if (!active) return;
         version(data.rev);
         const ordered = calendarOrder(data.entries);
-        const cc = new URLSearchParams(location.search).get('ulke');
+        const params = new URLSearchParams(location.search);
+        const cc = params.get('ulke');
         if (cc && countries.some((c) => c.c === cc)) {
-          const existing = ordered.findIndex((p) => p.cc === cc);
+          const stop = params.has('durak') ? countryStops[cc]?.[Number(params.get('durak'))] : null;
+          const existing = ordered.findIndex((p) => p.cc === cc && (!stop || hasStop(p, stop.n)));
           if (existing >= 0) {
             message('Bu ülke zaten planlarında. Mevcut planını açtım.');
           } else if (ordered.length >= 100) {
             message('Plan sınırına ulaştın. Yeni bir ülke eklemek için önce bir satırı kaldır.');
           } else {
-            ordered.push({ ...empty(), cc, city: suggestedRoute(cc, 'tr') });
+            ordered.push({ ...empty(), cc, city: stop?.n || suggestedRoute(cc, 'tr') });
             edit(true);
-            message('Önerilen rota özel taslakta. Rotayı düzenleyip ay seçerek kaydedebilirsin.');
+            message(
+              stop
+                ? 'Durağı özel taslakta düzenleyip kaydedebilirsin.'
+                : 'Önerilen rota özel taslakta. Rotayı düzenleyip ay seçerek kaydedebilirsin.',
+            );
           }
           setEntries(ordered);
           const index = existing >= 0 ? existing : ordered.length - 1;

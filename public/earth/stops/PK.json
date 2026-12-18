@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Hunza Vadisi",
+    "text": "Karakurum zirvelerinin altında teraslı kayısı bahçeleri ve taş kaleler bulunur.",
+    "photos": [
+      {
+        "id": "b233937a855d12d4",
+        "author": "FaizanAhmad",
+        "license": "CC BY-SA 3.0",
+        "file": "Hunza_Valley_HDR.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "b31007915ff58c0a",
+        "author": "Amalooloo",
+        "license": "CC BY-SA 4.0",
+        "file": "Borith_Lake_in_Hunza.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Lahor",
+    "text": "Badşahi Camii ve Lahor Kalesi Babür mimarisini aynı meydanda buluşturur.",
+    "photos": [
+      {
+        "id": "3d0ba31d5b4c2a53",
+        "author": "Rohaan Bhatti",
+        "license": "CC BY-SA 3.0",
+        "file": "Lahore_Fort_view_from_Baradari.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "2faf543125f43e5e",
+        "author": "Fassifarooq",
+        "license": "CC BY-SA 4.0",
+        "file": "Badshahi_Mosque,_Lahore_VII.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Skardu",
+    "text": "İndus Vadisi’nde soğuk çöl kumulları ve buzul gölleri bir araya gelir.",
+    "photos": [
+      {
+        "id": "2b59f06fd17fe589",
+        "author": "S SHER XAMAN photography",
+        "license": "CC BY-SA 4.0",
+        "file": "Shangrila_resort_skardu.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "aed33c9c6071b7c6",
+        "author": "Vasiq Eqbal",
+        "license": "CC BY-SA 4.0",
+        "file": "An_autumnal_view_of_Skardu%27s_skyline.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

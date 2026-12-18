@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Virunga",
+    "text": "Albertin Rifti’ndeki parkta volkanik zirveler ile dağ gorillerinin ormanları yan yanadır.",
+    "photos": [
+      {
+        "id": "f862e1c7ff628a55",
+        "author": "Yvette Kaboza",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Virunga_National_Park-107997.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      },
+      {
+        "id": "b7e9559a73ea5914",
+        "author": "Cai Tjeenk Willink",
+        "license": "CC BY-SA 3.0",
+        "file": "Ruwenzori_Mountains_Virunga_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kivu Gölü",
+    "text": "Ruanda ve Kongo arasındaki gölün kıvrımlı kıyılarını küçük adalar izler.",
+    "photos": [
+      {
+        "id": "d756f74c39b52295",
+        "author": "Emmanuelkwizera",
+        "license": "CC BY-SA 4.0",
+        "file": "An_aerial_of_Paradis_Malahide_island_in_Lake_Kivu_with_the_area_of_2,700_km%C2%B2._Emmanuel_Kwizera.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Kivu Gölü"
+      },
+      {
+        "id": "3e7cf20aa886276f",
+        "author": "Sascha Grabow www.saschagrabow.com",
+        "license": "CC BY-SA 3.0",
+        "file": "Goma,_Lake_Kivu,_DRC_(Zaire_-_Congo),_Photo_by_Sascha_Grabow.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "label": "Temsili · Kivu Gölü"
+      }
+    ]
+  }
+]

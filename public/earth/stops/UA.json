@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Lviv",
+    "text": "Tarihî pazar meydanının çevresinde farklı dönemlerden tüccar evleri sıralanır.",
+    "photos": [
+      {
+        "id": "84240c54c02825f1",
+        "author": "Romankravchuk",
+        "license": "CC BY-SA 4.0",
+        "file": "LvivEveningSummer2019.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "3f9a189459701c67",
+        "author": "Konstantin Brizhnichenko",
+        "license": "CC BY-SA 4.0",
+        "file": "%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%9B%D1%8C%D0%B2%D1%96%D0%B2)_16.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kyiv",
+    "text": "Dinyeper üzerindeki tepelerde altın kubbeler ve ağaçlıklı yamaçlar görülür.",
+    "photos": [
+      {
+        "id": "874d2fc67a6fac42",
+        "author": "Larmarphoto",
+        "license": "CC BY-SA 4.0",
+        "file": "%D0%91%D1%83%D0%B4%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B7_%D1%85%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC%D0%B8,_%D1%81%D0%B5%D1%80%D0%BF%D0%B5%D0%BD%D1%8C_2019.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "96b927f034b9589f",
+        "author": "Rbrechko",
+        "license": "CC BY-SA 4.0",
+        "file": "80-391-9007_Kyiv_St.Michael%27s_Golden-Domed_Monastery_RB_18.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

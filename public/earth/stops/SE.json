@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gamla Stan",
+    "text": "Stortorget’in dar renkli cephelerinden ortaçağ sokaklarına geçilir.",
+    "photos": [
+      {
+        "id": "e57a9fb810f9b849",
+        "author": "Arild Vågen",
+        "license": "CC BY-SA 4.0",
+        "file": "Gamla_stan_September_2014_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "0f2b708d2e53e298",
+        "author": "Mars3",
+        "license": "CC BY-SA 4.0",
+        "file": "Gamla_Stan_Tourists.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Abisko",
+    "text": "Kuzey İsveç’in göl ve dağları, karanlık mevsimde kuzey ışıklarına fon olur.",
+    "photos": [
+      {
+        "id": "bbb5a16fc6e5c661",
+        "author": "Ojan",
+        "license": "CC0",
+        "file": "Abisko_overview.JPG",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "be1fe437e63c864b",
+        "author": "US Embassy Sweden",
+        "license": "CC BY 2.0",
+        "file": "Northern_Lights_in_Abisko_(10739341995).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

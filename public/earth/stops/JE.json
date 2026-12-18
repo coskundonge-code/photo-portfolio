@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Mont Orgueil",
+    "text": "Gorey Limanı’nın üstündeki Orta Çağ kalesi adanın doğu kıyısını gözetir.",
+    "photos": [
+      {
+        "id": "08685b6f88eb6c0a",
+        "author": "No machine-readable author provided. Man vyi assumed (based on copyright claims).",
+        "license": "Public domain",
+        "file": "Mont_Orgueil_and_Gorey_harbour,_Jersey.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "d5d0f4bf7b13e880",
+        "author": "Man vyi",
+        "license": "Public domain",
+        "file": "L%C3%A9_Vi%C3%A8r_Ch%C3%A2t%C3%A9_Septembre_2009.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "St. Brelade",
+    "text": "Güneye bakan kumsalın ucunda taş bir kilise ve balıkçı şapeli bulunur.",
+    "photos": [
+      {
+        "id": "c2016a0fce244bcd",
+        "author": "Pymouss",
+        "license": "CC BY-SA 4.0",
+        "file": "Saint_Brelade_-_Salle_Paroissiale_20160706.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "40da3f40d1a92a2d",
+        "author": "Man vyi",
+        "license": "Public domain",
+        "file": "La_Baie_d%27Saint_Br%C3%A9lade_J%C3%A8rri_Juilet_2009_c.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

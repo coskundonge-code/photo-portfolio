@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Kaplan Yuvası Manastırı",
+    "text": "Paro Vadisi üzerindeki manastır dik bir uçurumun yüzüne tutunur.",
+    "photos": [
+      {
+        "id": "c929e92170f91482",
+        "author": "Original: Nina R from Africa Derivative work: UnpetitproleX",
+        "license": "CC BY 2.0",
+        "file": "Paro_Taktsang,_Bhutan_(edited).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "983f08c07c90d169",
+        "author": "Stephen Shephard",
+        "license": "CC BY-SA 3.0",
+        "file": "Taktshang_(Tiger%27s_Nest)_Monastery,_Paro_Valley.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Punakha",
+    "text": "İki nehrin birleştiği yerdeki dzong, beyaz duvarları ve işlemeli ahşap pencereleriyle tanınır.",
+    "photos": [
+      {
+        "id": "b1069a9399742e4b",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "file": "Punakha_Dzong,_Bhutan_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "43018bf059ac55d8",
+        "author": "Wanhoff",
+        "license": "CC BY-SA 2.0",
+        "file": "Dzong_in_Punakha.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  }
+]

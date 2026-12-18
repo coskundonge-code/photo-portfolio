@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ofu Plajı",
+    "text": "Sivri volkanik tepeler, beyaz kumsal ve kıyıya yakın mercanlar aynı manzarada birleşir.",
+    "photos": [
+      {
+        "id": "1b41f5cb5fbbea93",
+        "author": "The U.S. National Park Service (public domain)",
+        "license": "Public domain",
+        "file": "Ofu_Beach_American_Samoa_US_National_Park_Service.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "5a59c25b6ceb9743",
+        "author": "Acepharma",
+        "license": "CC BY-SA 3.0",
+        "file": "Coralandbeach.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Pago Pago",
+    "text": "Volkanik dağların arasında Pasifik’e açılan derin ve korunaklı bir liman.",
+    "photos": [
+      {
+        "id": "ec3005fb9094c4f4",
+        "author": "NOAA",
+        "license": "Public domain",
+        "file": "PagoPago.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "cce48971b1c0d36f",
+        "author": "Iseulaolemoana",
+        "license": "CC BY-SA 4.0",
+        "file": "Pagopago_amerika_s%C4%81moa.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

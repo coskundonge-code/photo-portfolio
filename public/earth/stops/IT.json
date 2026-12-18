@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Kolezyum",
+    "text": "Roma amfitiyatrosunun kemerleri gladyatörlerin çıktığı arenayı kat kat çevreler.",
+    "photos": [
+      {
+        "id": "48c2b842739b389f",
+        "author": "FeaturedPics",
+        "license": "CC BY-SA 4.0",
+        "file": "Colosseo_2020.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "8d358a867d489bca",
+        "author": "Jean-Pol GRANDMONT",
+        "license": "CC BY-SA 3.0",
+        "file": "0_Colosseum_-_Rome_111001_(2).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Venedik",
+    "text": "Büyük Kanal’ın kıvrımları boyunca saray cepheleri ve vapur iskeleleri sıralanır.",
+    "photos": [
+      {
+        "id": "93b8fa490c736bfa",
+        "author": "Matthias Süßen",
+        "license": "CC BY-SA 4.0",
+        "file": "Doge%27s_Palace_(Venice)_at_night_2023-msu-2023-0I9A6405-.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "253b5c657b4e78e0",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "file": "Venezia_aerial_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Floransa",
+    "text": "Arno’nun iki yakasını Ponte Vecchio bağlar. Duomo’nun kızıl kubbesi çatıların üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "aaec610df6006690",
+        "author": "Giorgio Galeotti",
+        "license": "CC BY 4.0",
+        "file": "Firenze_-_Piazzale_Michelangelo,_Firenze,_Italy_-_April_6,_2015_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "949e21fedc463576",
+        "author": "Livioandronico2013",
+        "license": "CC BY-SA 4.0",
+        "file": "Dome_of_Cattedrale_di_Santa_Maria_del_Fiore_(Florence).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

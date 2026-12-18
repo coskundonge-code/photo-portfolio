@@ -1,0 +1,43 @@
+[
+  {
+    "name": "La Soufrière",
+    "text": "Guadeloupe’un ormanları üzerinde buhar tüten volkanik bir zirve yükselir.",
+    "photos": [
+      {
+        "id": "a02c85e5b6bbe433",
+        "author": "No machine-readable author provided. Ofol assumed (based on copyright claims).",
+        "license": "CC BY 2.5",
+        "file": "Guadeloupe_114_-_Sommet_de_la_Soufri%C3%A8re_1467m_-_Guadeloupe.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "06f00b50784f5b6e",
+        "author": "Alma Mulalic and Yann Fauché",
+        "license": "CC BY-SA 3.0",
+        "file": "Eboulement_Faujas_-_La_Soufri%C3%A8re_-_Guadeloupe.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Les Saintes",
+    "text": "Terre-de-Haut’nun kırmızı çatılı evleri korunaklı bir koya bakar.",
+    "photos": [
+      {
+        "id": "933c64c2e053c463",
+        "author": "Original uploader was Vilars at fr.wikipedia",
+        "license": "CC BY-SA 1.0",
+        "file": "Les_Saintes_vues_avion.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/1.0"
+      },
+      {
+        "id": "ecab931926561271",
+        "author": "Filo gèn'",
+        "license": "CC BY-SA 4.0",
+        "file": "Anse_du_Figuier_de_Terre_de_Haut_des_Saintes.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

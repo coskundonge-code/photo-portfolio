@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Bled Gölü",
+    "text": "Gölün ortasındaki küçük adada tek bir kilise kulesi yükselir.",
+    "photos": [
+      {
+        "id": "2d6dcc8a59d1ed7f",
+        "author": "Canadianhockey91",
+        "license": "CC BY-SA 3.0",
+        "file": "Lake_Bled_from_the_Mountain.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "462208b809a2e4d1",
+        "author": "Kemalcan",
+        "license": "CC BY-SA 4.0",
+        "file": "Sunrise_at_Lake_Bled.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Bohinj",
+    "text": "Julian Alpleri’nin dik yamaçları sakin buzul gölüne yansır.",
+    "photos": [
+      {
+        "id": "94c1464612bf7b52",
+        "author": "Metlx01",
+        "license": "CC0",
+        "file": "Julijske_alpe_iz_bohinja.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "9b6c8a8f24a9c74e",
+        "author": "No machine-readable author provided. Žiga assumed (based on copyright claims).",
+        "license": "Public domain",
+        "file": "CerkevBitnje-Bohinj.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Piran",
+    "text": "Venedik izleri taşıyan dar sokaklar Adriyatik’e uzanan yarımadanın ucunda birleşir.",
+    "photos": [
+      {
+        "id": "bd8d63314d444fc8",
+        "author": "Etienne O. Dallaire",
+        "license": "CC BY 4.0",
+        "file": "Piran,_Slovenia,_Viewpoint.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "54a8bfcfeb2ac64d",
+        "author": "Etienne O. Dallaire",
+        "license": "CC BY 4.0",
+        "file": "Piran%27s_Harbour_at_Night.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Seven Mile Beach",
+    "text": "Grand Cayman’ın batı kıyısında mercan kumlu uzun bir plaj uzanır.",
+    "photos": [
+      {
+        "id": "e323cbf2ba266dca",
+        "author": "User2369",
+        "license": "CC0",
+        "file": "Seven_Mile_Beach_cayman_sun.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fit": true
+      },
+      {
+        "id": "2b13fcaed76a0c26",
+        "author": "Blu28",
+        "license": "CC BY-SA 4.0",
+        "file": "Sailboats,_Seven_Mile_Beach,_Grand_Cayman.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Stingray City",
+    "text": "Kuzey lagünündeki sığ kumlukta vatozlar suyun hemen altında süzülür.",
+    "photos": [
+      {
+        "id": "bdeef428d8ba9983",
+        "author": "Kfulgham84",
+        "license": "CC BY-SA 3.0",
+        "file": "Stingray_CIty_in_Grand_Cayman.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "38688a1549ec19ea",
+        "author": "Lhb1239",
+        "license": "CC BY-SA 3.0",
+        "file": "Southern_Stingrays_At_Stingray_City_Grand_Cayman.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

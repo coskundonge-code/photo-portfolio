@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bijagós Adaları",
+    "text": "Gelgit kanalları, mangrovlar ve kumsallar Batı Afrika açıklarındaki adaları birbirinden ayırır.",
+    "photos": [
+      {
+        "id": "07bf993f6045562e",
+        "author": "Powell.Ramsar",
+        "license": "CC BY-SA 4.0",
+        "file": "Archipel_Bolama-Bijagos_Ramsar_Site_in_Guinea-Bissau.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "66a9f6e4eb0019da",
+        "author": "Adrian Turner",
+        "license": "CC BY-SA 2.0",
+        "file": "Mahindra_Gambia_tractor,_Bijagos_Archipelago,_Guinea-Bissau.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Bissau",
+    "text": "Geba Nehri’nin ağzındaki eski kentte Portekiz döneminden yapılar görülür.",
+    "photos": [
+      {
+        "id": "867ed888413f6439",
+        "author": "Original: Colleen Taugher from Lewiston Idaho, USA Modifications: The original uploader was Cornischong at Luxembourgish Wikipedia .",
+        "license": "CC BY 2.0",
+        "file": "Bissau-Stroossenzeen--w.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "4c3b9bcd45cd8a9c",
+        "author": "Foto Serra",
+        "license": "Public domain",
+        "file": "DC_-_Foto_Serra_No_142_-_Vista_a%C3%A9rea_parcial_e_Ilh%C3%A9u_do_Rei_-_Bissau.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

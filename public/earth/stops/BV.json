@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Bouvet buzulları",
+    "text": "Güney Atlantik’in bu ıssız volkanik adasında buz örtüsü denize kadar iner.",
+    "photos": [
+      {
+        "id": "18ca8eaec75a2b4f",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "Bouvet_aerial_photo.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "b4e5a346ffdb8da7",
+        "author": "François Guerraz",
+        "license": "CC BY-SA 3.0",
+        "file": "Bouvet_Island_west_coast_glacier.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

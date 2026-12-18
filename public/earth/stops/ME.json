@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Kotor Körfezi",
+    "text": "Dağlar arasına sokulan körfezin kıyısında surlu kasabalar sıralanır.",
+    "photos": [
+      {
+        "id": "a468484f55b6b90e",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "file": "Kotor_aerial_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "acd7558412c53965",
+        "author": "Pudelek (Marcin Szala)",
+        "license": "CC BY-SA 3.0",
+        "file": "Kotor_and_Boka_kotorska_-_view_from_city_wall.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Durmitor",
+    "text": "Kireçtaşı zirvelerinden inen ormanlar Kara Göl’ün kıyısına ulaşır.",
+    "photos": [
+      {
+        "id": "f93e83107eb2cb27",
+        "author": "Дмитрий Мозжухин",
+        "license": "CC BY 3.0",
+        "file": "%D0%A7%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_-_panoramio_(13).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      },
+      {
+        "id": "97f9a8cd180308f0",
+        "author": "Andrea Polereczky",
+        "license": "CC BY-SA 3.0",
+        "file": "Durmitor.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

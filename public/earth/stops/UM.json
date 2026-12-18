@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Midway Atolü",
+    "text": "Pasifik’in ortasındaki atol büyük albatros kolonilerine yuva olur.",
+    "photos": [
+      {
+        "id": "6f3fae16800a26d6",
+        "author": "U.S. Fish and Wildlife Service",
+        "license": "Public domain",
+        "file": "Midway_Atoll_aerial_photo_2008.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "9e76a8af218bbc4f",
+        "author": "CRKerr",
+        "license": "CC BY-SA 4.0",
+        "file": "NSGA_Midway_Sign.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

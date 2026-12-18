@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Sudd sulak alanları",
+    "text": "Beyaz Nil’in kolları geniş sazlıklar ve yüzen bitki adaları arasında dağılır.",
+    "photos": [
+      {
+        "id": "f003a40aa8e0b1d8",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "Sudd_swamp.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "4ae28166b10103db",
+        "author": "Coordenação-Geral de Observação da Terra/INPE",
+        "license": "CC BY-SA 2.0",
+        "file": "Pantanal_Sudd,_Sud%C3%A3o_do_Sul.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Boma",
+    "text": "Güney Sudan’ın doğusundaki savanlar beyaz kulaklı kob antiloplarının göç yolundadır.",
+    "photos": [
+      {
+        "id": "e596711e68e668af",
+        "author": "Contains modified Copernicus Sentinel data 2022",
+        "license": "Attribution",
+        "file": "Wildfires_in_the_sub-Saharan_region_(Copernicus).jpg",
+        "terms": "https://commons.wikimedia.org/wiki/File:Wildfires_in_the_sub-Saharan_region_(Copernicus).jpg",
+        "label": "Boma Millî Parkı · 2022 uydu görüntüsü"
+      },
+      {
+        "id": "19444a651fb8c006",
+        "author": "Kristof Zyskowski",
+        "license": "CC BY 4.0",
+        "file": "Kobus_kob_leucotis_332144477.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "label": "Temsili · Beyaz kulaklı kob, Etiyopya"
+      }
+    ]
+  }
+]

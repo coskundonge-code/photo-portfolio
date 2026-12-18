@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Valletta",
+    "text": "Bal rengi surlar ve kapalı ahşap balkonlar Büyük Liman’a bakar.",
+    "photos": [
+      {
+        "id": "7386ab2d4966f8f2",
+        "author": "Mandyy88",
+        "license": "CC BY-SA 4.0",
+        "file": "St_Sebastian_Curtain_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "99e16f15dc6e7def",
+        "author": "unknown, scan by Sir Gawain",
+        "license": "Public domain",
+        "file": "GrandHarbourValletta1801.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Mdina",
+    "text": "Surlarla çevrili eski başkentin dar sokakları taş sarayların arasından geçer.",
+    "photos": [
+      {
+        "id": "2e1ac839955d11f3",
+        "author": "Frank Vincentz",
+        "license": "CC BY-SA 3.0",
+        "file": "Malta_-_Mdina_(Triq_San_Oswald)_02_ies.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "84b36c08cd38049f",
+        "author": "R Muscat",
+        "license": "CC BY-SA 2.0",
+        "file": "Aerial_view_Mdina,_Malta.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Gozo",
+    "text": "Teraslı tarlalar taş köylerden sarp Akdeniz kıyılarına uzanır.",
+    "photos": [
+      {
+        "id": "335e59334812c246",
+        "author": "自由馴鹿 (ZiYouXunLu)",
+        "license": "CC BY-SA 4.0",
+        "file": "Panorama_of_Gozo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "69f2e938144db834",
+        "author": "Radoneme at English Wikipedia",
+        "license": "Public domain",
+        "file": "Mgarr_Ix-Xini_large.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

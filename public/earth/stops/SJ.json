@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Longyearbyen",
+    "text": "Svalbard’ın renkli ahşap evleri çıplak Arktik dağlarının eteğindedir.",
+    "photos": [
+      {
+        "id": "31436b2781585c27",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 4.0",
+        "file": "Longyearbyen-spisshus-2022.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "03f79b0e515c1b0f",
+        "author": "josef knecht",
+        "license": "CC BY 3.0",
+        "file": "Longyearbyen_Nice_Houses_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Isfjorden",
+    "text": "Spitsbergen’in batısından içeri sokulan geniş fiyort buzul koylarına ayrılır.",
+    "photos": [
+      {
+        "id": "4a42f846ca21ee0f",
+        "author": "Jerzy Strzelecki",
+        "license": "CC BY-SA 3.0",
+        "file": "Isfjorden1_(js).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "41e51dbb01629811",
+        "author": "Wilson44691",
+        "license": "Public domain",
+        "file": "IsfjordenSouthShore.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

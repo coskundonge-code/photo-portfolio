@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Uluru",
+    "text": "Kızıl kumtaşı kütlesinin rengi, gün alçalırken turuncudan mora döner.",
+    "photos": [
+      {
+        "id": "0f1dbe546323d40e",
+        "author": "Ek2030372672",
+        "license": "CC BY-SA 4.0",
+        "file": "ULURU.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "ea5d54251818d6a9",
+        "author": "Gsh1967",
+        "license": "Public domain",
+        "file": "UluruRockWater.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Büyük Set Resifi",
+    "text": "Queensland açıklarında mercan bahçeleri ve sığ lagünler birbirini izler.",
+    "photos": [
+      {
+        "id": "10d593dbfe893928",
+        "author": "Sarah_Ackerman",
+        "license": "CC BY 2.0",
+        "file": "Amazing_Great_Barrier_Reef_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "2926cef2ebf93605",
+        "author": "Luka Peternel",
+        "license": "CC BY-SA 4.0",
+        "file": "Arlington-Reef-2018-aerial-view-Luka-Peternel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

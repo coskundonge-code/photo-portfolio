@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Hallstatt",
+    "text": "Göl ile dağ arasına sıkışan köyde ahşap evler kıyı boyunca sıralanır.",
+    "photos": [
+      {
+        "id": "ab98ea9d7c9cdedb",
+        "author": "C.Stadler/Bwag",
+        "license": "CC BY-SA 4.0",
+        "file": "Hallstatt_-_Zentrum_.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "3733436ee9214e01",
+        "author": "chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "file": "1_hallstatt_austria.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Schönbrunn",
+    "text": "Habsburgların yazlık sarayını geometrik bahçeler ve tepedeki Gloriette tamamlar.",
+    "photos": [
+      {
+        "id": "d876d0827eebb83a",
+        "author": "C.Stadler/Bwag",
+        "license": "CC BY-SA 4.0",
+        "file": "Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "18e2edbb4513fdc1",
+        "author": "Simon Matzinger",
+        "license": "CC BY-SA 3.0",
+        "file": "Sch%C3%B6nbrunn_palace.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

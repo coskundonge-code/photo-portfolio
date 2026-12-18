@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Victoria Şelaleleri",
+    "text": "Zimbabve kıyısındaki yağmur ormanından şelalenin geniş su perdesi görünür.",
+    "photos": [
+      {
+        "id": "62829796a6d21169",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true,
+        "label": "Temsili · Victoria Şelaleleri"
+      },
+      {
+        "id": "0777b3090fdd435c",
+        "author": "lumoplank",
+        "license": "CC0",
+        "file": "Victoria_Falls_-_VicFalls3452.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fit": true,
+        "label": "Temsili · Victoria Şelaleleri"
+      }
+    ]
+  },
+  {
+    "name": "Mana Pools",
+    "text": "Zambezi’nin eski kollarından kalan göletlere kurak mevsimde filler gelir.",
+    "photos": [
+      {
+        "id": "b97900e774d37621",
+        "author": "Babakathy",
+        "license": "CC0",
+        "file": "Island_in_the_Zambezi_River_at_Mana_Pools_National_Park-1.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "4dda300076648a3e",
+        "author": "Babakathy",
+        "license": "CC0",
+        "file": "Island_in_the_Zambezi_River_at_Mana_Pools_National_Park.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  }
+]

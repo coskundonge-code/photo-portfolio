@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Belgrad",
+    "text": "Kalemegdan’dan Tuna ile Sava’nın birleştiği nokta izlenir.",
+    "photos": [
+      {
+        "id": "ecbb83891aea0737",
+        "author": "NinoBeg",
+        "license": "CC BY-SA 3.0",
+        "file": "Belgrade_nightlife_on_riverclubs.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "06f703d32b5556da",
+        "author": "ZlatanJovanovic",
+        "license": "CC BY 3.0",
+        "file": "Panorama_Belgrad.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Novi Sad",
+    "text": "Petrovaradin Kalesi Tuna’nın karşı kıyısından eski kente bakar.",
+    "photos": [
+      {
+        "id": "746b1cf92fed6bd3",
+        "author": "Bybbisch94, Christian Gebhardt",
+        "license": "CC BY-SA 4.0",
+        "file": "20230429.Ansichten_in_Novi_Sad.-039.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "120a2a61fdc45898",
+        "author": "Sirujs Enobs",
+        "license": "CC BY-SA 3.0",
+        "file": "Novi_Sad,_Serbia_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Studenica",
+    "text": "Ormanlık vadideki beyaz mermer manastır Orta Çağ fresklerini barındırır.",
+    "photos": [
+      {
+        "id": "2e5ab811a4fc1d50",
+        "author": "DjordjeMarkovic",
+        "license": "CC BY-SA 4.0",
+        "file": "Manastir_Studenica,_Bogorodi%C4%8Dina_crkva_sa_ulaznim_portalom.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "cf1c7b24c2e2d65f",
+        "author": "Pudelek (Marcin Szala)",
+        "license": "CC BY-SA 3.0",
+        "file": "Studenica_monastery_(Manastir_Studenica)_-_by_Pudelek.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Semerkant",
+    "text": "Registan Meydanı’nın üç medresesinde mavi çiniler güneşle parlar.",
+    "photos": [
+      {
+        "id": "c2d95da8d7bab9a5",
+        "author": "Registan_-_Gusjer.jpg : Gustavo Jeronimo from Aranjuez, Spain derivative work: MrPanyGoff",
+        "license": "CC BY 2.0",
+        "file": "RegistanSquare_Samarkand.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "00aaf85d86e4b57d",
+        "author": "Yozer1",
+        "license": "CC BY-SA 4.0",
+        "file": "Building_Samarkand_Mosque.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Buhara",
+    "text": "Kalan Minaresi’nin çevresinde kubbeli çarşılar ve tarihî medreseler sıralanır.",
+    "photos": [
+      {
+        "id": "b6b0a8fc48488a47",
+        "author": "Euyasik",
+        "license": "CC BY-SA 3.0",
+        "file": "Kalon-Ensemble_Buchara.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "3f226eb5d42e196a",
+        "author": "Stomac",
+        "license": "CC BY-SA 2.0 fr",
+        "file": "Ark_fortress_in_Bukhara.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Hive",
+    "text": "İçan Kale’nin toprak surları turkuaz minareleri ve saray avlularını çevreler.",
+    "photos": [
+      {
+        "id": "a3998f7408b89fb3",
+        "author": "Fulvio Spada from Torino, Italy",
+        "license": "CC BY-SA 2.0",
+        "file": "View_from_the_city_walls,_Khiva_(4934484894).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "fcc98eea61ef835a",
+        "author": "Petar Milošević",
+        "license": "CC BY-SA 4.0",
+        "file": "Ichan-kal%E2%80%99a_devori_(Itchan_Kala,_Khiva,_%D0%98%D1%87%D0%B0%D0%BD-%D0%9A%D0%B0%D0%BB%D0%B0).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

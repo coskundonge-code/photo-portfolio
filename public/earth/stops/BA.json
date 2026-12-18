@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Mostar Köprüsü",
+    "text": "Tek kemerli taş köprü, Neretva’nın iki yakasındaki çarşı sokaklarını bağlar.",
+    "photos": [
+      {
+        "id": "46b8c4bb070f21b4",
+        "author": "Ramirez",
+        "license": "CC BY-SA 4.0",
+        "file": "Mostar_Old_Town_Panorama_2007.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1a7cfe8f08124a26",
+        "author": "Donar Reiskoffer",
+        "license": "CC BY 3.0",
+        "file": "Bosnia,_Mostar,_old_bridge_2.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Saraybosna",
+    "text": "Başçarşı’nın bakırcılarından birkaç sokak ötede Avusturya döneminin geniş cepheleri başlar.",
+    "photos": [
+      {
+        "id": "c19b2e32e5182f22",
+        "author": "Julian Nyča",
+        "license": "CC BY-SA 4.0",
+        "file": "Sarajevo_City_Panorama.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "04f725232f2caf0e",
+        "author": "Alen Djuderija Photography from Sarajevo, Bosnia and Herzegovina",
+        "license": "CC BY 2.0",
+        "file": "Sarajevo_Night_Skyline_Bosnia_%26_Herzegovina_2014_(15510458883).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Merv",
+    "text": "İpek Yolu’nun eski vaha kentinde toprak surlar ve türbeler ayaktadır.",
+    "photos": [
+      {
+        "id": "8209a65ad4f5bd88",
+        "author": "Kalpak Travel",
+        "license": "CC BY-SA 4.0",
+        "file": "Turkmenistan_Merv_city.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "e191573bf1f72784",
+        "author": "CyArk",
+        "license": "CC BY-SA 3.0",
+        "file": "Cyark_merv_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Köhne Ürgenç",
+    "text": "Harezm’in eski merkezinde tuğla minareler ve geometrik bezemeli türbeler bulunur.",
+    "photos": [
+      {
+        "id": "ee56e7199507bd0a",
+        "author": "The original uploader was Atilin at French Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "file": "Urgench.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "bc322f7b048d2f13",
+        "author": "Doron",
+        "license": "CC BY-SA 3.0",
+        "file": "KonyeUrgenchMausoleum.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

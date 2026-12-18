@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Vilnius",
+    "text": "Barok kiliselerin kuleleri eski şehrin kırmızı çatıları arasından çıkar.",
+    "photos": [
+      {
+        "id": "a1037ffbf1cdfc43",
+        "author": "BigHead",
+        "license": "CC BY-SA 4.0",
+        "file": "Vilnius_old_town_by_Augustas_Didzgalvis.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "e841a7818188e7cd",
+        "author": "Diliff",
+        "license": "CC BY-SA 3.0",
+        "file": "Vilnius_Modern_Skyline_At_Dusk,_Lithuania_-_Diliff.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Trakai",
+    "text": "Kırmızı tuğlalı ada kalesine göl üzerindeki ahşap köprüden ulaşılır.",
+    "photos": [
+      {
+        "id": "89a5379e574be704",
+        "author": "BigHead",
+        "license": "CC BY-SA 4.0",
+        "file": "Traku_pilis_by_Augustas_Didzgalvis.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "f10637116c562939",
+        "author": "Oleg Krivolapov",
+        "license": "CC BY-SA 3.0",
+        "file": "Trakai,_Lithuania_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

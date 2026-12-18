@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Chichén Itzá",
+    "text": "Kukulkán Piramidi’nin basamakları Maya kentinin tören meydanına açılır.",
+    "photos": [
+      {
+        "id": "b11806170d23cb1a",
+        "author": "Daniel Schwen",
+        "license": "CC BY-SA 4.0",
+        "file": "Chichen_Itza_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "9099e33621820329",
+        "author": "Bjørn Christian Tørrissen",
+        "license": "CC BY-SA 3.0",
+        "file": "Chichen-Itza-Ballcourt-Panorama-2010.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Oaxaca",
+    "text": "Pazar yerlerinde dokumalar, kakao ve yöresel yemekler bir araya gelir.",
+    "photos": [
+      {
+        "id": "502b376eb090427a",
+        "author": "No machine-readable author provided. João Sousa assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "file": "MonteAlbanWest.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "539fe2172157ef30",
+        "author": "Nsaum75 at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "Benito_Juarez_Market_Oaxaca_Mexico.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Palenque",
+    "text": "Orman içindeki Maya kentinde saray koridorları ve basamaklı tapınaklar korunur.",
+    "photos": [
+      {
+        "id": "0db59737fdd1a627",
+        "author": "Ricraider",
+        "license": "CC BY-SA 3.0",
+        "file": "Palace_at_Palenque.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "97abffd7ad200b9c",
+        "author": "Leon Petrosyan",
+        "license": "CC BY-SA 3.0",
+        "file": "Palenque_Palace_inner_view.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

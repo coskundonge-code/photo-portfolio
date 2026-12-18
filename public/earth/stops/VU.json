@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Yasur Yanardağı",
+    "text": "Açık kraterden yükselen kızgın parçalar alacakaranlıkta belirginleşir.",
+    "photos": [
+      {
+        "id": "e29d03bd01b71de9",
+        "author": "Rolf Cosar",
+        "license": "CC BY 2.5",
+        "file": "Mount_Yasur_eruption_2006,_Tanna_Island,_Vanuatu,_VAN_0516.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "3f9c2760e964dbc1",
+        "author": "David Stanley from Nanaimo, Canada",
+        "license": "CC BY 2.0",
+        "file": "Yasur_Volcano_(45892563741).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Espiritu Santo",
+    "text": "Adanın beyaz kumsallarına orman içindeki mavi tatlı su havuzları eşlik eder.",
+    "photos": [
+      {
+        "id": "0ba8185d1a37f67c",
+        "author": "Jae Lee",
+        "license": "Public domain",
+        "file": "Champagne_Beach.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "59e143ea0375925e",
+        "author": "Bkj1000 at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "Champagne_Beach_Vanuatu.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

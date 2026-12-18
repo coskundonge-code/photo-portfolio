@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Stonehenge",
+    "text": "Salisbury Ovası’ndaki dev taş halkasının ekseni gündönümünde güneşle hizalanır.",
+    "photos": [
+      {
+        "id": "2dad3813f4c67bf8",
+        "author": "garethwiscombe",
+        "license": "CC BY 2.0",
+        "file": "Stonehenge2007_07_30.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "793c36c34e9506a4",
+        "author": "Jeffrey Pfau",
+        "license": "CC BY-SA 3.0",
+        "file": "Stonehenge_cloudy_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Skye Adası",
+    "text": "Kuzeydeki Trotternish sırtında sivri kayalar sis ve deniz arasında yükselir.",
+    "photos": [
+      {
+        "id": "edbfb92276fc8bd4",
+        "author": "Klaus with K",
+        "license": "CC BY-SA 3.0",
+        "file": "Loch_Fada_Storr_Skye_restitch_2007-08-22.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "a472dd1a43bd429c",
+        "author": "Sanshiro KUBOTA from London, UK",
+        "license": "CC BY 2.0",
+        "file": "Isle_of_Skye_-_Old_Man_of_Storr_-_2020_-_by_Sanshiro_Kubota.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

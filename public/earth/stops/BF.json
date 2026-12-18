@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Tiébélé",
+    "text": "Kassena evlerinin toprak duvarları siyah, beyaz ve kızıl geometrik desenlerle boyanır.",
+    "photos": [
+      {
+        "id": "379476c32dbda5c0",
+        "author": "Alexander Leisser",
+        "license": "CC BY-SA 4.0",
+        "file": "Tiebele_village_in_Burkina_Faso_06.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "2af55278904dc99d",
+        "author": "Alexander Leisser",
+        "license": "CC BY-SA 4.0",
+        "file": "Tiebele_village_in_Burkina_Faso_03.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Bobo-Dioulasso",
+    "text": "Eski caminin toprak kulelerinden ahşap kirişler sıra sıra dışarı taşar.",
+    "photos": [
+      {
+        "id": "20da275b4904c665",
+        "author": "No machine-readable author provided. Semiliki assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "file": "BoboDioulasso-Market.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "7f273a6a30661d80",
+        "author": "Adam Jones, Ph.D.",
+        "license": "CC BY-SA 3.0",
+        "file": "Market_Scene_-_Bobo-Dioulasso_-_Burkina_Faso.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

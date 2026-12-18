@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Tanganika Gölü",
+    "text": "Afrika’nın Büyük Rift Vadisi’ndeki gölün karşı kıyısı ufukta kaybolur.",
+    "photos": [
+      {
+        "id": "f4d8755de5e6a3ec",
+        "author": "Worldtraveller",
+        "license": "CC BY-SA 3.0",
+        "file": "Fisherman_on_Lake_Tanganyika.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "3bc58de2eac34cae",
+        "author": "Halidtz",
+        "license": "CC BY-SA 4.0",
+        "file": "Clear_lake_Kagongo_Ward.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Karera Şelaleleri",
+    "text": "Akarsu, yeşil yamaçlar arasında birkaç basamak hâlinde küçük havuzlara dökülür.",
+    "photos": [
+      {
+        "id": "ae59058fd989e3d5",
+        "author": "Zamennest",
+        "license": "CC BY-SA 4.0",
+        "file": "La_chute_de_karera_nyakayi_1_%C3%A0_Rutana.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "289027533f7ce09e",
+        "author": "Steve Uwimana",
+        "license": "CC BY-SA 4.0",
+        "file": "Karera_Waterfalls.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

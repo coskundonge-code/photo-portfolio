@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Nizva",
+    "text": "Yuvarlak kale kulesinden hurmalıklara ve eski çarşıya bakılır.",
+    "photos": [
+      {
+        "id": "142ec8dace107dd5",
+        "author": "Andries Oudshoorn",
+        "license": "CC BY-SA 2.0",
+        "file": "Nizwa_(7).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "8791a6098ff70ddf",
+        "author": "Leon petrosyan",
+        "license": "CC BY-SA 4.0",
+        "file": "Nizva_fort.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Vadi Şab",
+    "text": "Kanyonun tabanında zümrüt renkli havuzları hurma ağaçları gölgeler.",
+    "photos": [
+      {
+        "id": "c1bec7550c053289",
+        "author": "\"dronepicr\"",
+        "license": "CC BY 2.0",
+        "file": "Panoramic_view_of_the_cave_in_Wadi_Shab,_Oman_(53697744201).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "167a46db218941f5",
+        "author": "\"dronepicr\"",
+        "license": "CC BY 2.0",
+        "file": "River_Wadi_Ash_Shab,_Oman_(53697735531).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Şarkiye Kumları",
+    "text": "Rüzgârla biçimlenen paralel kum sırtları gün batımında bakır rengine döner.",
+    "photos": [
+      {
+        "id": "9562a97e942c87b9",
+        "author": "Arian Zwegers",
+        "license": "CC BY 2.0",
+        "file": "Wahiba_Sands,_sunrise_(6896834297).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "beb8b1b2c51cebc7",
+        "author": "Andries Oudshoorn",
+        "license": "CC BY-SA 2.0",
+        "file": "Wahiba_Sands_(12).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

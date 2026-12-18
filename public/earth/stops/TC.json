@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Grace Bay",
+    "text": "Açık deniz resifi uzun beyaz kumsalı büyük dalgalardan korur.",
+    "photos": [
+      {
+        "id": "3c4f68c866fed763",
+        "author": "Jason Boldero",
+        "license": "CC BY 2.0",
+        "file": "Sunset_in_Grace_Bay,_Turks_and_Caicos_Islands.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "cc87c53b5018f3a9",
+        "author": "Coolcaesar",
+        "license": "CC BY 4.0",
+        "file": "Grace_Bay_Beach_Facing_North.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Chalk Sound",
+    "text": "Parlak turkuaz lagünün içine küçük kayalık adalar serpilmiştir.",
+    "photos": [
+      {
+        "id": "441f98f90a9b924d",
+        "author": "Simone Costa",
+        "license": "Public domain",
+        "file": "Chalk_Sound_-_Providenciales.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "a695107d03b083e1",
+        "author": "Tim Sackton",
+        "license": "CC BY-SA 2.0",
+        "file": "Chalk_Sound.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

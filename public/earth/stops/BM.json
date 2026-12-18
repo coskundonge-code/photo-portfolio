@@ -1,0 +1,43 @@
+[
+  {
+    "name": "St. George’s",
+    "text": "Taş sokaklar ve beyaz basamaklı çatılar Bermuda’nın eski başkentini tanımlar.",
+    "photos": [
+      {
+        "id": "282b11c08a0962ff",
+        "author": "Aodhdubh at English Wikipedia",
+        "license": "CC BY 2.5",
+        "file": "Bermuda-Harbour_and_Town_of_St_George.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.5"
+      },
+      {
+        "id": "1caec5ac117ea447",
+        "author": "Seán Pòl Ó Creachmhaoil",
+        "license": "CC BY-SA 4.0",
+        "file": "2016-06-11_St._George%27s_Foundation%27s_UNESCO_World_Heritage_Centre,_St._George%27s_Town,_Bermuda.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Horseshoe Bay",
+    "text": "Kavisli koyun soluk pembe kumunu koyu renkli kayalıklar böler.",
+    "photos": [
+      {
+        "id": "9d3f7204d9f0e6b5",
+        "author": "Ekem",
+        "license": "CC BY-SA 3.0",
+        "file": "Horseshoebay.Bermuda.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "eb6726ef2c4f5f2e",
+        "author": "loboford220",
+        "license": "CC BY-SA 3.0",
+        "file": "Horseshoe_Bay-Bermuda_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kiritimati",
+    "text": "Pasifik’teki geniş mercan atolünün içini irili ufaklı tuzlu göller kaplar.",
+    "photos": [
+      {
+        "id": "9c8b0c1bfafb4842",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "Kiritimati-EO.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "50d1f37e2f7e650f",
+        "author": "Astonmc98",
+        "license": "CC BY-SA 4.0",
+        "file": "London,_Kiritimati.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Tarawa",
+    "text": "İnce kara şeridinin bir yanında lagün, diğer yanında açık okyanus uzanır.",
+    "photos": [
+      {
+        "id": "54257128cb1d6496",
+        "author": "LCDR Eric Johnson, NOAA Corps.",
+        "license": "Public domain",
+        "file": "Line5304_-_Flickr_-_NOAA_Photo_Library.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "30cdc9517955c9e0",
+        "author": "Arorae",
+        "license": "CC BY-SA 4.0",
+        "file": "Teaoraereke,_South_Tarawa,_Kiribati.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Majuro",
+    "text": "Uzun ve dar kara şeridi başkentin mahallelerini lagün boyunca birbirine bağlar.",
+    "photos": [
+      {
+        "id": "c6bb22f23953a5a6",
+        "author": "Cliff Hansen",
+        "license": "CC BY-SA 4.0",
+        "file": "Eneko_Islet_02.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1ab8d77d0c11d067",
+        "author": "Dr. James P. McVey, NOAA Sea Grant Program",
+        "license": "Public domain",
+        "file": "Lagoon_side_with_native_dwellings_-_Majuro.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Arno Atolü",
+    "text": "Mercan resifleri ve küçük adacıklar birden fazla lagünü çevreler.",
+    "photos": [
+      {
+        "id": "c18a13b0f6176a2a",
+        "author": "Bytemarks from Honolulu, USA",
+        "license": "CC BY 2.0",
+        "file": "Aerial_view_of_Arno_atoll.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "label": "Arno Atolü"
+      },
+      {
+        "id": "24814ebba8ab850b",
+        "author": "NASA/GSFC/MITI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team",
+        "license": "Public domain",
+        "file": "ArnoAtoll_ASTER_2002jul25.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true,
+        "label": "Arno Atolü · Uydu görüntüsü"
+      }
+    ]
+  }
+]

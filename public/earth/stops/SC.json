@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Anse Source d’Argent",
+    "text": "Büyük granit bloklar beyaz kumsalı küçük turkuaz koylara böler.",
+    "photos": [
+      {
+        "id": "b119d6a7522c744c",
+        "author": "Tobias Alt, Tobi 87",
+        "license": "CC BY-SA 4.0",
+        "file": "Anse_Source_d%27Argent_3-La_Digue.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "823986267d9bbd51",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "file": "Anse_Source_d%27Argent_Luftbild_La_Digue_Seychellen_(24748770127).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Vallée de Mai",
+    "text": "Praslin’in sık palmiye ormanında dev coco de mer tohumları yetişir.",
+    "photos": [
+      {
+        "id": "2958417154148cf1",
+        "author": "Radosław Botev",
+        "license": "CC BY 3.0 pl",
+        "file": "Vallee_de_Mai_Praslin_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"
+      },
+      {
+        "id": "ec6db667e92cdf69",
+        "author": "Radosław Botev",
+        "license": "CC BY-SA 4.0",
+        "file": "Vallee_de_Mai_Praslin_Seychelles.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

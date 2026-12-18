@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Blue Mountains",
+    "text": "Kahve bahçelerini aşan patikalar sisli dağ ormanlarına çıkar.",
+    "photos": [
+      {
+        "id": "ed4804bc1d9a11ca",
+        "author": "Diego Tirira from Quito, Ecuador",
+        "license": "CC BY-SA 2.0",
+        "file": "JM_Blue_Mountain_Peak_1010_(78)_(17049629637).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "fb20f00f9d8c0c70",
+        "author": "Diego Tirira from Quito, Ecuador",
+        "license": "CC BY-SA 2.0",
+        "file": "JM_Blue_Mountain_Peak_1010_(1)_(17069511460).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Port Antonio",
+    "text": "Jamaika’nın kuzeydoğu kıyısındaki kasaba iki doğal limanın arasındadır.",
+    "photos": [
+      {
+        "id": "e2da66e27de15233",
+        "author": "Chaoleonard",
+        "license": "CC BY-SA 3.0",
+        "file": "Port_antonio2.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "c1addc7c0ea0a616",
+        "author": "marilynebdubois",
+        "license": "CC BY 4.0",
+        "file": "Hippobroma_longiflora,_Port_Antonio,_Jamaica_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

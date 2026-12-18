@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Timbuktu",
+    "text": "Sahra ile Nijer havzası arasındaki eski ticaret kentinde kerpiç camiler yükselir.",
+    "photos": [
+      {
+        "id": "202a9bb50fd23602",
+        "author": "Flickr user: Emilio Labrador Santiago de Chile https://www.flickr.com/people/3059349393/",
+        "license": "CC BY 2.0",
+        "file": "Donkeys,_Timbuktu.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "56a595f2af891d3f",
+        "author": "PGskot",
+        "license": "CC BY-SA 4.0",
+        "file": "Timbuktu_market_women_sellers.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Djenné",
+    "text": "Büyük Cami’nin toprak duvarlarından bakım sırasında kullanılan ahşap kirişler çıkar.",
+    "photos": [
+      {
+        "id": "2fbc6d338c159a0f",
+        "author": "qiv",
+        "license": "CC BY-SA 2.0",
+        "file": "Moschee_von_Djenn%C3%A9.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "2b79d727e754b46b",
+        "author": "Dr. Ondřej Havelka (cestovatel)",
+        "license": "CC BY-SA 4.0",
+        "file": "The_Great_Clay_Mosque_in_Djenne,_Mali.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

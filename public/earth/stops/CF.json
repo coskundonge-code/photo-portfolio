@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Dzanga Bai",
+    "text": "Orman fillerinin mineral aradığı bu açıklık, sık ağaçların arasında doğal bir seyir alanı oluşturur.",
+    "photos": [
+      {
+        "id": "5397544bda203f82",
+        "author": "JosepMGracia",
+        "license": "CC BY-SA 4.0",
+        "file": "Dzanga_Bai_forest_clearing_with_African_forest_elephants,_Central_African_Republic.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a1aed41be30a52e9",
+        "author": "JosepMGracia",
+        "license": "CC BY-SA 4.0",
+        "file": "African_forest_elephant_mother_and_calf_drinking_at_Dzanga_Bai.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Dzanga-Sangha",
+    "text": "Sangha Nehri boyunca uzanan yağmur ormanında ova gorilleri yaşar.",
+    "photos": [
+      {
+        "id": "f16f6746aa6a1362",
+        "author": "JosepMGracia",
+        "license": "CC BY-SA 4.0",
+        "file": "Primary_rainforest_in_Sangha_Trinational.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1ad3a36bfa075ad0",
+        "author": "Damiano Luchetti",
+        "license": "Public domain",
+        "file": "Elefanti.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

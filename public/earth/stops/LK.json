@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Sigiriya",
+    "text": "Kızıl kayanın zirvesindeki saray kalıntılarına Aslan Kapısı’ndan çıkılır.",
+    "photos": [
+      {
+        "id": "eb14e9567c90a4ca",
+        "author": "Wrobell",
+        "license": "CC BY-SA 3.0",
+        "file": "Sigiriya_(141688197).jpeg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "293a72c70ec3c86f",
+        "author": "Binuka poojan",
+        "license": "CC BY-SA 4.0",
+        "file": "Beauty_of_Sigiriya_by_Binuka.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Ella",
+    "text": "Çay bahçelerinin arasında Dokuz Kemerli Köprü’nün üzerinden trenler geçer.",
+    "photos": [
+      {
+        "id": "f0694b4be57ef58a",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "file": "Ella_railway_station.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "08ace7d50e1782b9",
+        "author": "žába",
+        "license": "CC BY 3.0",
+        "file": "Ella,_Sri_Lanka_-_panoramio_(3).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Yala",
+    "text": "Kuru orman ve kayalık düzlükler Sri Lanka leoparının yaşam alanıdır.",
+    "photos": [
+      {
+        "id": "52d3194315e854bb",
+        "author": "Ranmith Welikala",
+        "license": "CC BY-SA 4.0",
+        "file": "Yala_Beach.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "5f933c3acae17ed9",
+        "author": "Schnobby",
+        "license": "CC BY-SA 3.0",
+        "file": "Crocodile_in_Yala_National_Park_2.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

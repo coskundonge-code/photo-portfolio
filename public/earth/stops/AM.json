@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Geğard Manastırı",
+    "text": "Kayaya oyulmuş şapellerde tavandan süzülen ışık taş kabartmaları aydınlatır.",
+    "photos": [
+      {
+        "id": "1f8acbc92672e9d4",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Monasterio_de_Geghard,_Armenia,_2016-10-02,_DD_63.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "3b34e950ddae4dfa",
+        "author": "c a r a m e l",
+        "license": "CC BY-SA 2.0",
+        "file": "Beautiful_Geghard_Monastery.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Sevan Gölü",
+    "text": "Yarımadadaki Sevanavank Manastırı’ndan gölün dağlarla çevrili kıyıları izlenir.",
+    "photos": [
+      {
+        "id": "3fffa70e244a21d4",
+        "author": "Serouj",
+        "license": "Public domain",
+        "file": "Lake_Sevan_from_Harsnakar.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "19ac30d8f0513d72",
+        "author": "Serouj",
+        "license": "CC BY-SA 3.0",
+        "file": "Lake_Sevan_beach_at_Best_Western_Bohemian_Resort.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

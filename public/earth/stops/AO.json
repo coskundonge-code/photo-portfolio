@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Kalandula Şelaleleri",
+    "text": "Lucala Nehri geniş bir yay çizerek ormanlık vadiye dökülür.",
+    "photos": [
+      {
+        "id": "2cc482f98f07b70e",
+        "author": "Paulo César Santos",
+        "license": "CC0",
+        "file": "Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "30f9bd2e55b5e305",
+        "author": "Zorglub",
+        "license": "CC BY-SA 3.0",
+        "file": "Kalandula_Falls_Pan.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Tundavala",
+    "text": "Huíla platosunun aniden kesildiği yerde sarp duvarlar ovaya açılır.",
+    "photos": [
+      {
+        "id": "9b7d0e9bfb14c778",
+        "author": "tim kubacki",
+        "license": "CC BY 2.0",
+        "file": "Tundavala_Gap.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "c54819ddbe1d3090",
+        "author": "SangeevP",
+        "license": "CC BY-SA 4.0",
+        "file": "Tundavala_panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

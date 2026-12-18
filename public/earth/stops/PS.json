@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Ölü Deniz",
+    "text": "Dağların eteğindeki tuzlu göl kıyısında su çekildikçe yeni katmanlar görünür.",
+    "photos": [
+      {
+        "id": "0e71fd0e2789ecb5",
+        "author": "لا روسا",
+        "license": "CC BY-SA 4.0",
+        "file": "Dead_Sea_beach_00.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Ölü Deniz"
+      },
+      {
+        "id": "4de73ff056b881e1",
+        "author": "Grauesel",
+        "license": "CC BY-SA 3.0",
+        "file": "Dead_Sea_Sunrise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "Temsili · Ölü Deniz"
+      }
+    ]
+  },
+  {
+    "name": "Beytüllahim",
+    "text": "Doğuş Kilisesi’nin çevresini taş evler ve dar çarşı sokakları sarar.",
+    "photos": [
+      {
+        "id": "5ceb16b4b34c1d5b",
+        "author": "Neil Ward",
+        "license": "CC BY 2.0",
+        "file": "Church_of_the_Nativity_(7703592746).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "fbc26167d6e46c43",
+        "author": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+        "license": "CC BY-SA 2.5",
+        "file": "Bethlehem-street2.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Battir",
+    "text": "Zeytinlikler ve eski sulama kanalları taş teraslar boyunca uzanır.",
+    "photos": [
+      {
+        "id": "0bc1afb1c15e5225",
+        "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
+        "license": "CC BY-SA 4.0",
+        "file": "BattirVillageJan212023.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "930f9a3d2979f40f",
+        "author": "Ali.batha",
+        "license": "CC BY-SA 4.0",
+        "file": "Battir-Land-of-Olives-and-Vines.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -18,7 +18,7 @@ const src = (f) => rd(path.join(APP, 'src', f));
 const jsafe = (s) => s.replace(/</g, '\\u003c');
 const mini = (text) => JSON.stringify(JSON.parse(text));
 const tag = (id, json) => `<script type="application/json" id="${id}" data-sd>${jsafe(json)}</script>`;
-const JS = ['shared.js', 'app-core.js', 'app-map.js', 'country-guide.js', 'app-country.js', 'app-views.js', 'app-sync.js', 'app-boot.js'];
+const JS = ['shared.js', 'app-core.js', 'app-map.js', 'stop-card.js', 'country-guide.js', 'app-country.js', 'app-views.js', 'app-sync.js', 'app-boot.js'];
 const BIG = ['world', 'regions', 'cities', 'flags'];
 
 // site: ilk boyamadan önce çalışsın diye <head> içinde, kendi başına küçük bir betik.

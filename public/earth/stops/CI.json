@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Grand-Bassam",
+    "text": "Lagünle okyanus arasındaki tarihî mahallede geniş verandalar sokaklara gölge verir.",
+    "photos": [
+      {
+        "id": "8b49084457dd60fe",
+        "author": "Joker-x http://fr.wikipedia.org/wiki/User:Joker-x",
+        "license": "CC BY-SA 3.0",
+        "file": "800px-Grand-Bassam.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "45b44268c129c9e1",
+        "author": "Zak Le Messager",
+        "license": "CC BY 2.0",
+        "file": "Beach_at_Grand-Bassam.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Yamoussoukro",
+    "text": "Büyük bazilikanın kubbesi ve sütunları kentin alçak siluetine hâkimdir.",
+    "photos": [
+      {
+        "id": "ef273fc7856d5252",
+        "author": "Mickaël T.",
+        "license": "CC BY 2.0",
+        "file": "Yamoussoukro_panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "968222bc4732d4d4",
+        "author": "arno B",
+        "license": "CC BY 3.0",
+        "file": "Yamoussoukro_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

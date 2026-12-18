@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Yellowstone",
+    "text": "Renkli sıcak su kaynakları ve gayzerler geniş bir volkanik alanı kaplar.",
+    "photos": [
+      {
+        "id": "48b8ff322bf6a440",
+        "author": "Rhododendrites",
+        "license": "CC BY-SA 4.0",
+        "file": "Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "f7400a65f8a95372",
+        "author": "William Henry Jackson",
+        "license": "Public domain",
+        "file": "Great_Falls_of_the_Yellowstone,_near_view._Yellowstone_National_Park._-_NARA_-_517650.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Büyük Kanyon",
+    "text": "Colorado Nehri’nin açtığı derin yarık, kaya katmanlarını renk renk ortaya çıkarır.",
+    "photos": [
+      {
+        "id": "fff8240e901f9b52",
+        "author": "Lennart Sikkema",
+        "license": "CC BY 3.0",
+        "file": "Canyon_River_Tree_(165872763).jpeg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "4babc411e224ffe1",
+        "author": "Danny M Santiago",
+        "license": "CC BY-SA 3.0",
+        "file": "Cedar_Ridge,_Grand_Canyon.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "New York",
+    "text": "Manhattan’ın kuleleri, Brooklyn köprüleri ve mahalle sokakları farklı ölçeklerde şehir manzaraları sunar.",
+    "photos": [
+      {
+        "id": "61d6916c2f001b05",
+        "author": "Dllu",
+        "license": "CC BY-SA 4.0",
+        "file": "View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d26aeee73851ae72",
+        "author": "Bryan Ledgard",
+        "license": "CC BY 2.0",
+        "file": "Chinatown,_New_York_(18076448908).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

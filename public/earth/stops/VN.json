@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Ha Long Körfezi",
+    "text": "Kireçtaşı kuleleri körfezin durgun sularından küçük adalar hâlinde yükselir.",
+    "photos": [
+      {
+        "id": "3a7688f61d7854e8",
+        "author": "Taewangkorea",
+        "license": "CC BY-SA 4.0",
+        "file": "Ha_Long_Bay_in_2019.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "f03319e5690e93e6",
+        "author": "Christophe Meneboeuf",
+        "license": "CC BY-SA 3.0",
+        "file": "FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Hội An",
+    "text": "Eski ticaret limanının sarı evleri akşam fenerleriyle aydınlanır.",
+    "photos": [
+      {
+        "id": "a3ce7311a6cee219",
+        "author": "Nguyen QuocTrung",
+        "license": "CC BY-SA 4.0",
+        "file": "Thu_B%E1%BB%93n_River_at_night_-_H%E1%BB%99i_An_2022.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "b612955f689477cd",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "file": "Beautiful_beach_of_Hoi_An_(24675493337).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Sa Pa",
+    "text": "Muong Hoa Vadisi’nde pirinç terasları dağların eğimini izler.",
+    "photos": [
+      {
+        "id": "2b1bc17718165395",
+        "author": "Bùi Thụy Đào Nguyên",
+        "license": "Public domain",
+        "file": "Sa_Pa.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "9b99dfcd92efe3c8",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "file": "Sa_Pa_Lake_in_the_evening.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Eski Havana",
+    "text": "Taş meydanları birbirine bağlayan sokaklarda revaklar ve ferforje balkonlar sıralanır.",
+    "photos": [
+      {
+        "id": "f8006699aa4d8dce",
+        "author": "Christopher Lancaster",
+        "license": "CC BY-SA 2.0",
+        "file": "Centro_Asturiano,_Havana.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "bcbec0de649ee589",
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "file": "Cuartel_de_Milicias.2,_Havana,_Cuba.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Viñales",
+    "text": "Tütün tarlalarının ortasından dik yüzlü kireçtaşı tepeleri yükselir.",
+    "photos": [
+      {
+        "id": "d065f77b990b2524",
+        "author": "Severin.stalder",
+        "license": "CC BY-SA 3.0",
+        "file": "Vi%C3%B1ales_Valley.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "6f357165933e158b",
+        "author": "Adam Jones from Kelowna, BC, Canada",
+        "license": "CC BY-SA 2.0",
+        "file": "Countryside_around_Vi%C3%B1ales_-_Cuba_-_10_(5289803074).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Trinidad",
+    "text": "Arnavut kaldırımlı yollarda pastel evler eski şeker ticaretinin izlerini taşır.",
+    "photos": [
+      {
+        "id": "199b1e709108546e",
+        "author": "Schwarzenfelder",
+        "license": "CC BY-SA 4.0",
+        "file": "Trinidad_in_Kuba.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "40c9fade563df8c8",
+        "author": "Panther",
+        "license": "CC BY-SA 3.0",
+        "file": "View_of_Trinidad_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Paramaribo",
+    "text": "Ahşap katedrali ve geniş verandalarıyla tarihî merkez Surinam Nehri’ne bakar.",
+    "photos": [
+      {
+        "id": "7104a7179b4aaf45",
+        "author": "-JvL- from Netherlands",
+        "license": "CC BY 2.0",
+        "file": "Paramaribo_market_(33557504165).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "577f3afc469e0473",
+        "author": "Sharmil2672",
+        "license": "CC BY-SA 4.0",
+        "file": "DSC_2783_De_Surinaamsche_Bank_Henck_Arronstraat_Paramaribo.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Orta Surinam Doğa Koruma Alanı",
+    "text": "Yağmur ormanını kesen nehirler, granit tepeler ile çağlayanların arasından geçer.",
+    "photos": [
+      {
+        "id": "04c3c7429ea542c3",
+        "author": "David Evers",
+        "license": "CC BY 2.0",
+        "file": "Amazon_jungle_from_above.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "label": "Temsili · Yağmur ormanı"
+      },
+      {
+        "id": "5794ebd20705e83e",
+        "author": "Jan Willem Broekema from Leiden, The Netherlands",
+        "license": "CC BY-SA 2.0",
+        "file": "Morning_fog_(2719242329).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "label": "Temsili · Yağmur ormanı"
+      }
+    ]
+  }
+]

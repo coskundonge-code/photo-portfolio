@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Gobustan çamur volkanları",
+    "text": "Gri çamur konilerinin ağızlarında yeraltından çıkan gaz kabarcıkları görülür.",
+    "photos": [
+      {
+        "id": "74617479a0f85173",
+        "author": "Bruno Girin",
+        "license": "CC BY-SA 2.0",
+        "file": "Mud_Volcano_in_Gobustan_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "c3dea4ed8bf03741",
+        "author": "Uzeyir Mikayilov",
+        "license": "CC BY-SA 4.0",
+        "file": "Bala_Bahar_Mud_Volcano_1._Photo_by_Uzeyir_Mikayilov.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Bakü",
+    "text": "Surlarla çevrili eski kentin arkasında Alev Kuleleri yükselir.",
+    "photos": [
+      {
+        "id": "11eaf76bdefb3b82",
+        "author": "President.az",
+        "license": "CC BY 4.0",
+        "file": "Baku_city_at_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "7a75a2be1c3ed1c2",
+        "author": "Photo by MrArifnajafov (Photography from the original).",
+        "license": "CC BY-SA 3.0",
+        "file": "Panoramabild_Baku_Filarmonia_Park.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

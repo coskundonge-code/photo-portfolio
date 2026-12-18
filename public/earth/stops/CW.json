@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Willemstad",
+    "text": "Sint Anna Körfezi’nin iki yakasını yüzer bir yaya köprüsü bağlar.",
+    "photos": [
+      {
+        "id": "c246cdb38d062814",
+        "author": "Coolcaesar",
+        "license": "CC BY 4.0",
+        "file": "Handelskade_in_Willemstad.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "50ea03daee4e9a54",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "file": "Willemstad_Curacao_Queen_Emma_Bridge_by_night_(36304702930).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Punda",
+    "text": "Willemstad’ın eski ticaret mahallesinde rengârenk dar cepheler su kıyısına dizilir.",
+    "photos": [
+      {
+        "id": "c246cdb38d062814",
+        "author": "Coolcaesar",
+        "license": "CC BY 4.0",
+        "file": "Handelskade_in_Willemstad.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "50ea03daee4e9a54",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "file": "Willemstad_Curacao_Queen_Emma_Bridge_by_night_(36304702930).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Dubrovnik",
+    "text": "Adriyatik’e uzanan surlar, kiremit çatılı eski şehri sarar.",
+    "photos": [
+      {
+        "id": "26934cdd7c8167d6",
+        "author": "Zysko serhii",
+        "license": "CC BY-SA 4.0",
+        "file": "The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d4720b2c210a0847",
+        "author": "dronepicr",
+        "license": "CC BY 2.0",
+        "file": "Ariel_overview_of_Lazzarettos_of_Dubrovnik_in_Croatia_(48613209237)_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Plitvice Gölleri",
+    "text": "Orman içindeki gölleri traverten eşikler ve sayısız küçük şelale bağlar.",
+    "photos": [
+      {
+        "id": "34d3a6d3adb8897d",
+        "author": "Zysko serhii",
+        "license": "CC BY-SA 4.0",
+        "file": "View_in_Plitvice_Lakes_National_Park.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "81f31e8fce45b277",
+        "author": "Minestrone",
+        "license": "Public domain",
+        "file": "Plitvice_Lakes,_Canyon,_Lower_Lakes.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

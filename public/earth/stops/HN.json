@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Copán",
+    "text": "Maya kentinin dikilitaşları ve hiyeroglifli merdivenleri hanedan tarihini anlatır.",
+    "photos": [
+      {
+        "id": "dfceb5755ed65ff2",
+        "author": "Adalberto Hernandez Vega from Copan Ruinas, Honduras",
+        "license": "CC BY 2.0",
+        "file": "Copan_sculpture.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "93368b54aa51e912",
+        "author": "Adalberto Hernandez Vega from Copan Ruinas, Honduras",
+        "license": "CC BY 2.0",
+        "file": "Altar_Q_at_Cop%C3%A1n,_Honduras.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Roatán",
+    "text": "Karayip adasının kıyılarına yakın mercan duvarları derin sulara açılır.",
+    "photos": [
+      {
+        "id": "519ccd4ce332e130",
+        "author": "Westbrowncanada",
+        "license": "CC BY-SA 3.0",
+        "file": "Westbay2106.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "905508c7c3517041",
+        "author": "Lubiesque",
+        "license": "CC BY-SA 3.0",
+        "file": "Roat%C3%A1n_French_Harbour.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

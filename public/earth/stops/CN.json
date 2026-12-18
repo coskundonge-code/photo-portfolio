@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Çin Seddi",
+    "text": "Taş gözetleme kuleleri, dağ sırtlarını izleyen surlarla birbirine bağlanır.",
+    "photos": [
+      {
+        "id": "84b7b0eb7a87d318",
+        "author": "Severin.stalder",
+        "license": "CC BY-SA 3.0",
+        "file": "The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "4afe446efc2d6511",
+        "author": "Canary Wu",
+        "license": "CC BY-SA 2.0",
+        "file": "Great_Wall_of_China_view_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Guilin",
+    "text": "Li Nehri boyunca sisin içinden kireçtaşı kuleleri yükselir.",
+    "photos": [
+      {
+        "id": "e621491868977d31",
+        "author": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "file": "Xiangshan_Scenic_Area_89468-Guilin_(31130832628).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "b15c61d6a224f7b5",
+        "author": "Mr. Tickle",
+        "license": "CC BY-SA 3.0",
+        "file": "Lake_Shanhu_pagodas_at_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Zhangjiajie",
+    "text": "Ormanla örtülü kumtaşı sütunlarının arasını bulutlar doldurur.",
+    "photos": [
+      {
+        "id": "d47e57df6fad1514",
+        "author": "chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "file": "1_tianzishan_wulingyuan_zhangjiajie_2012.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1396886c83d500e5",
+        "author": "Kovacs Bela-Hungary",
+        "license": "CC BY 3.0",
+        "file": "Zhangjiajie,_National_park_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

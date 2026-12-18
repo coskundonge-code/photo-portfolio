@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Kerguelen",
+    "text": "Güney Hint Okyanusu’ndaki adaların girintili kıyılarını sert rüzgârlar döver.",
+    "photos": [
+      {
+        "id": "3b1881fe2189eebb",
+        "author": "Unknown photographer",
+        "license": "CC0",
+        "file": "Arche_des_Kerguelen_redux.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "09fd2726b11e5d06",
+        "author": "Dimitri Damasceno from Bruxelles, Belgium",
+        "license": "CC BY-SA 2.0",
+        "file": "Kerguelen_-_Monts_des_Deux_Fr%C3%A8res.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Crozet",
+    "text": "Volkanik adaların kayalık sahillerinde penguen kolonileri yaşar.",
+    "photos": [
+      {
+        "id": "4beb4e784a7c5d2d",
+        "author": "not specified",
+        "license": "Public domain",
+        "file": "Crozet.sized.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "4a02cc7b865971e8",
+        "author": "Jeff Schmaltz, NASA",
+        "license": "Public domain",
+        "file": "CrozetIslands.A2005275.0620.250m.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

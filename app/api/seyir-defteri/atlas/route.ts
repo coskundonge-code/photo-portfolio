@@ -4,6 +4,7 @@ import { ATLAS_ENABLED } from '@/lib/features';
 import { change, publicChapter } from '@/lib/atlas/validation';
 import { PLAN_KEY, planChange, sharedPlans } from '@/lib/atlas/plans';
 import { initial, Log, stops } from '@/lib/atlas/model';
+import { chapterPoints } from '@/lib/atlas/checklist';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -14,14 +15,22 @@ export async function GET(req: Request) {
   if (!ATLAS_ENABLED) return send({ error: 'kapali' }, 404);
   const s = await sessionClient(req);
   if (s?.role !== 'admin') return send({ error: 'yetki' }, 403);
-  const { data, error } = await s.supabase
-    .from('atlas_chapters')
-    .select('cc,content,rev')
-    .eq('state', 'draft');
+  const query = s.supabase.from('atlas_chapters').select('cc,content,rev,state');
+  const { data, error } = await (new URL(req.url).searchParams.has('plans')
+    ? query.eq('state', 'draft').eq('cc', PLAN_KEY)
+    : query.in('state', ['draft', 'public']));
   if (error) return send({ error: 'kurulum' }, 503);
-  const planner = data.find((row) => row.cc === PLAN_KEY);
+  const drafts = data.filter((row) => row.state === 'draft');
+  const planner = drafts.find((row) => row.cc === PLAN_KEY);
+  // The published story may reference photos or trip stops already removed from its draft.
+  const publishedPoints = Object.fromEntries(
+    data
+      .filter((row) => row.state === 'public' && row.cc !== PLAN_KEY)
+      .map((row) => [row.cc, chapterPoints(row.content)]),
+  );
   return send({
-    rows: data.filter((row) => row.cc !== PLAN_KEY),
+    rows: drafts.filter((row) => row.cc !== PLAN_KEY),
+    publishedPoints,
     planner: { entries: planner?.content?.entries ?? [], rev: planner?.rev ?? 0 },
   });
 }

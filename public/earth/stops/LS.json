@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Maletsunyane Şelalesi",
+    "text": "Tek parça hâlinde düşen şelale bazalt boğazında sis bulutu oluşturur.",
+    "photos": [
+      {
+        "id": "e079df0b693bef09",
+        "author": "BagelBelt",
+        "license": "Public domain",
+        "file": "Maletsunyanefalls.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "b2f271811db52cff",
+        "author": "Ymblanter",
+        "license": "CC BY-SA 4.0",
+        "file": "Semonkong_Maletsunyane_Valley_seen_from_the_mountain_pass_south_of_the_village_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Sani Geçidi",
+    "text": "Keskin virajlar Drakensberg yamaçlarından Lesotho platosuna yükselir.",
+    "photos": [
+      {
+        "id": "06b12eda285640f4",
+        "author": "Vaiz Ha",
+        "license": "CC BY 2.0",
+        "file": "Sani_Pass_heading_into_Lesotho.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "f50b68500d39356d",
+        "author": "Michael Denne",
+        "license": "CC BY-SA 2.0",
+        "file": "View_down_into_South_Africa_from_top_of_Sani_Pass_in_Lesotho.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

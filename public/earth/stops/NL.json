@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Amsterdam",
+    "text": "Kanalların iki yanında dar cepheli tüccar evleri ve bisikletli köprüler uzanır.",
+    "photos": [
+      {
+        "id": "d06446c442ddda9a",
+        "author": "C messier",
+        "license": "CC BY-SA 4.0",
+        "file": "Amsterdam_Royal_Palace_1699.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "6740df6f94519f37",
+        "author": "Maarten Sepp",
+        "license": "CC BY-SA 3.0",
+        "file": "Nieuwendammerdijk,_Amsterdam,_North_Holland,_Netherlands_-_panoramio_(3).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kinderdijk",
+    "text": "Tarihî yel değirmenleri alçak arazide suyu tahliye eden kanallar boyunca dizilir.",
+    "photos": [
+      {
+        "id": "e8f5e481e1b901d2",
+        "author": "Lucas Hirschegger",
+        "license": "CC BY-SA 3.0",
+        "file": "KinderdijkMolens02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "40b4d13321000ff4",
+        "author": "Luka Peternel",
+        "license": "CC BY-SA 4.0",
+        "file": "Kinderdijk-1-2019-Luka-Peternel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

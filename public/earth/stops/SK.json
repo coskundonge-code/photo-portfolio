@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Yüksek Tatralar",
+    "text": "Granit zirvelerin altında küçük buzul gölleri sıralanır.",
+    "photos": [
+      {
+        "id": "564f40ead4ed64b9",
+        "author": "Wikimol",
+        "license": "CC BY-SA 3.0",
+        "file": "Mountaineers_in_High_Tatry_mountains_winter.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "0a396f7970b5e048",
+        "author": "kallerna",
+        "license": "CC BY-SA 4.0",
+        "file": "Frozen_Morskie_Oko_2019.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Spiš Kalesi",
+    "text": "Beyaz taş duvarlı kale, geniş bir traverten tepesini kaplar.",
+    "photos": [
+      {
+        "id": "527f7948f1556712",
+        "author": "Petr Kratochvil",
+        "license": "CC0",
+        "file": "Spis_Castle_-_Slovakia.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "533895b352027c7c",
+        "author": "I, Joxy",
+        "license": "CC BY-SA 3.0",
+        "file": "Spis_Castle_courtyard_01.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  }
+]

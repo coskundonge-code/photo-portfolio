@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Matapa Chasm",
+    "text": "Dar bir kaya yarığında tatlı su denizle buluşur.",
+    "photos": [
+      {
+        "id": "d3a6ecee032dc606",
+        "author": "piawaugh",
+        "license": "CC BY 2.0",
+        "file": "Matapa_Chasm,_Niue.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "4c999b7534cbfe52",
+        "author": "Pseudopanax at English Wikipedia",
+        "license": "Public domain",
+        "file": "Matapa_Chasm,_looking_out_towards_sea.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Talava",
+    "text": "Deniz aşındırması kıyı kayalarına dev bir kemer açmış.",
+    "photos": [
+      {
+        "id": "52b24106ad63415d",
+        "author": "Pseudopanax at English Wikipedia",
+        "license": "Public domain",
+        "file": "View_from_under_Talava_Arch_towards_inland_arches.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "19c1a9a5310160d6",
+        "author": "Pseudopanax at English Wikipedia",
+        "license": "Public domain",
+        "file": "View_from_Talava_Arch_towards_inland_arches.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

@@ -181,3 +181,209 @@
     width: 100%;
   }
 }
+.vc fieldset {
+  min-width: 0;
+}
+.vc-search,
+.vc-search label,
+.vc-line,
+.vc-line > label,
+.vc-summary,
+.vc-save {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vc-search,
+.vc-summary,
+.vc-save {
+  flex-wrap: wrap;
+}
+.vc-search label {
+  position: relative;
+  flex: 1 1 162px;
+  min-width: 0;
+}
+.vc-search svg {
+  position: absolute;
+  left: 12px;
+  color: #4f6767;
+}
+.as-studio .vc-search input {
+  width: 100%;
+  padding-left: 38px;
+}
+.vc-summary {
+  margin: 20px 0 12px;
+  color: #175651;
+}
+.vc-country {
+  border-top: 1px solid #cbd7d2;
+}
+.vc-country:last-child {
+  margin-bottom: 18px;
+  border-bottom: 1px solid #cbd7d2;
+}
+.vc-line {
+  gap: 0;
+}
+.vc-country.expanded .vc-line {
+  background: #143d42;
+  color: white;
+}
+.vc-line > label {
+  padding: 16px;
+  cursor: pointer;
+}
+.as-studio .vc input[type='checkbox'] {
+  appearance: auto;
+  accent-color: #176356;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.as-studio .vc input:disabled {
+  cursor: default;
+}
+.vc-line input:disabled:checked {
+  opacity: 1;
+}
+.as-studio .vc .vc-open {
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  justify-content: flex-start;
+  min-height: 56px;
+  padding: 8px 12px 8px 0;
+}
+.vc-open strong {
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  margin-right: auto;
+}
+.vc-open span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.vc-open svg {
+  flex: none;
+}
+.vc-open[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.vc-change {
+  background: #f7e2b7;
+  color: #67400a;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.vc-inner {
+  padding: 18px;
+  background: white;
+}
+.vc-cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 3px 8px;
+  margin: 15px 0;
+  max-height: min(48dvh, 480px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.vc-cities label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.vc-cities label small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: #526762;
+}
+.vc-cities label:hover {
+  background: #f5f4ef;
+}
+.vc-cities label.is-set {
+  color: #0a4c47;
+  background: #e4f2ea;
+  font-weight: 600;
+}
+.vc small a {
+  text-decoration: underline;
+}
+.vc-save {
+  position: sticky;
+  bottom: 10px;
+  margin: 16px auto 0;
+  padding: 14px;
+  background: #102735;
+  color: white;
+  box-shadow: 0 6px 28px #0b202d30;
+  border-radius: 6px;
+  z-index: 3;
+  justify-content: flex-end;
+}
+.vc-save strong {
+  margin-right: auto;
+}
+.vc-save [role='alert'] {
+  width: 100%;
+  max-height: 18vh;
+  overflow: auto;
+  color: #ffe1a2;
+  margin: 0;
+}
+.as-studio .vc-save button.primary {
+  background: #ffe3af;
+  color: #152b31;
+}
+@media (max-width: 640px) {
+  .vc-inner {
+    padding: 10px;
+  }
+  .vc-search,
+  .vc-save {
+    gap: 6px;
+  }
+  .vc-line > label {
+    padding: 10px;
+  }
+  .vc-save {
+    padding: 10px;
+    bottom: 4px;
+  }
+  .vc-save strong {
+    width: 100%;
+    font-size: 14px;
+  }
+  .vc .vc-save button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .vc .vc-open strong {
+    font-size: 15px;
+  }
+  .vc .vc-open span {
+    font-size: 11px;
+  }
+  .vc .vc-search select {
+    flex: 1;
+  }
+  .vc-cities {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    font-size: 14px;
+  }
+  .vc-cities label {
+    padding: 6px;
+    gap: 7px;
+  }
+}

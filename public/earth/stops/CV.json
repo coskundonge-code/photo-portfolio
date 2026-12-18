@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Santo Antão",
+    "text": "Volkanik sırtlardan aşağıya teraslı tarlalar ve derin yeşil vadiler uzanır.",
+    "photos": [
+      {
+        "id": "d69230170e505732",
+        "author": "Konstantin Krismer",
+        "license": "CC BY 3.0",
+        "file": "Coastline_Santo_Antao.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "245fff37eb478101",
+        "author": "CaptainDarwin",
+        "license": "CC BY-SA 4.0",
+        "file": "Vale_do_Pa%C3%BAl,_Santo_Ant%C3%A3o,_Cape_Verde.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Mindelo",
+    "text": "São Vicente’nin liman kentinde renkli cepheler ve morna müziği buluşur.",
+    "photos": [
+      {
+        "id": "98661a77182bb327",
+        "author": "Francisco Santos",
+        "license": "CC BY-SA 3.0",
+        "file": "2006.07.12.cv.sv.mindelo.palacio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "5200539a693527bb",
+        "author": "Kotoviski Photograph by Henryk Kotowski",
+        "license": "CC BY-SA 4.0",
+        "file": "WiKi_MindeloHarbour20051121a.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

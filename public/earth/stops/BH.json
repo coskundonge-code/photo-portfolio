@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Muharrak İnci Yolu",
+    "text": "Eski tüccar evleri ve depolar, Körfez’in inci ticaretinin izlerini kıyıya taşır.",
+    "photos": [
+      {
+        "id": "2aed71f427ebfd24",
+        "author": "Zairon",
+        "license": "CC BY-SA 4.0",
+        "file": "Muharraq_Bayt_Siyadi_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4245de62ecf871b7",
+        "author": "Graeme",
+        "license": "CC BY-SA 2.0",
+        "file": "Mosque_and_Bait_Siyadi,_Muharraq,_Bahrain.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Bahreyn Kalesi",
+    "text": "Deniz kıyısındaki kale, antik Dilmun yerleşiminin kalıntıları üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "13f9315d2bd70a78",
+        "author": "Martin Falbisoner",
+        "license": "CC BY-SA 4.0",
+        "file": "Bahrain_Fort_March_2015.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4156edd29b8480a5",
+        "author": "Jayson De Leon",
+        "license": "CC BY 2.0",
+        "file": "Bahrain_Fort_overview.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Inari Gölü",
+    "text": "Binlerce adacık Finlandiya’nın kuzeyindeki geniş gölün yüzeyini böler.",
+    "photos": [
+      {
+        "id": "34e19a8987b13498",
+        "author": "MyName ( Vberger )",
+        "license": "Public domain",
+        "file": "Inari_lake.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "340468fca4ea2bfd",
+        "author": "i.smid",
+        "license": "CC BY 2.0",
+        "file": "Eiland_in_Inari_lake_(7185991451).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Suomenlinna",
+    "text": "Helsinki açıklarındaki deniz kalesinin surları birden fazla adaya yayılır.",
+    "photos": [
+      {
+        "id": "b1df9d51a5e3acb7",
+        "author": "Migro",
+        "license": "Public domain",
+        "file": "Suomenlinna_aerial.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "33422eed6a38d2b3",
+        "author": "Michal Pise",
+        "license": "CC BY 2.0",
+        "file": "Suomenlinna.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

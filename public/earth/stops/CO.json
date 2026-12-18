@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Cartagena",
+    "text": "Karayip kıyısındaki surların ardında ahşap balkonlar ve çiçekli avlular saklıdır.",
+    "photos": [
+      {
+        "id": "ecbf4f1d88bf82a8",
+        "author": "Sgonzalezb",
+        "license": "CC BY-SA 3.0",
+        "file": "Museo_Naval_del_Caribe.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "622c2382178b576c",
+        "author": "Pe-sa",
+        "license": "CC BY-SA 3.0",
+        "file": "Cartagena2011-Skyline-Habour.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Cocora Vadisi",
+    "text": "İncecik gövdeli balmumu palmiyeleri sisli And çayırlarının üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "aa3307993e54568b",
+        "author": "Angela Calle and Daniel Di Palma",
+        "license": "CC BY-SA 4.0",
+        "file": "Valle_del_cocora_-_general_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "2211c75e7ad73275",
+        "author": "Miro Denck",
+        "license": "CC BY-SA 4.0",
+        "file": "Colibr%C3%ADes_en_Valle_de_Cocora,_Colombia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Guatapé",
+    "text": "Evlerin alt cephelerindeki renkli kabartmalar kasabanın gündelik hayatını anlatır.",
+    "photos": [
+      {
+        "id": "475d80283e61ca71",
+        "author": "camilogaleano.com",
+        "license": "CC BY-SA 4.0",
+        "file": "Guatape_-_Antioquia_-_camilogaleano(.)com.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "f6a454a150dc03c0",
+        "author": "Nikolaiky",
+        "license": "CC BY-SA 4.0",
+        "file": "Calle_de_Guatap%C3%A9.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

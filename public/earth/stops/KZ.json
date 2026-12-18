@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Çarın Kanyonu",
+    "text": "Kızıl kaya duvarları Kaleler Vadisi boyunca kuleleri andıran biçimler alır.",
+    "photos": [
+      {
+        "id": "ebe185280bafa99c",
+        "author": "Bgag",
+        "license": "CC0",
+        "file": "Charyn_Canyon,_Kazakhstan_03.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "815dc04f69f86de6",
+        "author": "Jjm2311",
+        "license": "CC BY-SA 4.0",
+        "file": "210722_Charyn_Canyon1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Kolsay Gölleri",
+    "text": "Ladin ormanlarıyla çevrili dağ gölleri farklı yüksekliklerde sıralanır.",
+    "photos": [
+      {
+        "id": "97fd4b5c91e66e36",
+        "author": "Нұрлан Рахымжанов at Kazakh Wikipedia",
+        "license": "CC0",
+        "file": "Kolsay_Lake.jpeg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "id": "b4fd511535eb38fa",
+        "author": "Man77",
+        "license": "CC BY-SA 3.0",
+        "file": "2nd_Kolsay_Lake_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

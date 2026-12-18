@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Aziz Petrus Bazilikası",
+    "text": "Meydanın sütunları ziyaretçileri Michelangelo’nun tasarladığı kubbenin altına yönlendirir.",
+    "photos": [
+      {
+        "id": "29446d5b82d09f1e",
+        "author": "Alvesgaspar",
+        "license": "CC BY-SA 4.0",
+        "file": "Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "3bdcdca23d9c9ece",
+        "author": "lafiguradelpadre Congreso",
+        "license": "CC BY 2.0",
+        "file": "Vatican_City_and_St._Peter_Square_evening_twilight_aerial_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Sistina Şapeli",
+    "text": "Tavanda Yaratılış sahneleri, sunak duvarında Michelangelo’nun Son Yargı freski yer alır.",
+    "photos": [
+      {
+        "id": "52060baa93e3ae6c",
+        "author": "The original uploader was Snowdog at Italian Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "file": "Sistina-interno.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      },
+      {
+        "id": "62d29ca6b4f5d147",
+        "author": "Michelangelo",
+        "license": "Public domain",
+        "file": "Sistine_Chapel_Daniel_beforandafter.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

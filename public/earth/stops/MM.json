@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Bagan",
+    "text": "Iravadi kıyısındaki ovada binlerce tuğla tapınak ve pagoda yükselir.",
+    "photos": [
+      {
+        "id": "5402856015237e62",
+        "author": "Corto Maltese 1999",
+        "license": "CC BY 2.0",
+        "file": "Bagan,_Burma.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "2eafa9fa52e3bbd4",
+        "author": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "file": "Bagan,_Myanmar,_Ancient_temples_at_sunset.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "İnle Gölü",
+    "text": "Yüzen sebze bahçelerinin arasından tek bacağıyla kürek çeken balıkçılar geçer.",
+    "photos": [
+      {
+        "id": "ef6235de9393e726",
+        "author": "Marc Veraart from Haarlem, Netherlands",
+        "license": "CC BY 2.0",
+        "file": "Inle_Lake_(Myanmar).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "b11fa94b41ada073",
+        "author": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "file": "Fisherman_on_Inle_Lake_Myanmar.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

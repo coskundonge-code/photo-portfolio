@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Rila Manastırı",
+    "text": "Dağlar arasındaki manastır avlusunu çizgili kemerler ve renkli freskler kuşatır.",
+    "photos": [
+      {
+        "id": "9fce5c5668149916",
+        "author": "Raggatt2000",
+        "license": "CC BY-SA 3.0",
+        "file": "Rila_Monastery,_August_2013.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "16d8a5c64f8b73a6",
+        "author": "Pudelek (Marcin Szala)",
+        "license": "CC BY-SA 3.0",
+        "file": "Rila_Monastery_(%D0%A0%D0%B8%D0%BB%D1%81%D0%BA%D0%B8_%D0%BC%D0%B0%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80)_-_fresco_2.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Filibe",
+    "text": "Eski şehirde cumbalı evlerin arasından Roma tiyatrosunun mermer sıralarına çıkılır.",
+    "photos": [
+      {
+        "id": "e4d65b91d45a7b3d",
+        "author": "Община Пловдив",
+        "license": "CC BY-SA 4.0",
+        "file": "%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "10230325ca12e68c",
+        "author": "Ggia",
+        "license": "CC BY-SA 4.0",
+        "file": "20120922_Cuma_Mosque_Plovdiv_Bulgaria_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

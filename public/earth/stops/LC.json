@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Pitonlar",
+    "text": "İki sivri volkanik dağ, adanın batı kıyısından yan yana yükselir.",
+    "photos": [
+      {
+        "id": "377b1b00de92c5c1",
+        "author": "Caribbeandy",
+        "license": "CC BY-SA 4.0",
+        "file": "Pitons-aerial.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "365b1ed119353d76",
+        "author": "Bibliothèque Nationale de France - Auteur inconnu",
+        "license": "CC BY-SA 4.0",
+        "file": "Les_Pitons_de_Ste._Alousie.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Soufrière",
+    "text": "Küçük liman kasabası kükürt kaynaklarıyla Pitonlar arasında uzanır.",
+    "photos": [
+      {
+        "id": "d11b0bd272981cda",
+        "author": "Nelro ( talk )",
+        "license": "Public domain",
+        "file": "Soufriere6.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "4321f03f99fadffb",
+        "author": "Gzdavidwong at Chinese Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "Soufri%C3%A8re,_St_Lucia,_2007.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  }
+]

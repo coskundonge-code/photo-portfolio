@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Tikal",
+    "text": "Maya tapınaklarının dik çatıları Petén yağmur ormanının üstüne çıkar.",
+    "photos": [
+      {
+        "id": "cf5bb10e75eb28de",
+        "author": "Mundo Maya",
+        "license": "CC BY-SA 4.0",
+        "file": "Tikal_3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "6c3047cc45170d33",
+        "author": "Simon Burchell",
+        "license": "CC BY-SA 3.0",
+        "file": "Tikal_Plaza_of_the_Seven_Temples.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Antigua Guatemala",
+    "text": "Kemerli sokakların arkasında Agua Yanardağı’nın düzgün konisi yükselir.",
+    "photos": [
+      {
+        "id": "c5d69103d090b922",
+        "author": "Juan Francisco",
+        "license": "CC BY-SA 2.0",
+        "file": "Antigua_-_Arco.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "21871b3facefcba4",
+        "author": "Carloshg333",
+        "license": "CC BY-SA 4.0",
+        "file": "Antigua,_Guatemala._Iglesia_derruida.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Atitlán Gölü",
+    "text": "Volkanlarla çevrili gölün kıyısında Maya köyleri bulunur.",
+    "photos": [
+      {
+        "id": "7d6b5ee24005785c",
+        "author": "NASA",
+        "license": "Public domain",
+        "file": "Lago_de_Atitlan_seen_from_orbit.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "ad0ca465681bb235",
+        "author": "Murray Foubister",
+        "license": "CC BY-SA 2.0",
+        "file": "Sunrise_on_Lake_Atitlan_(6849876858).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

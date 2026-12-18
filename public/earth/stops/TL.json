@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Atauro",
+    "text": "Dili açıklarındaki adanın yamaçları mercanlarla kaplı kıyıya iner.",
+    "photos": [
+      {
+        "id": "68e7471c25745e0f",
+        "author": "molly+",
+        "license": "CC BY-SA 2.0",
+        "file": "Atauro_coast_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "7b31129235728e82",
+        "author": "Colin Trainor",
+        "license": "CC BY-SA 3.0",
+        "file": "View_to_steep_forested_mountain_area_on_Mt_Manucoco,_above_Vila_village,_Atauro,_4_Apr_2004.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Jaco Adası",
+    "text": "Timor’un doğu ucundaki ıssız adayı beyaz bir kum halkası çevreler.",
+    "photos": [
+      {
+        "id": "6cb6d4698633d539",
+        "author": "Colin Trainor",
+        "license": "CC BY-SA 3.0",
+        "file": "View_over_tropical_dry_forest_to_coastal_strand_vegetation_on_Jaco_Island,_Tutuala,_Lautem,_Timor-Leste.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "9444f3eaf35f7649",
+        "author": "GAB MEMAP, Ministro de Estado e Ministro da Agricultura e Pescas",
+        "license": "Public domain",
+        "file": "2017-02-16_Jaco_2.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

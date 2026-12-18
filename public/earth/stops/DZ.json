@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Tassili n’Ajjer",
+    "text": "Sahra’nın kumtaşı labirentlerinde eski kaya resimleri ve doğal kemerler saklıdır.",
+    "photos": [
+      {
+        "id": "1d6a511b7f9f0ae5",
+        "author": "Dagelf",
+        "license": "CC BY-SA 4.0",
+        "file": "Dunes_at_Tassili_n%27Ajjer.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "6dc7c647c334d54f",
+        "author": "Dagelf",
+        "license": "CC BY-SA 4.0",
+        "file": "Rock_columns_at_Tassili_n%27Ajjer.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Cezayir Kasbahı",
+    "text": "Beyaz badanalı evlerin arasındaki basamaklı sokaklar limana doğru iner.",
+    "photos": [
+      {
+        "id": "7b34803ec6af7a24",
+        "author": "toufik Lerari",
+        "license": "CC BY-SA 2.0",
+        "file": "AlgerCasbah.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      },
+      {
+        "id": "eb9b4bef825eabe8",
+        "author": "Nour Abdelatif",
+        "license": "CC BY-SA 4.0",
+        "file": "Casbah_of_Algiers,_the_heart_of_the_city.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

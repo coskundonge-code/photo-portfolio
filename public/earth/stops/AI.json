@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Shoal Bay",
+    "text": "Beyaz mercan kumu, kıyıdan resife doğru koyulaşan turkuaz suyla buluşur.",
+    "photos": [
+      {
+        "id": "0bd2fb012c91a008",
+        "author": "onj",
+        "license": "CC BY 3.0",
+        "file": "Anguilla_Shoal_Bay_is_the_BEST_beach_in_the_Caribbean._-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "725d6018afdf2d7a",
+        "author": "User:Elio Lafronza",
+        "license": "Public domain",
+        "file": "Anguilla-Sea.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Little Bay",
+    "text": "Dik kayalıkların çevrelediği küçük koyda kıyı şeridi ince bir hilal çizer.",
+    "photos": [
+      {
+        "id": "3ae63d6e050cff37",
+        "author": "LittleT889",
+        "license": "CC BY 4.0",
+        "file": "North_Side,_Anguilla.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "label": "Temsili · Anguilla’nın kuzey kıyısı"
+      },
+      {
+        "id": "497c4f2c6fe5907a",
+        "author": "Connor",
+        "license": "CC BY-SA 4.0",
+        "file": "Anguilla_in_July.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Anguilla"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Riga",
+    "text": "Eski kentteki lonca evlerinin ötesinde Art Nouveau cepheleri sıralanır.",
+    "photos": [
+      {
+        "id": "fd6a1f984538d5aa",
+        "author": "Jorge Franganillo from Barcelona, Spain",
+        "license": "CC BY 2.0",
+        "file": "Riga_(33844464828).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "09ab5d8e69bd0d49",
+        "author": "Diliff",
+        "license": "CC BY-SA 3.0",
+        "file": "House_of_Blackheads_at_Dusk_1,_Riga,_Latvia_-_Diliff.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Gauja",
+    "text": "Gauja Nehri ormanlık vadide kızıl kumtaşı kayalıklarının yanından geçer.",
+    "photos": [
+      {
+        "id": "a2480200825e2abf",
+        "author": "Gatis Pāvils",
+        "license": "CC BY-SA 3.0",
+        "file": "Ergeljuklintis424aug037qg.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "ae50f77ba167ba27",
+        "author": "Laima Gūtmane (simka…",
+        "license": "CC BY-SA 3.0",
+        "file": "The_float_on_the_river_Gauja_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

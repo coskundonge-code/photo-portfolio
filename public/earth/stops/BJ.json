@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Ganvié",
+    "text": "Nokoué Gölü’ndeki kazık evler arasında ulaşım kayıklarla sağlanır.",
+    "photos": [
+      {
+        "id": "4343e6ca840797fa",
+        "author": "jbdodane",
+        "license": "CC BY 2.0",
+        "file": "Ganvi%C3%A9_fishing_village_on_stilts_in_Benin_(10282059623)_(2).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "04eae3ec607952f0",
+        "author": "jbdodane",
+        "license": "CC BY 2.0",
+        "file": "Ganvi%C3%A9_fishing_village_on_stilts_in_Benin_(10282057865)_(2).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Abomey sarayları",
+    "text": "Dahomey krallarının avlulu saraylarında kabartmalar hanedanın öykülerini anlatır.",
+    "photos": [
+      {
+        "id": "d8736d5137336fae",
+        "author": "Joachim Huber",
+        "license": "CC BY-SA 2.0",
+        "file": "Abomey_2006_1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "993f227a79599fb2",
+        "author": "Karalyn Monteil",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Royal_Palaces_of_Abomey-133471.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      }
+    ]
+  }
+]

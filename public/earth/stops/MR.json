@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Şinkit",
+    "text": "Taş evlerdeki aile kütüphaneleri Sahra kervanlarının taşıdığı el yazmalarını korur.",
+    "photos": [
+      {
+        "id": "69f12c4762b54750",
+        "author": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "file": "Chinguetti_1997_03.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "24be7c26e41c0969",
+        "author": "François COLIN",
+        "license": "CC BY-SA 2.5",
+        "file": "Chinguetti-Vue_Goblale_Vieille_ville.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    ]
+  },
+  {
+    "name": "Banc d’Arguin",
+    "text": "Çölün denizle buluştuğu sığ kıyılar göçmen kuşların beslenme alanıdır.",
+    "photos": [
+      {
+        "id": "475a2ca33ff96bd5",
+        "author": "NASA Earth Observatory",
+        "license": "Public domain",
+        "file": "Bancdarguin_oli_2019362.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "98ddb8ff621eb225",
+        "author": "Kokopelado",
+        "license": "CC BY-SA 4.0",
+        "file": "Conchero_Arguin.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

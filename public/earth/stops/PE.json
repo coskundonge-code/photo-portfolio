@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Machu Picchu",
+    "text": "İnka kentinin taş terasları, Urubamba’nın kıvrıldığı dağ sırtına oturur.",
+    "photos": [
+      {
+        "id": "79f17a879f0a76ba",
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "file": "Machu_Picchu,_2023_(012).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "8de464928841233f",
+        "author": "bobistraveling",
+        "license": "CC BY 2.0",
+        "file": "218_View_from_Inca_Trail_to_Sun_Gate_Machu_Picchu_Peru_2486_(14977553069).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Cusco",
+    "text": "Taş İnka duvarlarının üzerinde İspanyol döneminden kiliseler ve balkonlar yükselir.",
+    "photos": [
+      {
+        "id": "3786c90e6c76bef2",
+        "author": "tomscoffin",
+        "license": "CC BY 2.0",
+        "file": "Vista_Calle_Suecia.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "d630705105f3fd28",
+        "author": "WMrapids",
+        "license": "CC0",
+        "file": "Cusco_skyline_-_October_2025.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Kutsal Vadi",
+    "text": "Urubamba boyunca tarım terasları, pazar kasabaları ve İnka kalıntıları birbirini izler.",
+    "photos": [
+      {
+        "id": "7063a8c33aeb2743",
+        "author": "Charles Gadbois",
+        "license": "CC BY 3.0",
+        "file": "Urubamba_-_Valle_Sagrado_3.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      },
+      {
+        "id": "2009a6bd605732a6",
+        "author": "Chris Jackson",
+        "license": "CC BY 2.0",
+        "file": "Sacred_Valley_panorama.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      }
+    ]
+  }
+]

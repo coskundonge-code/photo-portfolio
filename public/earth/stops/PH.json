@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Puerto Princesa Yeraltı Nehri",
+    "text": "Palawan’da ormandan çıkan nehir kireçtaşı mağaralarının içinden denize ulaşır.",
+    "photos": [
+      {
+        "id": "a35d493c63bed934",
+        "author": "Ron Van Oers",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Puerto-Princesa_Subterranean_River_National_Park-112012.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      },
+      {
+        "id": "ca77694b857363ce",
+        "author": "lumoplank",
+        "license": "CC0",
+        "file": "Puerto_Princesa_Subterranean_River_-_PuertoPrincesaSR1755.jpg",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "El Nido",
+    "text": "Bacuit Körfezi’nde dik kaya adaları küçük lagünleri çevreler.",
+    "photos": [
+      {
+        "id": "b2268884e61734d4",
+        "author": "Kalithecat00",
+        "license": "CC BY-SA 4.0",
+        "file": "El_Nido_Bay_December_2018.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a6d237bdda822843",
+        "author": "Ronavni",
+        "license": "CC BY-SA 4.0",
+        "file": "At_the_Big_Lagoon_El_Nido_the_Philippines.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Banaue",
+    "text": "Ifugao halkının pirinç terasları vadinin yamaçlarını basamak basamak kaplar.",
+    "photos": [
+      {
+        "id": "f28105c196d4e63c",
+        "author": "User: (WT-shared) Roundtheworld at wts wikivoyage",
+        "license": "Public domain",
+        "file": "Banaue-terrace.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "2d8e8976beb96665",
+        "author": "National Historical Commission of the Philippines",
+        "license": "Public domain",
+        "file": "Ifugao_Rice_Terraces_historical_marker.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  }
+]

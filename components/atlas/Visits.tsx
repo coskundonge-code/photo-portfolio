@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, ChevronDown, Image, Pencil, Plus, Search, X } from 'lucide-react';
 import { Book, byCode, ccList, norm, Place, stops, world } from '@/lib/atlas/model';
-import { CityData, readVisits, saveVisit, VisitRecord } from '@/lib/atlas/visits';
+import { CityData, getCityCatalog, readVisits, saveVisit, VisitRecord } from '@/lib/atlas/visits';
 import './visits.css';
+import VisitChecklist from './VisitChecklist';
 
 type City = [string, number, number, number?, string?];
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
   book: Book;
   ready: boolean;
   pending: string[];
+  publishedPoints: Record<string, string[]>;
   open: (cc: string, point?: string) => void;
 };
 
@@ -35,14 +37,15 @@ function CityForm({
   const [custom, manual] = useState(!!place);
   const [choice, select] = useState<City>();
   useEffect(() => {
-    const request = new AbortController();
-    fetch('/seyir-defteri/data/cities.json', { signal: request.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => load(data?.[cc] ?? []))
+    let active = true;
+    getCityCatalog()
+      .then(({ cities }) => {
+        if (active) load(cities[cc].map(([id, name, lat, lng, , alias]) => [name, lat, lng, id, alias]));
+      })
       .catch(() => {
-        if (!request.signal.aborted) load([]);
+        if (active) load([]);
       });
-    return () => request.abort();
+    return () => { active = false; };
   }, [cc]);
   const matches = cities?.filter((c) => norm(c[0] + ' ' + (c[4] || '')).includes(norm(q.trim()))).slice(0, 8);
   return (
@@ -150,7 +153,8 @@ function CityForm({
   );
 }
 
-export default function Visits({ local, record, change, book, ready, pending, open }: Props) {
+export default function Visits({ local, record, change, book, ready, pending, publishedPoints, open }: Props) {
+  const [checklist, showChecklist] = useState(true);
   const { data: log } = record;
   const [expanded, expand] = useState('');
   const [q, search] = useState('');
@@ -204,6 +208,21 @@ export default function Visits({ local, record, change, book, ready, pending, op
       wait(false);
     }
   }
+  if (checklist)
+    return (
+      <div className="vs">
+        <VisitChecklist
+          {...{ local, record, change, book, ready, pending, publishedPoints }}
+          visits={(cc) => {
+            reset();
+            expand(cc);
+            search(cc ? byCode[cc].tr : '');
+            showChecklist(false);
+            window.scrollTo(0, 0);
+          }}
+        />
+      </div>
+    );
   const failure = error && (
     <div role="alert" className="vs-line">
       {error}
@@ -215,7 +234,10 @@ export default function Visits({ local, record, change, book, ready, pending, op
   return (
     <div className="vs">
       <div className="as-head">
-        <h1>Ülkeler ve şehirler</h1>
+        <h1>Ziyaretlerim</h1>
+        <button type="button" disabled={busy} onClick={() => showChecklist(true)}>
+          Tüm ülkeler ve şehirler
+        </button>
         <button
           className="primary"
           aria-expanded={adding}

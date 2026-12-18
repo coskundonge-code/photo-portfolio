@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Marigot",
+    "text": "Fort Louis’nin altındaki limanda açık hava pazarları kurulur.",
+    "photos": [
+      {
+        "id": "b61838c9012b69ae",
+        "author": "Zerokarma",
+        "license": "CC BY-SA 3.0",
+        "file": "Marigot_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "1710ab092d44eda3",
+        "author": "Richie Diesterheft from Chicago, IL, USA",
+        "license": "CC BY-SA 2.0",
+        "file": "Marigot_Market_with_Bandshell_(6546077509).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Grand Case",
+    "text": "Kumsalın gerisindeki küçük lokantalar Fransız ve Karayip mutfaklarını buluşturur.",
+    "photos": [
+      {
+        "id": "c21db05b644fdf3c",
+        "author": "LittleT889",
+        "license": "CC BY 4.0",
+        "file": "Grand_Case_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "1081ae5e04362e15",
+        "author": "David Broad",
+        "license": "CC BY 3.0",
+        "file": "Original_settlers_house_in_Grand_Case,_Saint_Martin,_French_West_Indies_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Bridgetown",
+    "text": "Careenage kıyısındaki köprüler limanı kentin tarihî merkezine bağlar.",
+    "photos": [
+      {
+        "id": "c17233b5e4367413",
+        "author": "P.Lechien",
+        "license": "CC0",
+        "file": "Bridgetown_aerial.JPG",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "fit": true
+      },
+      {
+        "id": "3d18e3e69aab1175",
+        "author": "CaribDigita",
+        "license": "Public domain",
+        "file": "Barbados_Mutual_Life_Assurance_Society_building,_Bridgetown.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "name": "Garrison",
+    "text": "Eski garnizonun kırmızı tuğlalı binaları geniş bir yarış pistini çevreler.",
+    "photos": [
+      {
+        "id": "fa7e89db55b12ed1",
+        "author": "CaribDigita",
+        "license": "Public domain",
+        "file": "Main_Guardhouse_Garrison_area_(sign),_Barbados.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "c262d83a818bfab4",
+        "author": "CaribDigita",
+        "license": "Public domain",
+        "file": "Garrison_area_cannons,_Barbados.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]

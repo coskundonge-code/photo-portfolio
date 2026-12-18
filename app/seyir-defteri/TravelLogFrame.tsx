@@ -4,6 +4,7 @@ import { Suspense, useEffect, useReducer, useRef, type MutableRefObject, type Re
 import { flushSync } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { countryStops } from '@/lib/atlas/countryStops';
+import { saveMapStop } from '@/lib/atlas/stopPlan';
 
 // public/seyir-defteri/app.html — elle düzenlenmez; seyir-defteri/ klasöründen üretilir.
 const APP_SRC = '/seyir-defteri/app.html';
@@ -23,7 +24,7 @@ function syncFrame(frame: HTMLIFrameElement | null) {
     // Tam adres uygulamanın kendi adresinden kurulur (göreli adres bu sayfaya göre çözülürdü).
     // Sonda en az "#" kalmalı: bölümsüz adres uygulamayı baştan yükletir.
     child.location.replace(
-      child.location.origin + child.location.pathname + child.location.search + (want || '#')
+      child.location.origin + child.location.pathname + child.location.search + (want || '#'),
     );
   } catch {
     // çerçeveye erişilemiyorsa dokunma
@@ -68,13 +69,7 @@ function AddressWatch({
 // bildirimi yarım kalmış hazırlığı keser; böylece son yapılan iş geçerli olur. Ekranda bir şey değiştirmez.
 type Urgent = MutableRefObject<(() => void) | null>;
 
-function UrgentWork({
-  frameRef,
-  urgentRef,
-}: {
-  frameRef: RefObject<HTMLIFrameElement>;
-  urgentRef: Urgent;
-}) {
+function UrgentWork({ frameRef, urgentRef }: { frameRef: RefObject<HTMLIFrameElement>; urgentRef: Urgent }) {
   const [, beat] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
     const frame = frameRef.current;
@@ -107,6 +102,19 @@ type FrameProps = { journeys?: string; onSection?: (hash: string) => void; local
 
 export default function TravelLogFrame({ journeys, onSection, local }: FrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const frame = frameRef.current as
+      | (HTMLIFrameElement & {
+          saveStop?: (cc: string, index: number) => Promise<string>;
+        })
+      | null;
+    if (!frame || !journeys) return;
+    frame.saveStop = (cc, index) => saveMapStop(!!local, cc, index);
+    return () => {
+      delete frame.saveStop;
+    };
+  }, [local, journeys]);
 
   // The embedded map pushes history entries itself. A parent hashchange alone misses these.
   useEffect(() => {

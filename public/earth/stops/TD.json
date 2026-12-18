@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Ennedi",
+    "text": "Kumtaşı kemerleri ve dar kanyonlar Sahra’nın ortasında gölgeli geçitler oluşturur.",
+    "photos": [
+      {
+        "id": "6632a7f3b0523433",
+        "author": "Desertman",
+        "license": "CC BY-SA 3.0",
+        "file": "24_Kamele_ziehen_zur_Wasserstelle_im_Ennedi-Gebirge_im_Tschad.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "c13473626bea3ba1",
+        "author": "Heribertus2",
+        "license": "CC BY-SA 4.0",
+        "file": "Ennedi_en.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Zakouma",
+    "text": "Yağmurlu mevsimde suyla örtülen ovalar fillere ve zürafalara yaşam alanı sağlar.",
+    "photos": [
+      {
+        "id": "d4e705f7d4d432f0",
+        "author": "Fatakaya",
+        "license": "CC BY-SA 4.0",
+        "file": "Girafe_du_parc_national_de_Zakouma.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "acd050a9f9b74ce9",
+        "author": "inyathi",
+        "license": "CC BY-SA 2.0",
+        "file": "Tiang_at_Rigueik,_Zakouma_National_Park,_Chad.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

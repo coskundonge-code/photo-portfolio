@@ -215,7 +215,7 @@ function onChange(ev) {
 }
 function onKey(ev) {
   const lb = $('#lightbox');
-  if (ev.key === 'Escape') { if (lb) lb.remove(); else if ($('#layer').firstChild) { ui.sheetCC = null; closeSheet(); } else if (CP.pick) pickToggle(false); }
+  if (ev.key === 'Escape') { if (lb) lb.remove(); else if ($('#layer').firstChild) { ui.sheetCC = null; closeSheet(); } else if (CP.pick) pickToggle(false); else if (ui.cc && $('.stop-close')) $('.stop-close').click(); }
   else if (lb && ev.key === 'ArrowLeft') lb._go(-1);
   else if (lb && ev.key === 'ArrowRight') lb._go(1);
 }

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "St. Andrews Körfezi",
+    "text": "Kral penguenleri, buzulların önündeki geniş kıyı düzlüğünde büyük koloniler oluşturur.",
+    "photos": [
+      {
+        "id": "3f3124ff712ce4c8",
+        "author": "Liam Quinn",
+        "license": "CC BY-SA 2.0",
+        "file": "St._Andrews_Bay,_South_Georgia.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "34602278ea58f4f4",
+        "author": "Rob Oo from NL",
+        "license": "CC BY 2.0",
+        "file": "Great_Party_Last_Night_(32203674971).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Grytviken",
+    "text": "Güney Georgia’nın eski balina istasyonunda paslı gemiler ve küçük bir kilise kalmıştır.",
+    "photos": [
+      {
+        "id": "0fa435087c3bbfb6",
+        "author": "nomis-simon",
+        "license": "CC BY 2.0",
+        "file": "Grytviken20090110-IMG_0743_(16094671225).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "3861ee31bb8e807f",
+        "author": "Lexaxis7",
+        "license": "CC BY-SA 3.0",
+        "file": "Grytviken_Harbour,_Island_of_South_Georgia,_United_Kingdom.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

@@ -214,6 +214,7 @@ function guidePlot(g, points, proj, box, w, h, cc) {
     .catch(() => {});
   const layer = g.append('g').attr('class', 'guide-points');
   const controls = $$('.guide-stop');
+  const selected = controls.findIndex(button => button.getAttribute('aria-pressed')==='true');
   const marks = layer.selectAll('g').data(stops).join('g').attr('class', 'guide-marker');
   const leaders = layer
     .insert('g', ':first-child')
@@ -240,11 +241,12 @@ function guidePlot(g, points, proj, box, w, h, cc) {
   });
   let active = -1;
   CP.clearFocus = () => {
+    closeStopCard();
     active = -1;
     controls.forEach((b) => b.setAttribute('aria-pressed', 'false'));
     marks.classed('active', false);
   };
-  function focus(d) {
+  function focus(d, restore = false) {
     if (CP.pick) return;
     active = d.i;
     controls.forEach((b, i) => b.setAttribute('aria-pressed', String(i === d.i)));
@@ -259,7 +261,7 @@ function guidePlot(g, points, proj, box, w, h, cc) {
       .translate(-d.xy[0], -d.xy[1]);
     const target = CP.svg.interrupt();
     (reduced() ? target : target.transition().duration(550)).call(CP.zoom.transform, to);
-    if (!wide()) box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
+    if (!restore) openStopCard(cc,d);
   }
   controls.forEach((b, i) => {
     b.setAttribute('aria-pressed', 'false');
@@ -269,6 +271,9 @@ function guidePlot(g, points, proj, box, w, h, cc) {
     if (CP.pick) return;
     e.stopPropagation();
     focus(d);
+  });
+  if(selected>=0) requestAnimationFrame(()=>{
+    if (marks.node()?.isConnected && $('.stop-card')) focus(stops[selected],true);
   });
   return (t, labels) => {
     const bounds = [];

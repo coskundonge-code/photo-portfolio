@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Jacob’s Ladder",
+    "text": "Dik merdiven Jamestown’un liman vadisini yukarıdaki kaleye bağlar.",
+    "photos": [
+      {
+        "id": "e12ce0da32fe0a29",
+        "author": "Kevstan",
+        "license": "CC BY-SA 4.0",
+        "file": "Looking_down_from_the_top_of_Jacob%27s_Ladder_at_night.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "b446ff069196d8c6",
+        "author": "Deusdixital",
+        "license": "Public domain",
+        "file": "Jamestown_Jacobs_Ladder.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Diana’s Peak",
+    "text": "Saint Helena’nın en yüksek noktasında sisli ağaç eğreltileri yetişir.",
+    "photos": [
+      {
+        "id": "4441c7cd9990a421",
+        "author": "Kevstan",
+        "license": "CC BY-SA 4.0",
+        "file": "Diana%27s_Peak_and_Cuckold%27s_Point.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4a960ad8bfe91adc",
+        "author": "Kevstan",
+        "license": "CC BY-SA 4.0",
+        "file": "Panoramic_view_from_Diana%27s_Peak_on_Saint_Helena.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

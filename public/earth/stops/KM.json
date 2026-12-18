@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Karthala",
+    "text": "Büyük Komor Adası’nın etkin yanardağında geniş bir zirve kalderası bulunur.",
+    "photos": [
+      {
+        "id": "bf90c91bf3f216a6",
+        "author": "David Stanley from Nanaimo, Canada",
+        "license": "CC BY 2.0",
+        "file": "Mount_Karthala_(11000398163).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "7bdca1c87eb9c740",
+        "author": "alKomor.com",
+        "license": "CC BY-SA 2.0",
+        "file": "Karthala_volcano-Comoros.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Mohéli",
+    "text": "Deniz parkındaki küçük adacıklar ve kumsallar deniz kaplumbağalarına yuva olur.",
+    "photos": [
+      {
+        "id": "54ba01e3b721a6a2",
+        "author": "alKomor.com",
+        "license": "CC BY-SA 2.0",
+        "file": "Moh%C3%A9li-Beach.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "bec6f02e0ade0b0a",
+        "author": "Nrg800",
+        "license": "CC BY-SA 4.0",
+        "file": "Mwali_S2_2022.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

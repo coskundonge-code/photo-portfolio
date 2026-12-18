@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Orheiul Vechi",
+    "text": "Răut Nehri’nin kıvrımındaki kayalara eski manastır hücreleri oyulmuştur.",
+    "photos": [
+      {
+        "id": "2a9ba59b53aca4cc",
+        "author": "Alex Prodan md",
+        "license": "CC BY-SA 4.0",
+        "file": "Stanca_deasupra_Rautului_Butuceni.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "3422c25027c543db",
+        "author": "Dave Proffer",
+        "license": "CC BY 2.0",
+        "file": "Orhei_Vechi,_Moldova_-_Flickr_-_Dave_Proffer_(12).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Cricova",
+    "text": "Eski kireçtaşı galerileri yeraltında uzanan şarap mahzenlerine dönüştürülmüş.",
+    "photos": [
+      {
+        "id": "c3f9932848c8948f",
+        "author": "Cepaev",
+        "license": "CC BY-SA 3.0",
+        "file": "Combinatul_de_Vinuri_%E2%80%9DCricova%E2%80%9D_S.A..jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "3be03c648fa9b0d0",
+        "author": "Kolmkolm",
+        "license": "CC BY-SA 4.0",
+        "file": "Cricova_Wine_Cellar_Collection.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

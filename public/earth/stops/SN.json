@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gorée Adası",
+    "text": "Dakar açıklarındaki ada, Atlantik köle ticaretinin hafızasını taşır.",
+    "photos": [
+      {
+        "id": "24762570034a3302",
+        "author": "Gregor Rom",
+        "license": "CC BY-SA 4.0",
+        "file": "Ile-de-goree.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1880ddfbc2d2f44c",
+        "author": "Leon petrosyan",
+        "license": "CC BY-SA 4.0",
+        "file": "Street_in_Goree.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Saint-Louis",
+    "text": "Senegal Nehri’ndeki tarihî adayı demir köprüler ana karaya bağlar.",
+    "photos": [
+      {
+        "id": "40b83a167e9c4231",
+        "author": "Jim Williams",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Island_of_Saint-Louis-113799.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      },
+      {
+        "id": "8c47876287d645dc",
+        "author": "Manu25",
+        "license": "CC BY-SA 4.0",
+        "file": "Saintlouis_mosqu%C3%A9e2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

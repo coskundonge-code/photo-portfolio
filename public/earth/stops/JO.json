@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Petra",
+    "text": "Dar Siq geçidinin sonunda El Hazne’nin gül renkli kayaya oyulmuş cephesi belirir.",
+    "photos": [
+      {
+        "id": "917842ee3455d46e",
+        "author": "Azurfrog",
+        "license": "CC BY-SA 3.0",
+        "file": "Al_Deir_Petra.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "5604c8df7556966e",
+        "author": "hikinginjordan",
+        "license": "CC BY-SA 3.0",
+        "file": "31_Petra_Monastery_Trail_-_Magnificent_Views_in_Petra_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Vadi Rum",
+    "text": "Kızıl kumların arasından dev kumtaşı duvarları ve doğal kemerler yükselir.",
+    "photos": [
+      {
+        "id": "a9e3e29de27b95ab",
+        "author": "Daniel Case",
+        "license": "CC BY-SA 3.0",
+        "file": "Mountain_in_Wadi_Rum,_Jordan.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "427666cf11bd9fa5",
+        "author": "© Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "file": "Jordan,_Wadi_Rum_Desert,_Jebel_Khazali.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Ölü Deniz",
+    "text": "Ürdün kıyısında tuz terasları, göl ile sarp vadiler arasında beyaz bir şerit çizer.",
+    "photos": [
+      {
+        "id": "0e71fd0e2789ecb5",
+        "author": "لا روسا",
+        "license": "CC BY-SA 4.0",
+        "file": "Dead_Sea_beach_00.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Ölü Deniz"
+      },
+      {
+        "id": "4de73ff056b881e1",
+        "author": "Grauesel",
+        "license": "CC BY-SA 3.0",
+        "file": "Dead_Sea_Sunrise.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "Temsili · Ölü Deniz"
+      }
+    ]
+  }
+]

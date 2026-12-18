@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Volkanlar Millî Parkı",
+    "text": "Virunga volkanlarının bambu ormanlarında dağ gorilleri yaşar.",
+    "photos": [
+      {
+        "id": "2b334292306bcec1",
+        "author": "Emmanuelkwizera",
+        "license": "CC BY-SA 4.0",
+        "file": "Mountain_gorilla_from_Susa_Group_in_Karisimbi_thicket_of_Volcanoes_National_Park_in_Rwanda._Emmanuel_Kwizera.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "ea6262c06b3a59ea",
+        "author": "Voyager",
+        "license": "CC BY-SA 4.0",
+        "file": "Gorillas_at_Volcanoes_National_Park,_Rwanda.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kivu Gölü",
+    "text": "Ruanda’nın batısındaki göle teraslı tarlalar ve ormanlık adacıklar eşlik eder.",
+    "photos": [
+      {
+        "id": "d756f74c39b52295",
+        "author": "Emmanuelkwizera",
+        "license": "CC BY-SA 4.0",
+        "file": "An_aerial_of_Paradis_Malahide_island_in_Lake_Kivu_with_the_area_of_2,700_km%C2%B2._Emmanuel_Kwizera.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "label": "Temsili · Kivu Gölü"
+      },
+      {
+        "id": "3e7cf20aa886276f",
+        "author": "Sascha Grabow www.saschagrabow.com",
+        "license": "CC BY-SA 3.0",
+        "file": "Goma,_Lake_Kivu,_DRC_(Zaire_-_Congo),_Photo_by_Sascha_Grabow.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "label": "Temsili · Kivu Gölü"
+      }
+    ]
+  }
+]

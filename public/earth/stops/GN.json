@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Fouta Djallon",
+    "text": "Gine’nin yüksek platosunda derin vadiler ve çağlayanlar birbirini izler.",
+    "photos": [
+      {
+        "id": "8868d7aa3e1933ef",
+        "author": "Haypo",
+        "license": "CC BY-SA 2.0 fr",
+        "file": "Guinee_Fouta_Djalon_Doucky.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+      },
+      {
+        "id": "362412dbbf643add",
+        "author": "Maarten van der Bent",
+        "license": "CC BY-SA 2.0",
+        "file": "Chute_de_Ditinn_%C3%A0_Dalaba.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Kambadaga",
+    "text": "Kokoulo Nehri geniş kaya basamaklarından aşağıya perde perde dökülür.",
+    "photos": [
+      {
+        "id": "9338272b1e4cfe8a",
+        "author": "Bakayoko Malal",
+        "license": "CC BY-SA 4.0",
+        "file": "20201227_150254_kanbadagah.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "a28a67be021a9620",
+        "author": "M Saidou",
+        "license": "CC BY-SA 4.0",
+        "file": "Chutte_de_kambadaga.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

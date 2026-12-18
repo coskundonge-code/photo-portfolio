@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Bamyan Vadisi",
+    "text": "Uçurumdaki dev Buda nişleri, vadinin İpek Yolu geçmişinden izler taşır.",
+    "photos": [
+      {
+        "id": "e905c24006b335fe",
+        "author": "Fars Media Corporation",
+        "license": "CC BY 4.0",
+        "file": "Buddha_of_Bamiyan.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0",
+        "fit": true
+      },
+      {
+        "id": "c2c2cf8925ded46f",
+        "author": "Paintings: Unknown author 7th century CE Photographer: undetermined",
+        "license": "Public domain",
+        "file": "Bamiyan_38_meter_Buddha_ceiling_King_Dignitaries_and_Buddhas_around_the_Sun_God.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Band-e Amir",
+    "text": "Doğal traverten setleri, çorak tepeler arasında bir dizi mavi göl oluşturur.",
+    "photos": [
+      {
+        "id": "08bd4d5e16d711c9",
+        "author": "USAID",
+        "license": "Public domain",
+        "file": "Afghanistan%27s_Grand_Canyon.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "75ce5b017666cfed",
+        "author": "Afghanistan Matters from Brunssum, Netherlands",
+        "license": "CC BY 2.0",
+        "file": "Lake_in_Band-e_Amir_National_Park,_March_2008.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Pamir Yolu",
+    "text": "Yüksek plato yolu çıplak dağ geçitleri ve tuzlu göller arasından ilerler.",
+    "photos": [
+      {
+        "id": "b5ff47df7cab4a79",
+        "author": "Derived from CIA map by Bantman at en.wikipedia, transferred to Commons by User:Man77 using CommonsHelper .",
+        "license": "Public domain",
+        "file": "Pamir_Highway_Route.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "fit": true
+      },
+      {
+        "id": "cbcc2008f274cffb",
+        "author": "lee hughes",
+        "license": "CC BY 2.0",
+        "file": "Pamir_Highway_-_Tajikistan.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "İskenderkul",
+    "text": "Fan Dağları’nın sarp sırtları turkuaz buzul gölünü kuşatır.",
+    "photos": [
+      {
+        "id": "0712a030357d0768",
+        "author": "Rjruiziii",
+        "license": "CC BY-SA 3.0",
+        "file": "Iskander-kul,_Tajikistan.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "09e880e3336f4855",
+        "author": "Miraliyon",
+        "license": "CC BY-SA 4.0",
+        "file": "Fann_Waterfall.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  }
+]

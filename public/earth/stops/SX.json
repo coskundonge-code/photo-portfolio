@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Philipsburg",
+    "text": "Renkli dükkânların sıralandığı Front Street, Great Bay kıyısına paralel uzanır.",
+    "photos": [
+      {
+        "id": "526e915edb42d4c7",
+        "author": "Clavius66",
+        "license": "CC BY-SA 3.0",
+        "file": "Philipsburg_and_the_Great_Bay,_Sint_Maarten,_Caribbean.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "1c901338c06cac55",
+        "author": "Niceley",
+        "license": "CC BY-SA 4.0",
+        "file": "Philipsburg_Market_Place.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Maho Plajı",
+    "text": "Havalimanının pistine yaklaşan uçaklar kumsalın hemen üzerinden geçer.",
+    "photos": [
+      {
+        "id": "cc3b9537f65d27e4",
+        "author": "Jj04 at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "file": "SXMDanger.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "3f8ac831d867379d",
+        "author": "Fyodor Borisov",
+        "license": "CC BY-SA 3.0",
+        "file": "SXM-Maho-A343-takeoff-800.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

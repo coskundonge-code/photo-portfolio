@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Vâkıf Çarşısı",
+    "text": "Doha’nın örtülü çarşısı baharatçıları, kumaşçıları ve küçük avluları bir araya getirir.",
+    "photos": [
+      {
+        "id": "e133f25b17bc8757",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "file": "Souq_Waqif,_Doha,_Catar,_2013-08-05,_DD_84.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "4c1088ed4d0aeab7",
+        "author": "Ijasmuhammed",
+        "license": "CC BY-SA 4.0",
+        "file": "Seller_in_Souq_Waqif.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "İslam Eserleri Müzesi",
+    "text": "Körfez kıyısındaki müzenin üst üste binen taş kütleleri ışıkla değişir.",
+    "photos": [
+      {
+        "id": "e8f2988a86920675",
+        "author": "LBM1948",
+        "license": "CC BY-SA 4.0",
+        "file": "Doha,_Museo_de_Arte_Isl%C3%A1mico_02.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "99169aab01a649fd",
+        "author": "Mohamod Fasil",
+        "license": "CC BY 2.0",
+        "file": "IslamicArtMuseumDohaSkyline.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

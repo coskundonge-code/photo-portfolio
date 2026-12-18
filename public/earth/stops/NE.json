@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Aïr Dağları",
+    "text": "Granit dağ sıraları Sahra’nın ortasında yeşil vadilere geçit verir.",
+    "photos": [
+      {
+        "id": "0fe6ef3a6ee5f824",
+        "author": "Denvermaxwell at English Wikipedia",
+        "license": "Public domain",
+        "file": "Timia_valley.JPG",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "2f5427d9fe33f556",
+        "author": "Heribertus2",
+        "license": "CC BY-SA 4.0",
+        "file": "Air_Mountains_en.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Agadez",
+    "text": "Kervan kentinin kerpiç minaresi düz damlı evlerin üzerinde yükselir.",
+    "photos": [
+      {
+        "id": "df285b021d3cc5bc",
+        "author": "Dan Lundberg",
+        "license": "CC BY-SA 2.0",
+        "file": "1997_277-16A_Agadez_hotel.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "889930bae3548872",
+        "author": "Dan Lundberg",
+        "license": "CC BY-SA 2.0",
+        "file": "1997_277-9A_Agadez_mosque_cropped.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Okavango Deltası",
+    "text": "Kalahari’ye yayılan sular, sazlıklar arasında adacıklar ve kıvrımlı kanallar oluşturur.",
+    "photos": [
+      {
+        "id": "10a428adddefcec8",
+        "author": "Joachim Huber",
+        "license": "CC BY-SA 2.0",
+        "file": "Okavango_Delta,_Botswana1.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "c129d6ac21225091",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "file": "Ant%C3%ADlopes_lechwes_(Kobus_leche),_vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_27.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Chobe",
+    "text": "Kurak dönemde fil sürüleri Chobe Nehri’nin kıyısında toplanır.",
+    "photos": [
+      {
+        "id": "9792f4e9072c8c62",
+        "author": "Gorgo",
+        "license": "Public domain",
+        "file": "Gnus_zebras_chobe_national_park.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "a2fec02a43fc6b48",
+        "author": "Joachim Huber",
+        "license": "CC BY-SA 2.0",
+        "file": "Anhinga_rufa_-Chobe_River_front,_Botswana_-drying_wings-8.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

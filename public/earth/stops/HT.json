@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Citadelle Laferrière",
+    "text": "Haiti’nin bağımsızlığının ardından inşa edilen taş kale dağ sırtını kaplar.",
+    "photos": [
+      {
+        "id": "88770e54565e96a6",
+        "author": "Rémi Kaupp",
+        "license": "CC BY-SA 3.0",
+        "file": "Citadelle_Laferri%C3%A8re.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "c17413b00163f468",
+        "author": "Andrew Wiseman",
+        "license": "CC BY-SA 3.0",
+        "file": "Citadelle_Laferriere_view.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Jacmel",
+    "text": "Liman kentinin demir balkonlu evlerinde renkli karnaval maskeleri hazırlanır.",
+    "photos": [
+      {
+        "id": "41fe875ea1772dc3",
+        "author": "User:Doron",
+        "license": "CC BY-SA 3.0",
+        "file": "JacmelView.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "id": "4c43f010c0800b95",
+        "author": "Alex Carroll",
+        "license": "CC BY-SA 3.0",
+        "file": "La_ville_de_Jacmel_depuis_Bassin_Bleu_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

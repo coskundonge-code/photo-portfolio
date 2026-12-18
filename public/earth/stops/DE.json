@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Neuschwanstein",
+    "text": "Ormanlık tepedeki kuleli saray Bavyera Alpleri’ne ve göllere bakar.",
+    "photos": [
+      {
+        "id": "4fb61e9f0d61b1bf",
+        "author": "AuHaidhausen",
+        "license": "CC BY 4.0",
+        "file": "Schloss_Neuschwanstein_(45_mm).jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      },
+      {
+        "id": "88692e686ecefc90",
+        "author": "Carsten Steger",
+        "license": "CC BY-SA 4.0",
+        "file": "Aerial_image_of_Neuschwanstein_Castle_(view_from_the_northwest).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Kara Orman",
+    "text": "Koyu renkli köknar sırtlarının arasına çiftlik evleri ve geniş çayırlar yerleşir.",
+    "photos": [
+      {
+        "id": "cbd38e420ba69d38",
+        "author": "MWolf89",
+        "license": "CC BY-SA 4.0",
+        "file": "Blick_vom_Hohfelsen.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d3a95658e6ffb5fb",
+        "author": "Bermicourt",
+        "license": "CC BY-SA 4.0",
+        "file": "High_Black_Forest_nr_Breitnau.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

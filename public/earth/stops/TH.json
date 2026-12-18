@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Ayutthaya",
+    "text": "Eski Siyam başkentinin tuğla tapınakları nehirlerle çevrili bir adaya yayılır.",
+    "photos": [
+      {
+        "id": "1e38413ed1e35885",
+        "author": "Christophe95",
+        "license": "CC BY-SA 4.0",
+        "file": "Ayutthaya_World_Heritage_sign.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "42bb2d6e76df1bd6",
+        "author": "Justin Vidamo",
+        "license": "CC BY 2.0",
+        "file": "Sunset_at_Wat_Chaiwatthanaram,_Ayutthaya,_Thailand.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Bangkok",
+    "text": "Chao Phraya kıyısında süslü tapınak çatıları ve yolcu tekneleri karşılaşır.",
+    "photos": [
+      {
+        "id": "48f666bcdc8d8571",
+        "author": "Ninara from Helsinki, Finland",
+        "license": "CC BY 2.0",
+        "file": "4Y1A1159_Bangkok_(33536795515).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "075832f7008481ec",
+        "author": "Benh LIEU SONG",
+        "license": "CC BY-SA 3.0",
+        "file": "Bangkok_Night_Wikimedia_Commons.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  },
+  {
+    "name": "Chiang Mai",
+    "text": "Surlarla çevrili eski kentte ahşap tapınaklarla akşam pazarları yan yanadır.",
+    "photos": [
+      {
+        "id": "249dd53eb488c2b1",
+        "author": "Takeaway",
+        "license": "CC BY-SA 4.0",
+        "file": "Chiang_Mai_sunday_evening_walking_street.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1b76e974bd2a4524",
+        "author": "Nawit science",
+        "license": "CC BY-SA 4.0",
+        "file": "0020-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%E0%B8%A7%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

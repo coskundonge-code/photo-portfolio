@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Vavaʻu",
+    "text": "Kireçtaşı adaları arasındaki korunaklı kanallara mevsiminde kambur balinalar gelir.",
+    "photos": [
+      {
+        "id": "f4b2da204b3ad169",
+        "author": "Peter Gill / UK",
+        "license": "CC BY 3.0",
+        "file": "Spiralling_Ornage_Sunset_Cloud_Formations,_Vava%27u_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0",
+        "fit": true
+      },
+      {
+        "id": "8e6dd19717617904",
+        "author": "Tauʻolunga",
+        "license": "CC BY-SA 3.0",
+        "file": "Neiafu-market.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "name": "Haʻapai",
+    "text": "Alçak mercan adalarını sakin kumsallar ve sığ resifler çevreler.",
+    "photos": [
+      {
+        "id": "9fd3975716a34a7b",
+        "author": "fearlessRich",
+        "license": "CC BY 2.0",
+        "file": "Downtown_Pangai,_Tonga.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      },
+      {
+        "id": "a982b3e97d3e238e",
+        "author": "David Broad",
+        "license": "CC BY 3.0",
+        "file": "Ha%27apai_Islands_near_Tonga,_South_Pacific_-_panoramio_(3).jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  }
+]

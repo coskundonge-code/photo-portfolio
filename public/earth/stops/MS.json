@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Soufrière Hills",
+    "text": "Volkanın kül ve lav birikintileri Montserrat’ın güneyini biçimlendirmiş.",
+    "photos": [
+      {
+        "id": "874bf7b98dbefd7e",
+        "author": "CommonismNow",
+        "license": "Public domain",
+        "file": "Soufriere_Hills.jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "7ada2c76507389d2",
+        "author": "giggel",
+        "license": "CC BY 3.0",
+        "file": "Montserrat,_Karibik_-_2012-03-04_-_Soufri%C3%A8re_Hills_-_still_active_-_panoramio.jpg",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Little Bay",
+    "text": "Kuzeybatıdaki koy adanın limanına ve küçük bir kumsala ev sahipliği yapar.",
+    "photos": [
+      {
+        "id": "f6e4e30e9106b501",
+        "author": "Patrick Smith",
+        "license": "CC BY-SA 4.0",
+        "file": "Little_Bay_-_Montserrat.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fit": true
+      },
+      {
+        "id": "da85559affbb6364",
+        "author": "Mike Schinkel from Atlanta, GA, USA",
+        "license": "CC BY 2.0",
+        "file": "Little_Bay_Montserrat.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

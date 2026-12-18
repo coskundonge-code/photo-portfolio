@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Gambia Nehri",
+    "text": "Nehir, mangrovlarla çevrili geniş kıvrımlarla Atlas Okyanusu’na ulaşır.",
+    "photos": [
+      {
+        "id": "3c85661a9a282ff9",
+        "author": "Wmtribe2015",
+        "license": "CC BY-SA 4.0",
+        "file": "RiverGambia_Janjanbureh_20190122_Ferry.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "144215cde8f1cb38",
+        "author": "Wmtribe2015",
+        "license": "CC BY-SA 4.0",
+        "file": "RiverGambia_Janjanbureh_20190122_Riverbank.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Tanji",
+    "text": "Renkli teknelerin yanaştığı sahilde balıklar geleneksel fırınlarda tütsülenir.",
+    "photos": [
+      {
+        "id": "5c6daa6c7e94db85",
+        "author": "Niels Elgaard Larsen",
+        "license": "CC BY-SA 3.0",
+        "file": "TanjiSmoking.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "fbd8b75561899edf",
+        "author": "jaria @ Mapillary.com",
+        "license": "CC BY-SA 4.0",
+        "file": "Gambia_Tanji_Bridge_2020-06-11_001_-_Mapillary_(exleEboLHjySErjwcWp2iQ).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

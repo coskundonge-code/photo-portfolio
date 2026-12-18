@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Granada",
+    "text": "Göl kıyısındaki renkli sokaklar sarı katedralin bulunduğu meydana açılır.",
+    "photos": [
+      {
+        "id": "ca773aeec0f40592",
+        "author": "Guillaume Baviere from Uppsala, Sweden",
+        "license": "CC BY-SA 2.0",
+        "file": "Nicaragua_2017-03-15_(33978834325).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "52b6c61daa245069",
+        "author": "Elemaki",
+        "license": "CC BY 3.0",
+        "file": "06.Plaza_de_la_Independencia_de_Granada.JPG",
+        "terms": "https://creativecommons.org/licenses/by/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Ometepe",
+    "text": "Nikaragua Gölü’ndeki adayı ince bir kıstakla birleşen iki volkan oluşturur.",
+    "photos": [
+      {
+        "id": "8e085cce987ac544",
+        "author": "BluesyPete",
+        "license": "CC BY-SA 3.0",
+        "file": "PetroglyphOmetepe_01.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "8dd92c87984b1123",
+        "author": "Adrian Sampson from Bainbridge Island, WA, USA",
+        "license": "CC BY 2.0",
+        "file": "A_river_in_Ometepe.jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0"
+      }
+    ]
+  }
+]

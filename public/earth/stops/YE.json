@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Sokotra",
+    "text": "Şemsiye biçimli ejder kanı ağaçları kayalık platolarda yetişir.",
+    "photos": [
+      {
+        "id": "0dbb42d79739343c",
+        "author": "Rod Waddington from Kergunyah, Australia",
+        "license": "CC BY-SA 2.0",
+        "file": "Mosque,_Hadibo,_Socotra_Island_(11007460353).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "76f0fb27a89ceea7",
+        "author": "Rod Waddington from Kergunyah, Australia",
+        "license": "CC BY-SA 2.0",
+        "file": "Dragons_Blood_Tree,_Socotra_Island_(10941931846).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  },
+  {
+    "name": "Eski Sana",
+    "text": "Yüksek toprak evlerin pencerelerini beyaz alçı desenler çevreler.",
+    "photos": [
+      {
+        "id": "80823270560d43bb",
+        "author": "Dan from Brussels, Europe",
+        "license": "CC BY-SA 2.0",
+        "file": "Sana%27a_(2286825748).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      {
+        "id": "f61eebc6ab1aadf4",
+        "author": "Om Eshak",
+        "license": "CC BY 4.0",
+        "file": "Al_Saleh_Mosque_-_Sana%27a_2013.jpg",
+        "terms": "https://creativecommons.org/licenses/by/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Şibam",
+    "text": "Çöl vadisindeki surların içinde çok katlı kerpiç kule evler yükselir.",
+    "photos": [
+      {
+        "id": "450f2aaa125b03b4",
+        "author": "Bkar6190",
+        "license": "CC BY-SA 4.0",
+        "file": "%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%B4%D8%A8%D8%A7%D9%85_%D8%AD%D8%B6%D8%B1%D9%85%D9%88%D8%AA.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "1549084c0b87927a",
+        "author": "Ljuba brank",
+        "license": "CC BY-SA 3.0",
+        "file": "15_%C5%A0ibam_(10).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  }
+]

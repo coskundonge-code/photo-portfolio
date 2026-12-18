@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Meroe Piramitleri",
+    "text": "Nubya krallarının dik kenarlı küçük piramitleri çöl kumlarından yükselir.",
+    "photos": [
+      {
+        "id": "c2b38680f3aa22d2",
+        "author": "Wufei07",
+        "license": "Public domain",
+        "file": "NubianMeroePyramids30sep2005(2).jpg",
+        "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      {
+        "id": "4c7d5d26568faa88",
+        "author": "Ron Van Oers",
+        "license": "CC BY-SA 3.0 igo",
+        "file": "Archaeological_Sites_of_the_Island_of_Meroe-114973.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+      }
+    ]
+  },
+  {
+    "name": "Cebel Barkal",
+    "text": "Nil yakınlarındaki düz tepeli kutsal dağın eteklerinde tapınak kalıntıları yer alır.",
+    "photos": [
+      {
+        "id": "bc688197ed78b54c",
+        "author": "LassiHU",
+        "license": "CC BY-SA 4.0",
+        "file": "Gebel_Barkal.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "d0f91eed47f8a789",
+        "author": "LassiHu",
+        "license": "CC BY-SA 3.0",
+        "file": "Gebel_Barkal_Amun_temple_(B500).JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "fit": true
+      }
+    ]
+  }
+]

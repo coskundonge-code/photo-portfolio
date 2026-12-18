@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Marovo Lagünü",
+    "text": "Çift resif sıralarının çevrelediği geniş lagünün içinde ormanlık adalar bulunur.",
+    "photos": [
+      {
+        "id": "7899a7f435a4dc37",
+        "author": "Xplore Dive from Mooloolaba, Australia",
+        "license": "CC BY 2.0",
+        "file": "Palm_Tree_at_Marovo_Lagoon_(16_August_2008).jpg",
+        "terms": "https://creativecommons.org/licenses/by/2.0",
+        "fit": true
+      },
+      {
+        "id": "7b3fdfa8cbace65f",
+        "author": "Graeme Bartlett",
+        "license": "CC BY-SA 3.0",
+        "file": "Mbuinitusu_Reef.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Guadalcanal",
+    "text": "Solomon Adaları’nın dağlık adasında ormanlık vadiler kıyıya kadar iner.",
+    "photos": [
+      {
+        "id": "5f3ceddf0cfb7d50",
+        "author": "StewyOz",
+        "license": "CC BY-SA 4.0",
+        "file": "Visale,_Solomon_Islands.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "4360572df76aedc4",
+        "author": "Kahunapule Michael Johnson from Pukalani, Hawaii, United States of America",
+        "license": "CC BY-SA 2.0",
+        "file": "Honiara_View.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
+  }
+]

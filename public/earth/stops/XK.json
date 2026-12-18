@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Prizren",
+    "text": "Taş Köprü’nün ardından eski çarşı ve yamaçtaki kale görünür.",
+    "photos": [
+      {
+        "id": "42ac4aa8ede1f85d",
+        "author": "ShkelzenRexha",
+        "license": "CC BY-SA 3.0",
+        "file": "37_Prizreni_-_Xhamia_e_Sinan_Pash%C3%ABs_-_The_Sinan_Pasha_Moscue.JPG",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "3fce85bf17e28802",
+        "author": "Bartalzo",
+        "license": "CC BY-SA 4.0",
+        "file": "Prizren_panorama_winter.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Peja",
+    "text": "Kasabanın hemen batısında Rugova Boğazı’nın dik kaya duvarları başlar.",
+    "photos": [
+      {
+        "id": "ade5a49edd845b86",
+        "author": "Valon Begolli",
+        "license": "CC BY-SA 3.0",
+        "file": "Peja_(cropped).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "a08d2eb2ad8df852",
+        "author": "Uniacademic",
+        "license": "CC BY-SA 4.0",
+        "file": "Peja_in_the_evening.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  }
+]

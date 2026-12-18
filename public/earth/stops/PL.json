@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Mazurya Gölleri",
+    "text": "Buzulların biçimlendirdiği gölleri dar kanallar ve ormanlar birbirine bağlar.",
+    "photos": [
+      {
+        "id": "47d14b11b6ef89db",
+        "author": "Mkulikowski",
+        "license": "CC BY-SA 4.0",
+        "file": "Jezioro_Dadaj_by_RecDronepl.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "eb2ba4efddbbc76d",
+        "author": "markoz66",
+        "license": "CC BY-SA 3.0",
+        "file": "Miko%C5%82ajki_-_panoramio_(1).jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    ]
+  },
+  {
+    "name": "Kraków",
+    "text": "Eski pazar meydanında kumaş çarşısı ve iki farklı yükseklikte kilise kulesi görülür.",
+    "photos": [
+      {
+        "id": "308bb75c7d3c9f78",
+        "author": "Andrzej Otrębski",
+        "license": "CC BY-SA 4.0",
+        "file": "Krakow_Rynek_Glowny_panorama_2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      {
+        "id": "74c9bf99439cd700",
+        "author": "Zygmunt Put",
+        "license": "CC BY-SA 4.0",
+        "file": "Kanonicza_street,_view_from_S,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    ]
+  },
+  {
+    "name": "Gdańsk",
+    "text": "Motława kıyısında tüccar evleri ile tarihî liman vinci yan yana yükselir.",
+    "photos": [
+      {
+        "id": "df326078393bfc9e",
+        "author": "Diego Delso",
+        "license": "CC BY-SA 3.0",
+        "file": "Calle_Dlugie_Pobrzeze,_Gdansk,_Polonia,_2013-05-20,_DD_06.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      {
+        "id": "e8ec67644298691d",
+        "author": "Pjama",
+        "license": "CC BY-SA 3.0",
+        "file": "2012-08-30_pano_gdansk_sm2.jpg",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fit": true
+      }
+    ]
+  }
+]

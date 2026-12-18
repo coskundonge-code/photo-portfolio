@@ -474,3 +474,141 @@
     padding-inline: 16px;
   }
 }
+
+/* Stop detail replaces the country photograph, keeping the route and map in reach. */
+.viewing-stop > .cp-head,
+.viewing-stop > .guide-caption,
+.viewing-stop > .guide-trip > .guide-plan,
+.stop-arrows[hidden] {
+  display: none !important;
+}
+.stop-media {
+  position: relative;
+  height: clamp(202px, 44cqh, 470px);
+  background: #092d34;
+}
+.stop-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.stop-media.unavailable {
+  height: 76px;
+}
+.stop-media.unavailable img {
+  visibility: hidden;
+}
+.stop-close,
+.stop-arrows {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #061a21bf;
+  color: white;
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff55;
+}
+.stop-close,
+.stop-arrows button {
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  color: white;
+  font: 300 29px/1 Arial;
+}
+.stop-close {
+  top: 15px;
+  left: 17px;
+}
+.stop-arrows {
+  right: 16px;
+  bottom: 14px;
+  gap: 3px;
+}
+.stop-arrows span {
+  font: 500 12px var(--f-m);
+}
+.stop-close:hover,
+.stop-arrows button:hover {
+  color: #ffde98;
+}
+.stop-info {
+  padding: 16px clamp(22px, 2.8vw, 52px) 6px;
+}
+.stop-country {
+  font: 500 11px/1.4 var(--f-m);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #86551f;
+}
+#v-ulke.guided .stop-info h2 {
+  margin: 5px 0 8px;
+  font:
+    400 clamp(30px, 3.4vw, 48px)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  color: #0e2931;
+}
+#v-ulke.guided .stop-info h2:focus {
+  outline: none;
+}
+.stop-desc {
+  font: 400 16px/1.5 var(--f-b);
+  color: #30474b;
+  margin: 0;
+  text-wrap: pretty;
+}
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.stop-actions .guide-plan {
+  margin: 0;
+  cursor: pointer;
+}
+.stop-actions .guide-plan:disabled {
+  background: #d8e8de;
+  color: #154644;
+}
+.stop-editor {
+  font: 500 14px var(--f-b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #144c4b;
+}
+.stop-status:not(:empty) {
+  display: block;
+  margin-top: 9px;
+  font-size: 14px;
+}
+#v-ulke.guided .viewing-stop .guide-trip {
+  padding-block: 14px;
+}
+#v-ulke.guided .viewing-stop .guide-trip h2 {
+  font-size: 19px;
+}
+@media (max-width: 520px) {
+  .stop-info {
+    padding: 12px 16px 4px;
+  }
+  .stop-media {
+    height: clamp(180px, 36cqh, 280px);
+  }
+  .stop-desc {
+    font-size: 15px;
+  }
+  .stop-actions .guide-plan {
+    display: inline-flex;
+    width: auto;
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
