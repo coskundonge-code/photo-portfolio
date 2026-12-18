@@ -262,17 +262,6 @@ export function distance(a: Place | Log['owner']['home'], b: Place) {
 export function coord(p: { lat: number; lng: number }, l: Lang) {
   return `${Math.abs(p.lat).toFixed(2)}° ${p.lat < 0 ? (l === 'tr' ? 'G' : 'S') : l === 'tr' ? 'K' : 'N'}  ·  ${Math.abs(p.lng).toFixed(2)}° ${p.lng < 0 ? (l === 'tr' ? 'B' : 'W') : l === 'tr' ? 'D' : 'E'}`;
 }
-// Each calendar date counts once, including overlapping trips.
-export function days(trips: Trip[]) {
-  let last = -Infinity,
-    n = 0;
-  for (const t of [...trips].sort((a, b) => a.start.localeCompare(b.start))) {
-    const end = Date.parse(t.end) / 86400000;
-    n += Math.max(0, end - Math.max(last + 1, Date.parse(t.start) / 86400000) + 1);
-    last = Math.max(end, last);
-  }
-  return n;
-}
 export const heritageID: Record<string, number> = {
   'Angkor Wat': 668,
   Kapadokya: 357,

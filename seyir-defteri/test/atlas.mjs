@@ -88,6 +88,7 @@ try {
   await wait('a[href*="whc.unesco.org/en/list/668"]');
   assert.equal(await count('[data-report]'), 9);
   assert.equal(await text('.rp h2'), 'Seyahatname');
+  await checkMetrics(['Yeri belirlenmiş kare', 'Kayıtlı mesafe']);
   assert.equal(await text('.rp-totals span'), 'Ülke');
   assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
     '43',
@@ -208,7 +209,7 @@ try {
   await escape();
   await page.waitForFunction(() => !document.fullscreenElement);
   console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');
-  const checkCountryMetrics = async (lang) => {
+  async function checkMetrics(expected) {
     const cells = await page.$$eval('.at-metrics > div', (items) =>
       items.map((item) => ({
         label: item.lastChild.textContent.trim(),
@@ -218,11 +219,13 @@ try {
     );
     assert.deepEqual(
       cells.map((cell) => cell.label),
-      lang === 'tr' ? ['Kayıtlı durak', 'Bölge'] : ['Recorded stops', 'Regions'],
+      expected,
     );
     assert.equal(cells[0].top, cells[1].top);
     assert.ok(Math.abs(cells[0].width - cells[1].width) <= 1);
-  };
+  }
+  const checkCountryMetrics = (lang) =>
+    checkMetrics(lang === 'tr' ? ['Kayıtlı durak', 'Bölge'] : ['Recorded stops', 'Regions']);
   for (const lang of ['en', 'tr']) {
     await open('/antigua-ve-barbuda?dil=' + lang, '.at[lang=' + lang + '] .at-allstops');
     await checkCountryMetrics(lang);
@@ -256,6 +259,13 @@ try {
   console.log('OK country pages show only stops and regions, desktop and mobile');
   await open('/atlas?dil=tr#stats', '.rp-totals');
   await fits();
+  await checkMetrics(['Yeri belirlenmiş kare', 'Kayıtlı mesafe']);
+  await click('nav button[title="English"]');
+  await wait('main[lang=en] .rp');
+  await checkMetrics(['Located frames', 'Recorded distance']);
+  await click('nav button[title="Türkçe"]');
+  await wait('main[lang=tr] .rp');
+  console.log('OK travelogue shows only located frames and distance, TR/EN');
   await click('[data-page=album]');
   await wait('.at-album');
   await fits();

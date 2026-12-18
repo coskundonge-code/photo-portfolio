@@ -9,7 +9,6 @@ import {
   ccList,
   certified,
   continent,
-  days,
   heritageID,
   href,
   norm,
@@ -355,8 +354,6 @@ export default function Report({
       <div className="at-metrics">
         {[
           [located.length, t('Yeri belirlenmiş kare', 'Located frames')],
-          [trips.length || '—', t('Tarihli gezi', 'Dated trips')],
-          [days(trips) || '—', t('Seyahatte geçen gün', 'Days on the road')],
           [km ? num(km) + ' km' : '—', t('Kayıtlı mesafe', 'Recorded distance')],
         ].map(([n, label]) => (
           <div key={label}>
@@ -365,12 +362,7 @@ export default function Report({
           </div>
         ))}
       </div>
-      <p className="at-note">
-        {t(
-          'Çizgiler, kayıtlı tarih veya mesafe bulunmadığını gösterir.',
-          'Dashes indicate missing dates or distances.',
-        )}
-      </p>
+      {!km && <p className="at-note">{t('Henüz mesafe kaydı yok.', 'No distance recorded yet.')}</p>}
       <div className="rp-grid">
         <section>
           <h3>UNESCO · {t('Dünya Mirası', 'World Heritage')}</h3>
