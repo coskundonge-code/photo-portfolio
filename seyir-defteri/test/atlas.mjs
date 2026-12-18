@@ -42,6 +42,16 @@ try {
       page.url() + ' overflows',
     );
   await page.setViewport({ width: 1440, height: 900 });
+  // A direct visit from a fresh browser must match the Turkish navigation.
+  await open('#harita', 'iframe[data-sd-atlas]');
+  const firstMap = await (await page.$('iframe[data-sd-atlas]')).contentFrame();
+  await firstMap.waitForSelector('#tally[lang=tr] #t-cl');
+  assert.equal(await firstMap.$eval('#t-cl', (el) => el.textContent), 'ülke');
+  await click('nav button[title="English"]');
+  await firstMap.waitForSelector('#tally[lang=en]');
+  assert.equal(await firstMap.$eval('#t-cl', (el) => el.textContent), 'countries');
+  await click('nav button[title="Türkçe"]');
+  await firstMap.waitForSelector('#tally[lang=tr]');
   await open('/atlas?dil=tr', '.at-geo path');
   await wait('nav button[title="English"]');
   assert.equal(await count('.at-cards a'), 3);
