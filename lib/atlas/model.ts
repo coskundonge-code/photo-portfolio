@@ -21,6 +21,11 @@ export interface Log {
   owner: { home: { n: string; cc: string; lat: number; lng: number } };
 }
 export const initial: Log = seed;
+export const localVisitsKey = 'atlas-local-visits';
+export function localVisitPreview(): Log | undefined {
+  const log = JSON.parse(localStorage.getItem(localVisitsKey) || 'null')?.data;
+  if (log?.v === 1 && log.countries && Array.isArray(log.places)) return log;
+}
 export const world = countries;
 export const byCode = Object.fromEntries(world.map((c) => [c.c, c]));
 export const names: Record<string, string> = {

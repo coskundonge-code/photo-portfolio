@@ -1,0 +1,183 @@
+.as-studio .vs {
+  max-width: 1040px;
+  margin: auto;
+}
+.as-studio .as-return {
+  margin-bottom: 24px;
+}
+.vs-line,
+.vs-toolbar label,
+.vs-count,
+.vs-place,
+.vs-results,
+.as-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vs-line,
+.vs-results {
+  flex-wrap: wrap;
+}
+.vs-line,
+.vs-place {
+  justify-content: space-between;
+}
+.vs-toolbar {
+  margin: 24px 0 16px;
+}
+.vs-toolbar label {
+  position: relative;
+  max-width: 100%;
+}
+.vs-toolbar label svg {
+  position: absolute;
+  left: 12px;
+  color: #617578;
+}
+.as-studio .vs-toolbar input {
+  width: 310px;
+  padding-left: 38px;
+}
+.vs-country {
+  border-top: 1px solid #d5dbd5;
+  scroll-margin-top: 22px;
+}
+.vs-country:last-child {
+  border-bottom: 1px solid #d5dbd5;
+}
+.as-studio .vs button.vs-toggle {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 145px 74px 20px;
+  width: 100%;
+  gap: 12px;
+  padding: 15px 18px;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+}
+.as-studio .vs button.vs-toggle[aria-expanded='true'] {
+  background: #164d51;
+  color: white;
+}
+.vs-toggle[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.vs-code {
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #879b9780;
+  text-align: center;
+  padding: 4px;
+  border-radius: 3px;
+}
+.vs-toggle strong {
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.vs-count {
+  font-size: 14px;
+  opacity: 0.86;
+  gap: 6px;
+}
+.vs-toggle > svg {
+  grid-column: -2;
+}
+.vs-body {
+  background: white;
+  padding: 16px 22px 10px;
+}
+.vs-body > .vs-line {
+  justify-content: flex-start;
+  margin-bottom: 15px;
+}
+.vs-body output {
+  display: block;
+  color: #166352;
+  margin-bottom: 12px;
+}
+.vs-place {
+  padding: 8px 0;
+  border-top: 1px solid #e3e8e3;
+}
+.vs-place > span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.as-studio .vs-place button {
+  padding: 9px;
+  font-size: 13px;
+  border: none;
+  color: #164d51;
+  flex-shrink: 0;
+}
+.vs-form,
+.as-target {
+  padding: 18px;
+  margin: 16px 0;
+  background: #e7ede9;
+  border-radius: 5px;
+}
+.as-target {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.as-studio .vs-form select {
+  flex: 1 1 230px;
+}
+.as-studio .vs-form input {
+  width: 100%;
+  margin-top: 10px;
+}
+.vs-results,
+.vs-fields {
+  margin: 15px 0;
+}
+.vs-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+.vs-results small {
+  opacity: 0.76;
+}
+.vs [role='alert'] {
+  color: #902d19;
+  margin: 15px 0;
+}
+@media (max-width: 720px) {
+  .as-studio .vs button.vs-toggle {
+    grid-template-columns: 34px minmax(0, 1fr) 50px 17px;
+    padding: 13px 9px;
+    gap: 3px 10px;
+  }
+  .vs-toggle > :nth-child(3) {
+    grid-area: 2 / 2;
+    font-size: 12px;
+  }
+  .vs-toggle > :nth-child(4) {
+    grid-area: 1 / 3;
+  }
+  .vs-toggle > svg:last-child {
+    grid-area: 1 / 4;
+  }
+  .vs-body,
+  .vs-form {
+    padding: 12px;
+  }
+  .vs-place {
+    gap: 2px;
+  }
+  .vs-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vs-fields label:first-child {
+    grid-column: 1 / -1;
+  }
+  .vs-toolbar label,
+  .as-studio .vs-toolbar input {
+    width: 100%;
+  }
+}

@@ -17,6 +17,7 @@ import { useLanguage } from '@/lib/language';
 import {
   Book,
   Log,
+  localVisitPreview,
   byCode,
   ccList,
   continent,
@@ -52,6 +53,8 @@ export function useLang() {
 }
 
 export default function Atlas({ cc, book, log, local, plans }: Props) {
+  const [visits, setVisits] = useState<Log>();
+  if (local && visits) log = visits;
   const l = useLang(),
     tr = l === 'tr';
   const [tab, view] = useState(0),
@@ -91,6 +94,7 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
       if (lang === 'tr' || lang === 'en') useLanguage.getState().setLanguage(lang);
       else if (!localStorage.getItem('language-storage')) useLanguage.getState().setLanguage('tr');
       try {
+        setVisits(localVisitPreview());
         const p = localStorage.getItem('atlas-local-public');
         if (p) loadDraft(JSON.parse(p));
       } catch {}

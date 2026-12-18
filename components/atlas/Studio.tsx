@@ -1,13 +1,20 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronUp, ChevronDown, Compass, Image as ImageIcon, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronUp,
+  ChevronDown,
+  Compass,
+  Image as ImageIcon,
+  Trash2,
+} from 'lucide-react';
 import {
   Book,
   Chapter,
   Lang,
   Frame,
-  Log,
   Trip,
   atlas,
   emptyChapter,
@@ -23,9 +30,11 @@ import {
   order,
 } from '@/lib/atlas/model';
 import { publicChapter, change } from '@/lib/atlas/validation';
+import { readVisits, VisitRecord } from '@/lib/atlas/visits';
 import { getPhotos, Photo } from '@/lib/supabase';
 import Country from './Country';
 import Imports from './Imports';
+import Visits from './Visits';
 import './atlas.css';
 import './studio.css';
 
@@ -43,7 +52,11 @@ function newTrip(cc: string): Trip {
   return { id: crypto.randomUUID(), cc, title: '', start: '', end: '', mode: 'mixed', stops: [] };
 }
 export default function Studio({ local = false }: { local?: boolean }) {
-  const [log, updateLog] = useState<Log>(initial),
+  const [record, setRecord] = useState<VisitRecord>(),
+    [directory, showDirectory] = useState(true),
+    [target, setTarget] = useState<string>(),
+    [loadError, setLoadError] = useState(''),
+    [attempt, retry] = useState(0),
     [book, update] = useState<Book>(baseBook),
     [version, revise] = useState<Revision>({});
   const [cc, setCC] = useState('KH'),
@@ -56,11 +69,25 @@ export default function Studio({ local = false }: { local?: boolean }) {
   const [pending, flag] = useState<string[]>([]),
     [toCheck, setCheck] = useState(false),
     [processing, setProcessing] = useState(false);
+  const log = record?.data ?? initial;
   const ch = book[cc] || emptyChapter(),
     places = stops(log, cc);
   const confirmed = publicChapter(ch),
     active = ch.frames.filter((f) => f.verified).length;
   const codes = ccList(log).sort((a, b) => byCode[a].tr.localeCompare(byCode[b].tr, 'tr'));
+  useEffect(() => {
+    let active = true;
+    readVisits(local)
+      .then((r) => {
+        if (active) setRecord(r);
+      })
+      .catch(() => {
+        if (active) setLoadError('Ülkeler yüklenemedi. Oturumunu ve bağlantını kontrol et.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [local, attempt]);
   useEffect(() => {
     let live = true;
     async function load() {
@@ -72,15 +99,9 @@ export default function Studio({ local = false }: { local?: boolean }) {
           setReady(true);
           return;
         }
-        const [rs, ls, archive] = await Promise.all([
-          fetch(endpoint, { cache: 'no-store' }),
-          fetch('/api/seyir-defteri', { cache: 'no-store' }),
-          getPhotos(),
-        ]);
+        const [rs, archive] = await Promise.all([fetch(endpoint, { cache: 'no-store' }), getPhotos()]);
         if (!live) return;
-        if (!rs.ok || !ls.ok) throw new Error();
-        const content = await ls.json();
-        if (content.data && content.rev > (initial as Log & { rev: number }).rev) updateLog(content.data);
+        if (!rs.ok) throw new Error();
         const drafts: Book = {},
           versions: Revision = {};
         for (const row of (await rs.json()).rows) {
@@ -126,11 +147,33 @@ export default function Studio({ local = false }: { local?: boolean }) {
     frames.splice(i + d, 0, ...frames.splice(i, 1));
     edit({ frames });
   };
+  function openWorkshop(country: string, point?: string) {
+    setCC(country);
+    setCheck(false);
+    setTarget(point);
+    view(point === undefined ? 0 : 1);
+    showDirectory(false);
+    window.scrollTo(0, 0);
+  }
   function add(list: Frame[]) {
-    const frames = ch.frames.concat(
-      list.filter((x) => !ch.frames.some((f) => f.id === x.id || f.url === x.url)),
-    );
+    const frames = [...ch.frames];
+    for (const f of list) {
+      const index = frames.findIndex((x) => f.id === x.id || f.url === x.url);
+      if (target === undefined) {
+        if (index < 0) frames.push(f);
+      } else {
+        // Manual assignments keep the original caption, crop and id, even for an existing photo.
+        const assigned = { ...(frames[index] ?? f), point: target || undefined, verified: false };
+        if (index < 0) frames.push(assigned);
+        else frames[index] = assigned;
+      }
+    }
     edit({ frames, cover: ch.cover || frames[0]?.id || '' });
+    if (target !== undefined) {
+      setTarget(undefined);
+      view(0);
+      window.scrollTo(0, 0);
+    }
   }
   async function save(publish = false) {
     busy(true);
@@ -202,7 +245,40 @@ export default function Studio({ local = false }: { local?: boolean }) {
           Atlası aç <ArrowUpRight size={16} />
         </Link>
       </header>
-      <section>
+      {!record && (
+        <section role="status">
+          {loadError || 'Ülkeler yükleniyor…'}
+          {loadError && (
+            <button
+              onClick={() => {
+                setLoadError('');
+                retry((n) => n + 1);
+              }}
+            >
+              Tekrar dene
+            </button>
+          )}
+        </section>
+      )}
+      {record && (
+        <section hidden={!directory}>
+          {!ready && <output>{state}</output>}
+          <Visits {...{ local, record, book, ready, pending }} change={setRecord} open={openWorkshop} />
+        </section>
+      )}
+      <section hidden={directory}>
+        <button
+          className="as-return"
+          disabled={working || processing}
+          onClick={() => {
+            setTarget(undefined);
+            setCheck(false);
+            showDirectory(true);
+            window.scrollTo(0, 0);
+          }}
+        >
+          <ArrowLeft size={17} /> Ülkeler ve şehirler
+        </button>
         <div className="as-head">
           <h1>{local ? 'Yerel atölye' : 'Fotoğraf atölyesi'}</h1>
           <select
@@ -210,9 +286,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
             aria-label="Ülke seç"
             disabled={working || processing}
             onChange={(e) => {
-              setCC(e.target.value);
-              setCheck(false);
-              view(0);
+              openWorkshop(e.target.value);
             }}
           >
             {[...order.filter((k) => codes.includes(k)), ...codes.filter((k) => !order.includes(k))].map(
@@ -341,7 +415,22 @@ export default function Studio({ local = false }: { local?: boolean }) {
           </>
         )}
         <div hidden={tab !== 1}>
-          <Imports {...{ local, cc, log, extras, add, setProcessing }} frames={ch.frames} saving={working} />
+          {target !== undefined && (
+            <div className="as-target">
+              <strong>
+                {byCode[cc].tr} · {places.find((p) => p.id === target)?.n || 'Yalnız ülke'}
+              </strong>
+              <span>
+                Seçtiğin kareler bu konuma bağlanır. Seçkideki karelerin önceki konumu değişir. Yayından önce
+                konumu onayla.
+              </span>
+            </div>
+          )}
+          <Imports
+            {...{ local, cc, log, extras, add, setProcessing, target }}
+            frames={ch.frames}
+            saving={working}
+          />
         </div>
         {tab === 2 && (
           <>
@@ -414,7 +503,10 @@ export default function Studio({ local = false }: { local?: boolean }) {
                   </label>
                   <label>
                     Ulaşım
-                    <select value={t.mode} onChange={(e) => trip(i, { mode: e.target.value as Trip['mode'] })}>
+                    <select
+                      value={t.mode}
+                      onChange={(e) => trip(i, { mode: e.target.value as Trip['mode'] })}
+                    >
                       {Object.entries({
                         mixed: 'Karma',
                         road: 'Kara',
