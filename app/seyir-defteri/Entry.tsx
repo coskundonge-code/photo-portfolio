@@ -25,7 +25,7 @@ export default function Entry({ local = false }: { local?: boolean }) {
   if (section === undefined)
     return (
       <a className="sr-only" href={atlas}>
-        Seyir Defteri
+        {tr ? 'Seyir Defteri' : 'Travel Log'}
       </a>
     );
   const report = section === '#karne',

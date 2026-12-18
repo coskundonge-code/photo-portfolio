@@ -71,16 +71,14 @@ function PhotoCredits({ l }: { l: 'tr' | 'en' }) {
 }
 type Covers = ComponentProps<typeof Globe>['covers'];
 export default function EarthHome({ log, covers, local }: { log: Log; covers: Covers; local: boolean }) {
-  const [ready, mount] = useState(false),
-    [full, expand] = useState(false);
+  const [full, expand] = useState(false);
   const [preview, setPreview] = useState(covers);
   const [visits, setVisits] = useState<Log>();
   if (local && visits) log = visits;
   const [q, type] = useState('');
   const search = useRef<HTMLDialogElement>(null),
     credits = useRef<HTMLDialogElement>(null);
-  const lang = useLanguage((s) => s.language),
-    l = ready ? lang : 'tr',
+  const l = useLanguage((s) => s.language),
     tr = l === 'tr';
   const t = (a: string, b: string) => (tr ? a : b);
   const codes = useMemo(() => ccList(log), [log]);
@@ -89,7 +87,6 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const stats = ATLAS_ENABLED ? atlas + '#stats' : root + '#karne',
     trips = ATLAS_ENABLED ? atlas + '#countries' : root + '#ulkeler';
   useEffect(() => {
-    mount(true);
     const preferred = new URLSearchParams(location.search).get('dil');
     if (preferred === 'tr' || preferred === 'en') useLanguage.getState().setLanguage(preferred);
     if (local) {
@@ -134,16 +131,16 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const totals = (
     <Link href={stats} className="eg-stats">
       <span>
+        <b>{continents}</b>
+        <small>{t('Kıta', 'Continents')}</small>
+      </span>
+      <span className="eg-countries">
         <b>{codes.length}</b>
         <small>{t('Ülke', 'Countries')}</small>
       </span>
       <span>
         <b>{cities}</b>
         <small>{t('Şehir', 'Cities')}</small>
-      </span>
-      <span>
-        <b>{continents}</b>
-        <small>{t('Kıta', 'Continents')}</small>
       </span>
     </Link>
   );

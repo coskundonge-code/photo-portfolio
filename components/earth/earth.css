@@ -92,7 +92,7 @@
 .eg-stats small {
   font: inherit;
 }
-.eg-stats span:first-child small::before {
+.eg-stats .eg-countries small::before {
   content: '';
   display: inline-block;
   width: 0.6em;
@@ -538,8 +538,17 @@
   font-size: 23px;
 }
 @media (max-width: 420px) {
-  .eg-full .eg-stats span:last-child {
-    display: none;
+  .eg-full .eg-stats {
+    padding: 7px 10px;
+    gap: 8px;
+  }
+  .eg-full .eg-stats span {
+    display: grid;
+    gap: 2px;
+    font-size: 11px;
+  }
+  .eg-full .eg-stats span + span {
+    padding-left: 8px;
   }
 }
 .eg-dialog {

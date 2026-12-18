@@ -20,12 +20,7 @@ interface NavigationProps {
 export default function Navigation({ settings, actions }: NavigationProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { language: saved, setLanguage, t: translate } = useLanguage();
-  // Keep the first client render in sync with the server, then use the saved preference.
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
-  const language = ready ? saved : 'tr';
-  const t = (key: string) => translate(key, language);
+  const { language, setLanguage, t } = useLanguage();
   const { user, member, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);

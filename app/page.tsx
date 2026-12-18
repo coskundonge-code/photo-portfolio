@@ -9,9 +9,9 @@ import { redirect } from 'next/navigation';
 import { SHARE_IMAGES, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 // Ana sayfa kök şablonun dışında kalır (aynı bölüm), bu yüzden başlık burada tam yazılır: adı Google'da öne çıksın.
-const homeTitle = 'Coşkun Dönge · Fotoğraf Atlası ve Seyir Defteri';
+const homeTitle = 'Coşkun Dönge · Photographic Atlas and Travel Log';
 const homeDescription =
-  'Coşkun Dönge’nin dünya haritasından yolculuklara, şehirlere ve fotoğraf hikâyelerine ulaşın.';
+  'Explore Coşkun Dönge’s journeys, cities and photo stories on an interactive world map.';
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
   description: homeDescription,
