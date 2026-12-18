@@ -1098,6 +1098,482 @@ a.btn{text-decoration:none}
     max-height:calc(100vh - var(--tally-height) - var(--tool-height));margin-bottom:var(--tool-height)
   }
 }
+/* Hosted country view. The photograph and the route are separate from the personal gallery. */
+#v-ulke.guided {
+  --deep: #0e2931;
+  --sand: #f9f7f0;
+  --accent: #94602a;
+  display: block;
+  overflow-y: auto;
+  container-type: size;
+  background: var(--sand);
+  color: var(--deep);
+}
+.guided .guide-intro {
+  grid-area: intro;
+  min-width: 0;
+}
+#v-ulke.guided .cp-grid {
+  height: auto;
+  grid-template-areas: 'intro' 'map' 'details';
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+#v-ulke.guided .cp-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  isolation: isolate;
+  padding: 18px 24px 24px;
+  min-height: clamp(224px, 40cqh, 360px);
+  color: #fffef9;
+  background: #123f4a;
+  border: 0;
+}
+#v-ulke.guided .cp-head::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  height: auto;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 28, 35, 0.24),
+    transparent 32%,
+    rgba(4, 19, 26, 0.12) 45%,
+    rgba(4, 19, 26, 0.88)
+  );
+}
+.guide-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#v-ulke.guided .cp-head .ibtn,
+#v-ulke.guided .cp-head .pill {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ffffff59;
+  background: #061b22a3;
+  color: #fff;
+  margin: 0;
+  backdrop-filter: blur(8px);
+  border-radius: 32px;
+}
+#v-ulke.guided .cp-head .ibtn {
+  width: 40px;
+  height: 40px;
+}
+#v-ulke.guided .cp-head .pill {
+  padding: 7px 13px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+#v-ulke.guided .cp-head .pill::before {
+  display: none;
+}
+#v-ulke.guided .cp-title {
+  flex: none;
+  text-shadow: 0 2px 15px #0006;
+}
+#v-ulke.guided .cp-title .sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.4;
+}
+#v-ulke.guided .cp-title .flag {
+  width: 24px;
+  height: 16px;
+  flex: none;
+}
+#v-ulke.guided .cp-title h1 {
+  font:
+    400 clamp(46px, 6.8vw, 94px)/1.02 Georgia,
+    serif;
+  color: inherit;
+  letter-spacing: -0.04em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  text-wrap: balance;
+  margin: 8px 0 0;
+}
+#v-ulke.guided .cp-title h1.long {
+  font-size: clamp(32px, 4vw, 56px);
+}
+.guide-caption {
+  font-size: 11px;
+  color: #536567;
+  line-height: 1.45;
+  padding: 7px 22px 0;
+  overflow-wrap: anywhere;
+}
+.guide-caption a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.guide-caption a:hover {
+  color: #0d4c55;
+}
+.guide-trip {
+  padding: 18px 22px 22px;
+}
+#v-ulke.guided .guide-trip h2 {
+  font:
+    500 24px/1.2 Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--deep);
+}
+.guide-route {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 4px;
+}
+.guide-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 14px/1.35 var(--f-b);
+  text-align: left;
+  min-height: 38px;
+  padding: 3px 0;
+  color: #14383d;
+  cursor: pointer;
+}
+.guide-stop b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2e7d2;
+  color: #764315;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font: 500 11px var(--f-m);
+  flex: none;
+}
+.guide-stop:hover b,
+.guide-stop[aria-pressed='true'] b {
+  background: #e8b870;
+  color: #122731;
+}
+.guide-stop[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: #124a49;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 15px;
+  font: 500 15px/1.25 var(--f-b);
+}
+.guide-plan span {
+  margin-left: 8px;
+  color: #f5cc8c;
+}
+.guide-plan:hover {
+  background: #0b3433;
+}
+#v-ulke.guided .cp-body {
+  grid-area: details;
+  overflow: visible;
+  padding: 0 22px 44px;
+  color: var(--deep);
+}
+#v-ulke.guided .cp-body .sec {
+  border-top: 1px solid #d8d9cf;
+  padding: 20px 0;
+  margin: 0;
+}
+#v-ulke.guided .cp-body .sec-h h2 {
+  color: var(--deep);
+  font-size: 18px;
+}
+#v-ulke.guided .cp-body .cap {
+  color: #536b6e;
+}
+#v-ulke.guided .cp-body .kv {
+  gap: 15px 12px;
+}
+#v-ulke.guided .cp-body .kv b {
+  font-size: 15px;
+}
+#v-ulke.guided .cp-map {
+  grid-area: map;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  height: clamp(320px, 98vw, 480px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 35% 42%, #246273, #0b3547 66%, #071e30);
+  border: 0;
+  color: white;
+}
+#v-ulke.guided .cp-map::after {
+  border: none;
+  box-shadow: inset 0 0 50px #04172042;
+}
+.guide-terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.78;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+#v-ulke.guided .cm {
+  position: relative;
+  isolation: isolate;
+  cursor: grab;
+}
+#v-ulke.guided .cm:active {
+  cursor: grabbing;
+}
+#v-ulke.guided .cm .ctx {
+  fill: #092c3ec9;
+  stroke: #9ac2c78c;
+  stroke-width: 0.7;
+}
+#v-ulke.guided .cm path.rg {
+  fill: #135d584a;
+  stroke: #fffae1a6;
+  stroke-width: 0.75;
+}
+#v-ulke.guided .cm .outline {
+  stroke: #fff2c08c;
+  stroke-width: 0.6;
+}
+#v-ulke.guided .cm path.rg.on {
+  fill: #098779bf;
+}
+#v-ulke.guided .cm path.rg.pl {
+  fill: #c37d36a8;
+  stroke: #ffd092;
+}
+#v-ulke.guided .cm path.rg:hover,
+#v-ulke.guided .cm path.rg.sel {
+  fill: #e4b36699;
+  stroke: #fff6d5;
+  stroke-width: 1.5;
+}
+#v-ulke.guided .cm .spot {
+  stroke: #f7be64;
+}
+#v-ulke.guided .cm .pin {
+  fill: white;
+  stroke: #06403d;
+}
+#v-ulke.guided .cm .pin.ps,
+#v-ulke.guided .cm .pin.pp {
+  fill: #ffd77b;
+}
+#v-ulke.guided .cm .lb {
+  fill: #fff;
+  stroke: #102b35;
+  stroke-width: 0.28em;
+  font-weight: 500;
+}
+.guide-marker {
+  cursor: pointer;
+  font-family: var(--f-b);
+}
+.guide-marker circle:first-child {
+  fill: #ffcd7538;
+  stroke: #ffdb9480;
+  stroke-width: 1;
+}
+.guide-marker circle:nth-child(2) {
+  fill: #ffd17d;
+  stroke: #fff5ce;
+  stroke-width: 1.5;
+}
+.guide-marker .guide-number {
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #092f3c;
+}
+.guide-context text {
+  font: 500 12px var(--f-b);
+  dominant-baseline: central;
+  fill: #e5eee9;
+  stroke: #17343cbd;
+  stroke-width: 3;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.guide-marker .guide-name {
+  font-size: 13px;
+  font-weight: 600;
+  dominant-baseline: central;
+  fill: white;
+  stroke: #102934;
+  stroke-width: 3.5;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.guide-marker.active circle:first-child,
+.guide-marker:hover circle:first-child {
+  fill: #fff6c783;
+  stroke: #fff;
+}
+.guide-marker.active .guide-name {
+  fill: #ffdb92;
+}
+#v-ulke.guided .cp-map .zc {
+  position: absolute;
+  top: auto;
+  right: 10px;
+  bottom: 11px;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  background: #082430dd;
+  border: 1px solid #ffffff4a;
+  border-radius: 6px;
+}
+#v-ulke.guided .cp-map .zc .ibtn {
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 0;
+  color: white;
+}
+#v-ulke.guided .cp-map .zc .ibtn:hover {
+  color: #ffcc80;
+  background: #ffffff20;
+}
+#v-ulke.guided .cp-cap {
+  top: auto;
+  bottom: 11px;
+  left: 12px;
+  right: 138px;
+  height: 42px;
+  z-index: 2;
+}
+#v-ulke.guided .cp-cap span {
+  font-size: 12px;
+  color: #eaf2ea;
+  text-shadow: 0 1px 4px #000;
+  padding: 5px 8px;
+  background: #061a23b3;
+  border-radius: 4px;
+}
+#v-ulke.guided .cp-cap b {
+  color: #ffda93;
+}
+#v-ulke.guided .map-source {
+  grid-area: map;
+  align-self: start;
+  justify-self: end;
+  z-index: 2;
+  pointer-events: none;
+  margin: 10px 12px;
+  color: #ffffffdf;
+  text-shadow: 0 1px 3px #041720;
+  font-size: 10px;
+}
+@media (min-width: 900px) {
+  #v-ulke.guided .cp-grid {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    grid-template-areas: 'intro map' 'details map';
+    grid-template-rows: auto 1fr;
+  }
+  #v-ulke.guided .cp-head {
+    padding: 24px 32px 32px;
+    min-height: clamp(240px, 47cqh, 540px);
+  }
+  #v-ulke.guided .cp-map {
+    position: sticky;
+    top: 0;
+    min-height: 270px;
+    height: 100cqh;
+  }
+  #v-ulke.guided .map-source {
+    position: sticky;
+    top: 12px;
+    margin-right: 18px;
+  }
+  #v-ulke.guided .cp-body,
+  .guide-trip,
+  .guide-caption {
+    padding-inline: clamp(22px, 2.8vw, 52px);
+  }
+  .guide-trip {
+    padding-block: 24px 28px;
+  }
+  .guide-route {
+    gap: 5px 22px;
+  }
+  .guide-stop {
+    font-size: 15px;
+  }
+  .guide-marker .guide-name {
+    font-size: 15px;
+  }
+  #v-ulke.guided .cp-map .zc {
+    right: 22px;
+    bottom: 22px;
+  }
+  #v-ulke.guided .cp-cap {
+    left: 22px;
+    bottom: 22px;
+    right: 160px;
+  }
+}
+@media (max-width: 520px) {
+  .guide-plan {
+    display: flex;
+    width: 100%;
+  }
+  .guide-route {
+    column-gap: 12px;
+  }
+  .guide-stop {
+    font-size: 13px;
+  }
+  #v-ulke.guided .cp-head {
+    padding: 14px 18px 19px;
+  }
+  .guide-trip,
+  .guide-caption,
+  #v-ulke.guided .cp-body {
+    padding-inline: 16px;
+  }
+}
 
 </style>
 </head>
@@ -2079,6 +2555,359 @@ function countrySheet(cc) {
   ui.sheetCC = cc;
 }
 
+/* The hosted atlas supplies only public place names and approximate coordinates.
+   Suggestions are separate from visited pins, personal plans, and coverage. */
+function countryGuide(cc) {
+  if (!HOSTW || !document.documentElement.classList.contains('sd-atlas')) return null;
+  try {
+    const points = JSON.parse(window.frameElement.dataset.sdRoutes || '{}')[cc];
+    return Array.isArray(points) && points.length ? points : null;
+  } catch {
+    return null;
+  }
+}
+
+function guideIntro(cc, points, statusPill) {
+  const m = M[cc];
+  const local = window.frameElement.dataset.sdStudio === 'local';
+  const planner = local ? '/seyir-defteri/atolye/plan' : '/admin/seyir-defteri/plan';
+  const action =
+    local || OWNER
+      ? '<a class="guide-plan" href="' +
+        planner +
+        '?ulke=' +
+        cc +
+        '" target="_top">' +
+        '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>Seyahat planıma ekle <span>↗</span></a>'
+      : '';
+  const header =
+    '<div class="cp-head"><img class="guide-cover" src="/earth/countries/' +
+    cc +
+    '.webp" alt="' +
+    esc(m.tr) +
+    ' · Temsili fotoğraf">' +
+    '<div class="guide-top"><button class="ibtn" data-act="back" aria-label="Geri">' +
+    I.back +
+    '</button>' +
+    statusPill +
+    '</div>' +
+    '<div class="cp-title"><div class="sub">' +
+    flag(cc, 'sm') +
+    esc(CONT[m.k]) +
+    (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') +
+    '</div>' +
+    '<h1' +
+    (m.tr.length > 17 ? ' class="long"' : '') +
+    '>' +
+    esc(m.tr) +
+    '</h1></div></div>';
+  const route = points
+    .map(
+      (p, i) =>
+        '<button type="button" class="guide-stop" aria-pressed="false" data-stop="' +
+        i +
+        '" title="Haritada göster"><b>0' +
+        (i + 1) +
+        '</b>' +
+        esc(p.n) +
+        '</button>',
+    )
+    .join('');
+  return (
+    '<div class="guide-intro">' +
+    header +
+    '<div class="guide-caption"><a href="/earth/countries/credits.json" target="_blank" rel="noreferrer">Temsili fotoğraf · Wikimedia Commons ↗</a></div>' +
+    '<div class="guide-trip"><h2>Öne çıkan duraklar</h2><div class="guide-route">' +
+    route +
+    '</div>' +
+    action +
+    '</div></div>'
+  );
+}
+
+let guideCredits;
+function showCredit(cc) {
+  const el = $('.guide-caption');
+  if (!el) return;
+  if (!guideCredits)
+    guideCredits = fetch('/earth/countries/credits.json')
+      .then((r) => r.json())
+      .catch(() => {
+        guideCredits = null;
+      });
+  guideCredits.then((all) => {
+    const credit = all && all[cc];
+    if (!credit || !el.isConnected) return;
+    el.innerHTML =
+      'Temsili fotoğraf · <a href="https://commons.wikimedia.org/wiki/File:' +
+      esc(credit.file) +
+      '" target="_blank" rel="noreferrer">' +
+      esc(credit.author) +
+      '</a> · <a href="' +
+      esc(credit.terms) +
+      '" target="_blank" rel="noreferrer">' +
+      esc(credit.license) +
+      '</a>';
+  });
+}
+
+// Reproject the same NASA Blue Marble texture used on the globe. Sample a local
+// crop, including a wrap at the date line, and redraw only after a zoom finishes.
+let terrainPhoto;
+function mapRelief(box, projection, w, h) {
+  if (!terrainPhoto) {
+    terrainPhoto = new Image();
+    terrainPhoto.src = '/earth/relief.jpg';
+  }
+  const canvas = document.createElement('canvas');
+  canvas.className = 'guide-terrain';
+  canvas.setAttribute('aria-hidden', 'true');
+  const old = box.querySelector('canvas');
+  if (old) old.remove();
+  box.prepend(canvas);
+  const W = (canvas.width = Math.min(900, w)),
+    H = (canvas.height = Math.min(900, h));
+  const ctx = canvas.getContext('2d');
+  let base = d3.zoomIdentity;
+  let current = base;
+  function transform(t) {
+    current = t;
+    const scale = t.k / base.k;
+    canvas.style.transform =
+      'translate(' + (t.x - base.x * scale) + 'px,' + (t.y - base.y * scale) + 'px) scale(' + scale + ')';
+  }
+  function paint() {
+    if (!canvas.isConnected || !ctx || !terrainPhoto.naturalWidth) return;
+    base = current;
+    const wrap = terrainPhoto.naturalWidth,
+      height = terrainPhoto.naturalHeight;
+    const reference = projection.invert(base.invert([w / 2, h / 2]))[0];
+    const sample = (x, y) => {
+      const [lng, lat] = projection.invert(base.invert([(x * w) / W, (y * h) / H]));
+      const delta = ((lng - reference + 540) % 360) - 180;
+      return [((180 + reference + delta) * wrap) / 360, ((90 - lat) * height) / 180];
+    };
+    // A small mesh avoids a costly inverse projection for each screen pixel.
+    const step = 8,
+      nx = Math.ceil(W / step),
+      ny = Math.ceil(H / step);
+    const mesh = Array.from({ length: ny + 1 }, (_, y) =>
+      Array.from({ length: nx + 1 }, (_, x) => sample(x * step, y * step)),
+    );
+    const flat = mesh.flat();
+    if (flat.some(([x, y]) => !isFinite(x) || !isFinite(y))) return;
+    const xs = flat.map((p) => p[0]),
+      ys = flat.map((p) => p[1]);
+    const left = Math.floor(Math.min(...xs)),
+      top = Math.floor(Math.min(...ys));
+    const width = Math.ceil(Math.max(...xs)) - left + 2,
+      depth = Math.ceil(Math.max(...ys)) - top + 2;
+    const src = document.createElement('canvas');
+    const ratio = Math.min(1, 1800 / Math.max(width, depth));
+    src.width = Math.ceil(width * ratio) + 1;
+    src.height = Math.ceil(depth * ratio) + 1;
+    const s = src.getContext('2d');
+    if (!s) return;
+    s.scale(ratio, ratio);
+    for (const offset of [-wrap, 0, wrap]) s.drawImage(terrainPhoto, offset - left, -top);
+    const tex = s.getImageData(0, 0, src.width, src.height).data;
+    const out = ctx.createImageData(W, H),
+      buf = out.data;
+    for (let y = 0; y < H; y++) {
+      const iy = Math.floor(y / step),
+        fy = (y % step) / step;
+      for (let x = 0; x < W; x++) {
+        const ix = Math.floor(x / step),
+          fx = (x % step) / step;
+        const a = mesh[iy][ix],
+          b = mesh[iy][ix + 1],
+          c = mesh[iy + 1][ix],
+          d = mesh[iy + 1][ix + 1];
+        const u =
+          ((a[0] * (1 - fx) + b[0] * fx) * (1 - fy) + (c[0] * (1 - fx) + d[0] * fx) * fy - left) * ratio;
+        const v =
+          ((a[1] * (1 - fx) + b[1] * fx) * (1 - fy) + (c[1] * (1 - fx) + d[1] * fx) * fy - top) * ratio;
+        const p = (Math.floor(v) * src.width + Math.floor(u)) * 4,
+          target = (y * W + x) * 4;
+        const dx = u % 1,
+          dy = v % 1,
+          q = p + src.width * 4;
+        for (let channel = 0; channel < 3; channel++) {
+          buf[target + channel] =
+            (tex[p + channel] * (1 - dx) + tex[p + 4 + channel] * dx) * (1 - dy) +
+            (tex[q + channel] * (1 - dx) + tex[q + 4 + channel] * dx) * dy;
+        }
+        buf[target + 3] = 255;
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    transform(base);
+  }
+  terrainPhoto
+    .decode()
+    .then(paint)
+    .catch(() => {});
+  return { transform, paint };
+}
+
+// Pin sizes and label positions are screen-relative, independent of map zoom.
+function guidePlot(g, points, proj, box, w, h, cc) {
+  const stops = points.map((p, i) => ({ ...p, i, xy: proj([p.lng, p.lat]) }));
+  const context = g.append('g').attr('class', 'guide-context').attr('aria-hidden', 'true');
+  let towns = [];
+  const known = new Set([...points, ...(D.by[cc] || [])].map((p) => SD.fold(p.n)));
+  load('cities')
+    .then((data) => {
+      if (!context.node().isConnected) return;
+      towns = (data[cc] || [])
+        .filter(([n]) => !known.has(SD.fold(n)))
+        .map(([n, lat, lng]) => ({
+          n,
+          xy: proj([lng, lat]),
+          tw: n.length * 6.5 + 12,
+        }));
+      CP.scale();
+    })
+    .catch(() => {});
+  const layer = g.append('g').attr('class', 'guide-points');
+  const controls = $$('.guide-stop');
+  const marks = layer.selectAll('g').data(stops).join('g').attr('class', 'guide-marker');
+  const leaders = layer
+    .insert('g', ':first-child')
+    .selectAll('line')
+    .data(stops)
+    .join('line')
+    .attr('stroke', '#fff3c5')
+    .attr('stroke-width', 1.4)
+    .attr('vector-effect', 'non-scaling-stroke');
+  marks.append('circle').attr('r', 16);
+  marks.append('circle').attr('r', 10);
+  marks
+    .append('text')
+    .attr('class', 'guide-number')
+    .text((d) => d.i + 1);
+  marks
+    .append('text')
+    .attr('class', 'guide-name')
+    .text((d) => d.n);
+  marks.append('title').text((d) => d.n);
+  marks.each(function (d) {
+    d.label = this.querySelector('.guide-name');
+    d.width = d.label.getComputedTextLength() + 6;
+  });
+  let active = -1;
+  CP.clearFocus = () => {
+    active = -1;
+    controls.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    marks.classed('active', false);
+  };
+  function focus(d) {
+    if (CP.pick) return;
+    active = d.i;
+    controls.forEach((b, i) => b.setAttribute('aria-pressed', String(i === d.i)));
+    marks
+      .classed('active', (p) => p === d)
+      .filter((p) => p === d)
+      .raise();
+    const k = 2.8;
+    const to = d3.zoomIdentity
+      .translate(w / 2, h / 2)
+      .scale(k)
+      .translate(-d.xy[0], -d.xy[1]);
+    const target = CP.svg.interrupt();
+    (reduced() ? target : target.transition().duration(550)).call(CP.zoom.transform, to);
+    if (!wide()) box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'instant' : 'smooth' });
+  }
+  controls.forEach((b, i) => {
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => focus(stops[i]);
+  });
+  marks.on('click', (e, d) => {
+    if (CP.pick) return;
+    e.stopPropagation();
+    focus(d);
+  });
+  return (t, labels) => {
+    const bounds = [];
+    const overlaps = ([x, y, X, Y]) => bounds.some(([a, b, A, B]) => a < X && A > x && b < Y && B > y);
+    const order = [...stops].sort((a, b) => Number(b.i === active) - Number(a.i === active));
+    for (const d of order) {
+      const [u, v] = t.apply(d.xy);
+      d.point = [u, v];
+      // Shift only overlapping badges. A leader line stays anchored at the actual coordinates.
+      for (const [dx, dy] of [
+        [0, 0],
+        [0, -34],
+        [0, 34],
+        [34, 0],
+        [-34, 0],
+      ]) {
+        const x = u + dx,
+          y = v + dy;
+        if (!overlaps([x - 15, y - 15, x + 15, y + 15]) && (dy === 0 || (y > 18 && y < h - 18))) {
+          d.point = [x, y];
+          break;
+        }
+      }
+      const [x, y] = d.point;
+      bounds.push([x - 15, y - 15, x + 15, y + 15]);
+      d.pos = t.invert(d.point);
+    }
+    leaders
+      .attr('x1', (d) => d.xy[0])
+      .attr('y1', (d) => d.xy[1])
+      .attr('x2', (d) => d.pos[0])
+      .attr('y2', (d) => d.pos[1]);
+    marks.attr('transform', (d) => 'translate(' + d.pos.join(',') + ') scale(' + 1 / t.k + ')');
+    for (const d of order) {
+      const [x, y] = d.point;
+      d.label.style.display = 'none';
+      if (x < 0 || y < 0 || x > w || y > h) continue;
+      const width = d.width;
+      for (const [dx, dy] of [
+        [16, 0],
+        [-16 - width, 0],
+        [-width / 2, -24],
+        [-width / 2, 24],
+        [16, 20],
+        [-16 - width, -20],
+      ]) {
+        const rect = [x + dx, y + dy - 10, x + dx + width, y + dy + 10];
+        if (rect[0] < 4 || rect[2] > w - 4 || rect[1] < 3 || rect[3] > h - 3 || overlaps(rect)) continue;
+        bounds.push(rect);
+        d.label.setAttribute('x', dx);
+        d.label.setAttribute('y', dy);
+        d.label.style.display = '';
+        break;
+      }
+    }
+    for (const d of labels) {
+      const x = t.applyX(d.x),
+        y = t.applyY(d.y);
+      if (overlaps([x, y - 8, x + d.tw + 7, y + 8]) || x + d.tw + 7 > w || x < 0) d.el.style.display = 'none';
+      else if (d.el.style.display !== 'none') bounds.push([x - 5, y - 9, x + d.tw + 8, y + 9]);
+    }
+    const visible = [];
+    const limit = t.k < 1.45 ? (w < 420 ? 2 : 4) : 12;
+    for (const town of towns) {
+      const [x, y] = t.apply(town.xy);
+      if (x < 8 || y < 34 || x + town.tw > w - 8 || y > h - 64) continue;
+      const margin = t.k < 1.45 ? 30 : 14;
+      const rect = [x - 10, y - margin, x + town.tw + 10, y + margin];
+      if (overlaps(rect)) continue;
+      bounds.push(rect);
+      visible.push(town);
+      if (visible.length >= limit) break;
+    }
+    context
+      .selectAll('text')
+      .data(visible, (d) => d.n)
+      .join('text')
+      .attr('transform', (d) => 'translate(' + d.xy.join(',') + ') scale(' + 1 / t.k + ')')
+      .text((d) => '· ' + d.n);
+  };
+}
+
 /* ===== ülke sayfası ===== */
 const CP = { cc: null, t: null, sel: -1, pick: false, tmp: null };
 
@@ -2093,8 +2922,12 @@ function renderCountry() {
   const place = (p, planned) => '<div class="pl-i"><span class="gl ' + (planned ? 'p' : p.k === 's' ? 's' : '') + '"></span><span class="nm"><b>' + esc(p.n) + '</b><small>' + placeSub(p, planned) + '</small></span>' + (planned ? '' : '<button class="del" data-edit data-act="delplace" data-id="' + esc(p.id) + '" aria-label="' + esc(p.n) + ' sil">' + I.trash + '</button>') + '</div>';
   const ph = PH.list.filter((p) => p.cc === cc);
   const note = (S.countries[cc] && S.countries[cc].note) || '';
-  let h = '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
-  h += '<div class="cp-grid"><div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
+  CP.guide = countryGuide(cc);
+  v.classList.toggle('guided', !!CP.guide);
+  if (CP.observer) CP.observer.disconnect();
+  let h = CP.guide ? '' : '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
+  h += '<div class="cp-grid">' + (CP.guide ? guideIntro(cc, CP.guide, stPill) : '') + '<div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
+  if (CP.guide) h += '<div class="map-source">NASA Blue Marble · Natural Earth · GeoNames</div>';
   h += '<div class="cp-body">' + journeyLink(cc);
   // durum düğmeleri
   h += '<div class="sec" data-edit><div class="acts">' +
@@ -2131,6 +2964,19 @@ function renderCountry() {
   if ((m.br || []).length) h += '<div class="sec"><div class="sec-h"><h2>Komşular</h2></div><div class="chips nb">' + m.br.filter((b) => M[b]).map((b) => '<button class="chip" data-act="country" data-cc="' + b + '">' + flag(b, 'sm') + esc(M[b].tr) + (status(b) === 'v' ? ' ' + I.check.replace('class="ic"', 'class="ic" style="width:14px;height:14px;color:var(--v3)"') : '') + '</button>').join('') + '</div></div>';
   h += '</div></div>';
   v.innerHTML = h;
+  if (CP.guide) {
+    showCredit(cc);
+    const box = $('#cp-map');
+    if (window.ResizeObserver) {
+      let w = box.clientWidth, h = box.clientHeight;
+      CP.observer = new ResizeObserver(() => {
+        if (!box.isConnected || !box.clientWidth || !box.clientHeight || (w === box.clientWidth && h === box.clientHeight)) return;
+        w = box.clientWidth; h = box.clientHeight;
+        cpMap(cc);
+      });
+      CP.observer.observe(box);
+    }
+  }
   v.scrollTop = 0;
   const hm = S.owner.home;
   if (m.ll) { const km = kmBetween({ lat: hm.lat, lng: hm.lng }, { lat: m.ll[0], lng: m.ll[1] }); $('#cp-dist').textContent = cc === hm.cc ? 'Ev burası' : fmt(km) + ' km · ' + fmt(km / 1.852) + ' dmil'; }
@@ -2148,7 +2994,7 @@ async function cpMap(cc) {
   if (!box) return;
   let ix = null;
   try { ix = await regionIdx(cc); } catch (e) { ix = null; }
-  if (ui.cc !== cc || !$('#cmap')) return;
+  if (ui.cc !== cc || !box.isConnected || !$('#cmap')) return;
   const m = M[cc];
   const r = box.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(200, Math.round(r.height));
   const svg = d3.select('#cmap').attr('viewBox', '0 0 ' + w + ' ' + h);
@@ -2157,7 +3003,11 @@ async function cpMap(cc) {
   let center = m.ll ? [m.ll[1], m.ll[0]] : [0, 0];
   if (own) center = d3.geoCentroid(own);
   const proj = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).clipAngle(150);
-  if (own) proj.fitExtent([[22, 22], [w - 22, h - 34]], own);
+  if (own && CP.guide) {
+    const area = { type: 'FeatureCollection', features: [...own.features,
+      {type: 'Feature', geometry: { type: 'MultiPoint', coordinates: CP.guide.map(p => [p.lng,p.lat]) }}] };
+    proj.fitExtent([[34, 32], [w - 34, h - 68]], area);
+  } else if (own) proj.fitExtent([[22, 22], [w - 22, h - 34]], own);
   else proj.scale(w * 4).translate([w / 2, h / 2]);
   const maxScale = 6371 * 40; // çok küçük adalarda aşırı yakınlaşma olmasın
   if (proj.scale() > maxScale) proj.scale(maxScale).translate([w / 2, h / 2]);
@@ -2169,6 +3019,7 @@ async function cpMap(cc) {
   proj.clipExtent([[-w, -h], [2 * w, 2 * h]]);
   const path = d3.geoPath(proj);
   const g = svg.append('g');
+  const relief = CP.guide ? mapRelief(box, proj, w, h) : null;
   if (WM.feats) g.append('g').selectAll('path').data(WM.feats.filter((f) => f.properties.cc !== cc || !ix)).join('path').attr('class', 'ctx').attr('d', path);
   const mine = (D.by[cc] || []);
   const touched = new Set();
@@ -2180,6 +3031,7 @@ async function cpMap(cc) {
   if (ix) {
     rg = g.append('g').selectAll('path').data(ix.list).join('path').attr('class', (d) => 'rg' + (touched.has(d.i) ? ' on' : planned.has(d.i) ? ' pl' : '')).attr('d', (d) => path(d.f));
   }
+  if (CP.guide && own) g.append('path').attr('class','outline').attr('d', path(own));
   const pins = mine.map((p) => ({ id: p.id, n: p.n, lat: p.lat, lng: p.lng, c: p.k === 's' ? 'ps' : 'pc', pr: p.k === 's' ? 5 : 6 }))
     .concat(stops.map((s, i) => ({ id: 's' + i, n: s.n, lat: s.lat, lng: s.lng, c: 'pp', pr: 3 })));
   const xy = (d) => proj([d.lng, d.lat]) || [-99, -99];
@@ -2190,6 +3042,7 @@ async function cpMap(cc) {
   const labels = pins.map((d) => ({ text: d.n, x: xy(d)[0], y: xy(d)[1], pr: d.pr, anchor: 'start', ok: true, tw: d.n.length * 6.2 + 6, st: d.c === 'pp' ? 'p' : 'v' })).sort((a, b) => b.pr - a.pr);
   lblG.selectAll('text').data(labels).join('text').attr('class', (d) => 'lb city' + (d.st === 'p' ? ' pp' : '')).attr('x', (d) => d.x).attr('y', (d) => d.y).text((d) => d.text).each(function (d) { d.el = this; });
   const tmpG = g.append('g');
+  const guideScale = CP.guide ? guidePlot(g, CP.guide, proj, box, w, h, cc) : null;
   CP.t = d3.zoomIdentity;
   const scale = () => {
     const k = CP.t.k;
@@ -2200,13 +3053,16 @@ async function cpMap(cc) {
     if (spot) spot.attr('r', 11 / k);
     hatchScale('sd-hatch-c', k);
     declutter(labels, CP.t, w, h);
+    if (guideScale) guideScale(CP.t, labels);
+    if (relief) relief.transform(CP.t);
   };
   const zoom = d3.zoom().scaleExtent([0.7, 60]).on('zoom', (ev) => { CP.t = ev.transform; g.attr('transform', ev.transform); scale(); });
-  svg.call(zoom);
+  if (relief) zoom.on('end.relief', relief.paint);
+  svg.call(zoom).property('__zoom', d3.zoomIdentity);
   CP.zoom = zoom; CP.svg = svg; CP.proj = proj; CP.tmpG = tmpG; CP.scale = scale;
   scale();
   const cap = (html) => { const el = $('#cp-cap'); if (el) el.innerHTML = html ? '<span>' + html + '</span>' : ''; };
-  if (ix && ix.list.length > 1) cap('<b>' + touched.size + '/' + ix.list.length + '</b> bölge · bir bölgeye dokun');
+  if (ix && ix.list.length > 1) cap('<b>' + (CP.guide && !touched.size ? ix.list.length : touched.size + '/' + ix.list.length) + '</b> bölge · bir bölgeye dokun');
   svg.on('click', (ev) => {
     if (CP.pick) {
       const p = d3.pointer(ev, svg.node());
@@ -2235,7 +3091,11 @@ async function cpMap(cc) {
     if (p && p._r) row.querySelector('small').innerHTML = placeSub(p, false);
   });
 }
-function cpZoom(f) { if (CP.svg && CP.zoom) (reduced() ? CP.svg : CP.svg.transition().duration(250)).call(f === 0 ? CP.zoom.transform : CP.zoom.scaleBy, f === 0 ? d3.zoomIdentity : f); }
+function cpZoom(f) {
+  if (!CP.svg || !CP.zoom) return;
+  if (f === 0 && CP.guide && CP.clearFocus) CP.clearFocus();
+  (reduced() ? CP.svg : CP.svg.transition().duration(250)).call(f === 0 ? CP.zoom.transform : CP.zoom.scaleBy, f === 0 ? d3.zoomIdentity : f);
+}
 
 function pickToggle(on) {
   CP.pick = on == null ? !CP.pick : on;
@@ -2892,7 +3752,7 @@ function render(cur, fresh) {
   else if (cur === 'album') renderAlbum();
   else if (cur === 'ulke') {
     if (fresh) renderCountry();
-    else { const q = () => (wide() ? $('.cp-body') : $('#v-ulke')); const y = q() ? q().scrollTop : 0; renderCountry(); if (q()) q().scrollTop = y; }
+    else { const q = () => (wide() && !CP.guide ? $('.cp-body') : $('#v-ulke')); const y = q() ? q().scrollTop : 0; renderCountry(); if (q()) q().scrollTop = y; }
   }
 }
 function refresh() {

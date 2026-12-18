@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import { getSettings, getProjects } from '@/lib/supabase';
 import Entry from './Entry';
+import { localPreview } from '@/lib/atlas/server';
 import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
 import TravelLogFrame from './TravelLogFrame';
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 export default async function TravelLogPage() {
   if (!TRAVEL_LOG_ENABLED) notFound();
 
-  const [settings, projects] = await Promise.all([getSettings(), getProjects()]);
+  const [settings, projects] = localPreview ? [null, []] : await Promise.all([getSettings(), getProjects()]);
 
   return (
     // Menü ve uygulama alanı sabit (fixed) durur; sayfanın kendisi kaydırılacak bir şey taşımaz. Yükseklik verilmez:
@@ -43,7 +44,7 @@ export default async function TravelLogPage() {
         <Navigation projects={projects} settings={settings} />
       </Suspense>
       <h1 className="sr-only" lang="tr">Seyir Defteri</h1>
-      {ATLAS_ENABLED ? <Entry /> : <TravelLogFrame />}
+      {ATLAS_ENABLED ? <Entry local={localPreview} /> : <TravelLogFrame />}
     </main>
   );
 }

@@ -18,7 +18,7 @@ const src = (f) => rd(path.join(APP, 'src', f));
 const jsafe = (s) => s.replace(/</g, '\\u003c');
 const mini = (text) => JSON.stringify(JSON.parse(text));
 const tag = (id, json) => `<script type="application/json" id="${id}" data-sd>${jsafe(json)}</script>`;
-const JS = ['shared.js', 'app-core.js', 'app-map.js', 'app-country.js', 'app-views.js', 'app-sync.js', 'app-boot.js'];
+const JS = ['shared.js', 'app-core.js', 'app-map.js', 'country-guide.js', 'app-country.js', 'app-views.js', 'app-sync.js', 'app-boot.js'];
 const BIG = ['world', 'regions', 'cities', 'flags'];
 
 // site: ilk boyamadan önce çalışsın diye <head> içinde, kendi başına küçük bir betik.
@@ -90,7 +90,7 @@ export function build({ variant, seed, photos, photoDir } = {}) {
   const data = [tag('d-countries', mini(rd(path.join(APP, 'data/countries.json')))), tag('seed', JSON.stringify(seed))];
   if (photos.length) data.push(tag('seed-photos', JSON.stringify(photos)));
   if (!site) for (const n of BIG) data.push(tag('d-' + n, mini(rd(path.join(PUB, 'data', n + '.json')))));
-  const css = (site ? src('fonts.css').trimEnd() + '\n' : '') + src('style.css') + (site ? src('skin-sade.css') + src('map-gece.css') : ''); // sade görünüm ve gece haritası yalnızca site sürümünde
+  const css = (site ? src('fonts.css').trimEnd() + '\n' : '') + src('style.css') + (site ? src('skin-sade.css') + src('map-gece.css') + src('country-guide.css') : ''); // sade görünüm ve gece haritası yalnızca site sürümünde
   const js = "(function(){'use strict';\n" + JS.map(src).join('\n') + '\n})();';
   return fill(src('template.html'), {
     '<html lang="tr">': HTML[variant],

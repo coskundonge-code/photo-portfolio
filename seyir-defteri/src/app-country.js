@@ -12,8 +12,12 @@ function renderCountry() {
   const place = (p, planned) => '<div class="pl-i"><span class="gl ' + (planned ? 'p' : p.k === 's' ? 's' : '') + '"></span><span class="nm"><b>' + esc(p.n) + '</b><small>' + placeSub(p, planned) + '</small></span>' + (planned ? '' : '<button class="del" data-edit data-act="delplace" data-id="' + esc(p.id) + '" aria-label="' + esc(p.n) + ' sil">' + I.trash + '</button>') + '</div>';
   const ph = PH.list.filter((p) => p.cc === cc);
   const note = (S.countries[cc] && S.countries[cc].note) || '';
-  let h = '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
-  h += '<div class="cp-grid"><div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
+  CP.guide = countryGuide(cc);
+  v.classList.toggle('guided', !!CP.guide);
+  if (CP.observer) CP.observer.disconnect();
+  let h = CP.guide ? '' : '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
+  h += '<div class="cp-grid">' + (CP.guide ? guideIntro(cc, CP.guide, stPill) : '') + '<div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
+  if (CP.guide) h += '<div class="map-source">NASA Blue Marble · Natural Earth · GeoNames</div>';
   h += '<div class="cp-body">' + journeyLink(cc);
   // durum düğmeleri
   h += '<div class="sec" data-edit><div class="acts">' +
@@ -50,6 +54,19 @@ function renderCountry() {
   if ((m.br || []).length) h += '<div class="sec"><div class="sec-h"><h2>Komşular</h2></div><div class="chips nb">' + m.br.filter((b) => M[b]).map((b) => '<button class="chip" data-act="country" data-cc="' + b + '">' + flag(b, 'sm') + esc(M[b].tr) + (status(b) === 'v' ? ' ' + I.check.replace('class="ic"', 'class="ic" style="width:14px;height:14px;color:var(--v3)"') : '') + '</button>').join('') + '</div></div>';
   h += '</div></div>';
   v.innerHTML = h;
+  if (CP.guide) {
+    showCredit(cc);
+    const box = $('#cp-map');
+    if (window.ResizeObserver) {
+      let w = box.clientWidth, h = box.clientHeight;
+      CP.observer = new ResizeObserver(() => {
+        if (!box.isConnected || !box.clientWidth || !box.clientHeight || (w === box.clientWidth && h === box.clientHeight)) return;
+        w = box.clientWidth; h = box.clientHeight;
+        cpMap(cc);
+      });
+      CP.observer.observe(box);
+    }
+  }
   v.scrollTop = 0;
   const hm = S.owner.home;
   if (m.ll) { const km = kmBetween({ lat: hm.lat, lng: hm.lng }, { lat: m.ll[0], lng: m.ll[1] }); $('#cp-dist').textContent = cc === hm.cc ? 'Ev burası' : fmt(km) + ' km · ' + fmt(km / 1.852) + ' dmil'; }
@@ -67,7 +84,7 @@ async function cpMap(cc) {
   if (!box) return;
   let ix = null;
   try { ix = await regionIdx(cc); } catch (e) { ix = null; }
-  if (ui.cc !== cc || !$('#cmap')) return;
+  if (ui.cc !== cc || !box.isConnected || !$('#cmap')) return;
   const m = M[cc];
   const r = box.getBoundingClientRect(), w = Math.max(200, Math.round(r.width)), h = Math.max(200, Math.round(r.height));
   const svg = d3.select('#cmap').attr('viewBox', '0 0 ' + w + ' ' + h);
@@ -76,7 +93,11 @@ async function cpMap(cc) {
   let center = m.ll ? [m.ll[1], m.ll[0]] : [0, 0];
   if (own) center = d3.geoCentroid(own);
   const proj = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).clipAngle(150);
-  if (own) proj.fitExtent([[22, 22], [w - 22, h - 34]], own);
+  if (own && CP.guide) {
+    const area = { type: 'FeatureCollection', features: [...own.features,
+      {type: 'Feature', geometry: { type: 'MultiPoint', coordinates: CP.guide.map(p => [p.lng,p.lat]) }}] };
+    proj.fitExtent([[34, 32], [w - 34, h - 68]], area);
+  } else if (own) proj.fitExtent([[22, 22], [w - 22, h - 34]], own);
   else proj.scale(w * 4).translate([w / 2, h / 2]);
   const maxScale = 6371 * 40; // çok küçük adalarda aşırı yakınlaşma olmasın
   if (proj.scale() > maxScale) proj.scale(maxScale).translate([w / 2, h / 2]);
@@ -88,6 +109,7 @@ async function cpMap(cc) {
   proj.clipExtent([[-w, -h], [2 * w, 2 * h]]);
   const path = d3.geoPath(proj);
   const g = svg.append('g');
+  const relief = CP.guide ? mapRelief(box, proj, w, h) : null;
   if (WM.feats) g.append('g').selectAll('path').data(WM.feats.filter((f) => f.properties.cc !== cc || !ix)).join('path').attr('class', 'ctx').attr('d', path);
   const mine = (D.by[cc] || []);
   const touched = new Set();
@@ -99,6 +121,7 @@ async function cpMap(cc) {
   if (ix) {
     rg = g.append('g').selectAll('path').data(ix.list).join('path').attr('class', (d) => 'rg' + (touched.has(d.i) ? ' on' : planned.has(d.i) ? ' pl' : '')).attr('d', (d) => path(d.f));
   }
+  if (CP.guide && own) g.append('path').attr('class','outline').attr('d', path(own));
   const pins = mine.map((p) => ({ id: p.id, n: p.n, lat: p.lat, lng: p.lng, c: p.k === 's' ? 'ps' : 'pc', pr: p.k === 's' ? 5 : 6 }))
     .concat(stops.map((s, i) => ({ id: 's' + i, n: s.n, lat: s.lat, lng: s.lng, c: 'pp', pr: 3 })));
   const xy = (d) => proj([d.lng, d.lat]) || [-99, -99];
@@ -109,6 +132,7 @@ async function cpMap(cc) {
   const labels = pins.map((d) => ({ text: d.n, x: xy(d)[0], y: xy(d)[1], pr: d.pr, anchor: 'start', ok: true, tw: d.n.length * 6.2 + 6, st: d.c === 'pp' ? 'p' : 'v' })).sort((a, b) => b.pr - a.pr);
   lblG.selectAll('text').data(labels).join('text').attr('class', (d) => 'lb city' + (d.st === 'p' ? ' pp' : '')).attr('x', (d) => d.x).attr('y', (d) => d.y).text((d) => d.text).each(function (d) { d.el = this; });
   const tmpG = g.append('g');
+  const guideScale = CP.guide ? guidePlot(g, CP.guide, proj, box, w, h, cc) : null;
   CP.t = d3.zoomIdentity;
   const scale = () => {
     const k = CP.t.k;
@@ -119,13 +143,16 @@ async function cpMap(cc) {
     if (spot) spot.attr('r', 11 / k);
     hatchScale('sd-hatch-c', k);
     declutter(labels, CP.t, w, h);
+    if (guideScale) guideScale(CP.t, labels);
+    if (relief) relief.transform(CP.t);
   };
   const zoom = d3.zoom().scaleExtent([0.7, 60]).on('zoom', (ev) => { CP.t = ev.transform; g.attr('transform', ev.transform); scale(); });
-  svg.call(zoom);
+  if (relief) zoom.on('end.relief', relief.paint);
+  svg.call(zoom).property('__zoom', d3.zoomIdentity);
   CP.zoom = zoom; CP.svg = svg; CP.proj = proj; CP.tmpG = tmpG; CP.scale = scale;
   scale();
   const cap = (html) => { const el = $('#cp-cap'); if (el) el.innerHTML = html ? '<span>' + html + '</span>' : ''; };
-  if (ix && ix.list.length > 1) cap('<b>' + touched.size + '/' + ix.list.length + '</b> bölge · bir bölgeye dokun');
+  if (ix && ix.list.length > 1) cap('<b>' + (CP.guide && !touched.size ? ix.list.length : touched.size + '/' + ix.list.length) + '</b> bölge · bir bölgeye dokun');
   svg.on('click', (ev) => {
     if (CP.pick) {
       const p = d3.pointer(ev, svg.node());
@@ -154,7 +181,11 @@ async function cpMap(cc) {
     if (p && p._r) row.querySelector('small').innerHTML = placeSub(p, false);
   });
 }
-function cpZoom(f) { if (CP.svg && CP.zoom) (reduced() ? CP.svg : CP.svg.transition().duration(250)).call(f === 0 ? CP.zoom.transform : CP.zoom.scaleBy, f === 0 ? d3.zoomIdentity : f); }
+function cpZoom(f) {
+  if (!CP.svg || !CP.zoom) return;
+  if (f === 0 && CP.guide && CP.clearFocus) CP.clearFocus();
+  (reduced() ? CP.svg : CP.svg.transition().duration(250)).call(f === 0 ? CP.zoom.transform : CP.zoom.scaleBy, f === 0 ? d3.zoomIdentity : f);
+}
 
 function pickToggle(on) {
   CP.pick = on == null ? !CP.pick : on;
