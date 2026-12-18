@@ -8,8 +8,7 @@ import { contactMessage } from '@/lib/contact';
 //   200 { ok: true }      mesaj alındı
 //   429 { error: 'limit'} kısa sürede çok fazla mesaj
 //   503 { off: true }     mesaj tablosu henüz kurulmadı → form eskisi gibi e-posta taslağı açar
-// Botlara karşı: gizli "website" alanı dolu gelirse ya da form 3 saniyeden kısa sürede gönderilirse
-// mesaj kaydedilmez ama başarılı görünür (bot tekrar denemesin).
+// The honeypot and database rate limits also cover autofill and fast submissions.
 export const dynamic = 'force-dynamic';
 
 const MAX_BODY = 20_000;
@@ -18,7 +17,6 @@ const reply = (body: object, status = 200) => NextResponse.json(body, { status, 
 
 const body = contactMessage.extend({
   website: z.string().max(200).optional(),
-  elapsed: z.number().nonnegative().optional(),
 });
 
 // IP adresi saklanmaz: yalnızca gün içinde değişmeyen, geri çevrilemez bir özeti sıklık sınırı için kullanılır.
@@ -50,7 +48,7 @@ export async function POST(request: Request) {
   const parsed = body.safeParse(raw);
   if (!parsed.success) return reply({ error: 'bicim' }, 400);
   const m = parsed.data;
-  if (m.website || (m.elapsed !== undefined && m.elapsed < 3000)) return reply({ ok: true });
+  if (m.website) return reply({ error: 'bicim' }, 400);
 
   const db = anonClient();
   if (!db) return reply({ off: true }, 503);
@@ -64,5 +62,5 @@ export async function POST(request: Request) {
   });
   if (error) return isMissingTable(error.code) ? reply({ off: true }, 503) : reply({ error: 'kayit' }, 502);
   if (data === 'limit') return reply({ error: 'limit' }, 429);
-  return reply({ ok: true });
+  return data === 'ok' ? reply({ ok: true }) : reply({ error: 'kayit' }, 502);
 }

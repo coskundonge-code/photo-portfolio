@@ -30,17 +30,9 @@ revoke all on table public.contact_messages from public, anon, authenticated;
 grant select, delete on table public.contact_messages to authenticated;
 grant update (read_at) on table public.contact_messages to authenticated;
 
-do $$
-declare
-    p record;
-begin
-    for p in
-        select policyname from pg_policies
-        where  schemaname = 'public' and tablename = 'contact_messages'
-    loop
-        execute format('drop policy %I on public.contact_messages', p.policyname);
-    end loop;
-end $$;
+drop policy if exists "contact_messages admin read" on public.contact_messages;
+drop policy if exists "contact_messages admin mark read" on public.contact_messages;
+drop policy if exists "contact_messages admin delete" on public.contact_messages;
 
 create policy "contact_messages admin read" on public.contact_messages
     for select to authenticated
@@ -56,7 +48,11 @@ create policy "contact_messages admin delete" on public.contact_messages
     using ((select public.is_admin()));
 
 -- Mesajı ekler. Döner: 'ok' ya da sınır aşıldıysa 'limit'. Geçersiz alanlar hata verir (22023).
-create or replace function public.contact_message_send(
+create schema if not exists contact_private;
+revoke all on schema contact_private from public, anon, authenticated;
+grant usage on schema contact_private to anon, authenticated;
+
+create or replace function contact_private.submit_message(
     p_name text, p_email text, p_subject text, p_message text, p_lang text, p_sender text
 )
 returns text
@@ -83,6 +79,21 @@ begin
     values (btrim(p_name), btrim(p_email), p_subject, btrim(p_message), coalesce(p_lang, 'tr'), p_sender);
     return 'ok';
 end;
+$$;
+
+revoke all on function contact_private.submit_message(text, text, text, text, text, text) from public;
+grant execute on function contact_private.submit_message(text, text, text, text, text, text) to anon, authenticated;
+
+-- The Data API exposes only the restricted submission operation, never a privileged function.
+create or replace function public.contact_message_send(
+    p_name text, p_email text, p_subject text, p_message text, p_lang text, p_sender text
+)
+returns text
+language sql
+security invoker
+set search_path = ''
+as $$
+    select contact_private.submit_message(p_name, p_email, p_subject, p_message, p_lang, p_sender);
 $$;
 
 revoke all on function public.contact_message_send(text, text, text, text, text, text) from public;

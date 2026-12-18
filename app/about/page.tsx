@@ -78,28 +78,14 @@ export default function AboutPage() {
                 {t('about.title')}
               </h1>
 
-              <div className="prose prose-neutral max-w-none">
-                {language === 'en' ? (
-                  <div
-                    className="text-neutral-600 leading-relaxed space-y-6"
-                    dangerouslySetInnerHTML={{
-                      __html: t('about.bioText').replace(/\n/g, '<br/><br/>')
-                    }}
-                  />
-                ) : settings?.about_text ? (
-                  <div
-                    className="text-neutral-600 leading-relaxed space-y-6"
-                    dangerouslySetInnerHTML={{
-                      __html: settings.about_text.replace(/\n/g, '<br/><br/>')
-                    }}
-                  />
-                ) : (
-                  <div className="text-neutral-600 leading-relaxed space-y-6">
-                    <p>{t('about.defaultText1')}</p>
-                    <p>{t('about.defaultText2')}</p>
-                    <p>{t('about.defaultText3')}</p>
-                  </div>
-                )}
+              <div className="prose prose-neutral max-w-none text-neutral-600 leading-relaxed space-y-6">
+                {(language === 'en'
+                  ? t('about.bioText')
+                  : settings?.about_text?.trim() ||
+                    [t('about.defaultText1'), t('about.defaultText2'), t('about.defaultText3')].join('\n')
+                ).split(/\r?\n/).filter((p) => p.trim()).map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
               </div>
 
               {/* İletişim Bilgileri */}

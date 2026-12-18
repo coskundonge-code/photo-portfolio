@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { getSettings } from '@/lib/supabase';
@@ -31,7 +31,6 @@ export default function ContactPage() {
 
   const [status, setStatus] = useState<Status>('idle');
   const [draft, setDraft] = useState('');
-  const shownAt = useRef(Date.now());
 
   // Mesaj sunucuya gider ve yönetim panelindeki "Mesajlar" bölümüne düşer. Mesaj kaydı henüz
   // kurulmadıysa (veritabanı adımı yapılmadıysa) form eskisi gibi e-posta taslağı açar.
@@ -57,7 +56,6 @@ export default function ContactPage() {
           message: field('message'),
           lang: language === 'en' ? 'en' : 'tr',
           website: field('website'),
-          elapsed: Date.now() - shownAt.current,
         }),
       });
       if (response.ok) {
@@ -258,10 +256,7 @@ export default function ContactPage() {
                   <p className="text-neutral-700 leading-relaxed mb-4">{t('contact.sent')}</p>
                   <button
                     type="button"
-                    onClick={() => {
-                      shownAt.current = Date.now();
-                      setStatus('idle');
-                    }}
+                    onClick={() => setStatus('idle')}
                     className="text-sm underline"
                   >
                     {t('contact.sendAnother')}
