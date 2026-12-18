@@ -357,13 +357,6 @@ body:has(.at-dialog[open]) {
 .at-trail {
   scroll-margin-top: 80px;
 }
-.at-tabs {
-  display: flex;
-  align-items: stretch;
-  gap: clamp(20px, 3vw, 55px);
-  border-bottom: 1px solid var(--rule);
-}
-.at-tabs button,
 .at-heading button,
 .at-heading a,
 .at-crumb a,
@@ -377,23 +370,6 @@ body:has(.at-dialog[open]) {
   gap: 9px;
   font-size: 14px;
   font-weight: 500;
-}
-.at-tabs button {
-  padding: 23px 0 21px;
-  color: #5e6b70;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-}
-.at-tabs button[aria-pressed='true'],
-.at-tabs button:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.at-tabs .at-time {
-  margin-left: auto;
-}
-.at-time span {
-  font-size: 18px;
 }
 .at-heading {
   display: flex;
@@ -696,115 +672,6 @@ body:has(.at-dialog[open]) {
   align-items: center;
   margin-top: 6px;
 }
-.at-film[open] {
-  background: #0c1d2a;
-  color: #fffffa;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 0 3% 24px;
-  height: 100dvh;
-}
-.at-filmbar,
-.at-filmbar > div:last-child {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.at-filmbar button {
-  background: #ffffff16;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-.at-filmbar button:nth-child(2) {
-  background: var(--gold);
-  color: var(--ink);
-}
-.at-filmbar small,
-.at-film .at-crumb {
-  font: 12px var(--mono);
-  color: var(--gold);
-}
-.at-filmbar h3 {
-  font-size: 46px;
-  margin: 8px 0 0;
-}
-.at-filmbar p {
-  opacity: 0.85;
-  margin-top: 6px;
-}
-.at-screen {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-.at-screen > div {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-}
-.at-screen > div > .at-map {
-  width: min(100%, 100vh);
-  max-height: 100%;
-}
-.at-screen.has-frame > div {
-  inset: auto auto 0 0;
-  display: block;
-  width: min(29%, 390px);
-  z-index: 2;
-  box-shadow: 0 4px 18px #0003;
-}
-.at-screen > img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  animation: at-in 0.65s ease-out;
-}
-@keyframes at-in {
-  from {
-    opacity: 0.2;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@media (max-width: 600px) {
-  .at-filmbar h3 {
-    font-size: 32px;
-  }
-  .at-filmbar small {
-    font-size: 10px;
-  }
-  .at-filmbar button {
-    width: 40px;
-    height: 40px;
-  }
-  .at-filmbar {
-    flex-wrap: wrap;
-  }
-  .at-screen.has-frame > div {
-    width: 40%;
-  }
-  .at-filmbar > div:last-child {
-    margin: auto;
-  }
-  .at-filmbar > div:first-child {
-    width: 100%;
-    text-align: center;
-  }
-  .at-crumb span {
-    font-size: 11px;
-  }
-  .at-screen.has-frame .at-osm {
-    font-size: 9px;
-  }
-}
 .at-caption {
   text-align: center;
   padding: 18px 0;
@@ -1022,8 +889,7 @@ body:has(.at-dialog[open]) {
   margin: 26px 0;
   max-width: 100%;
 }
-.at-next,
-.at-summary {
+.at-next {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4vw;
@@ -1031,26 +897,6 @@ body:has(.at-dialog[open]) {
 .at-next a {
   justify-content: space-between;
   font: 500 34px var(--ser);
-}
-.at-summary {
-  margin: 38px 0;
-}
-.at-summary h3 {
-  margin-bottom: 16px;
-}
-.at-summary section div {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.at-summary progress,
-.at-summary b {
-  margin-left: auto;
-  accent-color: #387771;
-  width: 36%;
-  text-align: right;
 }
 .at .at-foot {
   padding: 28px 0 40px;
@@ -1127,9 +973,6 @@ body:has(.at-dialog[open]) {
   .at-directory {
     grid-template-columns: 1fr 1fr;
   }
-  .at-tabs {
-    gap: 24px;
-  }
   .at-legend {
     font-size: 11px;
   }
@@ -1140,15 +983,6 @@ body:has(.at-dialog[open]) {
 @media (max-width: 800px) {
   .at {
     --space: 21px;
-  }
-  .at-tabs {
-    gap: 21px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .at-tabs button {
-    font-size: 13px;
-    gap: 6px;
   }
   .at-legend {
     bottom: 18px;
@@ -1305,9 +1139,6 @@ body:has(.at-dialog[open]) {
   .at-metrics > div {
     padding: 16px;
   }
-  .at-summary {
-    grid-template-columns: 1fr;
-  }
   .at-album {
     grid-template-columns: 1fr 1fr;
   }
@@ -1408,21 +1239,6 @@ body:has(.at-dialog[open]) {
     font-size: 22px;
     min-width: 143px;
     padding: 8px 34px 9px 11px;
-  }
-  .at-tabs {
-    display: grid;
-    grid-template-columns: repeat(5, auto);
-    gap: 3px;
-    justify-content: space-between;
-  }
-  .at-tabs button {
-    flex-direction: column;
-    font-size: 11px;
-    padding: 14px 0;
-    gap: 6px;
-  }
-  .at-time span {
-    line-height: 17px;
   }
   .at-line {
     gap: 12px;
@@ -1555,9 +1371,6 @@ body:has(.at-dialog[open]) {
   }
   .at-tools button {
     width: 31px;
-  }
-  .at-tabs button {
-    font-size: 10px;
   }
   .at-heading button {
     font-size: 11px;

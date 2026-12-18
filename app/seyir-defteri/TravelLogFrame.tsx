@@ -101,8 +101,28 @@ function UrgentWork({
   return null;
 }
 
-export default function TravelLogFrame() {
+type FrameProps = { journeys?: string; onSection?: (hash: string) => void };
+
+export default function TravelLogFrame({ journeys, onSection }: FrameProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // The embedded map pushes history entries itself. A parent hashchange alone misses these.
+  useEffect(() => {
+    if (!onSection) return;
+    const frame = frameRef.current;
+    const update = () => onSection(window.location.hash);
+    const listen = () => {
+      update();
+      frame?.contentWindow?.addEventListener('hashchange', update);
+    };
+    listen();
+    frame?.addEventListener('load', listen);
+    return () => {
+      frame?.removeEventListener('load', listen);
+      frame?.contentWindow?.removeEventListener('hashchange', update);
+    };
+  }, [onSection]);
+
   const seenRef = useRef<Seen>(null);
   const urgentRef: Urgent = useRef(null);
 
@@ -138,12 +158,13 @@ export default function TravelLogFrame() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-16 lg:top-20 z-0 bg-white">
+    <div className={journeys ? 'sd-classic-frame' : 'fixed inset-x-0 bottom-0 top-16 lg:top-20 z-0 bg-white'}>
       <iframe
         ref={frameRef}
         src={APP_SRC}
         title="Seyir Defteri"
         data-sd-host=""
+        data-sd-atlas={journeys}
         className="block w-full h-full border-0"
       />
       {/* Suspense: bu küçük parça yalnızca tarayıcıda çalışır; çerçeve sunucudan gelen sayfada kalır */}

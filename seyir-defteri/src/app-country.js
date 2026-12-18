@@ -14,7 +14,7 @@ function renderCountry() {
   const note = (S.countries[cc] && S.countries[cc].note) || '';
   let h = '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
   h += '<div class="cp-grid"><div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
-  h += '<div class="cp-body">';
+  h += '<div class="cp-body">' + journeyLink(cc);
   // durum düğmeleri
   h += '<div class="sec" data-edit><div class="acts">' +
     (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +

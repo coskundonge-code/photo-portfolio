@@ -8,10 +8,7 @@ import {
   X,
   ChevronRight,
   Compass,
-  Camera,
-  Globe2,
-  MapPinned,
-  BarChart3,
+  History,
   MapPin,
   Play,
   Pause,
@@ -19,9 +16,7 @@ import {
 import { useLanguage } from '@/lib/language';
 import {
   Book,
-  Lang,
   Log,
-  Place,
   byCode,
   ccList,
   continent,
@@ -29,7 +24,6 @@ import {
   atlas,
   root,
   order,
-  word,
   cover,
   picture,
   placeName,
@@ -37,16 +31,16 @@ import {
   stops,
   portfolio,
   certified,
-  days,
-  distance,
   tags,
   world,
   orderedStops,
-  heritageID,
 } from '@/lib/atlas/model';
 import MapView from './Map';
 import Country, { Album } from './Country';
 import './atlas.css';
+import { TravelNav, groups, useOwnerMenu } from './TravelNav';
+import Report from './Report';
+import PhotoFilm from './PhotoFilm';
 
 type Props = { cc?: string; book: Book; log: Log; local?: boolean };
 export function useLang() {
@@ -56,13 +50,6 @@ export function useLang() {
   return mounted ? language : 'tr';
 }
 
-const groups = ['trips', 'countries', 'album', 'stats'] as const;
-const nav = [
-  word('Yolculuklar', 'Journeys'),
-  word('Ülkeler', 'Countries'),
-  word('Fotoğraflar', 'Photographs'),
-  word('Karne', 'Statistics'),
-];
 export default function Atlas({ cc, book, log, local }: Props) {
   const l = useLang(),
     tr = l === 'tr';
@@ -71,22 +58,31 @@ export default function Atlas({ cc, book, log, local }: Props) {
     [filter, region] = useState(''),
     [tag, category] = useState(''),
     [popup, show] = useState(false);
-  const [owner, setOwner] = useState(false),
+  const owner = useOwnerMenu(),
     [scope, setScope] = useState(false),
     [draft, loadDraft] = useState<Book>();
   const [year, chooseYear] = useState(''),
     [auto, roll] = useState(false),
     [all, setAll] = useState(false);
-  const results = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (cc) return;
     const follow = () => {
       const n = groups.findIndex((s) => '#' + s === location.hash);
       view(Math.max(0, n));
-      if (n >= 0) results.current?.scrollIntoView({ behavior: 'instant' });
+      setScope(false);
+      roll(false);
+      chooseYear('');
+      if (n >= 0) window.scrollTo({ top: 0, behavior: 'instant' });
     };
     follow();
     window.addEventListener('hashchange', follow);
-    setOwner(localStorage.getItem('adminAuth') === 'true');
+    window.addEventListener('popstate', follow);
+    return () => {
+      window.removeEventListener('hashchange', follow);
+      window.removeEventListener('popstate', follow);
+    };
+  }, [cc]);
+  useEffect(() => {
     if (local) {
       const lang = new URLSearchParams(location.search).get('dil');
       if (lang === 'tr' || lang === 'en') useLanguage.getState().setLanguage(lang);
@@ -96,7 +92,6 @@ export default function Atlas({ cc, book, log, local }: Props) {
         if (p) loadDraft(JSON.parse(p));
       } catch {}
     }
-    return () => window.removeEventListener('hashchange', follow);
   }, [local]);
   if (draft) book = { ...book, ...draft };
   const codes = ccList(log),
@@ -158,32 +153,43 @@ export default function Atlas({ cc, book, log, local }: Props) {
   const grid = (limit?: number) => (
     <div className="at-directory">
       {hits.slice(0, limit).map(({ c, ps, match }) => (
-        <Link
-          key={c}
-          href={
-            codes.includes(c)
-              ? href(c) + (match.length === 1 ? '?durak=' + encodeURIComponent(match[0].id) + '#rota' : '')
-              : root + '#ulke-' + c.toLowerCase()
-          }
-        >
-          <span className="at-code">{c}</span>
-          <span>
-            <strong>{byCode[c][l]}</strong>
-            <small>
-              {match.length
-                ? match.map((p) => placeName(p, l)).join(' · ')
-                : [
-                    continent[byCode[c].k][l],
-                    ps.length
-                      ? ps.length + ' ' + (tr ? 'durak' : ps.length === 1 ? 'stop' : 'stops')
-                      : tr
-                        ? 'Henüz gidilmedi'
-                        : 'Not visited',
-                  ].join(' · ')}
-            </small>
-          </span>
-          <ChevronRight size={16} />
-        </Link>
+        <div className="at-country-choice" key={c}>
+          <a
+            href={
+              codes.includes(c)
+                ? href(c) + (match.length === 1 ? '?durak=' + encodeURIComponent(match[0].id) + '#rota' : '')
+                : root + '#ulke-' + c.toLowerCase()
+            }
+          >
+            <span className="at-code">{c}</span>
+            <span>
+              <strong>{byCode[c][l]}</strong>
+              <small>
+                {match.length
+                  ? match.map((p) => placeName(p, l)).join(' · ')
+                  : [
+                      continent[byCode[c].k][l],
+                      ps.length
+                        ? ps.length + ' ' + (tr ? 'durak' : ps.length === 1 ? 'stop' : 'stops')
+                        : tr
+                          ? 'Henüz gidilmedi'
+                          : 'Not visited',
+                    ].join(' · ')}
+              </small>
+            </span>
+            <ChevronRight size={16} />
+          </a>
+          {!popup && codes.includes(c) && (
+            <a
+              className="at-regional-icon"
+              href={root + '#ulke-' + c.toLowerCase()}
+              title={tr ? 'Bölge haritası' : 'Regional map'}
+              aria-label={byCode[c][l] + (tr ? ' bölge haritası' : ' regional map')}
+            >
+              <MapPin size={17} />
+            </a>
+          )}
+        </div>
       ))}
       {!hits.length && <p>{tr ? 'Eşleşen yer bulunamadı.' : 'No matching places.'}</p>}
     </div>
@@ -211,131 +217,143 @@ export default function Atlas({ cc, book, log, local }: Props) {
     region('');
     setAll(false);
     view(i);
-    history.replaceState(history.state, '', location.pathname + location.search + '#' + groups[i]);
-    results.current?.scrollIntoView();
+    setScope(false);
+    roll(false);
+    chooseYear('');
+    category('');
+    const hash = i ? '#' + groups[i] : '';
+    if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
   return (
     <main className="at" lang={l}>
+      <TravelNav active={cc ? 'countries' : groups[tab]} l={l} owner={owner} jump={cc ? undefined : jump}>
+        {!cc && tab === 0 && years.length > 0 ? (
+          <button
+            className="at-time"
+            aria-expanded={scope}
+            aria-label={tr ? 'Zaman çizelgesi' : 'Timeline'}
+            title={tr ? 'Zaman çizelgesi' : 'Timeline'}
+            onClick={() => {
+              setScope(!scope);
+              chooseYear('');
+              roll(false);
+            }}
+          >
+            <History size={17} />
+            <span>{tr ? 'Zaman çizelgesi' : 'Timeline'}</span>
+          </button>
+        ) : cc ? (
+          <a href={root + '#ulke-' + cc.toLowerCase()} aria-label={tr ? 'Bölge haritası' : 'Regional map'}>
+            <MapPin size={16} />
+            <span>{tr ? 'Bölge haritası' : 'Regional map'}</span>
+          </a>
+        ) : undefined}
+      </TravelNav>
       {cc ? (
         <Country {...{ cc, book, log, l }} />
       ) : (
         <>
-          <section className="at-hero">
-            <div className="at-wrap at-stage">
-              <div className="at-intro">
-                <div className="at-micro">
-                  <Compass strokeWidth={1.25} size={23} />
-                  <i />
-                  {tr ? 'Fotoğraf atlası' : 'Photography atlas'}
+          {tab === 0 && (
+            <>
+              {scope && (
+                <div className="at-wrap">
+                  <section className="at-line">
+                    <div className="at-filters">
+                      <button
+                        aria-label={tr ? 'Yılları oynat' : 'Play years'}
+                        onClick={() => {
+                          if (!auto) {
+                            chooseYear(years[0]);
+                            window.scrollTo({ top: 0 });
+                          }
+                          roll(!auto);
+                        }}
+                      >
+                        {auto ? <Pause size={16} /> : <Play size={16} />}
+                      </button>
+                      {['', ...years].map((y) => (
+                        <button
+                          key={y}
+                          aria-pressed={year === y}
+                          onClick={() => {
+                            roll(false);
+                            chooseYear(y);
+                            if (y) window.scrollTo({ top: 0 });
+                          }}
+                        >
+                          {y || (tr ? 'Tümü' : 'All')}
+                        </button>
+                      ))}
+                    </div>
+                    <div>
+                      {(
+                        yearCountries ||
+                        Array.from(
+                          new Set([
+                            ...frames.filter((f) => f.date).map((f) => f.cc!),
+                            ...trips.map((t) => t.cc),
+                          ]),
+                        )
+                      ).map((c) => (
+                        <Link key={c} href={href(c)}>
+                          {byCode[c]?.[l]} ↗{' '}
+                        </Link>
+                      ))}
+                      <small>
+                        {tr ? 'Yalnız tarihli çekimler ve geziler.' : 'Includes only dated photos and trips.'}
+                      </small>
+                    </div>
+                  </section>
                 </div>
-                <h1>
-                  {tr ? 'Seyir' : 'Travel'} <em>{tr ? 'Defteri' : 'Log'}</em>
-                </h1>
-                <div className="at-counts">
-                  {[
-                    [codes.length, tr ? 'Ülke ve bölge' : 'Countries & territories'],
-                    [log.places.filter((p) => p.k === 'c').length, tr ? 'Şehir' : 'Cities'],
-                    [log.places.filter((p) => p.k !== 'c').length, tr ? 'Yer' : 'Places'],
-                  ].map(([n, t]) => (
-                    <button
-                      key={t}
-                      onClick={() => jump(t === (tr ? 'Ülke ve bölge' : 'Countries & territories') ? 1 : 3)}
-                    >
-                      <b>{n}</b>
-                      {t}
-                    </button>
-                  ))}
-                </div>
-                <button
-                  className="at-search"
-                  onClick={() => {
-                    region('');
-                    setAll(false);
-                    search('');
-                    show(true);
-                    dialog.current?.showModal();
-                  }}
-                >
-                  <Search size={18} />
-                  {tr ? 'Ülke, şehir veya yer ara' : 'Find a country, city or place'}
-                  <ArrowRight size={17} />
-                </button>
-              </div>
-              <MapView {...{ log, book, l, year }} years={yearCountries} />
-            </div>
-          </section>
-          <div ref={results} className="at-wrap at-results">
-            <div className="at-tabs">
-              {nav.map((name, i) => {
-                const I = [MapPinned, Globe2, Camera, BarChart3][i];
-                return (
-                  <button type="button" aria-pressed={tab === i} onClick={() => jump(i)} key={i}>
-                    <I size={17} />
-                    {name[l]}
-                  </button>
-                );
-              })}
-              {years.length > 0 && (
-                <button
-                  className="at-time"
-                  aria-expanded={scope}
-                  onClick={() => {
-                    setScope(!scope);
-                    chooseYear('');
-                    roll(false);
-                  }}
-                >
-                  <span>◷</span>
-                  {tr ? 'Zaman çizelgesi' : 'Timeline'}
-                </button>
               )}
-            </div>
-            {scope && (
-              <section className="at-line">
-                <div className="at-filters">
-                  <button
-                    aria-label={tr ? 'Yılları oynat' : 'Play years'}
-                    onClick={() => {
-                      if (!auto) {
-                        chooseYear(years[0]);
-                        window.scrollTo({ top: 0 });
-                      }
-                      roll(!auto);
-                    }}
-                  >
-                    {auto ? <Pause size={16} /> : <Play size={16} />}
-                  </button>
-                  {['', ...years].map((y) => (
+              <section className="at-hero">
+                <div className="at-wrap at-stage">
+                  <div className="at-intro">
+                    <div className="at-micro">
+                      <Compass strokeWidth={1.25} size={23} />
+                      <i />
+                      {tr ? 'Fotoğraf atlası' : 'Photography atlas'}
+                    </div>
+                    <h1>
+                      {tr ? 'Seyir' : 'Travel'} <em>{tr ? 'Defteri' : 'Log'}</em>
+                    </h1>
+                    <div className="at-counts">
+                      {[
+                        [codes.length, tr ? 'Ülke ve bölge' : 'Countries & territories'],
+                        [log.places.filter((p) => p.k === 'c').length, tr ? 'Şehir' : 'Cities'],
+                        [log.places.filter((p) => p.k !== 'c').length, tr ? 'Yer' : 'Places'],
+                      ].map(([n, t]) => (
+                        <button
+                          key={t}
+                          onClick={() => jump(t === (tr ? 'Ülke ve bölge' : 'Countries & territories') ? 1 : 3)}
+                        >
+                          <b>{n}</b>
+                          {t}
+                        </button>
+                      ))}
+                    </div>
                     <button
-                      key={y}
-                      aria-pressed={year === y}
+                      className="at-search"
                       onClick={() => {
-                        roll(false);
-                        chooseYear(y);
-                        if (y) window.scrollTo({ top: 0 });
+                        region('');
+                        setAll(false);
+                        search('');
+                        show(true);
+                        dialog.current?.showModal();
                       }}
                     >
-                      {y || (tr ? 'Tümü' : 'All')}
+                      <Search size={18} />
+                      {tr ? 'Ülke, şehir veya yer ara' : 'Find a country, city or place'}
+                      <ArrowRight size={17} />
                     </button>
-                  ))}
-                </div>
-                <div>
-                  {(
-                    yearCountries ||
-                    Array.from(
-                      new Set([...frames.filter((f) => f.date).map((f) => f.cc!), ...trips.map((t) => t.cc)]),
-                    )
-                  ).map((c) => (
-                    <Link key={c} href={href(c)}>
-                      {byCode[c]?.[l]} ↗{' '}
-                    </Link>
-                  ))}
-                  <small>
-                    {tr ? 'Yalnız tarihli çekimler ve geziler.' : 'Includes only dated photos and trips.'}
-                  </small>
+                  </div>
+                  <MapView {...{ log, book, l, year }} years={yearCountries} />
                 </div>
               </section>
-            )}
+            </>
+          )}
+          <div className="at-wrap at-results">
             {tab === 0 && (
               <>
                 <div className="at-heading">
@@ -408,7 +426,7 @@ export default function Atlas({ cc, book, log, local }: Props) {
               <section>
                 <div className="at-heading">
                   <h2>
-                    {nav[1][l]} <sup>{hits.length}</sup>
+                    {tr ? 'Yolculuklar' : 'Journeys'} <sup>{hits.length}</sup>
                   </h2>
                   {field}
                 </div>
@@ -432,6 +450,11 @@ export default function Atlas({ cc, book, log, local }: Props) {
                     ))}
                   </select>
                 </div>
+                <p className="at-note">
+                  {tr
+                    ? 'Ülke adına dokunarak geziye, sağdaki harita simgesinden bölge ayrıntılarına ulaşabilirsin.'
+                    : 'Open a journey by country, or use the map icon for the regional view.'}
+                </p>
                 {grid()}
               </section>
             )}
@@ -441,6 +464,13 @@ export default function Atlas({ cc, book, log, local }: Props) {
                   <h2>
                     {tr ? 'Fotoğraf albümü' : 'Photo album'} <sup>{photos.length}</sup>
                   </h2>
+                  <PhotoFilm
+                    frames={photos}
+                    l={l}
+                    title={tr ? 'Fotoğraf seçkisi' : 'Selected photographs'}
+                    label={tr ? 'Seçkiyi oynat' : 'Play selection'}
+                  />
+                  {owner && <a href={root + '#album'}>{tr ? 'Cihaz albümüm' : 'On this device'} ↗</a>}
                 </div>
                 <div className="at-filters">
                   {['', ...Array.from(new Set(selections.map((p) => p.tag)))].map((k) => (
@@ -459,7 +489,7 @@ export default function Atlas({ cc, book, log, local }: Props) {
                 <Album frames={photos} l={l} />
               </>
             )}
-            {tab === 3 && <Summary log={log} book={book} l={l} />}
+            {tab === 3 && <Report log={log} book={book} l={l} />}
           </div>
           <dialog
             ref={dialog}
@@ -491,155 +521,11 @@ export default function Atlas({ cc, book, log, local }: Props) {
         <Link href={atlas}>
           <Compass size={18} /> Coşkun Dönge · {tr ? 'Seyir Defteri' : 'Travel Log'}
         </Link>
-        <Link href={root + '#harita'}>{tr ? 'Klasik harita' : 'Classic map'} ↗</Link>
+        <Link href={root + '#harita'}>{tr ? 'Haritam' : 'My map'} ↗</Link>
         {local && <Link href={root + '/atolye'}>{tr ? 'Yerel atölye' : 'Local studio'} ↗</Link>}
         {owner && !local && <Link href="/admin/seyir-defteri">Yönetim ↗</Link>}
         <small>Natural Earth · GeoNames · NASA Blue Marble</small>
       </footer>
     </main>
-  );
-}
-
-function Summary({ log, book, l }: { log: Log; book: Book; l: Lang }) {
-  const tr = l === 'tr',
-    codes = ccList(log),
-    photos = certified(book, log),
-    trips = codes.flatMap((cc) => book[cc]?.trips || []);
-  const km = trips.filter((t) => t.km != null).reduce((s, t) => s + t.km!, 0);
-  const counts = (list: string[]) =>
-    Object.entries(
-      list.reduce<Record<string, number>>((o, k) => {
-        o[k] = (o[k] || 0) + 1;
-        return o;
-      }, {}),
-    ).sort((a, b) => b[1] - a[1]);
-  const uniqueC = Array.from(new Set(codes.map((c) => byCode[c].k)));
-  const extreme = [...log.places].sort((a, b) => distance(log.owner.home, b) - distance(log.owner.home, a))[0];
-  const first = photos.filter((p) => p.point && p.verified);
-  const metrics = [
-    [codes.length + '/' + world.length, tr ? 'Ülke ve bölge' : 'Countries & territories'],
-    [codes.filter((c) => byCode[c].un).length + '/193', tr ? 'BM üyesi ülke' : 'UN member states'],
-    [uniqueC.length + '/7', tr ? 'Kıta' : 'Continents'],
-    [Math.round((100 * codes.length) / world.length) + '%', tr ? 'Listedeki pay' : 'Of the list'],
-    [
-      log.places.filter((p) => p.k === 'c' && norm(byCode[p.cc]?.cap || '') === norm(p.n)).length,
-      tr ? 'Başkent' : 'Capitals',
-    ],
-    [first.length, tr ? 'Yeri belirlenmiş kare' : 'Located frames'],
-    [trips.length || '—', tr ? 'Tarihli gezi' : 'Dated trips'],
-    [days(trips) || '—', tr ? 'Seyahatte geçen gün' : 'Days on the road'],
-    [km ? km.toLocaleString(l) + ' km' : '—', tr ? 'Kayıtlı mesafe' : 'Recorded distance'],
-  ];
-  const lists: [string, string[]][] = [
-    [tr ? 'Ziyaretler' : 'Visits', trips.map((t) => byCode[t.cc][l])],
-    [
-      tr ? 'Çekim yerleri' : 'Photo locations',
-      first
-        .map((f) => log.places.find((p) => p.id === f.point))
-        .filter((p): p is Place => !!p)
-        .map((p) => placeName(p, l)),
-    ],
-    [tr ? 'Makineler' : 'Cameras', photos.map((f) => f.camera || '').filter(Boolean)],
-    [tr ? 'Objektifler' : 'Lenses', photos.map((f) => f.lens || '').filter(Boolean)],
-    [
-      tr ? 'Ulaşım' : 'Transport',
-      trips.map((t) =>
-        tr ? { air: 'Hava', road: 'Kara', sea: 'Deniz', walk: 'Yaya', mixed: 'Karma' }[t.mode] : t.mode,
-      ),
-    ],
-    [tr ? 'Yıllara göre seyahat' : 'Trips by year', trips.map((t) => t.start.slice(0, 4))],
-  ];
-  return (
-    <>
-      <div className="at-heading">
-        <h2>{tr ? 'Seyahat karnesi' : 'Travel statistics'}</h2>
-        <a href={root + '#karne'}>{tr ? 'Ayrıntılı karne' : 'Detailed statistics'} ↗</a>
-      </div>
-      <div className="at-metrics">
-        {metrics.map(([n, label]) => (
-          <div key={label}>
-            <b>{n}</b>
-            {label}
-          </div>
-        ))}
-      </div>
-      <div className="at-summary">
-        <section>
-          <h3>{tr ? 'Kıtalar' : 'Continents'}</h3>
-          {Object.keys(continent).map((k) => {
-            const done = codes.filter((c) => byCode[c].k === k).length,
-              total = world.filter((c) => c.k === k).length;
-            return (
-              <div key={k}>
-                <span>{continent[k][l]}</span>
-                <progress value={done} max={total} />
-                {done}/{total}
-              </div>
-            );
-          })}
-        </section>
-        <section>
-          <h3>{tr ? 'Yol taşları' : 'Milestones'}</h3>
-          <div>
-            <Globe2 size={18} />
-            {uniqueC.length} {tr ? 'kıta' : 'continents'}
-          </div>
-          {extreme && (
-            <div>
-              <MapPin size={18} />
-              {tr ? 'Evden en uzak' : 'Farthest from home'} · {placeName(extreme, l)} ·{' '}
-              {distance(log.owner.home, extreme).toLocaleString(l)} km
-            </div>
-          )}
-          {first.length > 0 && (
-            <div>
-              <Camera size={18} />
-              {first.length} {tr ? 'haritalanmış kare' : 'mapped photographs'}
-            </div>
-          )}
-        </section>
-        <section>
-          <h3>UNESCO · {tr ? 'Dünya Mirası' : 'World Heritage'}</h3>
-          <p className="at-note">
-            {tr ? 'Kayıtlı duraklarla eşleşen miras alanları' : 'Heritage sites matching recorded stops'}
-          </p>
-          {log.places
-            .filter((p) => heritageID[p.n])
-            .map((p) => (
-              <div key={p.id}>
-                <a
-                  target="_blank"
-                  rel="noreferrer"
-                  href={'https://whc.unesco.org/en/list/' + heritageID[p.n] + '/'}
-                >
-                  {placeName(p, l)} ↗
-                </a>
-                <b>{byCode[p.cc][l]}</b>
-              </div>
-            ))}
-        </section>
-        {lists.map(
-          ([label, values]) =>
-            values.length > 0 && (
-              <section key={label}>
-                <h3>{label}</h3>
-                {counts(values)
-                  .slice(0, 6)
-                  .map(([k, v]) => (
-                    <div key={k}>
-                      {k}
-                      <b>{v}</b>
-                    </div>
-                  ))}
-              </section>
-            ),
-        )}
-      </div>
-      <p className="at-note">
-        {tr
-          ? 'Boş alanlar için kesin tarih veya mesafe kaydı yok.'
-          : 'Dashes mark missing date or distance records.'}
-      </p>
-    </>
   );
 }

@@ -237,7 +237,9 @@ export default function MapView({
         ? certified(book, log).find((f) => f.point === place.id && (!year || f.date?.startsWith(year)))
         : icon(preview),
     cityCount = stops(log, preview).filter((x) => x.k === 'c').length;
-  const routePoints = route?.map((p) => at([p.lng, p.lat])!);
+  // Keep SVG attributes identical across JS engines with slightly different projection precision.
+  const rounded = (v: number) => Math.round(v * 1000) / 1000;
+  const routePoints = route?.map((p) => at([p.lng, p.lat])!.map(rounded));
   const origin = proj([-180, 90])!,
     span = proj.scale() * Math.PI * 2;
   return (
@@ -385,7 +387,7 @@ export default function MapView({
         {marks.map(({ p, xy, n, image }) => (
           <g
             key={p.id}
-            transform={`translate(${xy.join(',')})`}
+            transform={`translate(${xy.map(rounded).join(',')})`}
             className="at-hit"
             role="button"
             tabIndex={0}
@@ -450,7 +452,7 @@ export default function MapView({
                 role="button"
                 tabIndex={0}
                 aria-label={byCode[c][l]}
-                transform={`translate(${xy.join(',')})`}
+                transform={`translate(${xy.map(rounded).join(',')})`}
                 onClick={() => open(c)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
@@ -484,7 +486,14 @@ export default function MapView({
           <>
             <g className="at-tiles">
               {tiles.map((t) => (
-                <image key={t.url} href={t.url} width={t.size + 0.5} height={t.size + 0.5} x={t.x} y={t.y} />
+                <image
+                  key={t.url}
+                  href={t.url}
+                  width={rounded(t.size + 0.5)}
+                  height={rounded(t.size + 0.5)}
+                  x={rounded(t.x)}
+                  y={rounded(t.y)}
+                />
               ))}
             </g>
             {connect && (

@@ -74,18 +74,78 @@ try {
   await wait('.at-finder a[href*="japonya?durak=p84"]');
   assert.equal(await count('.at-finder a'), 1);
   await click('.at-finder button[aria-label="Kapat"]');
-  await click('.at-tabs button:nth-child(2)');
+  await click('[data-page=countries]');
   await wait('.at-results input');
   await page.type('.at-results input', 'Cappadocia');
   await wait('.at-results a[href*="turkiye?durak=p14"]');
-  await click('.at-tabs button:nth-child(4)');
+  await click('[data-page=stats]');
   await wait('a[href*="whc.unesco.org/en/list/668"]');
+  assert.equal(await count('[data-report]'), 10);
+  assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
+    '43',
+    '36',
+    '6',
+    '127',
+    '14',
+    '29',
+  ]);
+  const checks = [
+    '%17',
+    '%26',
+    '%21',
+    '14.948 km',
+    '8.072 deniz mili',
+    '15/29',
+    '48',
+    '29 resmî dil',
+    '25 para birimi',
+  ];
+  const report = await text('.rp');
+  for (const label of checks) assert.ok(report.includes(label), label);
+  assert.equal(await count('.rp [data-report=neighbours] a'), 48);
+  assert.equal(await count('.rp [data-report=coverage] a[href$="ulke-tr"]'), 1);
+  await click('.rp [data-report=coverage] summary');
+  assert.match(await text('.rp [data-report=coverage] a[href$="ulke-tr"]'), /12 \/ 81/);
+  await click('.rp a[href$="#karne"]');
+  await wait('iframe[data-sd-atlas]');
+  const details = await (await page.$('iframe')).contentFrame();
+  await details.waitForSelector('#v-karne .kc');
+  assert.equal(await details.$$eval('#v-karne .kc', (els) => els.length), 10);
+  const old = await details.$eval('#v-karne', (el) => el.innerText);
+  for (const label of checks)
+    assert.ok(old.replace('25 ayrı para birimi', '25 para birimi').includes(label), 'classic ' + label);
+  assert.equal(await count('[data-page=plans]'), 0);
+  await click('[data-page=map]');
+  await details.waitForSelector('#v-harita:not([hidden]) #wmap path');
+  await details.click('#b-pins');
+  await details.waitForSelector('#b-pins[aria-pressed=true]');
+  await details.click('[data-act=cont][data-k=EU]');
+  await details.click('[data-act=full]');
+  await details.waitForSelector('#mw.full');
+  await details.click('[data-act=full]');
+  await click('.sd-extra a');
+  await details.waitForSelector('#l-rows [data-cc=TR]');
+  await details.click('#l-rows [data-cc=TR]');
+  await details.waitForSelector('.cp-body .sd-journey');
+  assert.equal(
+    await details.$eval('.cp-body .sd-journey', (a) => a.getAttribute('href')),
+    '/seyir-defteri/turkiye',
+  );
+  await details.waitForFunction(() => document.querySelector('.cp-body').innerText.includes('12/81'));
+  await details.click('.cp-body .sd-journey');
+  await wait('.at-banner');
+  assert.match(page.url(), /turkiye/);
+  await click('[data-page=trips]');
+  await wait('.at-hero');
+  await wait('nav button[title="English"]');
+  await wait('.at-hero .at-geo path');
+  console.log('OK classic map tools, region to story, 10 sections and matching statistics');
   await click('.at-time');
   await click('.at-line button:nth-child(3)');
   await wait('.at-line a');
   assert.match(await text('.at-line'), /Kamboçya/);
   await click('.at-time');
-  await click('.at-tabs button:nth-child(3)');
+  await click('[data-page=album]');
   await wait('.at-album button');
   assert.equal(await count('.at-album button'), 31);
   await click('.at-filters button:nth-child(2)');
@@ -103,13 +163,27 @@ try {
   assert.match(await text('.at-stoplist button[aria-pressed=true]'), /Angkor Wat/);
   assert.equal(await count('.at-triptych button'), 3);
   assert.equal(await count('.at-album button'), 12);
-  await click('.at-title button');
+  await click('.at-title .at-film-launch');
   await click('.at-filmbar button[aria-label="Duraklat"]');
+  await wait('.at-exposure img');
+  await page.waitForFunction(() => document.querySelector('.at-filmbar h3')?.textContent === 'Sudaki kuleler');
+  assert.equal(await count('.at-film .at-map'), 0);
+  assert.ok(await page.evaluate(() => !document.fullscreenEnabled || !!document.fullscreenElement));
+  assert.ok(
+    await page.$eval('.at-film', (el) => el.clientWidth === innerWidth && el.clientHeight === innerHeight),
+  );
+  assert.equal(await page.$eval('.at-exposure img', (el) => getComputedStyle(el).objectFit), 'cover');
+  await click('.at-film-top button:first-of-type');
+  assert.equal(await page.$eval('.at-exposure img', (el) => getComputedStyle(el).objectFit), 'contain');
   await click('.at-filmbar button:last-child');
-  await wait('.at-screen img');
-  assert.match(await text('.at-filmbar'), /Angkor Wat/);
+  await page.waitForFunction(() =>
+    document.querySelector('.at-filmbar h3')?.textContent.includes('Angkor Wat'),
+  );
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.querySelector('.at-filmbar h3')?.textContent === 'Turuncu ve mavi');
   await escape();
-  console.log('OK bilingual search, timeline, UNESCO, album and route playback');
+  await page.waitForFunction(() => !document.fullscreenElement);
+  console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
     await open('/' + path + '?dil=tr', path === 'atolye' ? '.as-nav' : '.at-geo .at-hit circle');
@@ -118,16 +192,25 @@ try {
       assert.match(await text('.at-story'), /onay bekleyen/);
       assert.equal(await count('.at-album button'), 8);
       assert.equal(await count('.at-stoplist button'), 5);
+      await page.waitForFunction(() => document.querySelectorAll('.at-geo path').length > 100);
       await page.select('.at-trail select', 'all');
       await page.waitForFunction(() => document.querySelectorAll('.at-stoplist button').length === 17);
       assert.equal(await count('.at-routecanvas polyline'), 0);
       await fits();
     }
     if (path === 'japonya') {
+      assert.equal(await count('.at-film-launch'), 0);
       assert.match(await text('.at-byline'), /Temsili/);
       assert.equal(await count('.at-album button'), 0);
     }
   }
+  await open('/atlas?dil=tr#stats', '.rp-totals');
+  await fits();
+  await click('[data-page=album]');
+  await wait('.at-album');
+  await fits();
+  await page.goBack();
+  await wait('.rp');
   await page.setViewport({ width: 1280, height: 900 });
   await open('/atolye', '.as-save button:not([disabled])');
   assert.match(await text('.as-status'), /Canlı kayıt kapalı/);

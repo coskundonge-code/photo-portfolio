@@ -945,6 +945,16 @@ a.btn{text-decoration:none}
   :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
   :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
 }
+
+/* Birleşik gezintide üst menüyü site çizer. Tam ekran, düzenleme ve harita araçları korunur. */
+:root.sd-atlas #app .tabs,:root.sd-atlas #app.visitor .top{display:none}
+:root.sd-atlas #app.visitor .mw:not(.full)>.about[hidden]{display:block!important}
+:root.sd-atlas #app.visitor .mw .ttl[hidden]{display:none!important}
+:root.sd-atlas .sd-journey{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:#132e3a;color:#fffaf1;font:500 14px var(--f-b);border-radius:3px}
+:root.sd-atlas .sd-journey:hover{background:#214659}
+:root.sd-atlas .sd-journey span{color:#edc388}
+:root.sd-atlas .cp-body>.sd-journey{margin:12px 0 18px}
+:root.sd-atlas .visitor .mw:not(.full) .about{grid-column:1/-1}
 /* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
    Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
    keşif derinliğine göre dört kademe mavi. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
@@ -1313,6 +1323,60 @@ SD._clean = function (raw, hasCountry) {
   return out;
 };
 
+/* Both site views share the original report calculations. Private plans are never needed. */
+SD.travelStats = function (S, META, visited, level, kmBetween, CONT_ORDER) {
+    var M = Object.create(null);
+    META.forEach(function (m) { M[m.c] = m; });
+    var vis = visited.map(function (cc) { return M[cc]; });
+    var sum = function (L, f) { return L.reduce(function (a, m) { return a + (f(m) || 0); }, 0); };
+    var land = META.filter(function (m) { return m.c !== 'AQ'; });
+    var o = {};
+    o.n = vis.length;
+    o.all = META.length;
+    o.un = vis.filter(function (m) { return m.un; }).length;
+    o.unAll = META.filter(function (m) { return m.un; }).length;
+    o.cities = S.places.filter(function (p) { return p.k === 'c'; }).length;
+    o.sights = S.places.length - o.cities;
+    o.area = sum(vis.filter(function (m) { return m.c !== 'AQ'; }), function (m) { return m.ar; });
+    o.areaAll = sum(land, function (m) { return m.ar; });
+    o.pop = sum(vis, function (m) { return m.pop; });
+    o.popAll = sum(META, function (m) { return m.pop; });
+    o.conts = CONT_ORDER.map(function (k) { return ({ k: k, all: META.filter(function (m) { return m.k === k; }).length, v: vis.filter(function (m) { return m.k === k; }).length }); });
+    o.lv = [0, 0, 0, 0, 0];
+    visited.forEach(function (cc) { o.lv[level(cc)]++; });
+    o.cov = visited.map(function (cc) { return ({ cc: cc, c: S.cache[cc] }); }).filter(function (x) { return x.c && x.c[1] > 1; }).sort(function (a, b) { return b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.c[0] - a.c[0]; });
+    var P = S.places;
+    if (P.length) {
+        o.north = P.reduce(function (a, b) { return (b.lat > a.lat ? b : a); });
+        o.south = P.reduce(function (a, b) { return (b.lat < a.lat ? b : a); });
+        o.east = P.reduce(function (a, b) { return (b.lng > a.lng ? b : a); });
+        o.west = P.reduce(function (a, b) { return (b.lng < a.lng ? b : a); });
+        var hm_1 = S.owner.home;
+        o.far = P.map(function (p) { return ({ p: p, km: kmBetween(hm_1, p) }); }).reduce(function (a, b) { return (b.km > a.km ? b : a); });
+        o.span = o.north.lat - o.south.lat;
+        o.southern = P.filter(function (p) { return p.lat < 0; }).length;
+        o.western = P.filter(function (p) { return p.lng < 0; }).length;
+    }
+    var lg = {}, cu = {};
+    vis.forEach(function (m) { (m.lg || []).forEach(function (l) { lg[l] = (lg[l] || 0) + 1; }); (m.cu || []).forEach(function (c) { cu[c[0]] = cu[c[0]] || { n: c[1], k: 0 }; cu[c[0]].k++; }); });
+    o.lg = Object.keys(lg).map(function (l) { return [l, lg[l]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'tr'); });
+    o.cu = Object.keys(cu).map(function (c) { return [c, cu[c].n, cu[c].k]; }).sort(function (a, b) { return b[2] - a[2] || a[1].localeCompare(b[1], 'tr'); });
+    var ABC = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
+    var first = vis.map(function (m) { return m.tr.charAt(0).toLocaleUpperCase('tr'); });
+    o.az = ABC.map(function (l) { return [l, first.indexOf(l) >= 0]; });
+    var byArea = vis.filter(function (m) { return m.ar; }).sort(function (a, b) { return b.ar - a.ar; });
+    o.big = byArea[0];
+    o.small = byArea[byArea.length - 1];
+    var nb = {};
+    vis.forEach(function (m) { return (m.br || []).forEach(function (b) { if (M[b] && visited.indexOf(b) < 0)
+        nb[b] = (nb[b] || 0) + 1; }); });
+    o.nb = Object.keys(nb).map(function (b) { return [b, nb[b]]; }).sort(function (a, b) { return b[1] - a[1] || M[a[0]].tr.localeCompare(M[b[0]].tr, 'tr'); });
+    var hm = S.owner.home;
+    o.near = META.filter(function (m) { return m.ll && visited.indexOf(m.c) < 0 && m.un; }).map(function (m) { return [m.c, kmBetween(hm, { lat: m.ll[0], lng: m.ll[1] })]; }).sort(function (a, b) { return a[1] - b[1]; });
+    o.next = Math.max(5, Math.ceil((o.n + 1) / 5) * 5);
+    return o;
+};
+
 /* Sitenin sunucusu (Next.js API) aynı denetimi kullanır; tarayıcıda module tanımsızdır, bu satır bir şey yapmaz. */
 if (typeof module === 'object' && module && module.exports) module.exports = SD;
 
@@ -1377,6 +1441,16 @@ const store = {
 const HOSTW = (() => { if (!SITE) return null; try { const f = window.frameElement; return f && f.hasAttribute('data-sd-host') ? window.parent : null; } catch (e) { return null; } })();
 /* adresteki bölüm adı (# olmadan); '' ile '#' aynıdır: bölüm yok */
 const hsec = (w) => { const h = String((w || window).location.hash || ''); return h.length > 1 ? h.slice(1) : ''; };
+/* Only the integrated host provides a path for published journey pages. */
+function journeyLink(cc) {
+  if (!HOSTW || !document.documentElement.classList.contains('sd-atlas') || status(cc) !== 'v') return '';
+  const path = window.frameElement.getAttribute('data-sd-atlas');
+  if (!path) return '';
+  let href;
+  try { href = JSON.parse(path)[cc]; } catch (e) { return ''; }
+  if (!/^\/seyir-defteri\/[a-z0-9-]+$/.test(href)) return '';
+  return '<a class="sd-journey" target="_parent" href="' + esc(href) + '">Gezi defterini aç <span aria-hidden="true">↗</span></a>';
+}
 let hostSeen = ''; // ana sayfada en son gördüğümüz bölüm: farkı kimin yarattığını ayırt eder
 let hostBusy = false; // ana sayfanın geçmişine biz yazarken gelen olay bizimdir, izlenmez
 let hostPath = ''; // bizi barındıran sayfanın yolu (açılışta alınır)
@@ -1980,7 +2054,7 @@ function countrySheet(cc) {
   if (L.length) body += '<div class="chips">' + L.slice(0, 14).map((p) => '<span class="chip">' + esc(p.n) + '</span>').join('') + (L.length > 14 ? '<span class="chip">+' + (L.length - 14) + '</span>' : '') + '</div>';
   const stops = D.stops.filter((s) => s.cc === cc);
   if (stops.length) body += '<div class="chips">' + stops.map((s) => '<span class="chip" style="border-color:var(--mark);color:var(--mark)">' + esc(s.n) + '</span>').join('') + '</div>';
-  body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button></div>';
+  body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button>' + journeyLink(cc) + '</div>';
   body += '<div class="acts" data-edit>' +
     (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') + '</div>';
@@ -2004,7 +2078,7 @@ function renderCountry() {
   const note = (S.countries[cc] && S.countries[cc].note) || '';
   let h = '<div class="cp-head"><button class="ibtn" data-act="back" aria-label="Geri">' + I.back + '</button>' + flag(cc, 'lg') + '<div class="cp-title"><h1>' + esc(m.tr) + '</h1><div class="sub">' + esc(CONT[m.k]) + (m.en && m.en !== m.tr ? ' · ' + esc(m.en) : '') + '</div></div>' + stPill + '</div>';
   h += '<div class="cp-grid"><div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
-  h += '<div class="cp-body">';
+  h += '<div class="cp-body">' + journeyLink(cc);
   // durum düğmeleri
   h += '<div class="sec" data-edit><div class="acts">' +
     (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
@@ -2249,43 +2323,7 @@ function renderList() {
 
 /* ===== karne ===== */
 function stats() {
-  const vis = D.visited.map((cc) => M[cc]);
-  const sum = (L, f) => L.reduce((a, m) => a + (f(m) || 0), 0);
-  const land = META.filter((m) => m.c !== 'AQ');
-  const o = {};
-  o.n = vis.length; o.all = META.length;
-  o.un = vis.filter((m) => m.un).length; o.unAll = META.filter((m) => m.un).length;
-  o.cities = S.places.filter((p) => p.k === 'c').length; o.sights = S.places.length - o.cities;
-  o.area = sum(vis.filter((m) => m.c !== 'AQ'), (m) => m.ar); o.areaAll = sum(land, (m) => m.ar);
-  o.pop = sum(vis, (m) => m.pop); o.popAll = sum(META, (m) => m.pop);
-  o.conts = CONT_ORDER.map((k) => ({ k, all: META.filter((m) => m.k === k).length, v: vis.filter((m) => m.k === k).length }));
-  o.lv = [0, 0, 0, 0, 0]; D.visited.forEach((cc) => { o.lv[level(cc)]++; });
-  o.cov = D.visited.map((cc) => ({ cc, c: S.cache[cc] })).filter((x) => x.c && x.c[1] > 1).sort((a, b) => b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.c[0] - a.c[0]);
-  const P = S.places;
-  if (P.length) {
-    o.north = P.reduce((a, b) => (b.lat > a.lat ? b : a)); o.south = P.reduce((a, b) => (b.lat < a.lat ? b : a));
-    o.east = P.reduce((a, b) => (b.lng > a.lng ? b : a)); o.west = P.reduce((a, b) => (b.lng < a.lng ? b : a));
-    const hm = S.owner.home;
-    o.far = P.map((p) => ({ p, km: kmBetween(hm, p) })).reduce((a, b) => (b.km > a.km ? b : a));
-    o.span = o.north.lat - o.south.lat;
-    o.southern = P.filter((p) => p.lat < 0).length; o.western = P.filter((p) => p.lng < 0).length;
-  }
-  const lg = {}, cu = {};
-  vis.forEach((m) => { (m.lg || []).forEach((l) => { lg[l] = (lg[l] || 0) + 1; }); (m.cu || []).forEach((c) => { cu[c[0]] = cu[c[0]] || { n: c[1], k: 0 }; cu[c[0]].k++; }); });
-  o.lg = Object.keys(lg).map((l) => [l, lg[l]]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
-  o.cu = Object.keys(cu).map((c) => [c, cu[c].n, cu[c].k]).sort((a, b) => b[2] - a[2] || a[1].localeCompare(b[1], 'tr'));
-  const ABC = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
-  const first = new Set(vis.map((m) => m.tr.charAt(0).toLocaleUpperCase('tr')));
-  o.az = ABC.map((l) => [l, first.has(l)]);
-  const byArea = vis.filter((m) => m.ar).sort((a, b) => b.ar - a.ar);
-  o.big = byArea[0]; o.small = byArea[byArea.length - 1];
-  const nb = {};
-  vis.forEach((m) => (m.br || []).forEach((b) => { if (M[b] && status(b) !== 'v') nb[b] = (nb[b] || 0) + 1; }));
-  o.nb = Object.keys(nb).map((b) => [b, nb[b]]).sort((a, b) => b[1] - a[1] || M[a[0]].tr.localeCompare(M[b[0]].tr, 'tr'));
-  const hm = S.owner.home;
-  o.near = META.filter((m) => m.ll && status(m.c) !== 'v' && m.un).map((m) => [m.c, kmBetween(hm, { lat: m.ll[0], lng: m.ll[1] })]).sort((a, b) => a[1] - b[1]);
-  o.next = Math.max(5, Math.ceil((o.n + 1) / 5) * 5);
-  return o;
+  return SD.travelStats(S, META, D.visited, level, kmBetween, CONT_ORDER);
 }
 function renderKarne() {
   const v = $('#v-karne');
@@ -2996,6 +3034,7 @@ function modeInit() {
   const app = $('#app');
   document.documentElement.classList.remove('sd-boot');
   if (!SITE) { app.classList.add('solo'); return; }
+  if (HOSTW && window.frameElement.hasAttribute('data-sd-atlas')) document.documentElement.classList.add('sd-atlas');
   app.classList.add('site', VISITOR ? 'visitor' : 'owner');
   if (!VISITOR) return;
   $('#b-edit').hidden = true;

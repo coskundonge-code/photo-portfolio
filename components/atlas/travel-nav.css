@@ -1,0 +1,196 @@
+/* The host page sets overflow:auto on body. Leave the viewport as the only scroll container here. */
+body:has(.at > .sd-rail):not(:has(.at-dialog[open], .at-map.is-full)) {
+  overflow: visible !important;
+}
+.sd-rail {
+  --paper: #f9f8f3;
+  --selected: #132e3a;
+  --soft: #54636a;
+  position: sticky;
+  top: 80px;
+  z-index: 20;
+  color: var(--soft);
+  font:
+    500 14px/1.3 'DM Sans',
+    system-ui,
+    sans-serif;
+  background: var(--paper);
+  border-top: 1px solid #e8e8e2;
+  border-bottom: 1px solid #dedfd7;
+}
+.sd-inner {
+  width: min(90.4%, 1670px);
+  margin: auto;
+  min-height: 56px;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(20px, 3.3vw, 56px);
+}
+.sd-inner > a,
+.sd-extra > a,
+.sd-extra > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s;
+}
+.sd-inner > a:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+}
+.sd-inner a:hover,
+.sd-inner button:hover,
+.sd-inner [aria-current] {
+  color: var(--selected);
+}
+.sd-inner [aria-current]:after {
+  background: #b5803f;
+}
+.sd-inner [aria-current] svg {
+  stroke: #995e19;
+}
+.sd-inner :focus-visible {
+  outline: 2px solid #bb874b;
+  outline-offset: -2px;
+}
+.sd-extra {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  margin-left: auto;
+}
+.sd-extra svg {
+  flex: none;
+}
+.sd-classic {
+  position: fixed;
+  inset: 80px 0 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.sd-classic .sd-rail {
+  position: relative;
+  top: 0;
+  flex: none;
+}
+.sd-classic-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.at:has(> .sd-rail) .at-trail {
+  scroll-margin-top: 155px;
+}
+.at:has(> .sd-rail) .at-trail select {
+  max-width: 100%;
+}
+.at:has(> .sd-rail) .at-trail .at-region {
+  color: #86501e;
+}
+.at:has(> .sd-rail) .at-results {
+  min-height: 54vh;
+}
+.at:has(> .sd-rail) .at-heading:first-child {
+  margin-top: 0;
+  padding-top: 38px;
+}
+.at:has(> .sd-rail) .at-trail .at-heading:first-child {
+  padding-top: 0;
+  margin-top: 38px;
+}
+@media (max-width: 1023px) {
+  .sd-rail,
+  .sd-classic {
+    top: 64px;
+  }
+  .sd-inner {
+    width: calc(100% - 46px);
+    gap: 22px;
+    font-size: 13px;
+  }
+  .sd-inner > a,
+  .sd-extra > a,
+  .sd-extra > button {
+    gap: 6px;
+  }
+  .sd-extra {
+    gap: 12px;
+  }
+}
+@media (max-width: 840px) {
+  .sd-inner {
+    width: 100%;
+    padding: 0 13px;
+    gap: 8px;
+    justify-content: space-between;
+    min-height: 59px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sd-inner > a,
+  .sd-extra > a,
+  .sd-extra > button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 3px;
+    font-size: 11px;
+  }
+  .sd-extra {
+    margin: 0;
+  }
+  .sd-inner > a:after {
+    bottom: 0;
+    height: 2px;
+  }
+  .at:has(> .sd-rail) .at-trail {
+    scroll-margin-top: 130px;
+  }
+  .at:has(> .sd-rail) .at-heading:first-child {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 530px) {
+  .sd-inner {
+    padding: 0 10px;
+    gap: 4px;
+    min-height: 56px;
+  }
+  .sd-inner > a,
+  .sd-extra > a,
+  .sd-extra > button {
+    font-size: clamp(10px, 2.7vw, 11px);
+    padding: 6px 1px;
+  }
+  .sd-extra :is(button, a) span {
+    display: none;
+  }
+  .sd-extra :is(button, a) {
+    min-width: 30px;
+    min-height: 41px;
+  }
+  .sd-extra svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sd-inner a[aria-current='page'] {
+    font-weight: 600;
+  }
+}
+@media (max-width: 380px) {
+  .sd-inner {
+    padding: 0 6px;
+  }
+  .sd-inner:has([data-page='plans']) {
+    gap: 8px;
+  }
+}

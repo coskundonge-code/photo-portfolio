@@ -202,7 +202,7 @@ export function defaults(samples = false): Book {
         'Önce suya bakın. Kuleler ters duruyor. Bir sonraki karede ufuk çizgisi, sonra da kıyıdaki turuncu giysi giriyor kadraja. Aynı tapınak, üç ayrı bakış.',
         'Look at the water first. The towers stand upside down. The horizon enters the next frame, then a figure in orange on the bank. Three views of the same temple.',
       ),
-      [13, 9, 11, 33, 3, 16, 44, 1, 18, 2, 58, 55],
+      [9, 11, 13, 33, 3, 16, 44, 1, 18, 2, 58, 55],
     ),
     TR: chapter(
       word(
@@ -226,6 +226,7 @@ export function defaults(samples = false): Book {
       [77, 78],
     ),
   };
+  book.KH.cover = 'web-13';
   if (samples)
     book.JP.frames = [
       {

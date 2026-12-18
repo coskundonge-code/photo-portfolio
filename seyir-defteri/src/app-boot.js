@@ -225,6 +225,7 @@ function modeInit() {
   const app = $('#app');
   document.documentElement.classList.remove('sd-boot');
   if (!SITE) { app.classList.add('solo'); return; }
+  if (HOSTW && window.frameElement.hasAttribute('data-sd-atlas')) document.documentElement.classList.add('sd-atlas');
   app.classList.add('site', VISITOR ? 'visitor' : 'owner');
   if (!VISITOR) return;
   $('#b-edit').hidden = true;

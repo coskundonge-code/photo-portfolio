@@ -29,43 +29,7 @@ function renderList() {
 
 /* ===== karne ===== */
 function stats() {
-  const vis = D.visited.map((cc) => M[cc]);
-  const sum = (L, f) => L.reduce((a, m) => a + (f(m) || 0), 0);
-  const land = META.filter((m) => m.c !== 'AQ');
-  const o = {};
-  o.n = vis.length; o.all = META.length;
-  o.un = vis.filter((m) => m.un).length; o.unAll = META.filter((m) => m.un).length;
-  o.cities = S.places.filter((p) => p.k === 'c').length; o.sights = S.places.length - o.cities;
-  o.area = sum(vis.filter((m) => m.c !== 'AQ'), (m) => m.ar); o.areaAll = sum(land, (m) => m.ar);
-  o.pop = sum(vis, (m) => m.pop); o.popAll = sum(META, (m) => m.pop);
-  o.conts = CONT_ORDER.map((k) => ({ k, all: META.filter((m) => m.k === k).length, v: vis.filter((m) => m.k === k).length }));
-  o.lv = [0, 0, 0, 0, 0]; D.visited.forEach((cc) => { o.lv[level(cc)]++; });
-  o.cov = D.visited.map((cc) => ({ cc, c: S.cache[cc] })).filter((x) => x.c && x.c[1] > 1).sort((a, b) => b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.c[0] - a.c[0]);
-  const P = S.places;
-  if (P.length) {
-    o.north = P.reduce((a, b) => (b.lat > a.lat ? b : a)); o.south = P.reduce((a, b) => (b.lat < a.lat ? b : a));
-    o.east = P.reduce((a, b) => (b.lng > a.lng ? b : a)); o.west = P.reduce((a, b) => (b.lng < a.lng ? b : a));
-    const hm = S.owner.home;
-    o.far = P.map((p) => ({ p, km: kmBetween(hm, p) })).reduce((a, b) => (b.km > a.km ? b : a));
-    o.span = o.north.lat - o.south.lat;
-    o.southern = P.filter((p) => p.lat < 0).length; o.western = P.filter((p) => p.lng < 0).length;
-  }
-  const lg = {}, cu = {};
-  vis.forEach((m) => { (m.lg || []).forEach((l) => { lg[l] = (lg[l] || 0) + 1; }); (m.cu || []).forEach((c) => { cu[c[0]] = cu[c[0]] || { n: c[1], k: 0 }; cu[c[0]].k++; }); });
-  o.lg = Object.keys(lg).map((l) => [l, lg[l]]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
-  o.cu = Object.keys(cu).map((c) => [c, cu[c].n, cu[c].k]).sort((a, b) => b[2] - a[2] || a[1].localeCompare(b[1], 'tr'));
-  const ABC = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
-  const first = new Set(vis.map((m) => m.tr.charAt(0).toLocaleUpperCase('tr')));
-  o.az = ABC.map((l) => [l, first.has(l)]);
-  const byArea = vis.filter((m) => m.ar).sort((a, b) => b.ar - a.ar);
-  o.big = byArea[0]; o.small = byArea[byArea.length - 1];
-  const nb = {};
-  vis.forEach((m) => (m.br || []).forEach((b) => { if (M[b] && status(b) !== 'v') nb[b] = (nb[b] || 0) + 1; }));
-  o.nb = Object.keys(nb).map((b) => [b, nb[b]]).sort((a, b) => b[1] - a[1] || M[a[0]].tr.localeCompare(M[b[0]].tr, 'tr'));
-  const hm = S.owner.home;
-  o.near = META.filter((m) => m.ll && status(m.c) !== 'v' && m.un).map((m) => [m.c, kmBetween(hm, { lat: m.ll[0], lng: m.ll[1] })]).sort((a, b) => a[1] - b[1]);
-  o.next = Math.max(5, Math.ceil((o.n + 1) / 5) * 5);
-  return o;
+  return SD.travelStats(S, META, D.visited, level, kmBetween, CONT_ORDER);
 }
 function renderKarne() {
   const v = $('#v-karne');

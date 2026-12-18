@@ -10,9 +10,7 @@ import {
   Check,
   Link2,
   MapPin,
-  Play,
-  Pause,
-  RotateCcw,
+  Map as MapIcon,
   X,
   Expand,
   Compass,
@@ -40,6 +38,7 @@ import {
   emptyChapter,
 } from '@/lib/atlas/model';
 import MapView from './Map';
+import PhotoFilm from './PhotoFilm';
 type Context = { l: Lang; book: Book; log: Log; cc: string };
 export function Viewer({
   frames,
@@ -151,14 +150,7 @@ export function Album({ frames, l }: { frames: Frame[]; l: Lang }) {
     </>
   );
 }
-function Trail({
-  log,
-  l,
-  cc,
-  book,
-  play,
-  setPlay,
-}: { play: boolean; setPlay: (p: boolean) => void } & Context) {
+function Trail({ log, l, cc, book }: Context) {
   const [a, change] = useState(0),
     [trip, pick] = useState(''),
     tr = l === 'tr';
@@ -172,7 +164,6 @@ function Trail({
     trip === 'all' ||
     (!trip && extra && !!link && allStops.some((p) => p.id === link) && !suggested.some((p) => p.id === link));
   const overviewText = tr ? 'Tüm duraklar' : 'All stops';
-  const routeTitle = real?.title || (overview ? overviewText : tr ? 'Önerilen sıra' : 'Suggested order');
   useEffect(() => {
     focus(new URLSearchParams(location.search).get('durak') || '');
   }, []);
@@ -191,59 +182,8 @@ function Trail({
   }, [link, route]);
   const active = Math.min(a, route.length - 1),
     pt = route[active];
-  const [slide, move] = useState(0);
-  const reel = pt ? ch?.frames.filter((f) => f.verified && f.point === pt.id) || [] : [];
-  const [watch, watching] = useState(false);
-  const upcoming =
-    reel[slide + 1] ||
-    ch?.frames.find((f) => f.verified && route[active + 1] && f.point === route[active + 1].id);
-  useEffect(() => {
-    if (watch && upcoming) {
-      const img = new Image();
-      img.src = picture(upcoming.url, 1440);
-    }
-  }, [watch, upcoming]);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const start = () => {
-    change(0);
-    move(0);
-    watching(true);
-    setPlay(true);
-    dialog.current?.showModal();
-  };
-  useEffect(() => {
-    if (play && !watch && route.length > 0) start();
-  }, [play]);
-  const step = (d: number) => {
-    if (d > 0 && slide + 1 < reel.length) {
-      move(slide + 1);
-      return;
-    }
-    if (d < 0 && slide > 0) {
-      move(slide - 1);
-      return;
-    }
-    if (active + d >= route.length || active + d < 0) {
-      setPlay(false);
-      return;
-    }
-    const previous =
-      d < 0 ? ch?.frames.filter((f) => f.verified && f.point === route[active - 1]?.id).length : 0;
-    change(active + d);
-    move(Math.max(0, (previous || 0) - 1));
-  };
-  useEffect(() => {
-    if (play && watch) {
-      const timer = setTimeout(() => step(1), 3600);
-      return () => clearTimeout(timer);
-    }
-  }, [play, watch, active, slide, route.length, setPlay]);
   if (!pt) return null;
-  const go = (i: number) => {
-    change(i);
-    move(0);
-    setPlay(false);
-  };
+  const go = change;
   const img = ch?.frames.find((f) => f.verified && f.point === pt.id);
   const distanceKm = route.reduce((s, p, i) => (i > 0 ? s + distance(route[i - 1], p) : 0), 0);
   return (
@@ -275,91 +215,12 @@ function Trail({
             ))}
           </select>
         )}
-        {route.length > 1 && (
-          <button className="at-cta" onClick={start}>
-            {play ? <Pause size={16} /> : <Play size={16} />}{' '}
-            {play ? (tr ? 'Duraklat' : 'Pause') : tr ? 'Geziyi oynat' : 'Play journey'}
-          </button>
-        )}
+        <a className="at-region" href={root + '#ulke-' + cc.toLowerCase()}>
+          <MapIcon size={16} />
+          {tr ? 'Bölge haritası' : 'Regional map'}
+          <ArrowUpRight size={16} />
+        </a>
       </div>
-      <dialog
-        className="at-dialog at-film"
-        ref={dialog}
-        onClose={() => {
-          watching(false);
-          setPlay(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') step(1);
-          if (e.key === 'ArrowLeft') step(-1);
-        }}
-      >
-        {watch && (
-          <>
-            <div className="at-crumb">
-              <span>
-                {byCode[cc][l]} &nbsp; / &nbsp; {routeTitle}
-              </span>
-              <button aria-label={tr ? 'Kapat' : 'Close'} onClick={() => dialog.current?.close()}>
-                <X />
-              </button>
-            </div>
-            <div className={'at-screen ' + (reel[slide] ? 'has-frame' : '')}>
-              <div>
-                <MapView {...{ log, l, book, route, active }} onPoint={go} connect={!overview} />
-              </div>
-              {reel[slide] && (
-                <img key={reel[slide].id} src={picture(reel[slide].url, 1440)} alt={reel[slide][l]} />
-              )}
-            </div>
-            <div className="at-filmbar">
-              <div>
-                <small>
-                  {active + 1} / {route.length} &nbsp; · &nbsp; {coord(pt, l)}
-                </small>
-                <h3>{placeName(pt, l)}</h3>
-                {reel[slide] && (
-                  <p>
-                    {reel[slide][l]} · {slide + 1} / {reel.length}
-                  </p>
-                )}
-              </div>
-              <div>
-                <button
-                  aria-label={tr ? 'Önceki' : 'Previous'}
-                  onClick={() => step(-1)}
-                  disabled={active === 0 && !slide}
-                >
-                  <ChevronLeft />
-                </button>
-                <button
-                  aria-label={play ? (tr ? 'Duraklat' : 'Pause') : tr ? 'Oynat' : 'Play'}
-                  onClick={() => {
-                    if (play) setPlay(false);
-                    else if (active === route.length - 1 && slide + 1 >= reel.length) start();
-                    else setPlay(true);
-                  }}
-                >
-                  {play ? (
-                    <Pause />
-                  ) : active === route.length - 1 && slide + 1 >= reel.length ? (
-                    <RotateCcw />
-                  ) : (
-                    <Play />
-                  )}
-                </button>
-                <button
-                  aria-label={tr ? 'Sonraki' : 'Next'}
-                  disabled={active === route.length - 1 && slide + 1 >= reel.length}
-                  onClick={() => step(1)}
-                >
-                  <ChevronRight />
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-      </dialog>
       <div className="at-routebody">
         <div className="at-routecanvas">
           <MapView {...{ log, l, book, route, active }} onPoint={go} connect={!overview} />
@@ -410,7 +271,6 @@ export default function Country(props: Context) {
     ch = book[cc] || emptyChapter(),
     ph = cover(ch);
   const [copied, copy] = useState(false),
-    [play, setPlay] = useState(false),
     [index, set] = useState(-1);
   const frames = ch.frames.filter((f) => !f.sample);
   const list = stops(log, cc),
@@ -468,12 +328,15 @@ export default function Country(props: Context) {
                 </>
               )}
             </p>
-            {list.length > 1 && (
-              <button className="at-cta" onClick={() => setPlay(true)}>
-                <Play size={15} fill="currentColor" />
-                {tr ? 'Geziyi oynat' : 'Play journey'}
-              </button>
-            )}
+            <div className="at-actions">
+              <PhotoFilm frames={frames} l={l} title={c[l]} label={tr ? 'Geziyi oynat' : 'Play journey'} />
+              {list.length > 0 && (
+                <a href="#rota" className="at-cta at-route-jump">
+                  <MapIcon size={16} />
+                  {tr ? 'Rotayı gör' : 'View route'}
+                </a>
+              )}
+            </div>
           </div>
           {ph &&
             (sample ? (
@@ -554,11 +417,11 @@ export default function Country(props: Context) {
             })}
           </div>
         )}
-        <Trail key={cc} {...props} play={play} setPlay={setPlay} />
+        <Trail key={cc} {...props} />
         <div className="at-heading">
           <h2>{tr ? 'Gezi defteri' : 'Travel notes'}</h2>
-          <a href={root + '#ulke-' + cc.toLowerCase()}>
-            {tr ? 'Bölge haritası' : 'Regional map'} <ArrowUpRight size={17} />
+          <a href={atlas + '#stats'}>
+            {tr ? 'Karnem' : 'My stats'} <ArrowUpRight size={17} />
           </a>
         </div>
         <div className="at-metrics">

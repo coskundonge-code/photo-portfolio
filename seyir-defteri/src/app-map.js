@@ -261,7 +261,7 @@ function countrySheet(cc) {
   if (L.length) body += '<div class="chips">' + L.slice(0, 14).map((p) => '<span class="chip">' + esc(p.n) + '</span>').join('') + (L.length > 14 ? '<span class="chip">+' + (L.length - 14) + '</span>' : '') + '</div>';
   const stops = D.stops.filter((s) => s.cc === cc);
   if (stops.length) body += '<div class="chips">' + stops.map((s) => '<span class="chip" style="border-color:var(--mark);color:var(--mark)">' + esc(s.n) + '</span>').join('') + '</div>';
-  body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button></div>';
+  body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button>' + journeyLink(cc) + '</div>';
   body += '<div class="acts" data-edit>' +
     (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') + '</div>';

@@ -2,13 +2,21 @@
 
 Bu sürümde ziyaretçinin giriş adresi `/seyir-defteri/atlas`. Klasik harita `/seyir-defteri#harita`, karne `/seyir-defteri#karne` ve ülke bağlantıları korunur. Atlas kapalıysa eski menü ve çerçeve kullanılır.
 
+## Ortak menü
+
+- **Keşfet** fotoğraf atlası, küre, uydu, konumlu kareler ve zaman çizelgesini açar.
+- **Haritam** mevcut haritanın kendisini açar. İşaretler, kıtalar, zoom, tanışıklık, bölge sınırları ve ülke listesi korunur. Ziyaret edilmiş bir ülkede **Gezi defterini aç** ile fotoğraf hikâyesine geçilir.
+- **Yolculuklar** ülke ve şehir aramasıyla rota ve bölge sayfalarına bağlanır. **Fotoğraflar** albümdeki filtrelenmiş seçkiyi de oynatır.
+- **Karnem** klasik 10 bölümü ortak hesaplama işlevi üzerinden üretir. Karne içinde **Klasik görünüm** özgün arayüzü açar. Gezi ve çekim verileri, UNESCO eşleşmeleri ve başkentler aynı sayfadadır.
+- **Planlarım** ve cihaz albümü yalnızca sahip görünümündedir. Özel kayıtlar için mevcut sunucu yetki denetimi geçerlidir.
+
 ## Yerel inceleme
 
 1. Proje kökünde `npm ci` ve `npm --prefix seyir-defteri ci` çalıştırın.
 2. Windows’ta `tools/atlas-ac.cmd` dosyasını açın veya `npm run atlas:preview` ile [Türkçe atlası](http://127.0.0.1:3417/seyir-defteri/atlas?dil=tr) ve [Atölye’yi](http://127.0.0.1:3417/seyir-defteri/atolye) açın. Komut yalnızca 127.0.0.1 üzerinde çalışır. 3417 siteye, 48631 yazma kabul etmeyen yerel örnek verilere aittir. Fotoğraflar ve harita katmanları tarayıcıdan internete erişir.
 3. Yerel taslak ve yerel önizleme aynı tarayıcı profilinde ayrı saklanır. Ülke seçin, değiştirin, **Taslağı kaydet** düğmesini kullanın. **Önizlemeye aktar** ve **Yerel kaydı uygula** yalnızca o tarayıcıdaki önizlemeyi değiştirir. Tarayıcı alanı sınırlıdır. Orijinal dosyalarınızı koruyun.
 4. Yerel varsayılan albüm 31 aday kareyi de gösterir. Ülke ve durak onayı ayrı anlam taşır. Yalnız ülke onayı alan kareler haritada yer almaz. Kamboçya’daki dört Angkor Wat ve Brezilya’daki iki Rio karesi görsel eşleşmeyle bilinen duraklara bağlandı. İşaretler durak merkezleridir, fotoğrafçının GPS koordinatları değildir.
-5. Ülke sayfalarında **Geziyi oynat** ile önerilen sırayı izleyin. Türkiye’de **Tüm duraklar** 17 kaydı tarihsel rota çizmeden açar. Gezi günleri, ulaşım türü ve kaydedilmiş mesafe yalnızca tarihli gezi eklenirse hesaplanır. Çekim tarihi tek başına bir gezi kaydı oluşturmaz.
+5. Ülke sayfalarında **Geziyi oynat** fotoğrafları seçki sırasında tam ekran açar. En az iki kare gerekir. İleri ve geri için ok tuşlarını veya kaydırmayı, duraklatmak için boşluk tuşunu kullanın. Kontroller saklandığında dokunun veya fareyi oynatın. Ekranı doldururken fotoğrafın kenarları kırpılabilir. **Tüm kadrajı göster** özgün kompozisyonu korur. Tam ekranı desteklemeyen tarayıcılarda gösteri görünür pencereyi kaplar. **Rotayı gör** harita ve durakları ayrı açar. Türkiye’de **Tüm duraklar** 17 kaydı tarihsel rota çizmeden açar. Gezi günleri, ulaşım türü ve kaydedilmiş mesafe yalnızca tarihli gezi eklenirse hesaplanır. Çekim tarihi tek başına bir gezi kaydı oluşturmaz.
 
 Kamboçya sayfasında 12 kare, Türkiye’de konumu onay bekleyen 8 kare var. Japonya için kişisel arşivde doğrulanmış bir fotoğraf yok. [Manuel Cosentino’nun Fuji fotoğrafı](https://unsplash.com/photos/chureito-pagoda-and-mount-fuji-n--CMLApjfI) yalnız yerel önizleme kapağıdır. Japonya’da albüm ve istatistiklere girmez. Seyir Defteri ülke ve durak verileri, Natural Earth, GeoNames, [OpenStreetMap](https://www.openstreetmap.org/copyright) ve [NASA Blue Marble](https://svs.gsfc.nasa.gov/2915/) harita görünümlerine kaynaklık eder.
 
