@@ -12,10 +12,10 @@ export const dynamic = 'force-dynamic';
 type Props = { params: { slug: string } };
 async function resolvePage(id: string) {
   if (!TRAVEL_LOG_ENABLED || !ATLAS_ENABLED) notFound();
-  const data = await readAtlas();
-  const cc = ccList(data.log).find((c) => slug(c) === id);
+  const {book,log,local} = await readAtlas();
+  const cc = ccList(log).find((c) => slug(c) === id);
   if (!cc && id !== 'atlas') notFound();
-  return { ...data, cc };
+  return { book, log, local, cc };
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cc, book } = await resolvePage(params.slug);

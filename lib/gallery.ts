@@ -1,7 +1,7 @@
 import { Photo } from './types';
 
 /**
- * Herkese açık galerilerde (ana sayfa, /gallery, /work) gösterilecek fotoğrafları seçer.
+ * Herkese açık galeride gösterilecek fotoğrafları seçer.
  *
  * Nisan 2026 geri yüklemesinde veritabanına yanlışlıkla
  *   • küçük resim boyutunda (200×133 px) bir kayıt ve

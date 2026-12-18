@@ -33,5 +33,5 @@ export const readAtlas = cache(async () => {
           en: 'Seventeen stops from Istanbul to the Aegean coast, Cappadocia and Şanlıurfa.',
         };
     }
-  return { book, log, local: localPreview };
+  return { book, log, local: localPreview, published: Array.from(released) };
 });

@@ -1,6 +1,15 @@
 # Seyir Defteri fotoğraf atlası
 
-Bu sürümde ziyaretçinin giriş adresi `/seyir-defteri/atlas`. Klasik harita `/seyir-defteri#harita`, karne `/seyir-defteri#karne` ve ülke bağlantıları korunur. Atlas kapalıysa eski menü ve çerçeve kullanılır.
+Ana sayfa `/` etkileşimli dünya küresini açar. Harita, Galeri, Hakkında ve İletişim üst menüdedir. Fareyle sürükleyerek veya oklarla döndürün. İmlecin altında yakınlaşmak için tekerleği kullanın. Dokunmatik ekranda iki parmakla ölçeği değiştirin. Fotoğraf makinesi simgesi kapakları gizler. Başlangıç görünümü için sıfırlama düğmesine veya Home tuşuna basın. Tam ekran görünümünden Esc ile çıkılır.
+
+- Ülkeye, altın noktaya ya da kapağa basınca ülke açılır. Yaklaşınca durak adları ve rota bağlantıları görünür. Kayıtlı gezi yoksa ülkenin klasik bölge haritası açılır.
+- Ayrıntılı fotoğraf atlası `/seyir-defteri/atlas`, klasik harita `/seyir-defteri#harita`, karne `/seyir-defteri/atlas#stats` ve eski ülke bağlantıları korunur. Atlas anahtarı kapalıyken küre klasik ülke adreslerine gider.
+- Galeri `/gallery` açılışta herkese açık portföyü ve yayımlanmış gezi bölümlerindeki ek kareleri gösterir. Eski `/work` bağlantıları sorgularıyla birlikte Galeri’ye gider. Öne çıkanlar, projeler, varsa konu seçenekleri ve çerçeveli görünüm isteğe bağlıdır. Her seçki için slayt gösterisi kullanılabilir.
+- Yerel önizlemede **Tümü** 101 portföy kaydını açar. **Ayıklanmış** önceki incelemede tekrar veya sorunlu olarak işaretlenen 16 kaydı gizleyerek kalan 85 kareyi gösterir. Kaynak dosyalar değişmez. Canlı fotoğraf sayısı sunucudaki güncel kayıtlarla belirlenir.
+
+### Küre kaynakları
+
+Küre dokuları NASA Earth Observatory tarafından sunulan [Blue Marble Next Generation, Temmuz 2004, topografya ve batimetri](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) ve [Black Marble 2016, gri tonlu gece ışıkları](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) dosyalarıdır. Yerel kopyaları `public/earth/relief.jpg` ve `public/earth/lights.jpg` içindedir. Renk ve ışıklandırma tarayıcıda uygulanır. Ülke sınırları Seyir Defteri ile aynı Natural Earth verisini kullanır.
 
 ## Ortak menü
 
@@ -13,7 +22,7 @@ Bu sürümde ziyaretçinin giriş adresi `/seyir-defteri/atlas`. Klasik harita `
 ## Yerel inceleme
 
 1. Proje kökünde `npm ci` ve `npm --prefix seyir-defteri ci` çalıştırın.
-2. Windows’ta `tools/atlas-ac.cmd` dosyasını açın veya `npm run atlas:preview` ile [Türkçe atlası](http://127.0.0.1:3417/seyir-defteri/atlas?dil=tr) ve [Atölye’yi](http://127.0.0.1:3417/seyir-defteri/atolye) açın. Komut yalnızca 127.0.0.1 üzerinde çalışır. 3417 siteye, 48631 yazma kabul etmeyen yerel örnek verilere aittir. Fotoğraflar ve harita katmanları tarayıcıdan internete erişir.
+2. Windows’ta `tools/atlas-ac.cmd` dosyasını açın veya `npm run atlas:preview` ile [Türkçe ana sayfayı](http://127.0.0.1:3417/?dil=tr) ve [Atölye’yi](http://127.0.0.1:3417/seyir-defteri/atolye) açın. Komut yalnızca 127.0.0.1 üzerinde çalışır. 3417 siteye, 48631 yazma kabul etmeyen yerel örnek verilere aittir. Fotoğraflar ve harita katmanları tarayıcıdan internete erişir.
 3. Yerel taslak ve yerel önizleme aynı tarayıcı profilinde ayrı saklanır. Ülke seçin, değiştirin, **Taslağı kaydet** düğmesini kullanın. **Önizlemeye aktar** ve **Yerel kaydı uygula** yalnızca o tarayıcıdaki önizlemeyi değiştirir. Tarayıcı alanı sınırlıdır. Orijinal dosyalarınızı koruyun.
 4. Yerel varsayılan albüm 31 aday kareyi de gösterir. Ülke ve durak onayı ayrı anlam taşır. Yalnız ülke onayı alan kareler haritada yer almaz. Kamboçya’daki dört Angkor Wat ve Brezilya’daki iki Rio karesi görsel eşleşmeyle bilinen duraklara bağlandı. İşaretler durak merkezleridir, fotoğrafçının GPS koordinatları değildir.
 5. Ülke sayfalarında **Geziyi oynat** fotoğrafları seçki sırasında tam ekran açar. En az iki kare gerekir. İleri ve geri için ok tuşlarını veya kaydırmayı, duraklatmak için boşluk tuşunu kullanın. Kontroller saklandığında dokunun veya fareyi oynatın. Ekranı doldururken fotoğrafın kenarları kırpılabilir. **Tüm kadrajı göster** özgün kompozisyonu korur. Tam ekranı desteklemeyen tarayıcılarda gösteri görünür pencereyi kaplar. **Rotayı gör** harita ve durakları ayrı açar. Türkiye’de **Tüm duraklar** 17 kaydı tarihsel rota çizmeden açar. Gezi günleri, ulaşım türü ve kaydedilmiş mesafe yalnızca tarihli gezi eklenirse hesaplanır. Çekim tarihi tek başına bir gezi kaydı oluşturmaz.
@@ -43,5 +52,5 @@ Yayın ayrı bir adımdır. Önizleme komutu taşıma, canlı kayıt veya dağı
 ## Doğrulama
 
 - Windows’ta site derlemesi için Node 20.18.1 kullanıldı. Next 14’teki mevcut ikon üreticisi Node 24 ile bu makinede URL hatası verdi. Derleme ve geliştirme sunucusunu aynı klasörde aynı anda çalıştırmayın.
-- Yeni tarayıcı denetimi için yerel önizleme açıkken Node 24 ve Chrome ile `npm run atlas:test` çalıştırın. Gerekiyorsa `CHROME_PATH` ile Chrome dosyasını belirtin.
+- Yeni tarayıcı denetimi için yerel önizleme açıkken Node 24 ve Chrome ile `npm run atlas:test` ve `npm run earth:test` çalıştırın. Gerekiyorsa `CHROME_PATH` ile Chrome dosyasını belirtin.
 - Klasik uygulama kontrolleri `npm run seyir:test` ve `npm --prefix seyir-defteri run test:embed` komutlarıdır. Atlas bayrağı kapalı klasik derlemede `SD_HOST_URL` değerini yerel sunucunun köküne ayarladıktan sonra `npm --prefix seyir-defteri run test:host` çalıştırın.

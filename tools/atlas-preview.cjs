@@ -1,17 +1,15 @@
 // Local read-only fixtures only. This process never proxies requests or accepts credentials.
 const http = require('node:http');
 const { spawn } = require('node:child_process');
-const path = require('node:path');
 const portfolio = require('../lib/atlas/portfolio.json');
-const photos = portfolio
-  .filter((f) => !f.reject && !f.repeat)
-  .map((f) => ({
-    id: 'web-' + f.id,
-    title: f.tr,
-    is_featured: !!f.pick,
-    order_index: f.id,
-    url: 'https://res.cloudinary.com/dgiak1uhc/image/upload/' + f.src,
-  }));
+// Keep every public record in "All". Review flags affect the optional clean selection only.
+const photos = portfolio.map((f) => ({
+  id: 'web-' + f.id,
+  title: f.tr,
+  is_featured: !!f.pick,
+  order_index: f.id,
+  url: 'https://res.cloudinary.com/dgiak1uhc/image/upload/' + f.src,
+}));
 const fixtures = {
   settings: { id: 'main', site_name: 'Coşkun Dönge' },
   projects: [],

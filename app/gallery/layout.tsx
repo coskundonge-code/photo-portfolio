@@ -1,18 +1,18 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Work',
+  title: 'Galeri',
   description: 'Photography portfolio by Coşkun Dönge. Explore collections across portrait, landscape, street, and documentary photography.',
   openGraph: {
-    title: 'Work | Coşkun Dönge Photography',
+    title: 'Galeri | Coşkun Dönge Photography',
     description: 'Photography portfolio by Coşkun Dönge. Explore collections across portrait, landscape, street, and documentary photography.',
   },
   alternates: {
-    canonical: 'https://www.coskundonge.com/work',
+    canonical: 'https://www.coskundonge.com/gallery',
   },
 }
 
-export default function WorkLayout({
+export default function GalleryLayout({
   children,
 }: {
   children: React.ReactNode;

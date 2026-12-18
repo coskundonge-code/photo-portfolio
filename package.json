@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "earth:test": "node seyir-defteri/test/earth.mjs",
     "atlas:test": "node seyir-defteri/test/atlas.mjs",
     "atlas:preview": "node tools/atlas-preview.cjs --dev",
     "atlas:scan": "python tools/atlas_scan.py",

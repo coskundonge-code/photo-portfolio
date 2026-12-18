@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import {atlas,href,initial,ccList} from '@/lib/atlas/model'
-import { getProducts, getProjects } from '@/lib/supabase'
+import { getProducts } from '@/lib/supabase'
 import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, ATLAS_ENABLED } from '@/lib/features'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${baseUrl}/work`,
+      url: `${baseUrl}/gallery`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -36,6 +36,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.6,
         }]
       : []),
+    {
+      url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7,
+    },
     {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),

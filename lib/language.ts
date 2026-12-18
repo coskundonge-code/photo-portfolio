@@ -18,7 +18,7 @@ interface LanguageState {
 export const useLanguage = create<LanguageState>()(
   persist(
     (set, get) => ({
-      language: 'en',
+      language: 'tr',
       setLanguage: (lang: Language) => set({ language: lang }),
       t: (key: string, locale?: Language) => {
         const lang = locale || get().language;

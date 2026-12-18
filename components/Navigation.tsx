@@ -3,11 +3,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, User, ShoppingBag, ChevronDown, Globe, LogOut } from 'lucide-react';
+import { Menu, X, User, ShoppingBag, Globe, LogOut } from 'lucide-react';
 import { Settings as SettingsType, Project } from '@/lib/types';
 import { useLanguage } from '@/lib/language';
 import { useAuth } from '@/lib/auth';
-import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
+import { ATLAS_ENABLED, SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
 import CartDrawer from './CartDrawer';
 import AuthModal from './AuthModal';
 
@@ -16,14 +16,14 @@ interface NavigationProps {
   settings?: SettingsType | null;
 }
 
-export default function Navigation({ projects = [], settings }: NavigationProps) {
+export default function Navigation({ settings }: NavigationProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { language: saved, setLanguage, t: translate } = useLanguage();
   // Keep the first client render in sync with the server, then use the saved preference.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  const language = ready ? saved : 'en';
+  const language = ready ? saved : 'tr';
   const t = (key: string) => translate(key, language);
   const { user, member, signOut } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,7 +31,6 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
-  const [isWorkDropdownOpen, setIsWorkDropdownOpen] = useState(false);
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -63,37 +62,24 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
 
   const siteName = settings?.site_name || 'Coşkun Dönge';
 
-  // Proje başlığını çevir
-  const getProjectTitle = (title: string) => {
-    const translatedTitle = t(`projects.${title}`);
-    return translatedTitle === `projects.${title}` ? title : translatedTitle;
-  };
-
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      <nav className={`site-nav ${pathname === '/' ? 'site-night' : ''} fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-sm' : 'bg-white'
       }`}>
         <div className="max-w-[1800px] mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             
             {/* Sol: Logo/İsim */}
-            <Link href="/" className="flex-shrink-0">
-              <h1 className="text-lg lg:text-xl font-semibold tracking-wider">
-                {siteName}
-              </h1>
+            <Link href="/" className="site-wordmark flex-shrink-0">
+              <strong>{siteName}</strong>
+              <span>PHOTOGRAPHY</span>
             </Link>
 
-            {/* Orta: Desktop Navigation */}
-            {/* Mağaza ile Seyir Defteri birlikte açıkken altı başlık olur; dar masaüstünde
-                (1024–1279 piksel) sıkışmasın diye başlık aralığı o durumda küçülür. */}
-            <div
-              className={`hidden lg:flex items-center ${
-                SHOP_ENABLED && TRAVEL_LOG_ENABLED ? 'gap-6 xl:gap-10' : 'gap-10'
-              }`}
-            >
+            <div className="site-links hidden lg:flex items-center gap-10">
               <Link
                 href="/"
+                aria-current={pathname === '/' ? 'page' : undefined}
                 className={`relative text-[15px] tracking-wide transition-colors pb-1 ${
                   pathname === '/'
                     ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
@@ -103,47 +89,11 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
                 {t('nav.home')}
               </Link>
 
-              {/* Çalışmalar Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setIsWorkDropdownOpen(true)}
-                onMouseLeave={() => setIsWorkDropdownOpen(false)}
-              >
-                <Link
-                  href="/work"
-                  className={`relative text-[15px] tracking-wide transition-colors flex items-center gap-1 pb-1 ${
-                    pathname?.startsWith('/work')
-                      ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
-                      : 'text-neutral-700 hover:text-black'
-                  }`}
-                >
-                  {t('nav.work')}
-                  {projects.length > 0 && <ChevronDown className="w-3 h-3" />}
-                </Link>
-
-                {/* Dropdown Menu */}
-                {isWorkDropdownOpen && projects.length > 0 && (
-                  <div className="absolute top-full left-0 pt-2">
-                    <div className="bg-white border border-neutral-200 shadow-lg min-w-[200px]">
-                      <Link
-                        href="/work"
-                        className="block px-4 py-3 text-sm hover:bg-neutral-50 border-b border-neutral-100"
-                      >
-                        {t('nav.all')}
-                      </Link>
-                      {projects.map((project) => (
-                        <Link
-                          key={project.id}
-                          href={`/work?project=${project.id}`}
-                          className="block px-4 py-3 text-sm hover:bg-neutral-50 text-neutral-600 hover:text-black"
-                        >
-                          {getProjectTitle(project.title)}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+              <Link href="/gallery"
+                aria-current={pathname === '/gallery' ? 'page' : undefined}
+                className="relative text-[15px] tracking-wide transition-colors pb-1 text-neutral-700 hover:text-black">
+                {t('nav.work')}
+              </Link>
 
               {SHOP_ENABLED && (
                 <Link
@@ -157,7 +107,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
                   {t('nav.shop')}
                 </Link>
               )}
-              {TRAVEL_LOG_ENABLED && (
+              {TRAVEL_LOG_ENABLED && !ATLAS_ENABLED && (
                 <Link
                   href={TRAVEL_LOG_URL}
                   className={`relative text-[15px] tracking-wide whitespace-nowrap transition-colors pb-1 ${
@@ -207,7 +157,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
                     <User className="w-5 h-5" strokeWidth={1.5} />
                   </button>
                   {isUserDropdownOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-neutral-200 shadow-lg py-2">
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-white text-neutral-900 border border-neutral-200 shadow-lg py-2">
                       <div className="px-4 py-2 border-b border-neutral-100">
                         <p className="text-sm font-medium truncate">{member?.name || user.email}</p>
                         <p className="text-xs text-neutral-500 truncate">{user.email}</p>
@@ -279,7 +229,7 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
 
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden p-2"
+                aria-label={language === 'tr' ? 'Menü' : 'Menu'} aria-expanded={isMenuOpen} className="lg:hidden p-2"
               >
                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -289,24 +239,14 @@ export default function Navigation({ projects = [], settings }: NavigationProps)
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="lg:hidden bg-white border-t">
+          <div className="lg:hidden bg-white text-neutral-900 border-t">
             <div className="px-4 py-6 space-y-4">
               <Link href="/" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.home')}</Link>
-              <Link href="/work" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.work')}</Link>
-              {projects.map((project) => (
-                <Link
-                  key={project.id}
-                  href={`/work?project=${project.id}`}
-                  className="block text-base pl-4 text-neutral-500"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {getProjectTitle(project.title)}
-                </Link>
-              ))}
+              <Link href="/gallery" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.work')}</Link>
               {SHOP_ENABLED && (
                 <Link href="/shop" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.shop')}</Link>
               )}
-              {TRAVEL_LOG_ENABLED && (
+              {TRAVEL_LOG_ENABLED && !ATLAS_ENABLED && (
                 <Link href={TRAVEL_LOG_URL} className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travelLog')}</Link>
               )}
               <Link href="/about" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.about')}</Link>

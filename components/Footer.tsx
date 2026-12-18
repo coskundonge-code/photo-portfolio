@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Instagram, Mail, X, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Settings } from '@/lib/types';
@@ -24,7 +24,10 @@ const LOGIN_ERROR_KEYS: Record<AdminLoginError, string> = {
 
 export default function Footer({ settings }: FooterProps) {
   const { login, checkAuth } = useAdminStore();
-  const { t } = useLanguage();
+  const { t: translate, language } = useLanguage();
+  const [ready, mount] = useState(false);
+  useEffect(() => mount(true), []);
+  const t = (key: string) => translate(key, ready ? language : 'tr');
 
   const siteName = settings?.site_name || 'COSKUN DONGE';
   const email = settings?.email || 'info@coskundunge.com';
@@ -91,7 +94,7 @@ export default function Footer({ settings }: FooterProps) {
                 <Link href="/" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.home')}
                 </Link>
-                <Link href="/work" className="block text-neutral-600 hover:text-black text-sm transition-colors">
+                <Link href="/gallery" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.work')}
                 </Link>
                 {SHOP_ENABLED && (

@@ -9,8 +9,7 @@ import {
   geoOrthographic,
   geoPath,
 } from 'd3-geo';
-import { feature } from 'topojson-client';
-import type { FeatureCollection, Geometry } from 'geojson';
+import { geography } from '@/lib/atlas/geography';
 import {
   Camera,
   Globe2,
@@ -41,18 +40,8 @@ import {
   stops,
 } from '@/lib/atlas/model';
 
-type World = FeatureCollection<Geometry, { cc: string }>;
+type World = Awaited<ReturnType<typeof geography>>;
 type XY = [number, number];
-let source: Promise<World> | undefined;
-function geography() {
-  return (source ||= fetch('/seyir-defteri/data/world.json')
-    .then((r) => r.json())
-    .then((t) => feature(t, t.objects.c) as unknown as World)
-    .catch((e) => {
-      source = undefined;
-      throw e;
-    }));
-}
 const sky =
   'https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png';
 const grid = geoGraticule10();

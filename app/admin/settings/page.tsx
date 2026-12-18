@@ -186,8 +186,8 @@ export default function SettingsPage() {
               
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: 'Ana Sayfa', value: menuOverview, setter: setMenuOverview },
-                  { label: 'Çalışmalar', value: menuWork, setter: setMenuWork },
+                  { label: 'Harita', value: menuOverview, setter: setMenuOverview },
+                  { label: 'Galeri', value: menuWork, setter: setMenuWork },
                   { label: 'Mağaza', value: menuShop, setter: setMenuShop },
                   { label: 'Hakkımda', value: menuAbout, setter: setMenuAbout },
                   { label: 'İletişim', value: menuContact, setter: setMenuContact },
