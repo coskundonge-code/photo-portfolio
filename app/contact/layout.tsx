@@ -2,10 +2,10 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Get in touch with Coşkun Dönge for photography inquiries, print orders, and collaborations.',
+  description: 'Contact Coşkun Dönge about photographs, travel routes, image permissions, exhibitions and collaborations.',
   openGraph: {
     title: 'Contact | Coşkun Dönge Photography',
-    description: 'Get in touch with Coşkun Dönge for photography inquiries, print orders, and collaborations.',
+    description: 'Contact Coşkun Dönge about photographs, travel routes, image permissions, exhibitions and collaborations.',
   },
   alternates: {
     canonical: 'https://www.coskundonge.com/contact',

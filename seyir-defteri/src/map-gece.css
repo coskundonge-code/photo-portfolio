@@ -83,6 +83,13 @@
 @media (max-width:639.98px){
   :root[data-skin="sade"][data-harita="gece"] .ttl{margin-bottom:16px}
 }
+@media (max-width:420px){
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .tally-n{grid-template-columns:1fr 1fr 1fr 1.35fr}
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .tn{padding-inline:8px}
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .tn:last-child{padding-right:0}
+  /* Dört adet 44 px düğme için koordinat satırında boşluk bırak. */
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .mw:not(.full) .coord{max-width:calc(100% - var(--pad) - 180px);letter-spacing:normal}
+}
 
 /* ---------- tablet: bant ve levha tam genişlikte, altı iki sütun ---------- */
 @media (min-width:640px) and (max-width:899.98px){
@@ -119,4 +126,21 @@
 }
 @media (min-width:1280px){
   :root[data-skin="sade"][data-harita="gece"] .extra .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Atlas menüleri çerçevenin dışında. Kısa pencerelerde sayaçlar ve haritanın
+   altındaki araçlar için yer ayır, tam ekranı ve düzenleyiciyi etkileme. */
+@media (max-height:485px), (max-width:899.98px) and (max-height:610px) and (orientation:landscape){
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .mw:not(.full){
+    --tool-height:44px;
+    --tally-height:clamp(64px,100vh - 320px - var(--tool-height),120px);
+  }
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .mw:not(.full) .tally{
+    display:grid;align-items:center;height:var(--tally-height);padding-block:0
+  }
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .mw:not(.full) .tn b{font-size:clamp(30px,var(--tally-height) * .4,48px)}
+  :root.sd-atlas[data-skin="sade"][data-harita="gece"] .visitor .mw:not(.full) .mapbox{
+    height:auto;min-height:0;aspect-ratio:2/1;
+    max-height:calc(100vh - var(--tally-height) - var(--tool-height));margin-bottom:var(--tool-height)
+  }
 }

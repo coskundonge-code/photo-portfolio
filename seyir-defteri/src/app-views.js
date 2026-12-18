@@ -29,64 +29,31 @@ function renderList() {
 
 /* ===== karne ===== */
 function stats() {
-  const vis = D.visited.map((cc) => M[cc]);
-  const sum = (L, f) => L.reduce((a, m) => a + (f(m) || 0), 0);
-  const land = META.filter((m) => m.c !== 'AQ');
-  const o = {};
-  o.n = vis.length; o.all = META.length;
-  o.un = vis.filter((m) => m.un).length; o.unAll = META.filter((m) => m.un).length;
-  o.cities = S.places.filter((p) => p.k === 'c').length; o.sights = S.places.length - o.cities;
-  o.area = sum(vis.filter((m) => m.c !== 'AQ'), (m) => m.ar); o.areaAll = sum(land, (m) => m.ar);
-  o.pop = sum(vis, (m) => m.pop); o.popAll = sum(META, (m) => m.pop);
-  o.conts = CONT_ORDER.map((k) => ({ k, all: META.filter((m) => m.k === k).length, v: vis.filter((m) => m.k === k).length }));
-  o.lv = [0, 0, 0, 0, 0]; D.visited.forEach((cc) => { o.lv[level(cc)]++; });
-  o.cov = D.visited.map((cc) => ({ cc, c: S.cache[cc] })).filter((x) => x.c && x.c[1] > 1).sort((a, b) => b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.c[0] - a.c[0]);
-  const P = S.places;
-  if (P.length) {
-    o.north = P.reduce((a, b) => (b.lat > a.lat ? b : a)); o.south = P.reduce((a, b) => (b.lat < a.lat ? b : a));
-    o.east = P.reduce((a, b) => (b.lng > a.lng ? b : a)); o.west = P.reduce((a, b) => (b.lng < a.lng ? b : a));
-    const hm = S.owner.home;
-    o.far = P.map((p) => ({ p, km: kmBetween(hm, p) })).reduce((a, b) => (b.km > a.km ? b : a));
-    o.span = o.north.lat - o.south.lat;
-    o.southern = P.filter((p) => p.lat < 0).length; o.western = P.filter((p) => p.lng < 0).length;
-  }
-  const lg = {}, cu = {};
-  vis.forEach((m) => { (m.lg || []).forEach((l) => { lg[l] = (lg[l] || 0) + 1; }); (m.cu || []).forEach((c) => { cu[c[0]] = cu[c[0]] || { n: c[1], k: 0 }; cu[c[0]].k++; }); });
-  o.lg = Object.keys(lg).map((l) => [l, lg[l]]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'tr'));
-  o.cu = Object.keys(cu).map((c) => [c, cu[c].n, cu[c].k]).sort((a, b) => b[2] - a[2] || a[1].localeCompare(b[1], 'tr'));
-  const ABC = 'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
-  const first = new Set(vis.map((m) => m.tr.charAt(0).toLocaleUpperCase('tr')));
-  o.az = ABC.map((l) => [l, first.has(l)]);
-  const byArea = vis.filter((m) => m.ar).sort((a, b) => b.ar - a.ar);
-  o.big = byArea[0]; o.small = byArea[byArea.length - 1];
-  const nb = {};
-  vis.forEach((m) => (m.br || []).forEach((b) => { if (M[b] && status(b) !== 'v') nb[b] = (nb[b] || 0) + 1; }));
-  o.nb = Object.keys(nb).map((b) => [b, nb[b]]).sort((a, b) => b[1] - a[1] || M[a[0]].tr.localeCompare(M[b[0]].tr, 'tr'));
-  const hm = S.owner.home;
-  o.near = META.filter((m) => m.ll && status(m.c) !== 'v' && m.un).map((m) => [m.c, kmBetween(hm, { lat: m.ll[0], lng: m.ll[1] })]).sort((a, b) => a[1] - b[1]);
-  o.next = Math.max(5, Math.ceil((o.n + 1) / 5) * 5);
-  return o;
+  return SD.travelStats(S, META, D.visited, level, kmBetween, CONT_ORDER);
 }
 function renderKarne() {
   const v = $('#v-karne');
-  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Karne, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
+  if (!D.visited.length) { v.innerHTML = '<div class="wrap"><p class="empty">' + (VISITOR ? 'Henüz ülke eklenmedi.' : 'Seyahatname, gittiğin ülkeler eklendikçe dolar. Düzenle’ye basıp haritadan ya da Ülkeler listesinden ülke ekle.') + '</p></div>'; return; }
   const o = stats();
   const pl = (p) => '<b>' + esc(p.n) + '</b><small>' + esc(M[p.cc].tr) + ' · <span class="mono num">' + dms(p.lat, p.lng) + '</span></small>';
   let h = '<div class="wrap"><div class="kgrid">';
   h += '<div class="kc"><h2>Özet</h2><div class="tiles">' +
-    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>ülke ve bölge</span></div>' +
+    '<div class="tile"><b class="num">' + o.n + '<small>/ ' + o.all + '</small></b><span>Ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.un + '<small>/ ' + o.unAll + '</small></b><span>BM üyesi ülke</span></div>' +
     '<div class="tile"><b class="num">' + o.conts.filter((c) => c.v).length + '<small>/ 7</small></b><span>kıta</span></div>' +
     '<div class="tile"><b class="num">' + o.cities + '</b><span>şehir</span></div>' +
     '<div class="tile"><b class="num">' + o.sights + '</b><span>yer</span></div></div></div>';
   h += '<div class="kc h"><h2>Dünyadaki payım</h2><div class="share">' +
-    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Ülke ve bölgelerin ' + o.n + ' tanesi<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
+    '<div class="share-r"><b class="num">%' + pct(o.n, o.all) + '</b><div>Gezdiğim ' + o.n + ' ülke<div class="bar"><i style="width:' + (o.n / o.all) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.area, o.areaAll) + '</b><div>Gittiğim ülkelerin karalardaki payı<div class="bar"><i style="width:' + (o.area / o.areaAll) * 100 + '%"></i></div></div></div>' +
     '<div class="share-r"><b class="num">%' + pct(o.pop, o.popAll) + '</b><div>Dünya nüfusunun bu ülkelerde yaşayan kısmı<div class="bar"><i style="width:' + (o.pop / o.popAll) * 100 + '%"></i></div></div></div>' +
     '</div><p class="note">Kara payı Antarktika hariç ülke yüzölçümlerinden, nüfus payı Natural Earth tahminlerinden hesaplanır.</p></div>';
   h += '<div class="kc h"><h2>Kıtalar</h2>' + o.conts.map((c) => '<div class="crow"><span>' + CONT[c.k] + '</span><span class="bar"><i style="width:' + (c.all ? (c.v / c.all) * 100 : 0) + '%"></i></span><span class="frac num">' + c.v + '/' + c.all + '</span></div>').join('') + '</div>';
-  h += '<div class="kc h"><h2>Tanışıklık</h2><div class="lvbar">' + [1, 2, 3, 4].map((i) => (o.lv[i] ? '<i style="flex:' + o.lv[i] + '"></i>' : '<i style="flex:0;min-width:0"></i>')).join('') + '</div><div class="lvkey">' + [1, 2, 3, 4].map((i) => '<span><i style="background:var(--v' + i + ')"></i>' + LV[i] + ' <b class="num">' + o.lv[i] + '</b></span>').join('') + '</div>' +
-    '<div class="rows">' + o.cov.slice(0, 7).map((x) => '<button class="row" data-act="country" data-cc="' + x.cc + '">' + flag(x.cc) + '<span class="row-m"><span class="row-t">' + esc(M[x.cc].tr) + '</span></span><span class="bar"><i style="width:' + Math.round((x.c[0] / x.c[1]) * 100) + '%"></i></span><span class="frac num">' + x.c[0] + '/' + x.c[1] + '</span></button>').join('') + '</div>' +
+  h += '<div class="kc country-list"><h2>Ülkeler</h2><div class="lvbar">' + [1, 2, 3, 4].map((i) => (o.lv[i] ? '<i style="flex:' + o.lv[i] + '"></i>' : '<i style="flex:0;min-width:0"></i>')).join('') + '</div><div class="lvkey">' + [1, 2, 3, 4].map((i) => '<span><i style="background:var(--v' + i + ')"></i>' + LV[i] + ' <b class="num">' + o.lv[i] + '</b></span>').join('') + '</div>' +
+    '<div class="country-columns">' + D.visited.slice().sort((a, b) => M[a].tr.localeCompare(M[b].tr, 'tr')).map((cc) => {
+      const c = S.cache[cc];
+      return '<button class="row" data-act="country" data-cc="' + cc + '">' + flag(cc) + '<span class="row-m"><span class="row-t">' + esc(M[cc].tr) + '</span></span>' + (c && c[1] ? '<span class="frac num">' + c[0] + '/' + c[1] + '</span>' : '') + '</button>';
+    }).join('') + '</div>' +
     '<p class="note">Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar' + (VISITOR ? '.' : '; ülke sayfasından elle değiştirilebilir.') + '</p></div>';
   if (o.north) {
     h += '<div class="kc h"><h2>Uç noktalar</h2><div class="ext">' +
@@ -98,11 +65,9 @@ function renderKarne() {
   h += '<div class="kc h"><h2>Diller ve paralar</h2><p class="lead">Gittiğim ülkelerde <b class="num">' + o.lg.length + '</b> resmî dil konuşuluyor, <b class="num">' + o.cu.length + '</b> ayrı para birimi kullanılıyor.</p>' +
     '<div class="chips" style="margin-bottom:10px">' + o.lg.slice(0, 14).map((l) => '<span class="chip">' + esc(l[0]) + ' <span class="num sub">' + l[1] + '</span></span>').join('') + (o.lg.length > 14 ? '<span class="chip">+' + (o.lg.length - 14) + '</span>' : '') + '</div>' +
     '<div class="chips">' + o.cu.slice(0, 12).map((c) => '<span class="chip">' + esc(c[1]) + ' <span class="mono">' + esc(c[0]) + '</span></span>').join('') + (o.cu.length > 12 ? '<span class="chip">+' + (o.cu.length - 12) + '</span>' : '') + '</div></div>';
-  const miss = o.az.filter((x) => !x[1]).map((x) => x[0]);
-  h += '<div class="kc h"><h2>A’dan Z’ye</h2><p class="lead">Ülke adlarının baş harfleriyle alfabenin <b class="num">' + o.az.filter((x) => x[1]).length + '/29</b> harfini tuttum.</p><div class="az">' + o.az.map((x) => '<span class="' + (x[1] ? 'on' : '') + '">' + x[0] + '</span>').join('') + '</div>' + (miss.length ? '<p class="note">Eksik harfler: ' + miss.join(', ') + '. Türkçede Ğ ile başlayan ülke yok.</p>' : '') + '</div>';
   if (o.big && o.small && o.big !== o.small) h += '<div class="kc h"><h2>En büyük, en küçük</h2><div class="ext"><div><span class="cap">En büyük</span><b>' + esc(o.big.tr) + '</b><small class="num">' + fmt(o.big.ar) + ' km²</small></div><div><span class="cap">En küçük</span><b>' + esc(o.small.tr) + '</b><small class="num">' + nf.format(o.small.ar) + ' km²</small></div></div><p class="note">Aradaki fark yaklaşık ' + fmt(o.big.ar / Math.max(o.small.ar, 0.44)) + ' kat.</p></div>';
-  h += '<div class="kc h"><h2>Sıradaki eşik</h2><div class="ms"><b class="num">' + (o.next - o.n) + '</b><p>ülke sonra <b>' + o.next + '</b> olur. Dünyadaki payım o zaman %' + pct(o.next, o.all) + ' olur.</p></div><div class="bar" style="height:10px;margin-top:14px"><i style="width:' + (o.n / o.next) * 100 + '%"></i></div></div>';
-  if (o.nb.length) h += '<div class="kc"><h2>Kapı komşuları</h2><p class="lead">Gittiğim ülkelere sınırı olup henüz gitmediğim <b class="num">' + o.nb.length + '</b> ülke var.</p><div class="chips nb">' + o.nb.slice(0, 24).map((b) => '<button class="chip" data-act="country" data-cc="' + b[0] + '">' + flag(b[0], 'sm') + esc(M[b[0]].tr) + (b[1] > 1 ? ' <span class="num sub">×' + b[1] + '</span>' : '') + '</button>').join('') + '</div><p class="note">×2 ve üstü, gittiğim kaç ülkeye komşu olduğunu gösterir.</p></div>';
+  if (document.documentElement.classList.contains('sd-atlas')) h += '<div class="kc h"><h2>Seyahat Planım</h2><a class="btn" target="_top" href="/seyir-defteri/atlas#plan">Seyahatname’de planı aç ↗</a></div>';
+  if (o.nb.length) h += '<div class="kc"><h2>Kapı komşuları</h2><p class="lead">Gittiğim ülkelere sınırı olup henüz gitmediğim <b class="num">' + o.nb.length + '</b> ülke var.</p><div class="chips nb">' + o.nb.map((b) => '<button class="chip" data-act="country" data-cc="' + b[0] + '">' + flag(b[0], 'sm') + esc(M[b[0]].tr) + '</button>').join('') + '</div></div>';
   h += '</div></div>';
   v.innerHTML = h;
 }

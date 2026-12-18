@@ -64,7 +64,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html lang="tr">
       <head>
         <script
           type="application/ld+json"

@@ -1,7 +1,7 @@
 {
   "nav": {
-    "home": "Ana Sayfa",
-    "work": "Çalışmalar",
+    "home": "Harita",
+    "work": "Galeri",
     "shop": "Mağaza",
     "travelLog": "Seyir Defteri",
     "about": "Hakkında",
@@ -19,6 +19,7 @@
     "Yeryüzünün Ritmi": "Yeryüzünün Ritmi"
   },
   "footer": {
+    "portfolioDescription": "Yolculuklarımdan fotoğraflar ve gezi notları.",
     "description": "Sınırlı sayıda üretilen, müze kalitesinde giclée baskılar ve el yapımı çerçeveler ile fotoğraf sanatını evinize taşıyın.",
     "menu": "MENÜ",
     "contact": "İLETİŞİM",
@@ -100,24 +101,27 @@
   },
   "contact": {
     "title": "İletişim",
-    "subtitle": "Sorularınız, işbirliği teklifleriniz veya sipariş ile ilgili konular için benimle iletişime geçebilirsiniz.",
+    "subtitle": "Fotoğraflarım veya yolculuklarım hakkında soru sormak ya da bir proje önermek için bana yazabilirsiniz.",
     "contactInfo": "İletişim Bilgileri",
-    "orderInfo": "Sipariş Bilgileri",
-    "orderInfoText": "Tüm baskılar sipariş üzerine hazırlanır. Teslimat süresi genellikle 2-3 haftadır. Özel boyut veya çerçeve talepleri için lütfen e-posta ile iletişime geçin.",
-    "sendMessage": "Mesaj Gönderin",
+    "photoInfo": "Bir fotoğraf hakkında",
+    "photoInfoText": "Galerideki bir kareyi soruyorsanız fotoğrafı kısaca tarif edin. Kullanım izni istiyorsanız nerede ve nasıl kullanmayı düşündüğünüzü de belirtin.",
+    "sendMessage": "Bana yazın",
     "yourName": "Adınız",
     "namePlaceholder": "Adınız Soyadınız",
     "email": "E-posta",
     "emailPlaceholder": "ornek@email.com",
     "subject": "Konu",
-    "selectSubject": "Konu Seçin",
-    "aboutOrder": "Sipariş Hakkında",
-    "customRequest": "Özel Talep",
-    "collaboration": "İşbirliği",
+    "selectSubject": "Konu seçin",
+    "photography": "Fotoğraflar ve galeri",
+    "travel": "Seyir Defteri ve rotalar",
+    "permission": "Fotoğraf kullanım izni",
+    "collaboration": "Sergi ve iş birliği",
     "other": "Diğer",
     "yourMessage": "Mesajınız",
     "messagePlaceholder": "Mesajınızı buraya yazın...",
-    "send": "Gönder"
+    "openDraft": "E-posta taslağı oluştur",
+    "draftHint": "Taslak e-posta uygulamanızda açılır. Mesajı oradan gönderebilirsiniz.",
+    "unavailable": "E-posta adresi şu anda yüklenemedi. Lütfen daha sonra tekrar deneyin."
   },
   "cart": {
     "title": "Alışveriş Sepeti",

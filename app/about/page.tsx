@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { getSettings, getProjects } from '@/lib/supabase';
 import cloudinaryLoader from '@/lib/cloudinaryLoader';
 import { useLanguage } from '@/lib/language';
+import { instagramHandle } from '@/lib/contact';
 import { Settings, Project } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 
@@ -19,6 +20,7 @@ const BUNDLED_PORTRAIT_POSITION = '62% center';
 export default function AboutPage() {
   const { t, language } = useLanguage();
   const [settings, setSettings] = useState<Settings | null>(null);
+  const instagram = instagramHandle(settings?.instagram);
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -117,16 +119,16 @@ export default function AboutPage() {
                     </div>
                   )}
 
-                  {settings?.instagram && (
+                  {instagram && (
                     <div className="flex items-center gap-4">
                       <span className="text-neutral-500 w-20">Instagram</span>
                       <a
-                        href={`https://instagram.com/${settings.instagram.replace('@', '')}`}
+                        href={`https://instagram.com/${instagram}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-black hover:underline"
                       >
-                        {settings.instagram}
+                        @{instagram}
                       </a>
                     </div>
                   )}

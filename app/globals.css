@@ -1,3 +1,7 @@
+@import '@fontsource/cormorant-garamond/latin-ext-500.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/dm-sans/latin-ext-400.css';
+@import '@fontsource/dm-sans/latin-400.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -52,3 +56,17 @@
     animation: none;
   }
 }
+
+.site-nav {font-family:'DM Sans',sans-serif;border-bottom:1px solid #12161716}
+.site-nav>div:first-child {padding-inline:clamp(20px,4.6vw,92px);max-width:2100px}
+.site-wordmark {display:grid;justify-items:center;gap:5px}
+.site-wordmark strong {font:500 29px/.96 'Cormorant Garamond',serif;letter-spacing:-.03em}
+.site-wordmark span {font:400 8px/1.1 'DM Sans', sans-serif;letter-spacing:.43em;padding-left:.43em}
+.site-links {position:absolute;left:50%;transform:translateX(-50%)}
+.site-links a {white-space:nowrap}
+.site-links a[aria-current=page] {color:#111}
+.site-links a[aria-current=page]::after {content:'';position:absolute;background:currentColor;height:1px;inset:auto 0 -3px}
+.site-night {background:transparent;color:#fffaf0;border-color:#ebf3ff1c}
+.site-night .site-links a {color:#dedfe1}
+.site-night .site-links :is(a:hover,a[aria-current=page]),.site-night .site-wordmark span {color:#f3ce94}
+@media(max-width:1023px){.site-wordmark strong {font-size:24px}.site-wordmark span {font-size:7px}}

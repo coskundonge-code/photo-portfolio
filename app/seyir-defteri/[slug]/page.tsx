@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import Navigation from '@/components/Navigation';
+import Atlas from '@/components/atlas/Atlas';
+import { getProjects, getSettings } from '@/lib/supabase';
+import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
+import { byCode, cover, href, atlas, picture, slug, ccList } from '@/lib/atlas/model';
+import { readAtlas, localPreview } from '@/lib/atlas/server';
+
+export const dynamic = 'force-dynamic';
+type Props = { params: { slug: string } };
+async function resolvePage(id: string) {
+  if (!TRAVEL_LOG_ENABLED || !ATLAS_ENABLED) notFound();
+  const { book, log, local, plans } = await readAtlas();
+  const cc = ccList(log).find((c) => slug(c) === id);
+  if (!cc && id !== 'atlas') notFound();
+  return { book, log, local, cc, plans };
+}
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { cc, book } = await resolvePage(params.slug);
+  const chapter = book[cc || 'KH'];
+  const title = cc ? byCode[cc].tr + ' · Seyir Defteri' : 'Seyir Defteri · Fotoğraf Atlası';
+  const description =
+    (cc && chapter?.caption.tr) ||
+    'Coşkun Dönge’nin seyahatlerinden seçtiği fotoğraflar, şehirler ve gezi rotaları.';
+  const canonical = cc ? href(cc) : atlas;
+  const ph = cover(chapter);
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    robots: localPreview ? { index: false, follow: false } : undefined,
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'article',
+      images: ph && !ph.sample ? [picture(ph.url, 1200)] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ph && !ph.sample ? [picture(ph.url, 1200)] : [],
+    },
+  };
+}
+export default async function Page({ params }: Props) {
+  const data = await resolvePage(params.slug);
+  const [settings, projects] = localPreview ? [null, []] : await Promise.all([getSettings(), getProjects()]);
+  return (
+    <>
+      <Suspense fallback={null}>
+        <Navigation settings={settings} projects={projects} />
+      </Suspense>
+      <Atlas key={params.slug} {...data} />
+    </>
+  );
+}

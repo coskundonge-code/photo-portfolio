@@ -1,0 +1,137 @@
+.plan-editor {
+  min-height: 100dvh;
+  background: #f6f5f0;
+  color: #142c39;
+  font:
+    15px/1.5 'DM Sans',
+    sans-serif;
+}
+.plan-editor nav,
+.plan-editor footer,
+.plan-line,
+.plan-editor button,
+.plan-editor a,
+.plan-editor .plan-share {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.plan-editor nav,
+.plan-editor footer {
+  justify-content: space-between;
+  background: #102735;
+  color: white;
+  padding: 17px 5%;
+}
+.plan-editor a:hover {
+  color: #efd09d;
+}
+.plan-editor form {
+  width: min(94%, 900px);
+  margin: auto;
+  padding: 32px 0 40px;
+}
+.plan-editor h1 {
+  font:
+    500 clamp(38px, 5vw, 62px)/1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.plan-editor p {
+  margin: 12px 0 24px;
+  max-width: 70ch;
+  color: #435962;
+}
+.plan-editor fieldset {
+  min-width: 0;
+}
+.plan-editor .plan-row {
+  padding: clamp(15px, 3vw, 28px);
+  background: white;
+  border: 1px solid #d7dad3;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.plan-line strong {
+  margin-right: auto;
+}
+.plan-editor button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d2d9d7;
+}
+.plan-editor button:disabled {
+  opacity: 0.45;
+}
+.plan-editor button:enabled:hover {
+  background: #e7ecea;
+  color: #1b353b;
+}
+.plan-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.plan-editor label {
+  font-size: 14px;
+  font-weight: 500;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.plan-editor :is(input:not([type='checkbox']), textarea, select) {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  background: #fafbf9;
+  border: 1px solid #c8d1d0;
+  border-radius: 5px;
+  padding: 9px;
+  color: #102735;
+}
+.plan-editor .plan-share {
+  margin-top: 15px;
+}
+.plan-share input {
+  accent-color: #226660;
+  width: 17px;
+  height: 17px;
+}
+.plan-editor footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-radius: 7px;
+  box-shadow: 0 4px 16px #1027351c;
+}
+.plan-editor output {
+  display: block;
+  font-size: 13px;
+  color: #d2e2e4;
+}
+.plan-editor footer button {
+  background: #f4cd90;
+  color: #102735;
+  border: 0;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .plan-fields {
+    grid-template-columns: 1fr;
+  }
+  .plan-editor nav {
+    font-size: 13px;
+  }
+  .plan-editor footer {
+    padding: 12px;
+  }
+  .plan-editor footer button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,101 @@
+.gl-wall {
+  --gold: #f3cb92;
+  --mono: monospace;
+  --ser: 'Cormorant Garamond', serif;
+}
+.gl-wall .at-film[open] {
+  inset: 0;
+  max-width: 100vw;
+}
+.gl-filters:not([hidden]),
+.gl-filters label,
+.gl-filters > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gl-filters {
+  padding: 6px clamp(12px, 2.5vw, 32px);
+  background: white;
+  border-bottom: 1px solid #e5e5e5;
+  color: #525252;
+  font-size: 14px;
+}
+.gl-filters label {
+  min-width: 0;
+  margin-right: auto;
+}
+.gl-filters select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 0;
+  background: white;
+  color: #171717;
+}
+.gl-filters output {
+  color: #737373;
+  font-size: 12px;
+}
+.gl-filters > button {
+  flex: none;
+  padding: 10px;
+}
+.gl-filters > button[aria-pressed='true'],
+.gl-filters > button:hover {
+  color: black;
+  background: #f5f5f5;
+}
+@media (max-width: 540px) {
+  .gl-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0;
+  }
+  .gl-filters label {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+  }
+  .gl-filters select {
+    flex: 1;
+  }
+  .gl-filters .at-film-launch {
+    justify-self: start;
+    padding-left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gl-framed {
+    animation: gallery-reveal 1.2s ease;
+  }
+  @keyframes gallery-reveal {
+    from {
+      opacity: 0;
+    }
+  }
+}
+.gl-plain [data-photo-id] {
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+}
+.gl-plain img {
+  transition: transform 0.4s;
+}
+.gl-plain [data-photo-id]:hover img {
+  transform: scale(1.025);
+}
+@media (min-width: 1024px) {
+  .gl-plain [data-photo-id] {
+    margin-bottom: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-plain img {
+    transition: none;
+  }
+}
+
+.gl-wall .at-filmbar h3 {
+  font-family: var(--ser);
+}

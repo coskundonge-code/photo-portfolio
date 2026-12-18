@@ -1,23 +1,15 @@
-import { getSettings, getProjects, getPhotos } from '@/lib/supabase';
-import { filterGalleryPhotos } from '@/lib/gallery';
-import WorkClient from './WorkClient';
+import { redirect } from 'next/navigation';
 
-// Ana sayfa ile aynı: veri sunucuda çekilir ve 60 sn önbelleklenir. Eskiden bu sayfa
-// tarayıcıda 3 ayrı Supabase isteği bekleyip dönen bir simge gösteriyordu.
-export const revalidate = 60;
-
-export default async function WorkPage() {
-  const [settings, projects, photos] = await Promise.all([
-    getSettings(),
-    getProjects(),
-    getPhotos(),
-  ]);
-
-  return (
-    <WorkClient
-      settings={settings}
-      projects={projects}
-      photos={filterGalleryPhotos(photos)}
-    />
-  );
+// Retain deep links from the old portfolio, including projects and individual photos.
+export default function WorkPage({
+  searchParams,
+}: {
+  searchParams: Record<string, string | string[] | undefined>;
+}) {
+  const params = new URLSearchParams();
+  for (const [k, value] of Object.entries(searchParams)) {
+    if (typeof value === 'string') params.set(k, value);
+    else value?.forEach((v) => params.append(k, v));
+  }
+  redirect('/gallery' + (params.size ? '?' + params.toString() : ''));
 }

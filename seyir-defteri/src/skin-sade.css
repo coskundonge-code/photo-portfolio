@@ -236,9 +236,6 @@
 :root[data-skin="sade"] .ext div{gap:2px}
 :root[data-skin="sade"] .ext b{font-weight:500}
 :root[data-skin="sade"] .ext small{color:var(--ink2);font-size:13px}
-:root[data-skin="sade"] .az{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}
-:root[data-skin="sade"] .az span{height:32px;border-color:var(--line);border-radius:0;color:var(--ink2);font:400 13px/1 var(--f-b)}
-:root[data-skin="sade"] .az span.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
 :root[data-skin="sade"] .ms{gap:20px}
 :root[data-skin="sade"] .ms b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
 :root[data-skin="sade"] .ms p{color:#404040}
@@ -574,3 +571,13 @@
   :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
   :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
 }
+
+/* Birleşik gezintide üst menüyü site çizer. Tam ekran, düzenleme ve harita araçları korunur. */
+:root.sd-atlas #app .tabs,:root.sd-atlas #app.visitor .top{display:none}
+:root.sd-atlas #app.visitor .mw:not(.full)>.about[hidden]{display:block!important}
+:root.sd-atlas #app.visitor .mw .ttl[hidden]{display:none!important}
+:root.sd-atlas .sd-journey{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:#132e3a;color:#fffaf1;font:500 14px var(--f-b);border-radius:3px}
+:root.sd-atlas .sd-journey:hover{background:#214659}
+:root.sd-atlas .sd-journey span{color:#edc388}
+:root.sd-atlas .cp-body>.sd-journey{margin:12px 0 18px}
+:root.sd-atlas .visitor .mw:not(.full) .about{grid-column:1/-1}

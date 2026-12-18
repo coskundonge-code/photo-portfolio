@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Instagram, Mail, X, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Settings } from '@/lib/types';
 import { useAdminStore, type AdminLoginError } from '@/lib/store';
 import { useLanguage } from '@/lib/language';
-import { SHOP_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
+import { instagramHandle } from '@/lib/contact';
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
 
 interface FooterProps {
   settings?: Settings | null;
@@ -24,11 +25,14 @@ const LOGIN_ERROR_KEYS: Record<AdminLoginError, string> = {
 
 export default function Footer({ settings }: FooterProps) {
   const { login, checkAuth } = useAdminStore();
-  const { t } = useLanguage();
+  const { t: translate, language } = useLanguage();
+  const [ready, mount] = useState(false);
+  useEffect(() => mount(true), []);
+  const t = (key: string) => translate(key, ready ? language : 'tr');
 
   const siteName = settings?.site_name || 'COSKUN DONGE';
-  const email = settings?.email || 'info@coskundunge.com';
-  const instagram = settings?.instagram;
+  const email = settings?.email;
+  const instagram = instagramHandle(settings?.instagram);
 
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminEmail, setAdminEmail] = useState('');
@@ -80,7 +84,7 @@ export default function Footer({ settings }: FooterProps) {
             <div className="md:col-span-2">
               <h3 className="text-xl font-semibold tracking-wider mb-4 text-black">{siteName}</h3>
               <p className="text-neutral-600 text-sm leading-relaxed max-w-md">
-                {t('footer.description')}
+                {t(SHOP_ENABLED ? 'footer.description' : 'footer.portfolioDescription')}
               </p>
             </div>
 
@@ -91,7 +95,7 @@ export default function Footer({ settings }: FooterProps) {
                 <Link href="/" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.home')}
                 </Link>
-                <Link href="/work" className="block text-neutral-600 hover:text-black text-sm transition-colors">
+                <Link href="/gallery" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.work')}
                 </Link>
                 {SHOP_ENABLED && (
@@ -100,7 +104,7 @@ export default function Footer({ settings }: FooterProps) {
                   </Link>
                 )}
                 {TRAVEL_LOG_ENABLED && (
-                  <Link href="/seyir-defteri" className="block text-neutral-600 hover:text-black text-sm transition-colors">
+                  <Link href={TRAVEL_LOG_URL} className="block text-neutral-600 hover:text-black text-sm transition-colors">
                     {t('nav.travelLog')}
                   </Link>
                 )}
@@ -117,16 +121,18 @@ export default function Footer({ settings }: FooterProps) {
             <div>
               <h4 className="text-sm font-semibold mb-4 text-black tracking-wide">{t('footer.contact')}</h4>
               <div className="space-y-3">
-                <a 
-                  href={`mailto:${email}`} 
-                  className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  {email}
-                </a>
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    {email}
+                  </a>
+                )}
                 {instagram && (
                   <a 
-                    href={instagram}
+                    href={`https://instagram.com/${instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-neutral-600 hover:text-black text-sm transition-colors"

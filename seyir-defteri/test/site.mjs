@@ -147,7 +147,7 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   await click(page, '.tab[data-tab=karne]');
   await until(async () => (await view(page)) === 'karne');
   const kt = await txt(page, '#v-karne');
-  ok(kt.includes('Dünyadaki payım') && kt.includes('Gittiğim ülkelerin karalardaki payı') && kt.includes('harfini tuttum.') && kt.includes('oranından çıkar.') && !kt.includes('elle değiştiril') && (await shown(page, '[data-edit]')) === 0, 'karne birinci tekil kişiyle, düzenleme ipucu yok, [data-edit] çizilmiyor (“Dünyadaki payım”)');
+  ok(kt.includes('Dünyadaki payım') && kt.includes('Gittiğim ülkelerin karalardaki payı') && kt.includes('Ülkeler') && !kt.includes('A’dan Z’ye') && !kt.includes('Sıradaki eşik') && !kt.includes('×2 ve üstü') && kt.includes('oranından çıkar.') && !kt.includes('elle değiştiril') && (await shown(page, '[data-edit]')) === 0, 'karne birinci tekil kişiyle, düzenleme ipucu yok, [data-edit] çizilmiyor (“Dünyadaki payım”)');
   await note();
   const you = texts.map((x) => (YOU.exec(x) || [''])[0]).concat(wholes.map((x) => (YOU2.exec(x) || [''])[0])).filter(Boolean);
   const mine = ['En iyi tanıdıklarım', 'Dünyadaki payım'].filter((x) => texts.join(' | ').includes(x));
@@ -683,6 +683,8 @@ await part('9. gece haritası: düz harita, sayı bandı ve dili, işaretler dü
     const k = () => page.evaluate(() => { const m = /scale\(([\d.]+)/.exec(document.querySelector('#wmap .pins').parentNode.getAttribute('transform') || ''); return m ? +m[1] : 1; });
     await click(page, '[data-act="zin"]'); await until(async () => (await k()) > 1.85, 3000);
     ok((await look(page)).far === true, 'bir kez yakınlaşınca (×1,9) işaretler hâlâ gizli → ölçek ' + (await k()));
+    const labels = await page.evaluate(() => Array.from(document.querySelectorAll('#wmap text.lb')).filter((t) => t.style.display !== 'none').map((t) => t.classList.contains('city')));
+    ok(labels.length > 0 && !labels.some(Boolean), 'ilk yakınlaşmada yalnız ülke adları görünüyor');
     await click(page, '[data-act="zin"]');
     const near = await until(async () => ((await look(page)).far === false ? true : false), 4000);
     ok(near === true, 'iki kez yakınlaşınca işaretler kendiliğinden görünüyor → ölçek ' + (await k()));

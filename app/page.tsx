@@ -1,34 +1,30 @@
-import { Suspense } from 'react';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
-import HomeGallery from '@/components/HomeGallery';
-import { getSettings, getProjects, getPhotos, getFeaturedPhotos } from '@/lib/supabase';
-import { filterGalleryPhotos } from '@/lib/gallery';
+import EarthHome from '@/components/earth/EarthHome';
+import { getSettings } from '@/lib/supabase';
+import { ATLAS_ENABLED, TRAVEL_LOG_ENABLED } from '@/lib/features';
+import { readAtlas } from '@/lib/atlas/server';
+import { ccList, cover } from '@/lib/atlas/model';
+import { redirect } from 'next/navigation';
 
+export const metadata = {
+  title: 'Seyir Defteri · Fotoğraf Atlası',
+  description: 'Coşkun Dönge’nin dünya haritasından yolculuklara, şehirlere ve fotoğraf hikâyelerine ulaşın.',
+  alternates: { canonical: '/' },
+};
 export const revalidate = 60;
-
 export default async function HomePage() {
-  const [settings, projects, allPhotos, featuredPhotos] = await Promise.all([
-    getSettings(),
-    getProjects(),
-    getPhotos(),
-    getFeaturedPhotos()
-  ]);
-
-  // Featured fotoğraflar varsa onları göster, yoksa tümünü göster
-  const photos = filterGalleryPhotos(featuredPhotos.length > 0 ? featuredPhotos : allPhotos);
-
+  if (!TRAVEL_LOG_ENABLED) redirect('/gallery');
+  const [settings, { book, log, local }] = await Promise.all([getSettings(), readAtlas()]);
+  const covers = Object.fromEntries(
+    ccList(log).map((cc) => {
+      const photo = ATLAS_ENABLED ? cover(book[cc]) : undefined;
+      return [cc, photo && { url: photo.url, sample: photo.sample, verified: photo.verified }];
+    }),
+  );
   return (
-    <main className="min-h-screen bg-white">
-      <Navigation projects={projects} settings={settings} />
-
-      <section className="pt-20 lg:pt-24">
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <HomeGallery photos={photos} projects={projects} />
-        </Suspense>
-      </section>
-
-      <Footer settings={settings} />
-    </main>
+    <>
+      <Navigation settings={settings} />
+      <EarthHome log={log} covers={covers} local={local} />
+    </>
   );
 }

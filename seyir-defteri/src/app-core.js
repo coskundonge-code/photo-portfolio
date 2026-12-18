@@ -59,6 +59,16 @@ const store = {
 const HOSTW = (() => { if (!SITE) return null; try { const f = window.frameElement; return f && f.hasAttribute('data-sd-host') ? window.parent : null; } catch (e) { return null; } })();
 /* adresteki bölüm adı (# olmadan); '' ile '#' aynıdır: bölüm yok */
 const hsec = (w) => { const h = String((w || window).location.hash || ''); return h.length > 1 ? h.slice(1) : ''; };
+/* Only the integrated host provides a path for published journey pages. */
+function journeyLink(cc) {
+  if (!HOSTW || !document.documentElement.classList.contains('sd-atlas') || status(cc) !== 'v') return '';
+  const path = window.frameElement.getAttribute('data-sd-atlas');
+  if (!path) return '';
+  let href;
+  try { href = JSON.parse(path)[cc]; } catch (e) { return ''; }
+  if (!/^\/seyir-defteri\/[a-z0-9-]+$/.test(href)) return '';
+  return '<a class="sd-journey" target="_parent" href="' + esc(href) + '">Gezi defterini aç <span aria-hidden="true">↗</span></a>';
+}
 let hostSeen = ''; // ana sayfada en son gördüğümüz bölüm: farkı kimin yarattığını ayırt eder
 let hostBusy = false; // ana sayfanın geçmişine biz yazarken gelen olay bizimdir, izlenmez
 let hostPath = ''; // bizi barındıran sayfanın yolu (açılışta alınır)
