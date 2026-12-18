@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, ChevronDown, Image, Pencil, Plus, Search, X } from 'lucide-react';
 import { Book, byCode, ccList, norm, Place, stops, world } from '@/lib/atlas/model';
-import { CityData, readVisits, saveVisit, VisitRecord } from '@/lib/atlas/visits';
+import { CityData, getCityCatalog, readVisits, saveVisit, VisitRecord } from '@/lib/atlas/visits';
 import './visits.css';
 import VisitChecklist from './VisitChecklist';
 
@@ -37,14 +37,15 @@ function CityForm({
   const [custom, manual] = useState(!!place);
   const [choice, select] = useState<City>();
   useEffect(() => {
-    const request = new AbortController();
-    fetch('/seyir-defteri/data/cities.json', { signal: request.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => load(data?.[cc] ?? []))
+    let active = true;
+    getCityCatalog()
+      .then(({ cities }) => {
+        if (active) load(cities[cc].map(([id, name, lat, lng, , alias]) => [name, lat, lng, id, alias]));
+      })
       .catch(() => {
-        if (!request.signal.aborted) load([]);
+        if (active) load([]);
       });
-    return () => request.abort();
+    return () => { active = false; };
   }, [cc]);
   const matches = cities?.filter((c) => norm(c[0] + ' ' + (c[4] || '')).includes(norm(q.trim()))).slice(0, 8);
   return (

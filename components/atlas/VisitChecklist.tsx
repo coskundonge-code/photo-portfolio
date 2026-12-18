@@ -2,86 +2,48 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Camera, Check, ChevronDown, Search } from 'lucide-react';
-import { norm, stops, world, type Book, type Log, type Place } from '@/lib/atlas/model';
+import { norm, stops, world, type Book, type Log } from '@/lib/atlas/model';
 import {
   applyChoices,
   chapterPoints,
+  cityKey,
   marked,
   matchedCities,
   type Changes,
-  type GazetteerRow,
+  type CityRow,
   type Selection,
 } from '@/lib/atlas/checklist';
-import { saveVisitChanges, type VisitRecord } from '@/lib/atlas/visits';
+import { getCityCatalog, saveVisitChanges, type CityCatalog, type VisitRecord } from '@/lib/atlas/visits';
 
 const countries = [...world].sort((a, b) => a.tr.localeCompare(b.tr, 'tr'));
 const empty: Selection = { add: [], remove: [] };
-const cache = new Map<string, GazetteerRow[]>();
 const number = (n: number) => n.toLocaleString('tr-TR');
 
 function Cities({
   cc,
-  places,
+  items,
   locked,
   choice,
   update,
 }: {
   cc: string;
-  places: Place[];
+  items: CityRow[];
   locked: Set<string>;
   choice: Selection;
   update: (next: Selection) => void;
 }) {
-  const [rows, load] = useState(cache.get(cc));
-  const [failed, fail] = useState(false);
-  const [attempt, retry] = useState(0);
   const [q, search] = useState('');
   const [only, selected] = useState(false);
   const [limit, more] = useState(240);
-  useEffect(() => {
-    if (rows) return;
-    const ctrl = new AbortController();
-    fetch('/seyir-defteri/data/places/' + cc + '.json', { signal: ctrl.signal })
-      .then(async (r) => {
-        if (!r.ok) throw Error();
-        const data: GazetteerRow[] = await r.json();
-        if (ctrl.signal.aborted) return;
-        cache.set(cc, data);
-        load(data);
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) fail(true);
-      });
-    return () => ctrl.abort();
-  }, [cc, attempt, rows]);
-  const items = useMemo(() => matchedCities(rows ?? [], places), [rows, places]);
-  const added = new Set(choice.add.map((row) => row[0]));
+  const added = new Set(choice.add.map(cityKey));
   const removed = new Set(choice.remove);
   const term = norm(q.trim());
   const list = items.filter(
     (item) =>
-      (!only || (item.place ? !removed.has(item.place.id) : added.has(item.source[0]))) &&
+      (!only || (item.place ? !removed.has(item.place.id) : added.has(cityKey(item.source)))) &&
       item.search.includes(term),
   );
-  if (failed)
-    return (
-      <div role="alert">
-        Şehirler yüklenemedi.{' '}
-        <button
-          onClick={() => {
-            fail(false);
-            retry(attempt + 1);
-          }}
-        >
-          Tekrar dene
-        </button>
-      </div>
-    );
-  if (!rows) return <p role="status">Şehirler yükleniyor…</p>;
-  if (!items.length)
-    return (
-      <p>Burada kayıtlı yerleşim yok. Ülkeyi kaydettikten sonra şehir adını ve konumunu elle girebilirsin.</p>
-    );
+  if (!items.length) return <p>Bu ülke için listede şehir bulunmuyor.</p>;
   return (
     <>
       <div className="vc-search">
@@ -90,7 +52,7 @@ function Cities({
           <input
             type="search"
             aria-label="Şehir ara"
-            placeholder={number(items.length) + ' yerleşimde ara'}
+            placeholder={number(items.length) + (cc === 'TR' ? ' ilde ara' : ' şehirde ara')}
             value={q}
             onChange={(e) => {
               search(e.target.value);
@@ -125,11 +87,13 @@ function Cities({
               : 'Eşleşen şehir yok. Ziyaretlerim bölümünden elle ekleyebilirsin.'}
           </p>
         )}
-        {list.slice(0, limit).map(({ source, name, place, detail }) => {
-          const checked = place ? !removed.has(place.id) : added.has(source[0]);
-          const fixed = place && (locked.has(place.id) || !!place.also?.length || place.cc !== cc);
+        {list.slice(0, limit).map(({ source, name, place, detail, grouped }) => {
+          const key = cityKey(source);
+          const checked = place ? !removed.has(place.id) : added.has(key);
+          const fixed =
+            grouped || (place && (locked.has(place.id) || !!place.also?.length || place.cc !== cc));
           return (
-            <label key={place?.id ?? source[0]} className={checked ? 'is-set' : ''}>
+            <label key={key} className={checked ? 'is-set' : ''}>
               <input
                 type="checkbox"
                 disabled={!!fixed}
@@ -146,7 +110,7 @@ function Cities({
                     update({
                       ...choice,
                       add: checked
-                        ? choice.add.filter((row) => row[0] !== source[0])
+                        ? choice.add.filter((row) => cityKey(row) !== key)
                         : [...choice.add, source],
                     });
                 }}
@@ -169,11 +133,12 @@ function Cities({
   );
 }
 
-function visitCount(log: Log, changes: Changes) {
+function visitCount(log: Log, changes: Changes, counts: Record<string, number>) {
   let visited = 0,
-    cities = log.places.filter((p) => p.k === 'c').length;
+    cities = 0;
   for (const c of countries) {
     if (marked(log, c.c, changes[c.c])) visited++;
+    cities += counts[c.c];
     const change = changes[c.c];
     if (change) cities += change.add.length - change.remove.length;
   }
@@ -209,6 +174,23 @@ export default function VisitChecklist({
   const [notice, tell] = useState('');
   const [error, alert] = useState('');
   const [confirm, review] = useState(false);
+  const [catalog, setCatalog] = useState<CityCatalog>();
+  const [failed, fail] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    getCityCatalog().then(
+      (data) => {
+        if (active) setCatalog(data);
+      },
+      () => {
+        if (active) fail(true);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
   const dirty = Object.keys(changes);
   const locked = useMemo(() => {
     const fixed = new Set<string>();
@@ -227,6 +209,22 @@ export default function VisitChecklist({
     return fixed;
   }, [book, log, pending, publishedPoints]);
   const index = useMemo(() => Object.fromEntries(countries.map(({ c }) => [c, stops(log, c)])), [log]);
+  const matched = useMemo(() => {
+    if (!catalog) return {};
+    return Object.fromEntries(
+      countries.map(({ c }) => [
+        c,
+        matchedCities(catalog.cities[c], index[c], c === 'TR' ? catalog.provinceOf : undefined),
+      ]),
+    );
+  }, [catalog, index]);
+  const counts = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(matched).map(([cc, rows]) => [cc, rows.filter((row) => row.place).length]),
+      ),
+    [matched],
+  );
   useEffect(() => {
     if (!Object.keys(changes).length) return;
     function guard(e: BeforeUnloadEvent) {
@@ -236,6 +234,24 @@ export default function VisitChecklist({
     window.addEventListener('beforeunload', guard);
     return () => window.removeEventListener('beforeunload', guard);
   }, [changes]);
+  if (failed)
+    return (
+      <div role="alert">
+        Şehir listesi yüklenemedi.{' '}
+        <button
+          onClick={() => {
+            fail(false);
+            retry(attempt + 1);
+          }}
+        >
+          Tekrar dene
+        </button>
+      </div>
+    );
+  if (!catalog) return <p role="status">Şehirler yükleniyor…</p>;
+  const summary = visitCount(log, changes, counts);
+  const groupedVisits =
+    log.places.filter((p) => p.k === 'c').length > Object.values(counts).reduce((n, v) => n + v, 0);
   const term = norm(q.trim());
   const shown = countries.filter((c) => {
     const visited = marked(log, c.c, changes[c.c]);
@@ -318,7 +334,10 @@ export default function VisitChecklist({
           </select>
         </div>
         <div className="vc-summary" role="status">
-          <strong>{visitCount(log, changes)}</strong>
+          <strong>{summary}</strong>
+          {groupedVisits && !notice && (
+            <small>Türkiye’de her il bir kez sayılır. Diğer durakların Ziyaretlerim bölümünde korunur.</small>
+          )}
           {notice && <span>{notice}</span>}
         </div>
         {!shown.length && <p>Bu filtrede ülke bulunamadı.</p>}
@@ -328,13 +347,13 @@ export default function VisitChecklist({
             list = index[cc],
             visited = marked(log, cc, choice);
           const isOpen = expanded === cc;
-          const count = list.filter((p) => p.k === 'c').length + choice.add.length - choice.remove.length;
+          const count = counts[cc] + choice.add.length - choice.remove.length;
           const linked =
             visited &&
             (locked.has(cc) ||
               !!log.countries[cc]?.note ||
               cc === log.owner.home.cc ||
-              list.some((p) => p.k !== 'c'));
+              list.length > counts[cc]);
           const hint = linked
             ? 'Bağlı kayıtları olan ülke korunuyor.'
             : count
@@ -360,7 +379,15 @@ export default function VisitChecklist({
                 >
                   <strong>{c.tr}</strong>
                   {changes[cc] && <span className="vc-change">Değişti</span>}
-                  <span>{count ? number(count) + ' şehir' : visited ? 'Gittim' : ''}</span>
+                  <span>
+                    {cc === 'TR'
+                      ? count + ' / 81 il'
+                      : count
+                        ? number(count) + ' şehir'
+                        : visited
+                          ? 'Gittim'
+                          : ''}
+                  </span>
                   <ChevronDown size={18} />
                 </button>
               </div>
@@ -368,7 +395,7 @@ export default function VisitChecklist({
                 <div className="vc-inner">
                   <Cities
                     cc={cc}
-                    places={list}
+                    items={matched[cc]}
                     choice={choice}
                     locked={locked}
                     update={(choice) => update(cc, choice)}
@@ -388,7 +415,23 @@ export default function VisitChecklist({
         })}
       </fieldset>
       <small>
-        Yerleşimler{' '}
+        Şehirler{' '}
+        <a href="/seyir-defteri/data/visit-cities.json" download>
+          Veri
+        </a>{' '}
+        ·{' '}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+          © OpenStreetMap katkıcıları
+        </a>
+        ,{' '}
+        <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">
+          Overture Maps Foundation
+        </a>{' '}
+        ·{' '}
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
+          ODbL 1.0
+        </a>{' '}
+        ·{' '}
         <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
           GeoNames
         </a>{' '}
@@ -406,7 +449,7 @@ export default function VisitChecklist({
               Ziyaret listesinden çıkarılacak kayıtlar ({removed.length}) · {removed.join(', ')}
             </div>
           )}
-          <strong>{visitCount(log, changes)}</strong>
+          <strong>{summary}</strong>
           <button
             type="button"
             disabled={busy}

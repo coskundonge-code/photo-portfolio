@@ -2,6 +2,7 @@ import shared from '@/seyir-defteri/src/shared.js';
 import { geoBounds, geoContains, geoDistance } from 'd3-geo';
 import { feature } from 'topojson-client';
 import { byCode, initial, localVisitsKey, Log, norm, Place, stops } from './model';
+import type { GazetteerRow } from './checklist';
 
 // Keep the complete owner record, including private plans and the map's next place id.
 export type VisitLog = Log & { v: number; nextId: number; plans: unknown[] };
@@ -10,7 +11,7 @@ export type CityData = Pick<Place, 'n' | 'lat' | 'lng'> & { id?: string };
 const owner = '/api/seyir-defteri/sahip';
 const seed = initial as VisitLog;
 const geo = { geoBounds, geoContains, geoDistance };
-type Index = { list: unknown[] };
+type Index = { list: { n: string }[] };
 const SD = shared as unknown as {
   regionIndex: (d3: typeof geo, topo: { feature: typeof feature }, data: unknown) => Index;
   locate: (d3: typeof geo, index: Index, lat: number, lng: number) => number;
@@ -22,6 +23,32 @@ const SD = shared as unknown as {
     places: number,
   ) => number;
 };
+
+export type CityCatalog = {
+  cities: Record<string, GazetteerRow[]>;
+  provinceOf: (p: Place) => string;
+};
+let catalog: Promise<CityCatalog> | undefined;
+export function getCityCatalog() {
+  if (!catalog) {
+    catalog = fetch('/seyir-defteri/data/visit-cities.json')
+      .then(async (response) => {
+        if (!response.ok) throw Error();
+        const { cities, provinces } = await response.json();
+        if (cities?.TR?.length !== 81) throw Error();
+        const tr = SD.regionIndex(geo, { feature }, provinces);
+        return {
+          cities,
+          provinceOf: (p: Place) => tr.list[SD.locate(geo, tr, p.lat, p.lng)]?.n ?? '',
+        };
+      })
+      .catch((error) => {
+        catalog = undefined;
+        throw error;
+      });
+  }
+  return catalog;
+}
 
 export async function readVisits(local: boolean): Promise<VisitRecord> {
   let record;

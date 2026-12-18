@@ -6,6 +6,7 @@ export type GazetteerRow = [number, string, number, number, string, string?];
 export type CityRow = {
   source: GazetteerRow;
   place?: Place;
+  grouped: boolean;
   name: string;
   search: string;
   detail: string;
@@ -20,21 +21,35 @@ export function chapterPoints(chapter: Chapter) {
   ];
 }
 
-export function matchedCities(rows: GazetteerRow[], places: Place[]) {
+export function cityKey(row: GazetteerRow) {
+  return row[0] || row[2] + ',' + row[3];
+}
+
+export function matchedCities(rows: GazetteerRow[], places: Place[], provinceOf?: (p: Place) => string) {
   const taken = new Map<GazetteerRow, Place>();
-  const extra: Place[] = [];
+  const grouped = new Set<GazetteerRow>();
   const ids = new Map(rows.map((row) => [row[0], row]));
+  const provinces = new Map(rows.map((row) => [norm(row[1]), row]));
   for (const p of places.filter((p) => p.k === 'c').sort((a, b) => Number(!!b.geoId) - Number(!!a.geoId))) {
-    const prior = p.geoId && ids.get(p.geoId);
-    if (prior && !taken.has(prior)) {
+    const prior = p.geoId ? ids.get(p.geoId) : undefined;
+    if (prior) {
+      if (taken.has(prior)) grouped.add(prior);
       taken.set(prior, p);
       continue;
     }
     const name = norm(p.n);
+    if (provinceOf) {
+      // A district visit counts towards its province without moving or removing the original pin.
+      const row = provinces.get(name) ?? provinces.get(norm(provinceOf(p)));
+      if (row) {
+        if (taken.has(row) || (name !== norm(row[1]) && name !== norm(row[5] || ''))) grouped.add(row);
+        taken.set(row, p);
+      }
+      continue;
+    }
     let best: GazetteerRow | undefined;
     let distance = Infinity;
     for (const row of rows) {
-      if (taken.has(row)) continue;
       const km = 111 * Math.hypot(row[2] - p.lat, (row[3] - p.lng) * Math.cos((p.lat * Math.PI) / 180));
       if (km > 30) continue;
       const same = norm(row[1]) === name || norm(row[5] || '') === name;
@@ -44,19 +59,20 @@ export function matchedCities(rows: GazetteerRow[], places: Place[]) {
       best = row;
       distance = score;
     }
-    if (best) taken.set(best, p);
-    else extra.push(p);
+    if (best) {
+      if (taken.has(best)) grouped.add(best);
+      taken.set(best, p);
+    }
   }
   const merged: CityRow[] = [];
   const counts = new Map<string, number>();
   function put(source: GazetteerRow, place?: Place) {
-    const name = place?.n || source[1];
-    const search = norm([name, source[1], source[5]].join(' '));
+    const name = source[1];
+    const search = norm([name, source[5]].join(' '));
     counts.set(name, (counts.get(name) ?? 0) + 1);
-    merged.push({ source, place, name, search, detail: '' });
+    merged.push({ source, place, grouped: grouped.has(source), name, search, detail: '' });
   }
   rows.forEach((row) => put(row, taken.get(row)));
-  extra.forEach((p) => put([0, p.n, p.lat, p.lng, ''], p));
   for (const item of merged) {
     const row = item.source;
     if (counts.get(item.name)! > 1)
