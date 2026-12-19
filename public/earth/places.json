@@ -169,10 +169,10 @@
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "BR|Tabatinga": {
-  "id": "b139221b74ee224c",
+  "id": "4bb90509eeb82bf4",
   "dir": "places",
-  "file": "Cidade_de_Tabatinga_vista_do_Km-44_da_Rodovia_Deputado_Victor_Maida_(SP-331)._-_panoramio.jpg",
-  "author": "MARCO AURÉLIO ESPARZ",
+  "file": "Tabatinga_-_Entrada_Principal_-_panoramio.jpg",
+  "author": "Manoel Messias de So",
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
@@ -721,12 +721,12 @@
   "terms": "https://creativecommons.org/licenses/by/4.0"
  },
  "IT|Treviso": {
-  "id": "3b5eccc6dd619d7c",
+  "id": "c1c012930a366582",
   "dir": "places",
-  "file": "Treviso_views.jpg",
-  "author": "MaiDireLollo",
-  "license": "CC BY-SA 3.0",
-  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+  "file": "Il_Sile_a_Treviso.jpg",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "IT|Venedik": {
   "id": "93b8fa490c736bfa",
@@ -743,6 +743,14 @@
   "author": "Hoppend",
   "license": "CC0",
   "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "IT|Vicenza": {
+  "id": "572124ae755688e6",
+  "dir": "places",
+  "file": "Basilica_Palladiana_a_Vicenza_Italy_and_Piazza_dei_Signori_and_Loggia_del_Capitaniato_Palace.jpg",
+  "author": "Federico",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "JP|Fuji Dağı": {
   "id": "f525abba2efdf486",
@@ -914,12 +922,12 @@
   "terms": "https://creativecommons.org/licenses/by/2.0"
  },
  "MO|Makao": {
-  "id": "e21bda5d74ef2f7a",
+  "id": "c6bfb1fe93b856f1",
   "dir": "places",
-  "file": "Aerial_view_of_Macau_at_night.jpg",
-  "author": "Melv_L - MACASR",
-  "license": "CC BY-SA 2.0",
-  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+  "file": "Cathedral_of_Saint_Paul_in_Macau,_2023_(04).jpg",
+  "author": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "MQ|Fort-de-France": {
   "id": "70d749d8342469b2",
@@ -1161,14 +1169,6 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
- "TR|Nevşehir": {
-  "id": "c015d3bd63f8e1bb",
-  "dir": "stops/img",
-  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
-  "author": "Arian Zwegers from Brussels, Belgium",
-  "license": "CC BY 2.0",
-  "terms": "https://creativecommons.org/licenses/by/2.0"
- },
  "TR|Pamukkale": {
   "id": "777d72e20fdffec0",
   "dir": "places",
@@ -1226,12 +1226,12 @@
   "terms": "https://creativecommons.org/licenses/by/2.0"
  },
  "US|Miami": {
-  "id": "d319967ae56743ff",
+  "id": "01d7946fe07de658",
   "dir": "places",
-  "file": "Little_Havana,_Miami,_Florida_2021_-_Welcome.jpg",
-  "author": "Sharon Hahn Darlin",
-  "license": "CC BY 2.0",
-  "terms": "https://creativecommons.org/licenses/by/2.0"
+  "file": "Brickell_neighborhood_skyline_(60062p).jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "US|New York": {
   "id": "61d6916c2f001b05",
@@ -1321,14 +1321,6 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
- "XN|Girne": {
-  "id": "ad56f26eb54c9d3e",
-  "dir": "stops/img",
-  "file": "Kyrenia_-_Blick_vom_Kastell_2c_Hafen.jpg",
-  "author": "Xenophon",
-  "license": "CC BY-SA 3.0",
-  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
- },
  "XN|Lefkoşa": {
   "id": "77c5dd12255f46bf",
   "dir": "places",
@@ -1336,5 +1328,21 @@
   "author": "MatthiasKabel",
   "license": "CC BY-SA 3.0",
   "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "TR|Nevşehir": {
+  "id": "c015d3bd63f8e1bb",
+  "dir": "stops/img",
+  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+  "author": "Arian Zwegers from Brussels, Belgium",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "XN|Girne": {
+  "id": "ad56f26eb54c9d3e",
+  "dir": "stops/img",
+  "file": "Kyrenia_-_Blick_vom_Kastell_2c_Hafen.jpg",
+  "author": "Xenophon",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  }
 }
