@@ -7,7 +7,7 @@ import { Menu, X, User, ShoppingBag, Globe, LogOut } from 'lucide-react';
 import { Settings as SettingsType, Project } from '@/lib/types';
 import { useLanguage } from '@/lib/language';
 import { useAuth } from '@/lib/auth';
-import { ATLAS_ENABLED, SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
+import { SHOP_ENABLED, TRAVEL_LOG_ENABLED, TRAVEL_LOG_URL } from '@/lib/features';
 import CartDrawer from './CartDrawer';
 import AuthModal from './AuthModal';
 
@@ -85,6 +85,20 @@ export default function Navigation({ settings, actions }: NavigationProps) {
                 {t('nav.home')}
               </Link>
 
+              {TRAVEL_LOG_ENABLED && (
+                <Link
+                  href={TRAVEL_LOG_URL}
+                  aria-current={pathname?.startsWith('/seyir-defteri') ? 'page' : undefined}
+                  className={`relative text-[15px] tracking-wide whitespace-nowrap transition-colors pb-1 ${
+                    pathname?.startsWith('/seyir-defteri')
+                      ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
+                      : 'text-neutral-700 hover:text-black'
+                  }`}
+                >
+                  {t('nav.travels')}
+                </Link>
+              )}
+
               <Link href="/gallery"
                 aria-current={pathname === '/gallery' ? 'page' : undefined}
                 className="relative text-[15px] tracking-wide transition-colors pb-1 text-neutral-700 hover:text-black">
@@ -101,18 +115,6 @@ export default function Navigation({ settings, actions }: NavigationProps) {
                   }`}
                 >
                   {t('nav.shop')}
-                </Link>
-              )}
-              {TRAVEL_LOG_ENABLED && !ATLAS_ENABLED && (
-                <Link
-                  href={TRAVEL_LOG_URL}
-                  className={`relative text-[15px] tracking-wide whitespace-nowrap transition-colors pb-1 ${
-                    pathname?.startsWith('/seyir-defteri')
-                      ? 'text-black after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-black'
-                      : 'text-neutral-700 hover:text-black'
-                  }`}
-                >
-                  {t('nav.travelLog')}
                 </Link>
               )}
               <Link
@@ -243,12 +245,12 @@ export default function Navigation({ settings, actions }: NavigationProps) {
           <div className="lg:hidden bg-white text-neutral-900 border-t">
             <div className="px-4 py-6 space-y-4">
               <Link href="/" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.home')}</Link>
+              {TRAVEL_LOG_ENABLED && (
+                <Link href={TRAVEL_LOG_URL} className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travels')}</Link>
+              )}
               <Link href="/gallery" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.work')}</Link>
               {SHOP_ENABLED && (
                 <Link href="/shop" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.shop')}</Link>
-              )}
-              {TRAVEL_LOG_ENABLED && !ATLAS_ENABLED && (
-                <Link href={TRAVEL_LOG_URL} className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.travelLog')}</Link>
               )}
               <Link href="/about" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.about')}</Link>
               <Link href="/contact" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.contact')}</Link>

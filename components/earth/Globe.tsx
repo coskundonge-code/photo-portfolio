@@ -169,8 +169,9 @@ export default function Globe({
     ctx.stroke();
   }, [projection, ready, busy, countries, visited, w, h, zoom]);
   const active = hover && countries.find((c) => c.f.properties.cc === hover.cc);
-  const cardWidth = Math.min(250, Math.max(176, w * 0.32), w - 20, h * 1.18);
-  const cardHeight = Math.round(cardWidth * 0.69);
+  // Fotoğraf yuvarlak çerçevede: genişlik ve yükseklik eşit.
+  const cardWidth = Math.round(Math.min(210, Math.max(150, w * 0.24), w - 20, h * 0.8));
+  const cardHeight = cardWidth;
   const card = hover && {
     width: cardWidth,
     height: cardHeight,

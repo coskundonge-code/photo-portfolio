@@ -1,9 +1,10 @@
 {
   "nav": {
-    "home": "Map",
+    "home": "Home",
     "work": "Gallery",
     "shop": "Shop",
     "travelLog": "Travel Log",
+    "travels": "Travels",
     "about": "About",
     "contact": "Contact",
     "all": "All",

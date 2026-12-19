@@ -1,9 +1,10 @@
 {
   "nav": {
-    "home": "Harita",
+    "home": "Ana Sayfa",
     "work": "Galeri",
     "shop": "Mağaza",
     "travelLog": "Seyir Defteri",
+    "travels": "Seyahatler",
     "about": "Hakkında",
     "contact": "İletişim",
     "all": "Tümü",
