@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import en from './translations/en.json';
 import tr from './translations/tr.json';
@@ -30,7 +31,7 @@ export function openingLanguage(): Language {
   return 'en';
 }
 
-export const useLanguage = create<LanguageState>((set, get) => ({
+const store = create<LanguageState>((set, get) => ({
   language: 'en',
   setLanguage: (language) => {
     try {
@@ -63,3 +64,17 @@ export const useLanguage = create<LanguageState>((set, get) => ({
     return typeof value === 'string' ? value : key;
   },
 }));
+
+// While React hydrates, a component sees the server's language ('en') even after the page has already switched.
+// Bind t to that same language so the first render matches the server's HTML; the switch re-renders right after.
+function useBound(): LanguageState;
+function useBound<U>(selector: (state: LanguageState) => U): U;
+function useBound<U>(selector?: (state: LanguageState) => U) {
+  const state = store();
+  const bound = useMemo(
+    () => ({ ...state, t: (key: string, locale?: Language) => state.t(key, locale || state.language) }),
+    [state],
+  );
+  return selector ? selector(bound) : bound;
+}
+export const useLanguage = Object.assign(useBound, store);
