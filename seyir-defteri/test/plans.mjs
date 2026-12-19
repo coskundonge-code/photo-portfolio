@@ -68,8 +68,8 @@ try {
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await p.click('.plan-share input');
   await save();
-  await go('atlas?dil=tr#plan', '#plan');
-  await p.waitForNetworkIdle({ idleTime: 350 });
+  // The local preview applies after the stored plans are read; wait for that, not for network silence.
+  await go('atlas?dil=tr#plan', '#plan[data-ready]');
   assert.equal(await p.$('.rp-plan'), null);
   await edit();
   await p.click('.plan-row button[aria-label*="kaldır"]');
@@ -98,6 +98,8 @@ try {
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) .plan-share input', (e) => e.checked), false);
   assert.match(await p.$eval('.plan-row:nth-last-of-type(2) .plan-fields input', (e) => e.value), /Petra/);
   // Dünya Mirasları: yanlış sayılanı kaldır, durağı olmayanı ekle; sekme hemen güncellenir.
+  // Plan ekranında kaydedilmemiş satır var: ayrılma uyarısı çıkar, onaylanır.
+  p.once('dialog', (d) => d.accept());
   await go('atolye/miras', '.hx-editor fieldset:not([disabled]) .hx-pick input[value="668"]');
   await p.click('.hx-pick input[value="668"]');
   await p.type('.hx-find input', 'Taj');
