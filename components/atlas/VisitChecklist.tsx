@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Camera, Check, ChevronDown, Search } from 'lucide-react';
-import { norm, stops, world, type Book, type Log } from '@/lib/atlas/model';
+import { byCode, continent, norm, stops, world, type Book, type Log } from '@/lib/atlas/model';
 import {
   applyChoices,
   chapterPoints,
@@ -16,6 +16,11 @@ import {
 import { getCityCatalog, saveVisitChanges, type CityCatalog, type VisitRecord } from '@/lib/atlas/visits';
 
 const countries = [...world].sort((a, b) => a.tr.localeCompare(b.tr, 'tr'));
+// Kıta sırası ve toplamları Seyahatname'deki kıta istatistiğiyle aynı (travelStats: Object.keys(continent)).
+const continents = Object.keys(continent).map((k) => ({
+  k,
+  all: world.filter((c) => c.k === k).length,
+}));
 const empty: Selection = { add: [], remove: [] };
 const number = (n: number) => n.toLocaleString('tr-TR');
 
@@ -177,6 +182,7 @@ export default function VisitChecklist({
   const [catalog, setCatalog] = useState<CityCatalog>();
   const [failed, fail] = useState(false);
   const [attempt, retry] = useState(0);
+  const [folds, fold] = useState<Record<string, boolean>>({});
   useEffect(() => {
     let active = true;
     getCityCatalog().then(
@@ -258,6 +264,17 @@ export default function VisitChecklist({
     if ((filter === 'visited' && !visited) || (filter === 'changes' && !changes[c.c])) return false;
     return !term || norm([c.c, c.tr, c.en, c.al].join(' ')).includes(term);
   });
+  // Kıtalar kapalı başlar. Aramada ve "Değişenler" filtresinde eşleşenler, açık ülkenin kıtası her zaman açık.
+  const target = byCode[expanded]?.k ?? '';
+  const auto = !!term || filter === 'changes';
+  const groups = continents
+    .map(({ k, all }) => ({
+      k,
+      all,
+      v: countries.filter((c) => c.k === k && marked(log, c.c, changes[c.c])).length,
+      list: shown.filter((c) => c.k === k),
+    }))
+    .filter((g) => g.list.length);
   const removed = dirty.flatMap((cc) => {
     const ids = changes[cc].remove;
     const names = index[cc].filter((p) => ids.includes(p.id)).map((p) => p.n);
@@ -303,6 +320,82 @@ export default function VisitChecklist({
       wait(false);
     }
   }
+  function countryRow(c: (typeof countries)[number]) {
+    const cc = c.c,
+      choice = changes[cc] ?? empty,
+      list = index[cc],
+      visited = marked(log, cc, choice);
+    const isOpen = expanded === cc;
+    const count = counts[cc] + choice.add.length - choice.remove.length;
+    const linked =
+      visited &&
+      (locked.has(cc) ||
+        !!log.countries[cc]?.note ||
+        cc === log.owner.home.cc ||
+        list.length > counts[cc]);
+    const hint = linked
+      ? 'Bağlı kayıtları olan ülke korunuyor.'
+      : count
+        ? 'Ülke seçimini kaldırmak için önce şehirlerin işaretlerini kaldır.'
+        : '';
+    return (
+      <div key={cc} className={'vc-country' + (isOpen ? ' expanded' : '')}>
+        <div className="vc-line">
+          <label title={hint || c.tr}>
+            <input
+              aria-label={c.tr + ' ziyaret edildi'}
+              checked={visited}
+              type="checkbox"
+              disabled={!!hint || (!ready && visited && log.countries[cc]?.s === 'v')}
+              onChange={() => update(cc, { ...choice, country: !visited })}
+            />
+          </label>
+          <button
+            className="vc-open"
+            type="button"
+            aria-expanded={isOpen}
+            onClick={() => {
+              expand(isOpen ? '' : cc);
+              // Açılan ülkenin kıtası, ülke sonradan kapansa da açık kalır.
+              if (!isOpen) fold({ ...folds, [c.k]: true });
+            }}
+          >
+            <strong>{c.tr}</strong>
+            {changes[cc] && <span className="vc-change">Değişti</span>}
+            <span>
+              {cc === 'TR'
+                ? count + ' / 81 il'
+                : count
+                  ? number(count) + ' şehir'
+                  : visited
+                    ? 'Gittim'
+                    : ''}
+            </span>
+            <ChevronDown size={18} />
+          </button>
+        </div>
+        {isOpen && (
+          <div className="vc-inner">
+            <Cities
+              cc={cc}
+              items={matched[cc]}
+              choice={choice}
+              locked={locked}
+              update={(choice) => update(cc, choice)}
+            />
+            <div className="vs-line">
+              <small>{hint || 'Ülkeyi şehir seçmeden de işaretleyebilirsin.'}</small>
+              {log.countries[cc]?.s === 'v' && !dirty.length && (
+                <button onClick={() => visits(cc)}>
+                  <Camera size={16} /> Fotoğraf ve şehir düzenle
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="vc">
       <div className="as-head">
@@ -312,8 +405,8 @@ export default function VisitChecklist({
         </button>
       </div>
       <p>
-        Ülke adına dokunarak şehirleri aç. Bir şehir seçtiğinde ülkesi de işaretlenir. Farklı ülkelerdeki
-        seçimlerini birlikte kaydedebilirsin.
+        Kıta adına dokunarak ülkeleri, ülke adına dokunarak şehirleri aç. Bir şehir seçtiğinde ülkesi de
+        işaretlenir. Farklı ülkelerdeki seçimlerini birlikte kaydedebilirsin.
       </p>
       <fieldset disabled={busy}>
         <div className="vc-search">
@@ -324,10 +417,20 @@ export default function VisitChecklist({
               aria-label="Ülke ara"
               placeholder="Ülke ara"
               value={q}
-              onChange={(e) => search(e.target.value)}
+              onChange={(e) => {
+                search(e.target.value);
+                fold(target ? { [target]: true } : {});
+              }}
             />
           </label>
-          <select aria-label="Ülke filtresi" value={filter} onChange={(e) => show(e.target.value)}>
+          <select
+            aria-label="Ülke filtresi"
+            value={filter}
+            onChange={(e) => {
+              show(e.target.value);
+              fold(target ? { [target]: true } : {});
+            }}
+          >
             <option value="all">Tüm ülkeler ({countries.length})</option>
             <option value="visited">Gittiklerim</option>
             <option value="changes">Değişenler ({dirty.length})</option>
@@ -341,75 +444,34 @@ export default function VisitChecklist({
           {notice && <span>{notice}</span>}
         </div>
         {!shown.length && <p>Bu filtrede ülke bulunamadı.</p>}
-        {shown.map((c) => {
-          const cc = c.c,
-            choice = changes[cc] ?? empty,
-            list = index[cc],
-            visited = marked(log, cc, choice);
-          const isOpen = expanded === cc;
-          const count = counts[cc] + choice.add.length - choice.remove.length;
-          const linked =
-            visited &&
-            (locked.has(cc) ||
-              !!log.countries[cc]?.note ||
-              cc === log.owner.home.cc ||
-              list.length > counts[cc]);
-          const hint = linked
-            ? 'Bağlı kayıtları olan ülke korunuyor.'
-            : count
-              ? 'Ülke seçimini kaldırmak için önce şehirlerin işaretlerini kaldır.'
-              : '';
+        {groups.map(({ k, all, v, list }) => {
+          const opened = k === target || (folds[k] ?? auto);
           return (
-            <div key={cc} className={'vc-country' + (isOpen ? ' expanded' : '')}>
-              <div className="vc-line">
-                <label title={hint || c.tr}>
-                  <input
-                    aria-label={c.tr + ' ziyaret edildi'}
-                    checked={visited}
-                    type="checkbox"
-                    disabled={!!hint || (!ready && visited && log.countries[cc]?.s === 'v')}
-                    onChange={() => update(cc, { ...choice, country: !visited })}
-                  />
-                </label>
+            <div className="vs-cont" key={k} data-continent={k}>
+              <h2 className="vs-cont-title">
                 <button
-                  className="vc-open"
                   type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => expand(isOpen ? '' : cc)}
+                  className="vs-cont-toggle"
+                  aria-expanded={opened}
+                  aria-controls={'vc-cont-' + k}
+                  onClick={() => {
+                    if (opened && k === target) expand('');
+                    fold({ ...folds, [k]: !opened });
+                  }}
                 >
-                  <strong>{c.tr}</strong>
-                  {changes[cc] && <span className="vc-change">Değişti</span>}
-                  <span>
-                    {cc === 'TR'
-                      ? count + ' / 81 il'
-                      : count
-                        ? number(count) + ' şehir'
-                        : visited
-                          ? 'Gittim'
-                          : ''}
+                  <strong>{continent[k].tr}</strong>
+                  <span className="vs-cont-count">
+                    <b>{v}</b> / {all} ülke
                   </span>
                   <ChevronDown size={18} />
+                  <span className="vs-cont-meter" aria-hidden="true">
+                    <span style={{ width: (all ? (v / all) * 100 : 0) + '%' }} />
+                  </span>
                 </button>
+              </h2>
+              <div className="vs-cont-list" id={'vc-cont-' + k} hidden={!opened}>
+                {list.map(countryRow)}
               </div>
-              {isOpen && (
-                <div className="vc-inner">
-                  <Cities
-                    cc={cc}
-                    items={matched[cc]}
-                    choice={choice}
-                    locked={locked}
-                    update={(choice) => update(cc, choice)}
-                  />
-                  <div className="vs-line">
-                    <small>{hint || 'Ülkeyi şehir seçmeden de işaretleyebilirsin.'}</small>
-                    {log.countries[cc]?.s === 'v' && !dirty.length && (
-                      <button onClick={() => visits(cc)}>
-                        <Camera size={16} /> Fotoğraf ve şehir düzenle
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
             </div>
           );
         })}

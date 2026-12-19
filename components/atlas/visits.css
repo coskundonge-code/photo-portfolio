@@ -147,7 +147,103 @@
   color: #902d19;
   margin: 15px 0;
 }
+/* Kıta grupları: Ziyaretlerim ve Tüm ülkeler listesi */
+.vs-cont {
+  border-top: 1px solid #c3ccc7;
+}
+.vs-cont:last-child {
+  border-bottom: 1px solid #c3ccc7;
+}
+.vc .vs-cont:last-child {
+  margin-bottom: 18px;
+}
+.vs-cont-list > :is(.vs-country, .vc-country):last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.as-studio .vs .vs-cont-title {
+  font: inherit;
+  margin: 0;
+}
+.as-studio .vs button.vs-cont-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #142b39;
+}
+.as-studio .vs button.vs-cont-toggle[aria-expanded='true'] {
+  background: #e7ede9;
+}
+.vs-cont-toggle strong {
+  flex: 1 1 0;
+  min-width: 0;
+  font:
+    500 25px/1.15 'Cormorant Garamond',
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.vs-cont-count {
+  min-width: 104px;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #455964;
+  font-variant-numeric: tabular-nums;
+}
+.vs-cont-count + .vs-cont-count {
+  min-width: 84px;
+}
+.vs-cont-count b {
+  font-weight: 600;
+  color: #164d51;
+}
+.vs-cont-toggle > svg {
+  flex: none;
+}
+.vs-cont-toggle[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.vs-cont-meter {
+  flex: 0 0 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #d5dbd5;
+  overflow: hidden;
+}
+.vs-cont-meter > span {
+  display: block;
+  height: 100%;
+  background: #176356;
+}
+.as-studio .vs :is(.vs-cont-toggle, .vs-toggle, .vc-open):focus-visible {
+  outline: 2px solid #ba8846;
+  outline-offset: -3px;
+}
 @media (max-width: 720px) {
+  .as-studio .vs button.vs-cont-toggle {
+    min-height: 56px;
+    padding: 10px 9px;
+    gap: 6px 8px;
+  }
+  .vs-cont-toggle strong {
+    font-size: 21px;
+  }
+  .vs-cont-count {
+    min-width: 0;
+    font-size: 12.5px;
+  }
+  .vs-cont-count + .vs-cont-count {
+    min-width: 0;
+  }
   .as-studio .vs button.vs-toggle {
     grid-template-columns: 34px minmax(0, 1fr) 50px 17px;
     padding: 13px 9px;

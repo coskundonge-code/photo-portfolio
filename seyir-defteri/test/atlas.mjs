@@ -333,6 +333,7 @@ try {
   };
   const openWorkshop = async () => {
     await openVisits();
+    await click('[data-continent=AS] .vs-cont-toggle');
     await click('[data-country=KH] .vs-toggle');
     await click('.vs-body .vs-line button:last-child');
     await wait('.as-save button:not([disabled])');
@@ -438,6 +439,7 @@ try {
   await click('.vs-form .primary');
   await wait('[aria-label="Toronto test için fotoğraf ekle"]');
   await openVisits();
+  await click('[data-continent=NA] .vs-cont-toggle');
   await click('[data-country=CA] .vs-toggle');
   await click('.vs-body .vs-line button:last-child');
   await wait('.as-selection article');
