@@ -8,7 +8,7 @@ import { getSettings } from '@/lib/supabase';
 export default async function NotFound() {
   const settings = await getSettings().catch(() => null);
   return (
-    <main className="min-h-screen bg-white flex flex-col">
+    <main className="min-h-screen cd-page flex flex-col">
       <Suspense fallback={null}>
         <Navigation settings={settings} />
       </Suspense>

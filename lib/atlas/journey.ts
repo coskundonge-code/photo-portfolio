@@ -1,11 +1,11 @@
 import { Lang, Log, byCode, ccList, continent, distance, stops } from './model';
 import { travelStats, visitLevel } from './statistics';
 
-// Ziyaret düzeyleri açıktan koyuya dört ton. Haritada, açılış kartında, paylaşım kartında ve
+// Ziyaret düzeyleri açıktan koyuya dört ton (galerinin sıcak altın ailesi). Haritada, açılış kartında, paylaşım kartında ve
 // Seyahatname'de aynı ton aynı anlama gelir.
-export const SHADES = ['#e9eef6', '#bfe3f3', '#7fb5ec', '#3b85d4', '#2050c0'] as const;
-export const MINT = '#7cf3a2';
-export const NAVY = ['#0b1530', '#13285a', '#1b3a7c'] as const;
+export const SHADES = ['#e5e5e5', '#f4e4c6', '#e6c48c', '#c98f42', '#8f5718'] as const;
+export const MINT = '#f3cb92';
+export const NAVY = ['#0b0b0b', '#161616', '#262626'] as const;
 
 export function levelNames(l: Lang) {
   return l === 'tr'

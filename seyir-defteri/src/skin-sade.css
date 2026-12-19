@@ -3,7 +3,8 @@
    Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda var.
    Fotoğraflar sitedeki gibi asılır: açık gri duvar, siyah çerçeve, beyaz paspartu, kırpılmamış kare.
    Yalnızca site sürümüne eklenir (scripts/assemble.mjs); her kural :root[data-skin="sade"] altındadır,
-   "deniz" görünümüne dokunmaz. Yazı tipi dosyası istemez: 'DM Sans' yoksa sistem yazı tipi kullanılır.
+   "deniz" görünümüne dokunmaz. Yazı tipleri sitenin: DM Sans (metin, etiket) ve Cormorant Garamond (büyük sayılar, sayfa başlıkları);
+   dosyaları fonts/ klasöründe (src/fonts.css).
    Hizalama: --gut sitenin menüsündeki kenar boşluğudur (16px, 1024px'ten sonra 32px, 1800px'lik gövde ortalanır).
    Betiğe verilen sayılar: --lbw (ülke adı yazısının genişlik katsayısı; etiketler üst üste binmesin diye),
    --cm-far (nokta kadar kalan ülkede ülke haritasının ölçeği, kutunun kısa kenarının katı; ülke çevresiyle birlikte gösterilir). */
@@ -14,6 +15,7 @@
   --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717;
   --mark:#171717; --marksoft:#f5f5f5; --onmark:#fff;
   --f-d:'DM Sans',system-ui,sans-serif; --f-b:'DM Sans',system-ui,sans-serif; --f-m:'DM Sans',system-ui,sans-serif;
+  --f-h:'Cormorant Garamond',Georgia,serif; /* büyük sayılar ve sayfa başlıkları (sitenin adıyla aynı yazı) */
   --body:#525252; --rule:#d4d4d4; --coast:#7a7a7a; --wall:#f5f5f5; --pad:16px;
   --gut:max(var(--pad),calc((100vw - 1800px)/2 + var(--pad)));
   /* "planda" taraması: haritadaki desenle aynı aralık ve yön */
@@ -109,7 +111,7 @@
 :root[data-skin="sade"] .wrap{max-width:none;margin:0;padding:24px var(--gut) 48px}
 :root[data-skin="sade"] .extra h2,:root[data-skin="sade"] .sec h2,:root[data-skin="sade"] .kc h2{font:500 18px/1.3 var(--f-b);letter-spacing:0;text-transform:none}
 :root[data-skin="sade"] .sec-t{margin:48px 0 20px;gap:12px}
-:root[data-skin="sade"] .sec-t h2{font:300 28px/1.15 var(--f-b);letter-spacing:0;text-transform:none}
+:root[data-skin="sade"] .sec-t h2{font:500 28px/1.15 var(--f-h);letter-spacing:0;text-transform:none}
 :root[data-skin="sade"] .sec-t .cap{white-space:nowrap}
 
 /* ---------- harita: önce harita, kenardan kenara; altında etiket şeridi (ev, araçlar) ---------- */
@@ -156,7 +158,7 @@
 :root[data-skin="sade"] .ttl{margin:0 0 20px;color:var(--ink);font:600 11px/1.4 var(--f-b);letter-spacing:.14em;text-transform:uppercase}
 :root[data-skin="sade"] .tally-n{gap:32px;align-items:flex-start}
 :root[data-skin="sade"] .tn{gap:8px}
-:root[data-skin="sade"] .tn b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .tn b{font:500 44px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
 :root[data-skin="sade"] .tn span{font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 :root[data-skin="sade"] .tally-s{margin-top:16px;font-size:13px;line-height:1.5;color:var(--ink2);text-wrap:balance}
 :root[data-skin="sade"] .tally-s b{font-weight:500;color:var(--ink)}
@@ -216,12 +218,12 @@
 :root[data-skin="sade"] .tile{padding:20px 0;border-top:1px solid var(--line)}
 :root[data-skin="sade"] .tile:first-child{grid-column:1/-1;padding-top:0;border-top:0}
 :root[data-skin="sade"] .tile:nth-last-child(-n+2){padding-bottom:0}
-:root[data-skin="sade"] .tile b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .tile b{font:500 44px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
 :root[data-skin="sade"] .tile b small{margin-left:6px;color:var(--ink2);font:400 15px/1 var(--f-b);letter-spacing:0}
 :root[data-skin="sade"] .tile span{display:block;margin-top:8px;color:var(--ink2);font:500 11px/1.4 var(--f-b);letter-spacing:.1em;text-transform:uppercase}
 :root[data-skin="sade"] .share{gap:20px}
 :root[data-skin="sade"] .share-r{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
-:root[data-skin="sade"] .share-r b{font:300 28px/1 var(--f-b);letter-spacing:-.01em;text-align:left}
+:root[data-skin="sade"] .share-r b{font:500 28px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums;text-align:left}
 :root[data-skin="sade"] .share-r div{color:#404040;font-size:14px;line-height:1.4}
 :root[data-skin="sade"] .share-r .bar{margin-top:10px}
 :root[data-skin="sade"] .crow{grid-template-columns:132px minmax(0,1fr) 52px;gap:16px;padding:9px 0;font-size:15px}
@@ -237,7 +239,7 @@
 :root[data-skin="sade"] .ext b{font-weight:500}
 :root[data-skin="sade"] .ext small{color:var(--ink2);font-size:13px}
 :root[data-skin="sade"] .ms{gap:20px}
-:root[data-skin="sade"] .ms b{font:300 44px/1 var(--f-b);letter-spacing:-.02em}
+:root[data-skin="sade"] .ms b{font:500 44px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
 :root[data-skin="sade"] .ms p{color:#404040}
 :root[data-skin="sade"] .ms p b{color:var(--ink);font:500 15px/1.5 var(--f-b);letter-spacing:0}
 
@@ -266,7 +268,7 @@
 /* geri oku: çizim kenar boşluğu çizgisinde durur, odak çizgisi kutunun içinde kalır */
 :root[data-skin="sade"] .cp-head .ibtn{margin:0 -6px 0 -18px}
 :root[data-skin="sade"] .cp-head .ibtn:focus-visible,:root[data-skin="sade"] .sheet-h .ibtn:focus-visible,:root[data-skin="sade"] .del:focus-visible{outline-offset:-2px}
-:root[data-skin="sade"] .cp-head h1{font:300 28px/1.15 var(--f-b);letter-spacing:.01em;text-transform:none;white-space:normal;overflow:visible;text-wrap:balance}
+:root[data-skin="sade"] .cp-head h1{font:500 28px/1.15 var(--f-h);letter-spacing:0;text-transform:none;white-space:normal;overflow:visible;text-wrap:balance}
 :root[data-skin="sade"] .cp-head .sub{margin-top:2px;font-size:12px}
 :root[data-skin="sade"] .cp-head .pill{flex:none}
 /* ülke haritası: net kenarlı pencere (ince çizgi), gidilen bölgeler siyah, komşular bir ton açık */
@@ -292,7 +294,7 @@
 :root[data-skin="sade"] .kv div{gap:2px}
 :root[data-skin="sade"] .kv b{font-weight:400}
 :root[data-skin="sade"] .cov-t{gap:12px;margin-bottom:14px;color:#404040}
-:root[data-skin="sade"] .cov-t b{color:var(--ink);font:300 28px/1 var(--f-b);letter-spacing:-.01em}
+:root[data-skin="sade"] .cov-t b{color:var(--ink);font:500 28px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
 :root[data-skin="sade"] .lvsel{gap:0;margin-top:16px}
 :root[data-skin="sade"] .lvsel .chip{min-height:44px;margin:0 -1px -1px 0;padding:0 14px;border:1px solid var(--ink);color:var(--ink);font-size:13px;font-weight:500}
 :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -459,7 +461,7 @@
   :root[data-skin="sade"] #layer:not(:empty)~#toast{right:calc(clamp(352px,calc(var(--gut) + 352px),448px) + var(--pad))}
   /* sayfa başlıkları sitedeki gibi: ince, büyük */
   :root[data-skin="sade"] .wrap>.sec-t:first-child{margin-bottom:32px}
-  :root[data-skin="sade"] .wrap>.sec-t:first-child h2{font-size:40px;line-height:1.1;letter-spacing:.02em}
+  :root[data-skin="sade"] .wrap>.sec-t:first-child h2{font-size:40px;line-height:1.1;letter-spacing:0}
 
   /* harita: solda asılı baskı (küre kenarı site adıyla, üst kenarı sayılarla hizalı), hemen altında etiket şeridi ve gösterge; sağda sayılar ve liste.
      Harita kutusu kürenin kendi oranındadır (--gh), üstünde ve altında --air kadar boşluk kalır; pencere alçaksa kutu kısalır (--mh).
@@ -508,7 +510,7 @@
   :root[data-skin="sade"] .cp-head::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:1px;background:var(--line)}
   :root[data-skin="sade"] .cp-head .ibtn{margin:0 -4px 0 -16px}
   :root[data-skin="sade"] .cp-head .flag.lg{width:42px;height:28px}
-  :root[data-skin="sade"] .cp-head h1{font-size:40px;line-height:1.1;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-skin="sade"] .cp-head h1{font-size:40px;line-height:1.1;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   :root[data-skin="sade"] .cp-head .sub{margin-top:4px;font-size:13px}
   :root[data-skin="sade"] .cp-grid{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   :root[data-skin="sade"] .cp-map{height:auto;min-height:0;margin:32px 0 68px var(--gut)}
@@ -576,8 +578,8 @@
 :root.sd-atlas #app .tabs,:root.sd-atlas #app.visitor .top{display:none}
 :root.sd-atlas #app.visitor .mw:not(.full)>.about[hidden]{display:block!important}
 :root.sd-atlas #app.visitor .mw .ttl[hidden]{display:none!important}
-:root.sd-atlas .sd-journey{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:#132e3a;color:#fffaf1;font:500 14px var(--f-b);border-radius:3px}
-:root.sd-atlas .sd-journey:hover{background:#214659}
-:root.sd-atlas .sd-journey span{color:#edc388}
+:root.sd-atlas .sd-journey{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:12px 16px;background:#0b0b0b;color:#fff;font:500 14px var(--f-b);border-radius:0}
+:root.sd-atlas .sd-journey:hover{background:#262626}
+:root.sd-atlas .sd-journey span{color:#f3cb92}
 :root.sd-atlas .cp-body>.sd-journey{margin:12px 0 18px}
 :root.sd-atlas .visitor .mw:not(.full) .about{grid-column:1/-1}

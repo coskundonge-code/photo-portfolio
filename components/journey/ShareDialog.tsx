@@ -27,12 +27,12 @@ function drawMap(g: Pen, w: World, j: Journey, x: number, y: number, width: numb
   g.translate(x, y);
   g.scale(s, s);
   g.lineJoin = 'round';
-  g.strokeStyle = '#0d1938';
+  g.strokeStyle = '#0b0b0b';
   g.lineWidth = 1.15 / s;
   for (const shape of w.shapes) {
     const p = new Path2D(shape.d);
     const lv = j.levels[shape.cc];
-    g.fillStyle = lv ? SHADES[lv] : '#f3f6fb';
+    g.fillStyle = lv ? SHADES[lv] : SHADES[0];
     g.fill(p);
     g.stroke(p);
   }
@@ -52,7 +52,7 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
   const tr = l === 'tr',
     t = (a: string, b: string) => (tr ? a : b);
   await Promise.all(
-    [`700 100px ${SANS}`, `500 40px ${SANS}`, `italic 500 60px ${SERIF}`].map((f) =>
+    [`700 100px ${SANS}`, `500 40px ${SANS}`, `500 100px ${SERIF}`, `italic 500 60px ${SERIF}`].map((f) =>
       document.fonts.load(f).catch(() => []),
     ),
   );
@@ -62,14 +62,14 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
   canvas.height = H;
   const g = canvas.getContext('2d') as Pen;
   const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#0b1530');
-  bg.addColorStop(0.62, '#12275a');
-  bg.addColorStop(1, '#1a3a7c');
+  bg.addColorStop(0, '#0b0b0b');
+  bg.addColorStop(0.62, '#141414');
+  bg.addColorStop(1, '#1f1f1f');
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W / 2, 0, 0, W / 2, 0, W * 0.85);
-  glow.addColorStop(0, 'rgba(46, 88, 180, 0.42)');
-  glow.addColorStop(1, 'rgba(46, 88, 180, 0)');
+  glow.addColorStop(0, 'rgba(243, 203, 146, 0.1)');
+  glow.addColorStop(1, 'rgba(243, 203, 146, 0)');
   g.fillStyle = glow;
   g.fillRect(0, 0, W, H);
   g.textBaseline = 'alphabetic';
@@ -98,7 +98,7 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
     items.forEach(([n, label], i) => {
       const cx = row ? x + i * gap : x,
         cy = row ? y : y + i * gap;
-      text(g, String(n), cx, cy, `700 ${size}px ${SANS}`, white);
+      text(g, String(n), cx, cy, `500 ${Math.round(size * 1.12)}px ${SERIF}`, white);
       text(g, label, cx, cy + size * 0.48, `700 ${Math.round(size * 0.3)}px ${SANS}`, dim, '3px');
     });
   };
@@ -141,8 +141,8 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
   if (format === 'square') {
     const pad = 76;
     text(g, kicker, pad, 112, `700 26px ${SANS}`, MINT, '5px');
-    const nw = text(g, String(j.countries), pad - 6, 352, `700 268px ${SANS}`, MINT, '-8px');
-    text(g, unit, pad + nw + 26, 262, `700 76px ${SANS}`, white);
+    const nw = text(g, String(j.countries), pad - 6, 352, `500 300px ${SERIF}`, MINT, '-6px');
+    text(g, unit, pad + nw + 26, 262, `500 84px ${SERIF}`, white);
     shareLine(pad + nw + 30, 328, 36);
     const mh = drawMap(g, w, j, pad, 410, W - pad * 2);
     counters(pad, 410 + mh - 150, 54, 88, false);
@@ -152,8 +152,8 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
     const pad = 84;
     text(g, kicker, pad, 220, `700 30px ${SANS}`, MINT, '6px');
     text(g, t('Bugüne kadar gezdiğim', 'So far I have explored'), pad, 312, `700 56px ${SANS}`, white);
-    text(g, String(j.countries), pad - 8, 620, `700 340px ${SANS}`, MINT, '-10px');
-    text(g, unit, pad, 720, `700 92px ${SANS}`, white);
+    text(g, String(j.countries), pad - 8, 620, `500 380px ${SERIF}`, MINT, '-8px');
+    text(g, unit, pad, 720, `500 100px ${SERIF}`, white);
     shareLine(pad, 792, 40);
     const mh = drawMap(g, w, j, pad - 20, 860, W - (pad - 20) * 2);
     counters(pad, 860 + mh + 110, 76, 300, true);
@@ -162,8 +162,8 @@ async function render(format: Format, j: Journey, w: World, l: Lang) {
   } else {
     const pad = 90;
     text(g, kicker, pad, 132, `700 26px ${SANS}`, MINT, '5px');
-    text(g, String(j.countries), pad - 6, 396, `700 270px ${SANS}`, MINT, '-8px');
-    text(g, unit, pad, 470, `700 72px ${SANS}`, white);
+    text(g, String(j.countries), pad - 6, 396, `500 300px ${SERIF}`, MINT, '-6px');
+    text(g, unit, pad, 470, `500 80px ${SERIF}`, white);
     shareLine(pad, 526, 30);
     counters(pad, 640, 58, 210, true);
     topLine(pad, 812, 36);

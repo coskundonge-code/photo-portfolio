@@ -9,7 +9,6 @@ import cloudinaryLoader from '@/lib/cloudinaryLoader';
 import { useLanguage } from '@/lib/language';
 import { instagramHandle } from '@/lib/contact';
 import { Settings, Project } from '@/lib/types';
-import { Loader2 } from 'lucide-react';
 
 // Yönetim panelinden fotoğraf yüklenmediyse depodaki portre gösterilir.
 // Dosya yatay (1334×750), çerçeve dikey (4:5): yüz ve omuzlar kadrajda kalsın diye sağa kaydırılır.
@@ -37,16 +36,9 @@ export default function AboutPage() {
     loadData();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-neutral-400" />
-      </div>
-    );
-  }
-
+  // Veriler gelene kadar menü ve sayfanın iskeleti görünür (boş beyaz ekran ve dönen çark yok).
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen cd-page" aria-busy={loading || undefined}>
       <Navigation projects={projects} settings={settings} />
 
       <section className="pt-28 pb-20">
@@ -54,38 +46,51 @@ export default function AboutPage() {
 
           <div className="grid lg:grid-cols-2 gap-16 items-start">
 
-            {/* Sol: Fotoğraf */}
-            <div className="relative">
-              <div className="aspect-[4/5] relative">
-                <Image
-                  loader={settings?.about_image ? cloudinaryLoader : undefined}
-                  unoptimized={!settings?.about_image}
-                  src={settings?.about_image || BUNDLED_PORTRAIT}
-                  alt={settings?.site_name || 'Photographer'}
-                  fill
-                  quality={85}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover grayscale"
-                  style={settings?.about_image ? undefined : { objectPosition: BUNDLED_PORTRAIT_POSITION }}
-                  priority
-                />
+            {/* Sol: Fotoğraf, galerideki çerçeveyle */}
+            <div className="cd-frame">
+              <div className="cd-groove">
+                <div className="cd-recess">
+                  <div className="aspect-[4/5] relative">
+                    {loading ? (
+                      <div className="absolute inset-0 cd-skel" />
+                    ) : (
+                      <Image
+                        loader={settings?.about_image ? cloudinaryLoader : undefined}
+                        unoptimized={!settings?.about_image}
+                        src={settings?.about_image || BUNDLED_PORTRAIT}
+                        alt={settings?.site_name || 'Photographer'}
+                        fill
+                        quality={85}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover grayscale"
+                        style={settings?.about_image ? undefined : { objectPosition: BUNDLED_PORTRAIT_POSITION }}
+                        priority
+                      />
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Sağ: İçerik */}
             <div className="lg:pt-8">
-              <h1 className="text-4xl lg:text-5xl font-light mb-8 tracking-wide">
+              <h1 className="cd-title mb-8">
                 {t('about.title')}
               </h1>
 
               <div className="prose prose-neutral max-w-none text-neutral-600 leading-relaxed space-y-6">
-                {(language === 'en'
-                  ? t('about.bioText')
-                  : settings?.about_text?.trim() ||
-                    [t('about.defaultText1'), t('about.defaultText2'), t('about.defaultText3')].join('\n')
-                ).split(/\r?\n/).filter((p) => p.trim()).map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
+                {loading
+                  ? [92, 100, 84, 96, 70].map((w, i) => (
+                      <div key={i} className="h-4 cd-skel" style={{ width: w + '%' }} />
+                    ))
+                  : (language === 'en'
+                      ? t('about.bioText')
+                      : settings?.about_text?.trim() ||
+                        [t('about.defaultText1'), t('about.defaultText2'), t('about.defaultText3')].join('\n')
+                    )
+                      .split(/\r?\n/)
+                      .filter((p) => p.trim())
+                      .map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>
 
               {/* İletişim Bilgileri */}

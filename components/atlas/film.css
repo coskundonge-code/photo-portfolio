@@ -8,7 +8,7 @@
   min-height: 48px;
 }
 .at .at-title .at-route-jump {
-  background: #0d202d59;
+  background: #1e1e1e59;
   color: white;
   box-shadow: inset 0 0 0 1px #ffffff82;
   backdrop-filter: blur(9px);
@@ -18,7 +18,7 @@
   height: 100dvh;
   max-height: 100dvh;
   background: #060709;
-  color: #fffefa;
+  color: #fefefe;
   isolation: isolate;
   border: 0;
   padding: 0;
@@ -105,7 +105,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #0c161b3d;
+  background: #1515153d;
   border: 1px solid #ffffff5c;
   color: white;
   backdrop-filter: blur(8px);
@@ -122,7 +122,7 @@
   justify-content: space-between;
   padding-bottom: max(45px, calc(25px + env(safe-area-inset-bottom)));
   padding-top: 90px;
-  background: linear-gradient(transparent, #030a0ecc);
+  background: linear-gradient(transparent, #090909cc);
 }
 .at-filmbar > div:nth-child(2) {
   display: flex;
@@ -132,8 +132,8 @@
 .at-filmbar > div:nth-child(2) button:nth-child(2) {
   width: 52px;
   height: 52px;
-  color: #142934;
-  background: #fcf8ed;
+  color: #262626;
+  background: #f8f8f8;
 }
 .at-filmbar h3 {
   font-size: clamp(34px, 3.8vw, 68px);

@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Compass, Map, Route, Camera, BarChart3, LockKeyhole } from 'lucide-react';
 import { atlas, root, Lang } from '@/lib/atlas/model';
 import './travel-nav.css';
@@ -50,6 +52,7 @@ export function TravelNav({
   jump?: (i: number) => void;
 }) {
   const tr = l === 'tr';
+  const here = usePathname();
   return (
     <nav aria-label={tr ? 'Seyir Defteri' : 'Travel Log'} className="sd-rail" lang={l}>
       <div className="sd-inner">
@@ -57,8 +60,11 @@ export function TravelNav({
           .filter(([page]) => page !== 'plans' || owner)
           .map(([page, t, en, url, Icon]) => {
             const index = groups.findIndex((k) => k === page);
+            // Başka sayfaya giden sekme yerinde geçer (sayfa baştan yüklenmez). Aynı sayfadaki # geçişleri
+            // düz bağlantı kalır: klasik harita bölümünü tarayıcının hashchange olayıyla değiştirir.
+            const A = url.split('#')[0] === here ? 'a' : Link;
             return (
-              <a
+              <A
                 key={page}
                 data-page={page}
                 href={url}
@@ -80,7 +86,7 @@ export function TravelNav({
               >
                 <Icon aria-hidden size={17} strokeWidth={1.65} />
                 <span>{tr ? t : en}</span>
-              </a>
+              </A>
             );
           })}
         {children && <div className="sd-extra">{children}</div>}

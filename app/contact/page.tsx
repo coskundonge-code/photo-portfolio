@@ -7,7 +7,6 @@ import { getSettings } from '@/lib/supabase';
 import { contactSubjects, emailDraft, instagramHandle } from '@/lib/contact';
 import { useLanguage } from '@/lib/language';
 import type { Settings } from '@/lib/types';
-import { Loader2 } from 'lucide-react';
 
 const subjects = contactSubjects;
 // idle: form · sending: gönderiliyor · sent: ulaştı · limit: çok sık · failed: gönderilemedi (e-posta taslağı önerilir)
@@ -74,22 +73,15 @@ export default function ContactPage() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-neutral-400" />
-      </div>
-    );
-  }
-
+  // Form hemen görünür; yalnız iletişim bilgileri gelene kadar iskelet gösterilir.
   return (
-    <main className="min-h-screen bg-white" lang={language}>
+    <main className="min-h-screen cd-page" lang={language} aria-busy={loading || undefined}>
       <Navigation settings={settings} />
 
       <section className="pt-28 pb-20">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
 
-          <h1 className="text-4xl lg:text-5xl font-light mb-6 tracking-wide text-center">
+          <h1 className="cd-title mb-6 text-center">
             {t('contact.title')}
           </h1>
 
@@ -104,6 +96,13 @@ export default function ContactPage() {
               <h2 className="text-lg font-medium mb-6">{t('contact.contactInfo')}</h2>
 
               <div className="space-y-6">
+                {loading &&
+                  [0, 1].map((i) => (
+                    <div key={i}>
+                      <div className="h-3 w-16 mb-2 cd-skel" />
+                      <div className="h-4 w-48 cd-skel" />
+                    </div>
+                  ))}
                 {email && (
                   <div>
                     <p className="text-sm text-neutral-500 mb-1">{t('contact.email')}</p>
@@ -168,7 +167,7 @@ export default function ContactPage() {
                     autoComplete="name"
                     type="text"
                     required
-                    className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-white border border-neutral-200 focus:border-black outline-none transition-colors"
                     placeholder={t('contact.namePlaceholder')}
                   />
                 </div>
@@ -183,7 +182,7 @@ export default function ContactPage() {
                     autoComplete="email"
                     type="email"
                     required
-                    className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-white border border-neutral-200 focus:border-black outline-none transition-colors"
                     placeholder={t('contact.emailPlaceholder')}
                   />
                 </div>
@@ -215,7 +214,7 @@ export default function ContactPage() {
                     name="message"
                     required
                     rows={5}
-                    className="w-full px-4 py-3 border border-neutral-200 focus:border-black outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 bg-white border border-neutral-200 focus:border-black outline-none transition-colors resize-none"
                     placeholder={t('contact.messagePlaceholder')}
                   />
                 </div>
@@ -252,7 +251,7 @@ export default function ContactPage() {
                 </p>
               </form>
               {status === 'sent' && (
-                <div role="status" className="border border-neutral-200 p-6">
+                <div role="status" className="bg-white border border-neutral-200 p-6">
                   <p className="text-neutral-700 leading-relaxed mb-4">{t('contact.sent')}</p>
                   <button
                     type="button"

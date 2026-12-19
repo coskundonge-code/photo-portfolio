@@ -303,13 +303,13 @@ export default function MapView({
       >
         <defs>
           <radialGradient id={id + 'water'} cx="35%" cy="32%" r="69%">
-            <stop stopColor="#204052" />
-            <stop offset=".84" stopColor="#0d2536" />
-            <stop offset="1" stopColor="#06121c" />
+            <stop stopColor="#2b2b2b" />
+            <stop offset=".84" stopColor="#151515" />
+            <stop offset="1" stopColor="#0a0a0a" />
           </radialGradient>
           <radialGradient id={id + 'shade'} cx="34%" cy="34%" r=".69">
-            <stop offset=".52" stopColor="#001525" stopOpacity={0} />
-            <stop offset="1" stopColor="#020b18" stopOpacity=".67" />
+            <stop offset=".52" stopColor="#000000" stopOpacity={0} />
+            <stop offset="1" stopColor="#000000" stopOpacity=".67" />
           </radialGradient>
           <clipPath id={id + 'frame'}>
             <circle r="31" />
@@ -321,7 +321,7 @@ export default function MapView({
             cy="255"
             r={236 * zoom}
             fill={`url(#${id}water)`}
-            stroke="#6a96a3"
+            stroke="#8a8a8a"
             strokeWidth="1.4"
           />
         )}
@@ -338,14 +338,14 @@ export default function MapView({
         )}
         <path
           fill="none"
-          stroke="#b5d5de"
+          stroke="#d6d6d6"
           opacity={compact ? 0.13 : 0.095}
           strokeWidth=".75"
           d={path(grid) || ''}
         />
         {shapes?.map(({ cc, d }, i) => {
           const seen = known(cc);
-          const shade = ['#527e8a', '#569195', '#68aaa3', '#8ec4ae'][
+          const shade = ['#7a5424', '#a8762f', '#d19a4a', '#f0c987'][
             (log.countries[cc]?.lv || log.cache[cc]?.[2] || 1) - 1
           ];
           return (
@@ -355,21 +355,21 @@ export default function MapView({
               fill={
                 compact
                   ? route?.some((p) => p.cc === cc)
-                    ? '#375666'
-                    : '#223a49'
+                    ? '#4a4a4a'
+                    : '#2a2a2a'
                   : sat
                     ? focus === cc
                       ? '#deb87488'
                       : seen
-                        ? '#10c9b288'
+                        ? '#e6b45a88'
                         : 'transparent'
                     : focus === cc
                       ? '#e7bd78'
                       : seen
                         ? shade
-                        : '#354958'
+                        : '#3a3a3a'
               }
-              stroke={sat ? '#ffffff50' : '#122a38'}
+              stroke={sat ? '#ffffff50' : '#161616'}
               strokeWidth={compact ? 1.25 : 0.78}
               className={seen && !compact ? 'at-hit' : ''}
               onMouseEnter={() => highlight(seen ? cc : '')}
@@ -396,7 +396,7 @@ export default function MapView({
               }
             }}
           >
-            {seen && <circle r="5" fill="#f3cf8e" stroke="#142c37" strokeWidth="1.5" />}
+            {seen && <circle r="5" fill="#f3cf8e" stroke="#161616" strokeWidth="1.5" />}
             {label && (
               <text textAnchor="middle" y={seen ? -11 : 0} className="at-pintext" opacity={seen ? 1 : 0.74}>
                 {byCode[cc][l]}
@@ -442,7 +442,7 @@ export default function MapView({
               </>
             ) : (
               <>
-                <circle r={7} fill="#f3cf8e" stroke="#142c37" strokeWidth={1.4} />
+                <circle r={7} fill="#f3cf8e" stroke="#161616" strokeWidth={1.4} />
                 {label && (
                   <text x="11" y="4" className="at-pintext">
                     {placeName(p, l)}

@@ -214,11 +214,11 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
       />
       <ShareDialog log={log} l={l} open={sharing} onClose={() => share(false)} />
       <div className="eg-base">
-        <a href={root + '#harita'}>
+        <Link href={root + '#harita'}>
           <MapIcon size={17} strokeWidth={1.6} />
           {t('Detaylı harita', 'Detailed map')}
           <ArrowUpRight size={14} />
-        </a>
+        </Link>
         <div className="eg-hint">
           <Move size={15} />
           {t('Sürükle ve döndür', 'Drag to rotate')}
@@ -261,11 +261,11 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           </header>
           <div className="eg-hits">
             {hits.map((item, i) => (
-              <a key={item.url + i} href={item.url}>
+              <Link key={item.url + i} href={item.url} prefetch={false} onClick={() => search.current?.close()}>
                 {item.title}
                 <small>{item.caption}</small>
                 <ChevronRight size={16} />
-              </a>
+              </Link>
             ))}
             {!hits.length && <p>{t('Eşleşen yer bulunamadı.', 'No places found.')}</p>}
           </div>
@@ -294,8 +294,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           </p>
           <p>
             {t(
-              'Turkuaz alanlar gezdiğim ülkeleri gösterir. Fotoğrafı görmek için ülkenin üzerine gelin. Ülke sayfasını açmak için bir kez tıklayın.',
-              'Turquoise marks the countries I visited. Hover for a photo. Click once to open the country page.',
+              'Altın renkli alanlar gezdiğim ülkeleri gösterir. Fotoğrafı görmek için ülkenin üzerine gelin. Ülke sayfasını açmak için bir kez tıklayın.',
+              'Gold marks the countries I visited. Hover for a photo. Click once to open the country page.',
             )}
           </p>
           <p>

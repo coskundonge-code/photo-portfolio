@@ -10,11 +10,11 @@
   inset: 0;
   isolation: isolate;
   overflow: hidden;
-  color: #fffaf0;
+  color: #fafafa;
   font:
     400 15px/1.4 'DM Sans',
     sans-serif;
-  background: radial-gradient(ellipse 63% 88% at 68% 41%, #103350 0%, #071827 49%, #050d18 82%, #040b14 100%);
+  background: radial-gradient(ellipse 63% 88% at 68% 41%, #313131 0%, #171717 49%, #0d0d0d 82%, #0a0a0a 100%);
 }
 .eg-stars {
   position: absolute;
@@ -86,7 +86,7 @@
   display: grid;
   gap: 4px;
   font-size: 14px;
-  color: #d6dbe0;
+  color: #dadada;
   white-space: nowrap;
 }
 .eg-stats small {
@@ -98,9 +98,9 @@
   width: 0.6em;
   height: 0.6em;
   margin-right: 0.45em;
-  background: #2fc6ae;
-  border: 1px solid #92ffdf;
-  border-radius: 2px;
+  background: #d9a54f;
+  border: 1px solid #ffe2a6;
+  border-radius: 0;
 }
 .eg-stats b {
   font: 500 clamp(32px, 3.2vw, 55px)/1 var(--ser);
@@ -108,7 +108,7 @@
   font-variant-numeric: lining-nums;
 }
 .eg-stats span + span {
-  border-left: 1px solid #b6d4e543;
+  border-left: 1px solid #cfcfcf43;
   padding-left: clamp(16px, 2.2vw, 44px);
 }
 .eg-stats:hover b,
@@ -119,19 +119,19 @@
 }
 .eg-find {
   gap: 14px;
-  background: #6a8aac13;
-  border: 1px solid #bdd8f543;
-  border-radius: 7px;
+  background: #87878713;
+  border: 1px solid #d5d5d543;
+  border-radius: 0;
   height: 54px;
   text-align: left;
   width: 100%;
   padding: 0 18px;
-  color: #e1e7eb;
+  color: #e6e6e6;
   margin-top: clamp(24px, 4.7vh, 65px);
   transition: 0.24s;
 }
 .eg-find:hover {
-  background: #7490ae28;
+  background: #8d8d8d28;
   border-color: var(--gold);
 }
 .eg-find svg:last-child {
@@ -160,8 +160,8 @@
   left: var(--side);
   right: var(--side);
   justify-content: space-between;
-  border-top: 1px solid #e7effc21;
-  color: #dce3e8;
+  border-top: 1px solid #eeeeee21;
+  color: #e2e2e2;
 }
 .eg-hint {
   position: absolute;
@@ -169,7 +169,7 @@
   transform: translateX(-50%);
   gap: 10px;
   font-size: 13px;
-  color: #b3c1cb;
+  color: #bfbfbf;
   white-space: nowrap;
 }
 .eg-hint i {
@@ -215,7 +215,7 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 31% 20%, #234663, #051525 77%);
+  background: radial-gradient(circle at 31% 20%, #434343, #141414 77%);
   box-shadow:
     0 -1px 2px #b5e4ff,
     -2px -3px 13px #56b6fc99,
@@ -265,11 +265,11 @@
   left: 50%;
   bottom: 13px;
   transform: translateX(-50%);
-  color: #fff9e8;
+  color: #f9f9f9;
   text-shadow:
-    0 1px 3px #001322,
-    0 0 5px #001322,
-    0 0 12px #001322;
+    0 1px 3px #111111,
+    0 0 5px #111111,
+    0 0 12px #111111;
   font-size: 14px;
   font-weight: 600;
 }
@@ -277,7 +277,7 @@
   bottom: 0;
   font-size: 12px;
   font-weight: 500;
-  color: #d5e2ea;
+  color: #e0e0e0;
 }
 .eg-zone .eg-pin.eg-named:is(:hover, :focus-visible) .eg-name {
   color: #ffda9a;
@@ -297,9 +297,9 @@
   gap: 8px;
   align-items: center;
   visibility: visible;
-  background: #071321e8;
-  border: 1px solid #ebf3ff4d;
-  border-radius: 5px;
+  background: #121212e8;
+  border: 1px solid #f2f2f24d;
+  border-radius: 0;
   padding: 6px 10px;
   color: white;
 }
@@ -307,9 +307,9 @@
   position: absolute;
   z-index: 7;
   pointer-events: none;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
-  background: #0a2334;
+  background: #212121;
   border: 1px solid #fff2d2c4;
   box-shadow:
     0 12px 35px #0009,
@@ -331,7 +331,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: 32px 12px 10px;
-  background: linear-gradient(transparent, #02111af5);
+  background: linear-gradient(transparent, #0f0f0ff5);
   color: white;
   font-size: clamp(14px, 1.2vw, 18px);
   line-height: 1.15;
@@ -349,8 +349,8 @@
   position: absolute;
   top: 7px;
   left: 7px;
-  background: #071523cc;
-  border-radius: 4px;
+  background: #141414cc;
+  border-radius: 0;
   padding: 3px 6px;
   color: white;
   font-size: 10px;
@@ -444,11 +444,11 @@
   position: relative;
   width: clamp(94px, min(8.6vw, 14vh), 160px);
   aspect-ratio: 1.52;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   box-shadow:
     0 3px 17px #0008,
-    0 0 0 1.5px #fff6e5;
+    0 0 0 1.5px #f7f7f7;
   transition: 0.2s;
 }
 .eg-photo img {
@@ -464,7 +464,7 @@
   padding: 1px 4px;
   background: #000a;
   font-size: 9px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 .eg-pin:is(:focus-visible, :hover) .eg-photo {
   transform: scale(1.1);
@@ -486,10 +486,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid #c3dbf039;
+  border: 1px solid #d8d8d839;
   border-radius: 50%;
-  background: #091624bf;
-  color: #f6fafc;
+  background: #151515bf;
+  color: #f9f9f9;
   transition: 0.18s;
 }
 .eg-tools button:disabled {
@@ -497,7 +497,7 @@
   cursor: default;
 }
 .eg-tools button:enabled:hover {
-  background: #294054;
+  background: #3e3e3e;
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -520,9 +520,9 @@
   width: fit-content;
   padding: 10px 16px;
   gap: 14px;
-  border: 1px solid #bdd8f52b;
-  border-radius: 7px;
-  background: #071321d9;
+  border: 1px solid #d5d5d52b;
+  border-radius: 0;
+  background: #121212d9;
   z-index: 3;
 }
 .eg-full .eg-stats span {
@@ -555,14 +555,14 @@
   position: fixed;
   margin: auto;
   width: min(480px, 92vw);
-  background: #0c1d2c;
+  background: #1c1c1c;
   color: #fff;
   border: 1px solid #ffffff32;
-  border-radius: 14px;
+  border-radius: 0;
   box-shadow: 0 24px 60px #0009;
 }
 .eg-dialog::backdrop {
-  background: #020812ab;
+  background: #080808ab;
   backdrop-filter: blur(5px);
 }
 .eg-dialog header,
@@ -585,7 +585,7 @@
 }
 .eg-dialog p {
   padding: 16px 22px;
-  color: #dae7ee;
+  color: #e5e5e5;
 }
 .eg-dialog p a {
   color: var(--gold);
@@ -596,10 +596,10 @@
 }
 .eg-hits small {
   margin-left: auto;
-  color: #adc3d3;
+  color: #c0c0c0;
 }
 .eg-hits a:hover {
-  background: #263e54;
+  background: #3c3c3c;
 }
 @media (prefers-reduced-motion: reduce) {
   .eg *,
@@ -634,7 +634,7 @@
 }
 @media (max-width: 850px) and (orientation: portrait) {
   .eg {
-    background: radial-gradient(ellipse 95% 67% at 48% 60%, #12314a, #071624 63%, #040c16);
+    background: radial-gradient(ellipse 95% 67% at 48% 60%, #2f2f2f, #151515 63%, #0b0b0b);
   }
   .eg-title {
     left: 5%;

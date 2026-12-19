@@ -24,12 +24,15 @@ app/seyir-defteri/             ← sitenin sayfası: menüyü çizer, uygulamay�
 - Adres çubuğu bölümü taşır (`/seyir-defteri#karne`, `/seyir-defteri#ulke-tr`); bağlantı paylaşılabilir,
   tarayıcının Geri/İleri tuşları bölümler arasında gezer.
 - İki görünüm vardır: `sade` (sitenin diliyle, varsayılan) ve `deniz` (ilk tasarım; adrese `?gorunum=deniz`
-  eklenince).
+  eklenince). Sade görünüm sitenin galeri sayfasının dilini izler: nötr griler, köşeli biçim, DM Sans (metin, etiket) ve
+  Cormorant Garamond (büyük sayılar, sayfa başlıkları; `--f-h`); yazı tipi dosyaları `fonts/` klasöründe (`src/fonts.css`).
 - Sade görünümde harita **gece haritasıdır** (`src/map-gece.css`, `<html data-harita="gece">`): koyu zemin, gidilmemiş
-  ülkeler beyaz, gidilenler keşif derinliğine göre dört mavi ton; düz (Miller) izdüşüm, Antarktika kırpılır, çerçeve ve
+  ülkeler açık gri, gidilenler keşif derinliğine göre dört amber ton; düz (Miller) izdüşüm, Antarktika kırpılır, çerçeve ve
   enlem-boylam ağı yoktur. Haritanın üstündeki bantta ülke, şehir, yer sayısı ve dünyanın yüzdesi yazar.
-  - Renk tek yerden değişir: `map-gece.css`'in başındaki `--ton` (dört ton ondan türetilir; eski tarayıcılar için
-    `--v1`…`--v4` sabitleri de orada).
+  - Renkler `map-gece.css`'in başındaki değişkenlerdedir (sitenin ortak paleti): `--v1`…`--v4` dört amber kademe
+    (#f4e4c6, #e6c48c, #c98f42, #8f5718; gösterge, karne çubuğu, ülke haritası ve planda taraması da bunları kullanır),
+    `--night` levha (#161616), `--unseen` gidilmemiş ülke (#f5f5f5), `--edge` sınır çizgisi, `--pick` seçili ülke ve ev
+    (altın #f3cb92), `--amber` açık zeminde vurgu (#b45309).
   - Eski gri harita: adrese `?harita=gri`. Kalıcı dönmek için `scripts/assemble.mjs`'te site `<html>` etiketinden
     `data-harita="gece"` kaldırılır (CSS'e dokunmak gerekmez).
   - Şehir ve yer işaretleri dünya görünümünde gizlidir; yakınlaşınca (×2,5) ya da haritadaki **işaretler**
@@ -122,7 +125,7 @@ depoya girmez.
 | Dosya | İş |
 |---|---|
 | `src/template.html`, `src/style.css`, `src/skin-sade.css` | sayfa iskeleti ve iki görünüm (`skin-sade.css` yalnızca site sürümünde) |
-| `src/map-gece.css` | sade görünümün gece haritası ve sayı bandı (yalnızca site sürümünde; renk `--ton`) |
+| `src/map-gece.css` | sade görünümün gece haritası ve sayı bandı (yalnızca site sürümünde; renkler başındaki değişkenlerde) |
 | `src/shared.js` | düzey hesabı, bölge bulma, Türkçe arama, yedek temizliği (`SD.cleanState`) |
 | `src/app-core.js` | kip (ziyaretçi / sahibi), durum, kayıt, fotoğraflar, site sayfasıyla adres eşitleme |
 | `src/app-map.js`, `src/app-country.js`, `src/app-views.js` | harita, ülke sayfası, liste / karne / planlar / albüm / ayarlar |
@@ -182,6 +185,7 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 
 Harita: Natural Earth (kamu malı) · Şehirler: GeoNames, all-the-cities üzerinden (CC BY 4.0) ·
 Ülke bilgileri: mledoze/countries (ODbL) · Bayraklar: country-flag-icons (MIT) · Çizim: D3 ve TopoJSON (ISC) ·
-Yazı tipleri: Barlow, Barlow Condensed, IBM Plex Mono (SIL OFL; lisans metinleri `public/seyir-defteri/fonts/`).
+Yazı tipleri: DM Sans, Cormorant Garamond (sade görünüm), Barlow, Barlow Condensed, IBM Plex Mono (deniz görünümü)
+(SIL OFL; lisans metinleri `public/seyir-defteri/fonts/`).
 
 Atıflar uygulamada **Hakkında** (ziyaretçi) ve **Ayarlar** (sahibi) penceresinin altında yazar; tasarım değişse de kalmalıdır.

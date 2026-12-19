@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import Providers from '@/components/Providers'
+import RouteProgress from '@/components/RouteProgress'
 import { SHARE_IMAGES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -74,6 +75,7 @@ export default function RootLayout({
       </head>
       <body className="bg-white text-neutral-900">
         <Providers>
+          <RouteProgress />
           {children}
         </Providers>
       </body>

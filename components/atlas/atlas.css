@@ -6,18 +6,20 @@
 @import '@fontsource/cormorant-garamond/latin-500.css';
 @import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
 @import '@fontsource/cormorant-garamond/latin-500-italic.css';
-@import '@fontsource/ibm-plex-mono/latin-ext-400.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/dm-sans/latin-ext-700.css';
+@import '@fontsource/dm-sans/latin-700.css';
 
 .at {
-  --ink: #122731;
-  --warm: #f7f6f1;
-  --gold: #edc388;
-  --rule: #d9d9d2;
-  --night: #0e202c;
-  --ser: 'Cormorant Garamond', Georgia, serif;
-  --mono: 'IBM Plex Mono', monospace;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  --ink: var(--cd-ink);
+  --warm: var(--cd-wall);
+  --gold: var(--cd-gold);
+  --rule: var(--cd-line);
+  --night: var(--cd-night-2);
+  --ser: var(--cd-ser);
+  /* Eski daktilo yazısı yerine sitenin metin yazısı, rakamlar hizalı */
+  --mono: var(--cd-sans);
+  font-family: var(--cd-sans);
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--warm);
   font-weight: 400;
@@ -28,7 +30,7 @@
   --space: clamp(28px, 4.8vw, 94px);
 }
 .at :is(button, a, select, input):focus-visible {
-  outline: 3px solid #c68444;
+  outline: 3px solid var(--cd-v3);
   outline-offset: 3px;
 }
 .at :is(a, button) {
@@ -97,8 +99,8 @@
   background: currentColor;
 }
 .at-hero {
-  color: #f7f5ef;
-  background: radial-gradient(ellipse 65% 100% at 71% 44%, #193544 0%, #102735 58%, #0d1e2b 92%);
+  color: #f5f5f5;
+  background: radial-gradient(ellipse 65% 100% at 71% 44%, #323232 0%, #252525 58%, #1c1c1c 92%);
   overflow: hidden;
 }
 .at-stage {
@@ -125,7 +127,7 @@
   padding: 0 clamp(16px, 1.75vw, 37px);
   font-size: 13px;
   letter-spacing: 0.015em;
-  color: #c1d0d6;
+  color: #cdcdcd;
   line-height: 1.2;
 }
 .at-counts button:first-child {
@@ -150,10 +152,10 @@
   gap: 12px;
   text-align: left;
   font-size: 14px;
-  color: #bbcbd2;
+  color: #c8c8c8;
   background: #ffffff06;
-  border: 1px solid #d8e5e435;
-  border-radius: 4px;
+  border: 1px solid #e2e2e235;
+  border-radius: 0;
   padding: 15px 17px;
   margin-top: 34px;
   width: min(95%, 335px);
@@ -177,7 +179,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #102735;
+  background: #252525;
   height: 100dvh;
   padding: 0 18px;
 }
@@ -203,7 +205,7 @@ body:has(.at-dialog[open]) {
 }
 .at-pintext {
   fill: #ffedce;
-  stroke: #102533;
+  stroke: #232323;
   stroke-width: 4px;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -222,11 +224,11 @@ body:has(.at-dialog[open]) {
 .at-switch {
   top: 21px;
   right: 0;
-  border: 1px solid #afcdd22b;
-  border-radius: 6px;
+  border: 1px solid #c7c7c72b;
+  border-radius: 0;
   padding: 3px;
   gap: 2px;
-  background: #091a24a6;
+  background: #181818a6;
   backdrop-filter: blur(8px);
 }
 .at-switch button {
@@ -235,14 +237,14 @@ body:has(.at-dialog[open]) {
   justify-content: center;
   gap: 7px;
   font-size: 12px;
-  color: #c6d2d6;
+  color: #d0d0d0;
   font-weight: 500;
   padding: 8px 14px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .at-switch button[aria-pressed='true'] {
-  background: #f3ecdb;
-  color: #182b33;
+  background: #ececec;
+  color: #282828;
 }
 .at-tools {
   bottom: 20px;
@@ -250,18 +252,18 @@ body:has(.at-dialog[open]) {
   gap: 3px;
 }
 .at-tools button {
-  border: 1px solid #afcdd230;
+  border: 1px solid #c7c7c730;
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 4px;
-  color: #dce6ea;
-  background: #0f2531;
+  border-radius: 0;
+  color: #e4e4e4;
+  background: #232323;
 }
 .at-switch button:not([aria-pressed='true']):hover,
 .at-tools button:hover {
-  background: #315261;
+  background: #4e4e4e;
   color: white;
 }
 .at-legend {
@@ -269,7 +271,7 @@ body:has(.at-dialog[open]) {
   bottom: 30px;
   font-size: 12px;
   gap: 9px;
-  color: #c4d2d6;
+  color: #cfcfcf;
   pointer-events: none;
 }
 .at-current-year {
@@ -291,8 +293,8 @@ body:has(.at-dialog[open]) {
 .at-legend i {
   height: 8px;
   width: 8px;
-  background: #70afa8;
-  border-radius: 2px;
+  background: #d19a4a;
+  border-radius: 0;
 }
 .at-legend i + i {
   background: var(--gold);
@@ -311,13 +313,13 @@ body:has(.at-dialog[open]) {
   position: absolute;
   left: 12px;
   bottom: 65px;
-  background: #fffdf5;
-  border-radius: 6px;
+  background: #fdfdfd;
+  border-radius: 0;
   max-width: 94%;
   color: var(--ink);
   align-items: center;
   overflow: hidden;
-  box-shadow: 0 5px 25px #02142266;
+  box-shadow: 0 5px 25px #13131366;
   z-index: 4;
 }
 .at-tile.hover {
@@ -385,7 +387,7 @@ body:has(.at-dialog[open]) {
 .at-heading button:not(.at-cta):hover,
 .at-heading a:hover,
 .at-foot a:hover {
-  color: #ac6222;
+  color: var(--cd-v4);
 }
 .at-cards,
 .at-album,
@@ -399,9 +401,9 @@ body:has(.at-dialog[open]) {
   position: relative;
   isolation: isolate;
   display: block;
-  background: linear-gradient(130deg, #35615e, #101e27);
+  background: linear-gradient(130deg, #5a5a5a, #1c1c1c);
   aspect-ratio: 1.36;
-  border-radius: 5px;
+  border-radius: 0;
   overflow: hidden;
   color: #fff;
 }
@@ -420,7 +422,7 @@ body:has(.at-dialog[open]) {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(180deg, #08192559, transparent 34%, #08182111 48%, #06141cea);
+  background: linear-gradient(180deg, #17171759, transparent 34%, #16161611 48%, #121212ea);
   z-index: -1;
 }
 .at-card:hover img {
@@ -446,7 +448,7 @@ body:has(.at-dialog[open]) {
 .at-label span:nth-child(3) {
   margin-left: auto;
   padding: 5px 9px;
-  border-radius: 2px;
+  border-radius: 0;
   border: none;
   background: #111c;
   letter-spacing: 0.025em;
@@ -489,12 +491,16 @@ body:has(.at-dialog[open]) {
 .at-album button {
   text-align: left;
 }
+/* Albüm fotoğrafları galerideki gibi çerçevelenir: siyah kenar, gölgeli beyaz paspartu. */
 .at-album img {
   width: 100%;
   aspect-ratio: 1.42;
   object-fit: cover;
-  background: #dbe2dc;
-  border-radius: 4px;
+  border: 6px solid var(--cd-frame);
+  padding: clamp(7px, 1.3vw, 14px);
+  background: var(--cd-mat);
+  box-shadow: var(--cd-shadow), inset 8px 8px 18px rgba(0, 0, 0, 0.14);
+  border-radius: 0;
 }
 .at-album button:hover img,
 .at-triptych button:hover img {
@@ -512,7 +518,7 @@ body:has(.at-dialog[open]) {
 .at-story small,
 .at-note {
   font-size: 13px;
-  color: #556468;
+  color: #616161;
 }
 .at-line {
   display: flex;
@@ -536,10 +542,10 @@ body:has(.at-dialog[open]) {
 }
 .at-filters button,
 .at select {
-  border: 1px solid #c9d0cd;
+  border: 1px solid #cecece;
   padding: 9px 15px;
   font-size: 14px;
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   color: inherit;
 }
@@ -564,7 +570,7 @@ body:has(.at-dialog[open]) {
   padding: 17px 0;
 }
 .at-directory a:hover {
-  color: #9b5a27;
+  color: var(--cd-v4);
 }
 .at-directory strong {
   font-size: 17px;
@@ -581,11 +587,11 @@ body:has(.at-dialog[open]) {
 }
 .at-code {
   font: 14px var(--mono);
-  color: #49776e;
+  color: #6e6e6e;
   width: 30px;
 }
 .at-input {
-  border-color: #c5cbc8;
+  border-color: #cacaca;
   color: var(--ink);
   margin: 0;
   width: 320px;
@@ -609,13 +615,13 @@ body:has(.at-dialog[open]) {
   color: var(--ink);
 }
 .at-dialog::backdrop {
-  background: #06131ec9;
+  background: #121212c9;
   backdrop-filter: blur(5px);
 }
 .at-finder {
   max-width: min(630px, 93%);
   max-height: 85dvh;
-  border-radius: 6px;
+  border-radius: 0;
 }
 .at-finder section {
   padding: 24px;
@@ -633,7 +639,7 @@ body:has(.at-dialog[open]) {
   margin-top: 10px;
 }
 .at-viewer {
-  background: #091923;
+  background: #171717;
   color: white;
   height: 100dvh;
   padding: 10px 2%;
@@ -684,19 +690,19 @@ body:has(.at-dialog[open]) {
 }
 .at-banner {
   height: clamp(525px, 44vw, 730px);
-  background: #153343;
+  background: #303030;
   position: relative;
   isolation: isolate;
   color: white;
 }
 .at-banner::before {
   background:
-    linear-gradient(90deg, #051119ad, #0a151910 75%),
-    linear-gradient(#03101b66, transparent 24%, transparent 45%, #06131a91);
+    linear-gradient(90deg, #101010ad, #13131310 75%),
+    linear-gradient(#0f0f0f66, transparent 24%, transparent 45%, #11111191);
 }
 .at-banner.plain {
   height: 440px;
-  background: radial-gradient(circle at 70% 30%, #466b70, #1f3848);
+  background: radial-gradient(circle at 70% 30%, #656565, #353535);
 }
 .at-banner .at-wrap {
   height: 100%;
@@ -727,10 +733,10 @@ body:has(.at-dialog[open]) {
   padding: 14px 22px;
   background: var(--ink);
   color: white;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .at-title .at-cta {
-  background: #fcf8ee;
+  background: #f8f8f8;
   color: var(--ink);
 }
 .at a.at-cta:hover,
@@ -753,7 +759,7 @@ body:has(.at-dialog[open]) {
   border-bottom: 1px solid var(--rule);
 }
 .at-story .at-micro {
-  color: #996329;
+  color: var(--cd-v4);
   margin-bottom: 12px;
 }
 .at-story p,
@@ -798,7 +804,7 @@ body:has(.at-dialog[open]) {
   height: auto;
   aspect-ratio: 1.55;
   background: var(--night);
-  border-radius: 5px;
+  border-radius: 0;
   overflow: hidden;
 }
 .at-map.is-route .at-geo {
@@ -815,17 +821,17 @@ body:has(.at-dialog[open]) {
   bottom: 5px;
   font-size: 11px;
   color: #fff;
-  background: #102433d9;
+  background: #222222d9;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .at-coord {
   position: absolute;
-  background: #102433d9;
+  background: #222222d9;
   padding: 3px;
   bottom: 0;
   left: 17px;
-  color: #cedddd;
+  color: #dadada;
   letter-spacing: 0.08em;
   pointer-events: none;
 }
@@ -846,9 +852,9 @@ body:has(.at-dialog[open]) {
   font-size: 18px;
 }
 .at-stoplist button[aria-pressed='true'] {
-  color: #945114;
+  color: var(--cd-v4);
   font-weight: 500;
-  background: #ede9de;
+  background: #e9e9e9;
 }
 .at-stoplist button span {
   font: 13px var(--mono);
@@ -1291,6 +1297,7 @@ body:has(.at-dialog[open]) {
   }
   .at-album img {
     aspect-ratio: 1;
+    border-width: 4px;
   }
   .at-album button div {
     font-size: 14px;

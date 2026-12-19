@@ -91,7 +91,8 @@ try {
     const x = ((m.left + m.width / 2 - r.left) * canvas.width) / r.width;
     const y = ((m.top + m.height / 2 - r.top) * canvas.height) / r.height;
     const [red, green, blue, alpha] = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
-    return green > 150 && blue > 130 && red < 60 && alpha > 90 && alpha < 200;
+    // Gezdiğim ülkeler kürede yarı saydam altın (#e6b45a88).
+    return red > 200 && green > 150 && blue < 120 && alpha > 90 && alpha < 200;
   });
   await shot('harita');
   const [x, y] = await at('.eg-zone');
