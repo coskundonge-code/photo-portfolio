@@ -30,36 +30,45 @@ export function openingLanguage(): Language {
   return 'en';
 }
 
-export const useLanguage = create<LanguageState>((set, get) => ({
+function translate(lang: Language, key: string): string {
+  const keys = key.split('.');
+  let value: any = translations[lang];
+
+  for (const k of keys) {
+    if (value && typeof value === 'object' && k in value) {
+      value = value[k];
+    } else {
+      // Fallback to English if key not found
+      value = translations['en'];
+      for (const fallbackKey of keys) {
+        if (value && typeof value === 'object' && fallbackKey in value) {
+          value = value[fallbackKey];
+        } else {
+          return key; // Return key if not found
+        }
+      }
+      break;
+    }
+  }
+
+  return typeof value === 'string' ? value : key;
+}
+
+// Each state carries a `t` bound to its own language. While hydrating, the hook returns the initial
+// (English) state, the same one the server rendered. A `t` that read the live store would return Turkish
+// there once the opening language switched, e.g. in a menu inside a later-hydrating Suspense boundary.
+const translators: Record<Language, LanguageState['t']> = {
+  en: (key, locale) => translate(locale || 'en', key),
+  tr: (key, locale) => translate(locale || 'tr', key),
+};
+
+export const useLanguage = create<LanguageState>((set) => ({
   language: 'en',
   setLanguage: (language) => {
     try {
       sessionStorage.setItem('language-storage', JSON.stringify({ state: { language }, version: 0 }));
     } catch { /* The in-memory switch still works. */ }
-    set({ language });
+    set({ language, t: translators[language] });
   },
-  t: (key: string, locale?: Language) => {
-    const lang = locale || get().language;
-    const keys = key.split('.');
-    let value: any = translations[lang];
-
-    for (const k of keys) {
-      if (value && typeof value === 'object' && k in value) {
-        value = value[k];
-      } else {
-        // Fallback to English if key not found
-        value = translations['en'];
-        for (const fallbackKey of keys) {
-          if (value && typeof value === 'object' && fallbackKey in value) {
-            value = value[fallbackKey];
-          } else {
-            return key; // Return key if not found
-          }
-        }
-        break;
-      }
-    }
-
-    return typeof value === 'string' ? value : key;
-  },
+  t: translators.en,
 }));

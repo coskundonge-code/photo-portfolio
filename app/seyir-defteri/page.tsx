@@ -39,9 +39,10 @@ export default async function TravelLogPage() {
     // Menü ve uygulama alanı sabit (fixed) durur; sayfanın kendisi kaydırılacak bir şey taşımaz. Yükseklik verilmez:
     // telefonda 100vh görünen alandan uzundur, sayfa araç çubuğu kadar kayar ve uygulamanın alt şeridi oynardı.
     <main className="bg-white">
-      {/* Menü kendi Suspense sınırında: dili Türkçe kayıtlı ziyaretçide menünün ilk çizimi sunucudakinden
-          farklı olur; React bu farkı yalnızca bu sınırın içinde yeniden çizer. Sınır olmasa bütün sayfa
-          baştan kurulur ve uygulama çerçevesi ikinci kez yüklenir. */}
+      {/* Menü kendi Suspense sınırında, sayfanın geri kalanından sonra canlanır; açılış dili o sırada Türkçeye
+          geçmiş olabilir. İlk çizim yine sunucudakiyle (İngilizce) aynıdır, çünkü çeviri (`t`) dille birlikte
+          gelir (lib/language.ts); Türkçe hemen ardından çizilir. Menüde yine de bir fark çıkarsa React yalnızca
+          bu sınırı yeniden çizer; sınır olmasa bütün sayfa baştan kurulur, uygulama çerçevesi ikinci kez yüklenir. */}
       <Suspense fallback={null}>
         <Navigation projects={projects} settings={settings} />
       </Suspense>
