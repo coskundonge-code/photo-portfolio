@@ -21,7 +21,8 @@ import {
   Mail,
   MapPin,
   Landmark,
-  Loader2
+  Loader2,
+  ImagePlus,
 } from 'lucide-react';
 
 const LOGIN_PATH = '/admin/login';
@@ -130,6 +131,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       { href: '/admin/seyir-defteri/fotograflar', label: 'Fotoğrafların ülkeleri', icon: MapPin },
       { href: '/admin/seyir-defteri/plan', label: 'Seyahat Planım', icon: CalendarDays },
       { href: '/admin/seyir-defteri/miras', label: 'Dünya Mirasları', icon: Landmark },
+      { href: '/admin/seyir-defteri/kapaklar', label: 'Ülke ve şehir fotoğrafları', icon: ImagePlus },
     ] : []),
     { href: '/admin/messages', label: unread ? `Mesajlar (${unread})` : 'Mesajlar', icon: Mail },
     { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },

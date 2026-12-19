@@ -149,6 +149,12 @@ export default function Destinations({
               return (
                 <li key={cc} value={rank} data-cc={cc}>
                   <span className="rp-rank">{String(rank).padStart(2, '0')}</span>
+                  <img
+                    className="rp-thumb"
+                    src={'/earth/countries/t/' + cc + '.webp'}
+                    alt=""
+                    loading="lazy"
+                  />
                   <div>
                     <a href={root + '#ulke-' + cc.toLowerCase()}>
                       {name} <ArrowUpRight size={15} />

@@ -87,9 +87,13 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const order = useMemo(() => journey(log).order, [log]);
   const continents = new Set(codes.map((c) => byCode[c].k)).size;
   const cities = log.places.filter((p) => p.k === 'c').length;
-  const e = 1 - (1 - p) ** 3;
-  const count = (n: number) => Math.round(e * n);
-  const shown = count(order.length);
+  // Sayılar sırayla gelir: önce ülkeler (küre boyanırken), sonra şehirler, en son kıtalar.
+  const ease = (from: number, to: number) => {
+    const x = Math.min(1, Math.max(0, (p - from) / (to - from)));
+    return 1 - (1 - x) ** 3;
+  };
+  const count = (n: number, from = 0, to = 1) => Math.round(ease(from, to) * n);
+  const shown = count(order.length, 0, 0.62);
   const lit = useMemo(() => (p < 1 ? new Set(order.slice(0, shown)) : undefined), [p < 1, order, shown]);
   const start = useCallback(() => setPhase((s) => (s === 'wait' ? 'run' : s)), []);
   useEffect(() => {
@@ -105,8 +109,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   useEffect(() => {
     if (phase !== 'run') return;
     let raf = 0;
-    const begin = performance.now() + 350,
-      span = 3600;
+    const begin = performance.now() + 400,
+      span = 7200;
     const step = (now: number) => {
       const x = Math.min(1, Math.max(0, (now - begin) / span));
       setP(x);
@@ -161,18 +165,18 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
     return [...countries, ...places];
   }, [query, codes, log, l]);
   const totals = (
-    <Link href={stats} className="eg-stats" data-phase={phase} aria-label={t(`${continents} kıta, ${codes.length} ülke, ${cities} şehir`, `${continents} continents, ${codes.length} countries, ${cities} cities`)}>
-      <span aria-hidden="true">
-        <b>{count(continents)}</b>
-        <small>{t('Kıta', 'Continents')}</small>
-      </span>
+    <Link href={stats} className="eg-stats" data-phase={phase} aria-label={t(`${codes.length} ülke, ${cities} şehir, ${continents} kıta`, `${codes.length} countries, ${cities} cities, ${continents} continents`)}>
       <span className="eg-countries" aria-hidden="true">
-        <b>{count(codes.length)}</b>
+        <b>{count(codes.length, 0, 0.62)}</b>
         <small>{t('Ülke', 'Countries')}</small>
       </span>
       <span aria-hidden="true">
-        <b>{count(cities)}</b>
+        <b>{count(cities, 0.5, 0.88)}</b>
         <small>{t('Şehir', 'Cities')}</small>
+      </span>
+      <span aria-hidden="true">
+        <b>{count(continents, 0.82, 1)}</b>
+        <small>{t('Kıta', 'Continents')}</small>
       </span>
     </Link>
   );

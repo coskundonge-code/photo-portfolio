@@ -13,6 +13,7 @@ import {
   X,
   Expand,
   Compass,
+  ImagePlus,
 } from 'lucide-react';
 import {
   Lang,
@@ -20,7 +21,6 @@ import {
   Frame,
   Book,
   byCode,
-  cover,
   picture,
   atlas,
   href,
@@ -34,9 +34,37 @@ import {
   tags,
   emptyChapter,
 } from '@/lib/atlas/model';
+import { commons, countryPhoto, stopPhoto, type Covers, type Shown, type StockSet } from '@/lib/atlas/covers';
 import MapView from './Map';
 import PhotoFilm from './PhotoFilm';
-type Context = { l: Lang; book: Book; log: Log; cc: string };
+type Context = {
+  l: Lang;
+  book: Book;
+  log: Log;
+  cc: string;
+  covers?: Covers;
+  stock?: StockSet;
+  editor?: boolean;
+  local?: boolean;
+};
+/** Temsilî fotoğrafın künyesi: yazar ve lisans Wikimedia Commons sayfasına bağlanır. */
+function Credit({ photo, l }: { photo: Shown; l: Lang }) {
+  const c = photo.credit;
+  const label = l === 'tr' ? 'Temsili fotoğraf' : 'Representative photo';
+  if (!c?.file) return <>{label} · Wikimedia Commons</>;
+  return (
+    <>
+      {label} ·{' '}
+      <a href={commons(c.file)} target="_blank" rel="noreferrer">
+        {c.author || 'Wikimedia Commons'}
+      </a>{' '}
+      ·{' '}
+      <a href={c.terms} target="_blank" rel="noreferrer">
+        {c.license}
+      </a>
+    </>
+  );
+}
 export function Viewer({
   frames,
   index,
@@ -147,7 +175,7 @@ export function Album({ frames, l }: { frames: Frame[]; l: Lang }) {
     </>
   );
 }
-function Trail({ log, l, cc, book }: Context) {
+function Trail({ log, l, cc, book, covers, stock }: Context) {
   const [a, change] = useState(0),
     [trip, pick] = useState(''),
     tr = l === 'tr';
@@ -181,7 +209,7 @@ function Trail({ log, l, cc, book }: Context) {
     pt = route[active];
   if (!pt) return null;
   const go = change;
-  const img = ch?.frames.find((f) => f.verified && f.point === pt.id);
+  const img = stopPhoto(pt, ch, covers, stock);
   const distanceKm = route.reduce((s, p, i) => (i > 0 ? s + distance(route[i - 1], p) : 0), 0);
   return (
     <div className="at-trail" id="rota">
@@ -242,18 +270,33 @@ function Trail({ log, l, cc, book }: Context) {
                 (real?.km ? '' : tr ? 'kuş uçuşu' : 'straight-line')}
           </small>
           <div>
-            {route.map((p, i) => (
-              <button key={p.id + i} aria-pressed={active === i} onClick={() => go(i)}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                {placeName(p, l)}
-                <ChevronRight size={18} />
-              </button>
-            ))}
+            {route.map((p, i) => {
+              const thumb = stopPhoto(p, ch, covers, stock)?.thumb;
+              return (
+                <button key={p.id + i} aria-pressed={active === i} onClick={() => go(i)}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {thumb ? (
+                    <img className="at-stopthumb" src={thumb} alt="" loading="lazy" />
+                  ) : (
+                    <i className="at-stopthumb" />
+                  )}
+                  {placeName(p, l)}
+                  <ChevronRight size={18} />
+                </button>
+              );
+            })}
           </div>
           {img && (
-            <figure>
-              <img src={picture(img.url, 600)} alt={img[l]} />
-              <figcaption>{img[l]}</figcaption>
+            <figure className="at-stopphoto">
+              <img src={img.src} alt={img.frame?.[l] || placeName(pt, l)} />
+              <figcaption>
+                <b>{img.frame?.[l] || placeName(pt, l)}</b>
+                {!img.own && (
+                  <small>
+                    <Credit photo={img} l={l} />
+                  </small>
+                )}
+              </figcaption>
             </figure>
           )}
         </div>
@@ -262,25 +305,27 @@ function Trail({ log, l, cc, book }: Context) {
   );
 }
 export default function Country(props: Context) {
-  const { log, l, cc, book } = props,
+  const { log, l, cc, book, covers, stock, editor, local } = props,
     tr = l === 'tr',
     c = byCode[cc],
     ch = book[cc] || emptyChapter(),
-    ph = cover(ch);
+    shown = countryPhoto(cc, ch, covers, stock?.country),
+    ph = shown?.frame;
   const [copied, copy] = useState(false),
     [index, set] = useState(-1);
   const frames = ch.frames.filter((f) => !f.sample);
   const list = stops(log, cc),
     cities = list.filter((p) => p.k === 'c').length;
-  const sample = ph?.sample;
   return (
     <>
-      <section className={'at-banner ' + (ph ? '' : 'plain')}>
-        {ph && (
+      <section className={'at-banner ' + (shown ? '' : 'plain')}>
+        {shown && (
           <img
-            alt={ph[l]}
-            src={picture(ph.url, 1900)}
-            style={{ objectPosition: cc === 'TR' ? '50% 36%' : cc === 'KH' ? '50% 43%' : '50% 58%' }}
+            alt={ph?.[l] || c[l]}
+            src={shown.src}
+            style={{
+              objectPosition: !ph ? '50% 50%' : cc === 'TR' ? '50% 36%' : cc === 'KH' ? '50% 43%' : '50% 58%',
+            }}
           />
         )}
         <div className="at-wrap">
@@ -305,6 +350,15 @@ export default function Country(props: Context) {
               {copied ? <Check size={18} /> : <Link2 size={18} />}
               {copied ? (tr ? 'Kopyalandı' : 'Copied') : tr ? 'Paylaş' : 'Share'}
             </button>
+            {editor && (
+              <a
+                className="at-photos-edit"
+                href={(local ? root + '/atolye/kapaklar' : '/admin/seyir-defteri/kapaklar') + '?ulke=' + cc}
+              >
+                <ImagePlus size={18} />
+                {tr ? 'Fotoğrafları düzenle' : 'Edit photos'}
+              </a>
+            )}
           </div>
           <div className="at-title">
             <div className="at-micro">
@@ -334,20 +388,19 @@ export default function Country(props: Context) {
               )}
             </div>
           </div>
-          {ph &&
-            (sample ? (
-              <a
-                className="at-byline"
-                href="https://unsplash.com/photos/chureito-pagoda-and-mount-fuji-n--CMLApjfI"
-              >
-                {tr ? 'Temsili önizleme' : 'Sample image'} · Manuel Cosentino / Unsplash ↗
-              </a>
-            ) : (
+          {shown &&
+            (ph ? (
               <button className="at-byline" onClick={() => set(frames.indexOf(ph))}>
                 <Expand size={15} />
                 {!ph.verified && (tr ? 'Konum adayı · ' : 'Provisional · ')}
                 {ph[l]}
               </button>
+            ) : (
+              !shown.own && (
+                <p className="at-byline at-credit">
+                  <Credit photo={shown} l={l} />
+                </p>
+              )
             ))}
         </div>
       </section>
@@ -386,13 +439,6 @@ export default function Country(props: Context) {
                 {tr
                   ? 'Seçkide konumu onay bekleyen fotoğraflar var. Bu kareler haritada işaretlenmedi.'
                   : 'Provisional photographs are excluded from the map until confirmed.'}
-              </small>
-            )}
-            {sample && (
-              <small>
-                {tr
-                  ? 'Duraklar kayıtlı. Bu kapak, kişisel arşivden bir fotoğraf seçilene kadar yalnızca önizlemede görünür.'
-                  : 'Stops are recorded. The cover is a preview image, excluded from the portfolio.'}
               </small>
             )}
             {!ch.caption[l] && <p>{list.map((p) => placeName(p, l)).join(' · ')}</p>}

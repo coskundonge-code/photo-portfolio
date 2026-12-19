@@ -22,10 +22,16 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 export default async function HomePage() {
   if (!TRAVEL_LOG_ENABLED) redirect('/gallery');
-  const [settings, { book, log, local }] = await Promise.all([getSettings(), readAtlas()]);
+  const [settings, { book, log, local, covers: chosen }] = await Promise.all([getSettings(), readAtlas()]);
+  // Sahibinin ülke için seçtiği fotoğraf önce gelir; yoksa ülke seçkisinin kapağı, o da yoksa temsilî fotoğraf.
   const covers = Object.fromEntries(
     ccList(log).map((cc) => {
-      const photo = ATLAS_ENABLED ? cover(book[cc]) : undefined;
+      const pick = chosen.countries[cc];
+      const photo = !ATLAS_ENABLED
+        ? undefined
+        : pick && 'url' in pick
+          ? { url: pick.url, sample: false, verified: true }
+          : cover(book[cc]);
       return [cc, photo && { url: photo.url, sample: photo.sample, verified: photo.verified }];
     }),
   );

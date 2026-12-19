@@ -6,12 +6,42 @@ import { atlas, world } from '@/lib/atlas/model';
 import { suggestedRoute } from '@/lib/atlas/destinations';
 import { countryStops } from '@/lib/atlas/countryStops';
 import { hasStop } from '@/lib/atlas/stopPlan';
-import { calendarOrder, localPlanKey, planChange, sharedPlans, type Plan } from '@/lib/atlas/plans';
+import {
+  calendarOrder,
+  localPlanKey,
+  planChange,
+  sharedPlans,
+  type Plan,
+  type PlanList,
+} from '@/lib/atlas/plans';
 import './plans.css';
 
 const countries = [...world].sort((a, b) => a.tr.localeCompare(b.tr, 'tr'));
 const endpoint = '/api/seyir-defteri/atlas';
-const empty = (): Plan => ({ cc: '', city: '', month: '', note: '', share: false });
+const empty = (list: PlanList = 'trip'): Plan => ({
+  cc: '',
+  city: '',
+  month: '',
+  note: '',
+  share: false,
+  list,
+});
+const sections: { list: PlanList; title: string; hint: string; add: string; item: string }[] = [
+  {
+    list: 'trip',
+    title: 'Sıradaki yolculuklar',
+    hint: 'Tarihi belli ya da yaklaşan yolculuklar. Ziyaretçiler “Coming up” başlığıyla görür.',
+    add: 'Yolculuk ekle',
+    item: 'Yolculuk',
+  },
+  {
+    list: 'wish',
+    title: 'Yakında görmek istediklerim',
+    hint: 'Henüz tarihi olmayan, yakında görmek istediğin ülke, şehir ya da yerler. Ziyaretçiler “Wish to see soon” başlığıyla görür.',
+    add: 'Görmek istediğim yeri ekle',
+    item: 'İstek',
+  },
+];
 const readLocal = () => JSON.parse(localStorage.getItem(localPlanKey) || '{"rev":0,"entries":[]}');
 
 export default function PlanEditor({ local = false }: { local?: boolean }) {
@@ -37,6 +67,35 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
         version(data.rev);
         const ordered = calendarOrder(data.entries);
         const params = new URLSearchParams(location.search);
+        // Birkaç ülkeyi birden özel taslağa ekleyen bağlantı: ?ekle=CO,LK,PA:Bocas del Toro&liste=istek
+        const batch = params.get('ekle');
+        if (batch) {
+          const list: PlanList = params.get('liste') === 'istek' ? 'wish' : 'trip';
+          let added = 0,
+            known = 0;
+          for (const item of batch.split(',').slice(0, 20)) {
+            const [code, ...rest] = item.split(':');
+            const cc = code.trim().toUpperCase(),
+              city = rest.join(':').trim().slice(0, 96);
+            if (!countries.some((c) => c.c === cc)) continue;
+            if (ordered.some((p) => p.cc === cc && (!city || hasStop(p, city)))) known++;
+            else if (ordered.length < 100) {
+              ordered.push({ ...empty(list), cc, city });
+              added++;
+            }
+          }
+          setEntries(ordered.length ? ordered : [empty()]);
+          if (added) edit(true);
+          message(
+            (added
+              ? added + ' yer özel taslağa eklendi. Sitede görünmesini istediklerini işaretleyip kaydet.'
+              : 'Eklenecek yeni yer yok.') + (known ? ' ' + known + ' tanesi zaten planlarındaydı.' : ''),
+          );
+          requestAnimationFrame(() => {
+            if (active) history.replaceState(history.state, '', location.pathname);
+          });
+          return;
+        }
         const cc = params.get('ulke');
         if (cc && countries.some((c) => c.c === cc)) {
           const stop = params.has('durak') ? countryStops[cc]?.[Number(params.get('durak'))] : null;
@@ -54,7 +113,7 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
                 : 'Önerilen rota özel taslakta. Rotayı düzenleyip ay seçerek kaydedebilirsin.',
             );
           }
-          setEntries(ordered);
+          setEntries(ordered.length ? ordered : [empty()]);
           const index = existing >= 0 ? existing : ordered.length - 1;
           requestAnimationFrame(() => {
             if (!active) return;
@@ -153,109 +212,151 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
       <form onSubmit={save}>
         <h1>Seyahat Planım</h1>
         <p>
-          {local ? 'Bu önizleme yalnızca bu tarayıcıya kaydedilir. ' : ''}Yeni planlar özeldir. Paylaşmayı
-          seçtiğin satırlar, notlarıyla birlikte kaydettiğinde Seyahatname’de görünür. Kaydedince planlar
-          takvim sırasına girer. Ayı belli olmayanlar en sona gelir.
+          {local ? 'Bu önizleme yalnızca bu tarayıcıya kaydedilir. ' : ''}İki listen var: sıradaki
+          yolculukların ve yakında görmek istediklerin. Yeni satırlar özeldir. “Ziyaretçilere göster” seçtiğin
+          satırlar, notlarıyla birlikte kaydettiğinde Seyahat Planı sekmesinde görünür. Kaydedince satırlar
+          takvim sırasına girer; ayı belli olmayanlar en sona gelir.
         </p>
         <fieldset disabled={saving || rev === undefined}>
-          {entries.map((entry, i) => (
-            <div className="plan-row" key={i}>
-              <div className="plan-line">
-                <strong>Plan {i + 1}</strong>
-                <button
-                  type="button"
-                  disabled={!i || entry.month !== entries[i - 1].month}
-                  title="Aynı aydaki planları sırala"
-                  aria-label={`Plan ${i + 1} yukarı`}
-                  onClick={() => move(i, i - 1)}
-                >
-                  <ArrowUp size={17} />
-                </button>
-                <button
-                  type="button"
-                  disabled={i === entries.length - 1 || entry.month !== entries[i + 1].month}
-                  title="Aynı aydaki planları sırala"
-                  aria-label={`Plan ${i + 1} aşağı`}
-                  onClick={() => move(i, i + 1)}
-                >
-                  <ArrowDown size={17} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Plan ${i + 1} kaldır`}
-                  onClick={() =>
-                    change(
-                      entries.filter((_, j) => j !== i),
-                      true,
-                    )
-                  }
-                >
-                  <Trash2 size={16} /> Kaldır
-                </button>
-              </div>
-              <div className="plan-fields">
-                <label>
-                  Ülke
-                  <select required value={entry.cc} onChange={(e) => patch(i, { cc: e.target.value })}>
-                    <option value="">Ülke seç</option>
-                    {countries.map((c) => (
-                      <option value={c.c} key={c.c}>
-                        {c.tr}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Şehir veya rota
-                  <input
-                    value={entry.city}
-                    maxLength={96}
-                    onChange={(e) => patch(i, { city: e.target.value })}
-                  />
-                </label>
-                <label>
-                  Planlanan ay
-                  <input
-                    type="month"
-                    value={entry.month}
-                    placeholder="YYYY-AA"
-                    onChange={(e) => patch(i, { month: e.target.value })}
-                  />
-                </label>
-              </div>
-              <label>
-                Kısa not
-                <textarea
-                  rows={2}
-                  maxLength={400}
-                  value={entry.note}
-                  onChange={(e) => patch(i, { note: e.target.value })}
-                />
-              </label>
-              <label className="plan-share">
-                <input
-                  type="checkbox"
-                  checked={entry.share}
-                  onChange={(e) => patch(i, { share: e.target.checked })}
-                />
-                {local ? 'Ziyaretçi önizlemesinde göster' : 'Ziyaretçilere göster'}
-              </label>
-            </div>
-          ))}
-          <div className="plan-line">
-            <button
-              type="button"
-              disabled={entries.length >= 100}
-              onClick={() => change([...entries, empty()])}
-            >
-              <Plus size={17} /> Plan ekle
-            </button>
-            {undo && (
+          {sections.map((section) => {
+            const rows = entries
+              .map((entry, i) => ({ entry, i }))
+              .filter(({ entry }) => entry.list === section.list);
+            return (
+              <section
+                className="plan-list"
+                data-list={section.list}
+                key={section.list}
+                aria-labelledby={'plan-' + section.list}
+              >
+                <h2 id={'plan-' + section.list}>
+                  {section.title} <small>{rows.length}</small>
+                </h2>
+                <p>{section.hint}</p>
+                {rows.map(({ entry, i }, k) => {
+                  const prev = rows[k - 1]?.i,
+                    next = rows[k + 1]?.i;
+                  const label = `${section.item} ${k + 1}`;
+                  return (
+                    <div className="plan-row" key={i}>
+                      <div className="plan-line">
+                        <strong>{label}</strong>
+                        <button
+                          type="button"
+                          disabled={prev === undefined || entry.month !== entries[prev].month}
+                          title="Aynı aydaki satırları sırala"
+                          aria-label={`${label} yukarı`}
+                          onClick={() => move(i, prev!)}
+                        >
+                          <ArrowUp size={17} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={next === undefined || entry.month !== entries[next].month}
+                          title="Aynı aydaki satırları sırala"
+                          aria-label={`${label} aşağı`}
+                          onClick={() => move(i, next!)}
+                        >
+                          <ArrowDown size={17} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`${label} kaldır`}
+                          onClick={() =>
+                            change(
+                              entries.filter((_, j) => j !== i),
+                              true,
+                            )
+                          }
+                        >
+                          <Trash2 size={16} /> Kaldır
+                        </button>
+                      </div>
+                      <div className="plan-fields">
+                        <label>
+                          Ülke
+                          <select
+                            required
+                            value={entry.cc}
+                            onChange={(e) => patch(i, { cc: e.target.value })}
+                          >
+                            <option value="">Ülke seç</option>
+                            {countries.map((c) => (
+                              <option value={c.c} key={c.c}>
+                                {c.tr}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          {section.list === 'wish' ? 'Şehir veya yer' : 'Şehir veya rota'}
+                          <input
+                            value={entry.city}
+                            maxLength={96}
+                            onChange={(e) => patch(i, { city: e.target.value })}
+                          />
+                        </label>
+                        <label>
+                          {section.list === 'wish' ? 'Ay (isteğe bağlı)' : 'Planlanan ay'}
+                          <input
+                            type="month"
+                            value={entry.month}
+                            placeholder="YYYY-AA"
+                            onChange={(e) => patch(i, { month: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        Kısa not
+                        <textarea
+                          rows={2}
+                          maxLength={400}
+                          value={entry.note}
+                          onChange={(e) => patch(i, { note: e.target.value })}
+                        />
+                      </label>
+                      <div className="plan-line plan-options">
+                        <label className="plan-share">
+                          <input
+                            type="checkbox"
+                            checked={entry.share}
+                            onChange={(e) => patch(i, { share: e.target.checked })}
+                          />
+                          {local ? 'Ziyaretçi önizlemesinde göster' : 'Ziyaretçilere göster'}
+                        </label>
+                        <button
+                          type="button"
+                          className="plan-move"
+                          onClick={() => patch(i, { list: section.list === 'trip' ? 'wish' : 'trip' })}
+                        >
+                          {section.list === 'trip'
+                            ? 'Görmek istediklerime taşı'
+                            : 'Sıradaki yolculuklara taşı'}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+                <div className="plan-line">
+                  <button
+                    type="button"
+                    className="plan-add"
+                    disabled={entries.length >= 100}
+                    onClick={() => change([...entries, empty(section.list)])}
+                  >
+                    <Plus size={17} /> {section.add}
+                  </button>
+                </div>
+              </section>
+            );
+          })}
+          {undo && (
+            <div className="plan-line">
               <button type="button" onClick={() => change(undo)}>
                 Kaldırmayı geri al
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </fieldset>
         <footer>
           <div>

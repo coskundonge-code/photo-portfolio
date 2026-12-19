@@ -231,11 +231,35 @@
   scroll-margin-top: 164px;
 }
 .rp-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
   border-bottom: 1px solid var(--rule);
   padding: 13px 0;
   overflow-wrap: anywhere;
 }
-.rp-plan div {
+.rp-plan-body {
+  flex: 1;
+  min-width: 0;
+}
+.rp-thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e4e4e4;
+}
+.rp-routes .rp-thumb {
+  width: 48px;
+  height: 48px;
+  margin-top: -6px;
+}
+.rp-photo-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rp-plan-body > div {
   display: flex;
   align-items: baseline;
   gap: 10px;

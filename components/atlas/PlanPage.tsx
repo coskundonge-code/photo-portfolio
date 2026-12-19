@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, CalendarDays } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Sparkles } from 'lucide-react';
 import { Lang, Log, byCode, ccList, href, root } from '@/lib/atlas/model';
 import { calendarOrder, type PublicPlan } from '@/lib/atlas/plans';
 import { NextGoal, Neighbours } from '@/components/journey/JourneyReport';
@@ -44,11 +44,39 @@ export default function PlanPage({
     };
   }, [local]);
   const upcoming = calendarOrder(preview ?? plans);
+  const trips = upcoming.filter((p) => p.list !== 'wish'),
+    wishes = upcoming.filter((p) => p.list === 'wish');
   const editor = local ? root + '/atolye/plan' : owner ? '/admin/seyir-defteri/plan' : undefined;
   const tr = l === 'tr',
     t = (a: string, b: string) => (tr ? a : b);
   const codes = ccList(log);
   const country = (cc: string) => byCode[cc]?.[l] || cc;
+  function PlanCard({ plan: { cc, city, month, note } }: { plan: PublicPlan }) {
+    return (
+      <article className="rp-plan">
+        <img className="rp-thumb" src={'/earth/countries/t/' + cc + '.webp'} alt="" loading="lazy" />
+        <div className="rp-plan-body">
+          <div>
+            <a href={href(cc)}>
+              {country(cc)} <ArrowUpRight size={15} />
+            </a>
+            {month && (
+              <time dateTime={month}>
+                {new Date(month + '-01T12:00:00Z').toLocaleDateString(l, {
+                  month: 'long',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+            )}
+          </div>
+          {city && <span>{city}</span>}
+          {note && <p>{note}</p>}
+          {codes.includes(cc) && <small className="rp-again">{t('Yeniden gidiyorum', 'Going back')}</small>}
+        </div>
+      </article>
+    );
+  }
   return (
     <div className="rp">
       <div className="at-heading">
@@ -70,36 +98,31 @@ export default function PlanPage({
             <h3>
               <CalendarDays size={20} aria-hidden /> {t('Sıradaki yolculuklar', 'Coming up')}
             </h3>
-            {upcoming.length === 0 ? (
+            {trips.length === 0 ? (
               <p className="at-note">
                 {t('Henüz paylaşılmış bir plan yok.', 'No plans have been shared yet.')}
               </p>
             ) : (
-              upcoming.map(({ cc, city, month, note }, i) => (
-                <article className="rp-plan" key={i}>
-                  <div>
-                    <a href={href(cc)}>
-                      {country(cc)} <ArrowUpRight size={15} />
-                    </a>
-                    {month && (
-                      <time dateTime={month}>
-                        {new Date(month + '-01T12:00:00Z').toLocaleDateString(l, {
-                          month: 'long',
-                          year: 'numeric',
-                          timeZone: 'UTC',
-                        })}
-                      </time>
-                    )}
-                  </div>
-                  {city && <span>{city}</span>}
-                  {note && <p>{note}</p>}
-                  {codes.includes(cc) && (
-                    <small className="rp-again">{t('Yeniden gidiyorum', 'Going back')}</small>
-                  )}
-                </article>
-              ))
+              trips.map((p, i) => <PlanCard key={i} plan={p} />)
             )}
           </section>
+          {(wishes.length > 0 || editor) && (
+            <section data-report="wishes" id="istek" className="rp-plans rp-wishes">
+              <h3>
+                <Sparkles size={20} aria-hidden /> {t('Yakında görmek istediklerim', 'Wish to see soon')}
+              </h3>
+              {wishes.length === 0 ? (
+                <p className="at-note">
+                  {t(
+                    'Liste boş. “Planları düzenle”den görmek istediğin yerleri ekleyebilirsin.',
+                    'The list is empty. Add places from “Edit plans”.',
+                  )}
+                </p>
+              ) : (
+                wishes.map((p, i) => <PlanCard key={i} plan={p} />)
+              )}
+            </section>
+          )}
           <Neighbours log={log} l={l} />
         </div>
         <NextGoal log={log} l={l} plans={upcoming} />
@@ -107,6 +130,15 @@ export default function PlanPage({
       <div className="rp-grid">
         <Destinations log={log} l={l} plans={upcoming} editor={editor} />
       </div>
+      <p className="at-note rp-photo-note">
+        {t(
+          'Ülke fotoğrafları temsilidir · Wikimedia Commons · ',
+          'Country photos are representative · Wikimedia Commons · ',
+        )}
+        <a href="/earth/countries/credits.json" target="_blank" rel="noreferrer">
+          {t('Yazarlar ve lisanslar', 'Authors and licences')} ↗
+        </a>
+      </p>
     </div>
   );
 }

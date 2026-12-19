@@ -46,19 +46,19 @@ try {
     page.waitForFunction(() => Number(document.querySelector('.eg-zone').dataset.zoom) > 1.2);
   await page.setViewport({ width: 1440, height: 900 });
   const labels = () => page.$$eval('.eg-stats small', (nodes) => nodes.map((el) => el.textContent));
-  const english = ['Continents', 'Countries', 'Cities'];
+  const english = ['Countries', 'Cities', 'Continents'];
   await visit('/', '.eg[lang=en] .eg-surface canvas');
   // Every visit animates on the globe itself: the totals count up while visited countries light up. No separate card.
   assert.equal(await count('.jr, .eg-summary'), 0);
   await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
-  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('aria-label')), '6 continents, 43 countries, 127 cities');
+  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('aria-label')), '43 countries, 127 cities, 6 continents');
   assert.deepEqual(await labels(), english);
   await page.evaluate(() =>
     localStorage.setItem('language-storage', JSON.stringify({ state: { language: 'tr' }, version: 0 })),
   );
   await click('.site-nav button[title="Türkçe"]');
   await wait('html[lang=tr] .eg[lang=tr]');
-  assert.deepEqual(await labels(), ['Kıta', 'Ülke', 'Şehir']);
+  assert.deepEqual(await labels(), ['Ülke', 'Şehir', 'Kıta']);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await wait('html[lang=en] .eg[lang=en] .eg-surface canvas');
   assert.deepEqual(await labels(), english);
@@ -75,9 +75,9 @@ try {
       es.map((e) => [e.querySelector('b').textContent, e.querySelector('small').textContent]),
     );
   const expected = [
-    ['6', 'Kıta'],
     ['43', 'Ülke'],
     ['127', 'Şehir'],
+    ['6', 'Kıta'],
   ];
   await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
   assert.deepEqual(await totals(), expected);

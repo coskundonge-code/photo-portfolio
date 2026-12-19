@@ -1,0 +1,1340 @@
+{
+ "AE|Dubai": {
+  "id": "9472ba2c8835c2d3",
+  "dir": "places",
+  "file": "Dubai_Marina_Skyline.jpg",
+  "author": "Norlando Pobre",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "AG|St. John's": {
+  "id": "3f1b3e08f5eab2f3",
+  "dir": "places",
+  "file": "St_Johns_Antigua_2012.jpg",
+  "author": "Matt H. Wade",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "AR|Buenos Aires": {
+  "id": "062741407484eab4",
+  "dir": "places",
+  "file": "CABA_-_Avenida_9_de_Julio.jpg",
+  "author": "Fernando",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "AR|Ushuaia": {
+  "id": "abbad10e211b40ea",
+  "dir": "places",
+  "file": "Ushuaia_aerial_panorama.jpg",
+  "author": "Deensel",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "AR|İguazu Şelaleleri": {
+  "id": "8735f6235450f7fd",
+  "dir": "places",
+  "file": "Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg",
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "AT|Graz": {
+  "id": "22f3ed7b13d21905",
+  "dir": "places",
+  "file": "Graz_(35932179023).jpg",
+  "author": "Nick Savchenko from Kiev, Ukraine",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "AT|Salzburg": {
+  "id": "562e039500ecb2b7",
+  "dir": "places",
+  "file": "Salzburg_(48489551981).jpg",
+  "author": "Jorge Franganillo",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "AT|Viyana": {
+  "id": "c93d40658ae36927",
+  "dir": "places",
+  "file": "Schloss_Sch%C3%B6nbrunn_Wien_2014_(Zuschnitt_2).jpg",
+  "author": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "AU|Brisbane": {
+  "id": "11d683315cb8233c",
+  "dir": "places",
+  "file": "Brisbane_CBD_seen_from_Kangaroo_Point,_2024,_01_(2).jpg",
+  "author": "Chris Olszewski",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "AU|Büyük Set Resifi": {
+  "id": "10d593dbfe893928",
+  "dir": "stops/img",
+  "file": "Amazing_Great_Barrier_Reef_1.jpg",
+  "author": "Sarah_Ackerman",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "AU|Cairns": {
+  "id": "a1a44aed4d21925c",
+  "dir": "places",
+  "file": "Cairns_(Queensland)_(cropped).jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "AU|Melbourne": {
+  "id": "ac10df0378d374bb",
+  "dir": "places",
+  "file": "Melbourne_skyline_sor.jpg",
+  "author": "Melbpal",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "AU|Sidney": {
+  "id": "67280e68bc044fc8",
+  "dir": "places",
+  "file": "Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg",
+  "author": "Benh LIEU SONG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "BB|Bridgetown": {
+  "id": "c17233b5e4367413",
+  "dir": "stops/img",
+  "file": "Bridgetown_aerial.JPG",
+  "author": "P.Lechien",
+  "license": "CC0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fit": true
+ },
+ "BE|Brugge": {
+  "id": "e03193a195ef1fd3",
+  "dir": "stops/img",
+  "file": "Br%C3%BCgge_Blick_vom_Belfried_4.jpg",
+  "author": "Zairon",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "BE|Brüksel": {
+  "id": "752c23b277a34408",
+  "dir": "places",
+  "file": "Grand_Place_Bruselas_2.jpg",
+  "author": "Francisco Conde Sánchez",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "BG|Filibe": {
+  "id": "e4d65b91d45a7b3d",
+  "dir": "stops/img",
+  "file": "%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.jpg",
+  "author": "Община Пловдив",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "BG|Pleven": {
+  "id": "4b7a7607a01e4512",
+  "dir": "places",
+  "file": "%D0%9F%D0%BB%D0%B5%D0%B2%D0%B5%D0%BD_-_%D0%BF%D0%B0%D1%80%D0%B0%D0%BA%D0%BB%D0%B8%D1%81_%22%D0%A1%D0%B2._%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D1%81%D0%B5%D1%86%22_-_panoramio_(2).jpg",
+  "author": "Nikolai Karaneschev",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "BR|Fortaleza": {
+  "id": "28f1349f465fc8fb",
+  "dir": "places",
+  "file": "Fortaleza,_Brazil_(4)_(cropped).jpg",
+  "author": "ME/Portal da Copa",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "BR|Rio de Janeiro": {
+  "id": "cd412c9b9bfa812d",
+  "dir": "places",
+  "file": "Cidade_Maravilhosa.jpg",
+  "author": "Rafael Rabello de Barros",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "BR|São Paulo": {
+  "id": "106f5839f6480b2c",
+  "dir": "places",
+  "file": "Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_02.jpg",
+  "author": "ProtoplasmaKid",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "BR|Tabatinga": {
+  "id": "b139221b74ee224c",
+  "dir": "places",
+  "file": "Cidade_de_Tabatinga_vista_do_Km-44_da_Rodovia_Deputado_Victor_Maida_(SP-331)._-_panoramio.jpg",
+  "author": "MARCO AURÉLIO ESPARZ",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "BZ|Belize City": {
+  "id": "c2f0ee8bb9acd796",
+  "dir": "places",
+  "file": "SWING_BRIDGE_IN_BELIZE_CITY,_BELIZE.jpg",
+  "author": "JERRYE AND ROY KLOTZ MD",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "CH|Basel": {
+  "id": "4e0d6ad5d514c9d8",
+  "dir": "places",
+  "file": "Basel,_de_Basler_M%C3%BCnster_KGS1597_met_de_Wettsteinbr%C3%BCkce_op_de_voorgrond_IMG_1537_2022-05-15_10.17.jpg",
+  "author": "Michielverbeek",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "CH|Geneva": {
+  "id": "2a5ff2f4756c604c",
+  "dir": "places",
+  "file": "Geneve_2005_001_Ork.ch.jpg",
+  "author": "Stéphane Pecorini",
+  "license": "CC BY-SA 2.0 fr",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+ },
+ "CH|Interlaken": {
+  "id": "e228e5716078b8b2",
+  "dir": "places",
+  "file": "Goldswil-Viadukt_Panorama_mit_Interlaken_im_Hintergrund_2.jpg",
+  "author": "Rectilinium",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "CH|Lugano": {
+  "id": "c3bfffaf448cd443",
+  "dir": "places",
+  "file": "Lago_di_Lugano_at_Sunset_(cropped_2).jpg",
+  "author": "SamuelFerrara",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "CH|Luzern": {
+  "id": "ec6f64ac25a42490",
+  "dir": "places",
+  "file": "L%C3%B6wendenkmal_-_panoramio.jpg",
+  "author": "Валерий Дед",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "CH|Zürih": {
+  "id": "b31f8434cd53f157",
+  "dir": "places",
+  "file": "Altstadt_Z%C3%BCrich_2015.jpg",
+  "author": "Thomas Wolf, www.foto-tw.de",
+  "license": "CC BY-SA 3.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "CZ|Karlovy Vary": {
+  "id": "753c5d773a42d336",
+  "dir": "places",
+  "file": "Karlovy_Vary_Czech.jpg",
+  "author": "Jialiang Gao, www.peace-on-earth.org",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "CZ|Prag": {
+  "id": "3c50833e72967529",
+  "dir": "stops/img",
+  "file": "Prague_(6365119737).jpg",
+  "author": "Moyan Brenn from Italy",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "DE|Berlin": {
+  "id": "4a0611482d9bff7c",
+  "dir": "places",
+  "file": "Museumsinsel_Berlin_Juli_2021_1_(cropped)_b.jpg",
+  "author": "Kasa Fue; derivative work: Georgfotoart",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Bremen": {
+  "id": "c699fdf780e6371b",
+  "dir": "places",
+  "file": "Bremen_Rathaus,_Roland_und_Dom-blaue-Stunde-2024-msu-8259-.jpg",
+  "author": "Matthias Süßen",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Dresden": {
+  "id": "00a7802b5de04beb",
+  "dir": "places",
+  "file": "DD-Schloss-gp.jpg",
+  "author": "Kolossos",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "DE|Düsseldorf": {
+  "id": "152ed244ab543c8c",
+  "dir": "places",
+  "file": "Rheinkniebr%C3%BCcke_at_night.jpg",
+  "author": "Dirk Eubel from Berlin",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "DE|Erfurt": {
+  "id": "445220aba0e76b6b",
+  "dir": "places",
+  "file": "Kr%C3%A4merbr%C3%BCcke,_Erfurt_6.jpg",
+  "author": "Eremeev",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "DE|Essen": {
+  "id": "99318101ad4da08e",
+  "dir": "places",
+  "file": "Essen_Panorama.jpg",
+  "author": "Zairon",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Frankfurt": {
+  "id": "5c3e0331d004a458",
+  "dir": "places",
+  "file": "Frankfurt_am_Main,_Central_business_district_(2024).jpg",
+  "author": "Dr. Thomas Liptak",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Hamburg": {
+  "id": "15d5c6eb2df80682",
+  "dir": "places",
+  "file": "Hamburg,_Landungsbr%C3%BCcken_--_2016_--_3131-7.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Köln": {
+  "id": "2014daf81e8f28a0",
+  "dir": "places",
+  "file": "Kranh%C3%A4user_Cologne,_April_2018_-01.jpg",
+  "author": "Martin Falbisoner",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Leipzig": {
+  "id": "784d5517b457efe7",
+  "dir": "places",
+  "file": "Blick_vom_City-Hochhaus_Leipzig_05.jpg",
+  "author": "Derbrauni",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "DE|Mannheim": {
+  "id": "405ee13aad97a267",
+  "dir": "places",
+  "file": "Altes_Rathaus_und_Sankt_Sebastianskirche_auf_dem_Mannheimer_Marktplatz.jpg",
+  "author": "Georg Buzin",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "DE|Münih": {
+  "id": "fe05936c37d0c60e",
+  "dir": "places",
+  "file": "Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG",
+  "author": "Martin Falbisoner",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "DE|Nürnberg": {
+  "id": "b82a553b720aace2",
+  "dir": "places",
+  "file": "N%C3%BCrnberger_Burg_im_Herbst_2013.jpg",
+  "author": "DALIBRI",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "DE|Stuttgart": {
+  "id": "57dbfdc609a96fb0",
+  "dir": "places",
+  "file": "Neues_Schloss_Schlossplatzspringbrunnen_Schlossplatz_Stuttgart_2015_01.jpg",
+  "author": "Julian Herzog",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "DK|Kopenhag": {
+  "id": "e9aa8f3280d5a365",
+  "dir": "places",
+  "file": "2018_-_Christiansborg_from_the_Marble_Bridge.jpg",
+  "author": "Moahim",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "ES|Barselona": {
+  "id": "2a5fa6d94511ab8d",
+  "dir": "stops/img",
+  "file": "Evening_light_over_Barcelona.jpg",
+  "author": "M McBey",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "ES|Madrid": {
+  "id": "82821060dcfdd4af",
+  "dir": "places",
+  "file": "Madrid_-_Sky_Bar_360%C2%BA_(Hotel_Riu_Plaza_Espa%C3%B1a),_vistas_19.jpg",
+  "author": "Zarateman",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "ES|İbiza": {
+  "id": "40014aefce367b47",
+  "dir": "places",
+  "file": "ForbysIbizaTown_03.jpg",
+  "author": "Forbfruit at German Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "FR|Cannes": {
+  "id": "fc6ef048400e1fdb",
+  "dir": "places",
+  "file": "Cannes_from_Suquet_Tower_03.jpg",
+  "author": "Spike",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "FR|Lille": {
+  "id": "de7826fd4ca490cf",
+  "dir": "places",
+  "file": "Lille,_la_Vieille_Bourse_(PA00107639).jpg",
+  "author": "PIERRE ANDRE LECLERCQ",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "FR|Lyon": {
+  "id": "39897fac1ae3bb0f",
+  "dir": "places",
+  "file": "Lyon-part-dieu-2023.jpg",
+  "author": "Aldg692VX",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "FR|Marsilya": {
+  "id": "4e9c2b8fe49f8c9d",
+  "dir": "places",
+  "file": "Notre_Dame_de_la_Garde.jpg",
+  "author": "Benh LIEU SONG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "FR|Montpellier": {
+  "id": "436904154f2464a4",
+  "dir": "places",
+  "file": "Montpellier_Place_de_la_Com%C3%A9die.jpg",
+  "author": "Wolfgang Staudt",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "FR|Nice": {
+  "id": "d1ef1709de361ea3",
+  "dir": "places",
+  "file": "Promenade_des_Anglais_Nice_IMG_1255.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "FR|Paris": {
+  "id": "5a1e72cee3b5917f",
+  "dir": "places",
+  "file": "La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
+  "author": "Yann Caradec from Paris, France",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "FR|Toulon": {
+  "id": "340c597de89a07ae",
+  "dir": "places",
+  "file": "2016_Toulon_-_Hafen.jpg",
+  "author": "Ladislaus Hoffner",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "FR|Toulouse": {
+  "id": "b9903774f5ef803c",
+  "dir": "places",
+  "file": "Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg",
+  "author": "Frédéric Neupont",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "GB|Birmingham": {
+  "id": "3c1a52daabf32e88",
+  "dir": "places",
+  "file": "Birmingham_Skyline_from_the_West.jpg",
+  "author": "Stephen JG",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "GB|Bristol": {
+  "id": "a4939a50d2997765",
+  "dir": "places",
+  "file": "Clifton_Suspension_Bridge_and_the_Observatory_in_Bristol,_England.jpg",
+  "author": "Chris Lathom-Sharp",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "GB|Cambridge": {
+  "id": "670d33abaaa0bf2e",
+  "dir": "places",
+  "file": "Cambridge_-_Kings_College_vue_des_backs.jpg",
+  "author": "Jean-Christophe BENOIST",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "GB|Edinburgh": {
+  "id": "5d9b901d982d6d31",
+  "dir": "places",
+  "file": "Skyline_of_Edinburgh.jpg",
+  "author": "Andrew Colin",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "GB|Liverpool": {
+  "id": "44db57f7181adb1f",
+  "dir": "places",
+  "file": "Pier_Head,_Liverpool_-_geograph.org.uk_-_3059094.jpg",
+  "author": "Peter Tarleton",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "GB|Londra": {
+  "id": "ca7fff532a4ea462",
+  "dir": "places",
+  "file": "London_Skyline_(125508655).jpeg",
+  "author": "Ilya Grigorik",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "GB|Manchester": {
+  "id": "2093d8ec77ed828c",
+  "dir": "places",
+  "file": "Tower_Blocks_over_Knott_Mill,_geograph_6866152_by_David_Dixon.jpg",
+  "author": "David Dixon",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "GB|Newcastle": {
+  "id": "4bf0def9de83604f",
+  "dir": "places",
+  "file": "Newcastle-upon-Tyne-bridges-and-skyline_cropped.jpg",
+  "author": "JimmyGuano",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "GB|Oxford": {
+  "id": "ab1eaf0bec847d37",
+  "dir": "places",
+  "file": "Radcliffe_Camera,_Oxford_-_Oct_2006.jpg",
+  "author": "Diliff",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "GB|Stonehenge": {
+  "id": "2dad3813f4c67bf8",
+  "dir": "stops/img",
+  "file": "Stonehenge2007_07_30.jpg",
+  "author": "garethwiscombe",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "GR|Korfu": {
+  "id": "410739c3d3e9dcce",
+  "dir": "places",
+  "file": "Pontikonisi.jpg",
+  "author": "StefanosKozanis",
+  "license": "Public domain",
+  "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "GR|Rodos": {
+  "id": "dcac325cb8314d86",
+  "dir": "places",
+  "file": "Medieval_City_of_Rhodes_03.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "HK|Hong Kong": {
+  "id": "31451862501c8934",
+  "dir": "places",
+  "file": "Hong_Kong_Island_Skyline_201108.jpg",
+  "author": "momo from Hong Kong",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "HU|Budapeşte": {
+  "id": "3af3abcedac0c2e9",
+  "dir": "stops/img",
+  "file": "View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_(28493220635).jpg",
+  "author": "Visions of Domino",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "IT|Bari": {
+  "id": "01dd35e93efbf696",
+  "dir": "places",
+  "file": "Bari_-_Lungomare_Imperatore_Augusto_%26_Mare.jpg",
+  "author": "Benjamin Smith",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Bologna": {
+  "id": "871d604161a25caa",
+  "dir": "places",
+  "file": "Torri_di_Bologna,_Bologna.jpg",
+  "author": "Fabio Ciminelli",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Brindisi": {
+  "id": "e07aed921c4cacd5",
+  "dir": "places",
+  "file": "Brindisi_-_monumento_al_Marinaio_d%27Italia_-_202109012300_3.jpeg",
+  "author": "Stefn79 ph",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Cenova": {
+  "id": "28654e8c121f40aa",
+  "dir": "places",
+  "file": "Piazza_de_Ferrari,_Genoa.jpg",
+  "author": "Julian Lupyan",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "IT|Como": {
+  "id": "bf653a2332007d68",
+  "dir": "places",
+  "file": "Como_and_its_lake.jpg",
+  "author": "Pxhere",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "IT|Floransa": {
+  "id": "aaec610df6006690",
+  "dir": "stops/img",
+  "file": "Firenze_-_Piazzale_Michelangelo,_Firenze,_Italy_-_April_6,_2015_02.jpg",
+  "author": "Giorgio Galeotti",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "IT|Lecce": {
+  "id": "b17fe39cbfc7cadb",
+  "dir": "places",
+  "file": "Lecce_-_Santa_Croce_-_16.jpg",
+  "author": "Benjamin Smith",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Lucca": {
+  "id": "58d1af2ffd775f16",
+  "dir": "places",
+  "file": "Italy_-_Lucca_-_2.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "IT|Matera": {
+  "id": "b349aa39d63f0710",
+  "dir": "places",
+  "file": "Matera_boenisch_nov_2005.jpg",
+  "author": "Bönisch",
+  "license": "CC BY-SA 2.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+ },
+ "IT|Milano": {
+  "id": "ff339d4f953fd797",
+  "dir": "places",
+  "file": "Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+  "author": "Jiuguang Wang",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "IT|Modena": {
+  "id": "1b7ab32148c067c5",
+  "dir": "places",
+  "file": "Modena_Motor_Valley_Fest.jpg",
+  "author": "Interncraq",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Monza": {
+  "id": "450c8af6a94928bb",
+  "dir": "places",
+  "file": "Reggia_di_Monza.jpg",
+  "author": "Diego Bonacina",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Napoli": {
+  "id": "9782a6efb4551ab4",
+  "dir": "places",
+  "file": "Napoli_-_Maschio_Angioino_-_202209302342_3.jpg",
+  "author": "Richard Nevell",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Palermo": {
+  "id": "39ac5141750bf632",
+  "dir": "places",
+  "file": "Panoramica_Cattedrale_di_Palermo.jpg",
+  "author": "Kiban",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "IT|Parma": {
+  "id": "4ca1c1939ef2ea00",
+  "dir": "places",
+  "file": "Parma_dal_Duomo,_settembre_2014-1_(15481932581).jpg",
+  "author": "Città di Parma",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "IT|Piacenza": {
+  "id": "a5f01902687bfa6e",
+  "dir": "places",
+  "file": "Piazza_Cavalli_vista_aerea.jpg",
+  "author": "Luca Gionelli",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Pisa": {
+  "id": "6af308a535015665",
+  "dir": "places",
+  "file": "Italy_-_Pisa.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "IT|Roma": {
+  "id": "606a2c33e9848bad",
+  "dir": "places",
+  "file": "Rom_(IT),_Kolosseum_--_2024_--_0610.jpg",
+  "author": "Anil Öztas",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "IT|Treviso": {
+  "id": "3b5eccc6dd619d7c",
+  "dir": "places",
+  "file": "Treviso_views.jpg",
+  "author": "MaiDireLollo",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "IT|Venedik": {
+  "id": "93b8fa490c736bfa",
+  "dir": "stops/img",
+  "file": "Doge%27s_Palace_(Venice)_at_night_2023-msu-2023-0I9A6405-.jpg",
+  "author": "Matthias Süßen",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "IT|Verona": {
+  "id": "011139839edf0e60",
+  "dir": "places",
+  "file": "Verona_cityscape_sunny.jpg",
+  "author": "Hoppend",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "JP|Fuji Dağı": {
+  "id": "f525abba2efdf486",
+  "dir": "stops/img",
+  "file": "View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+  "author": "Suicasmo",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "JP|Kyoto": {
+  "id": "a22721f3d1012f78",
+  "dir": "places",
+  "file": "Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+  "author": "Martin Falbisoner",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "JP|Osaka": {
+  "id": "2da6c0a345f818fc",
+  "dir": "places",
+  "file": "Osaka_Castle_03bs3200.jpg",
+  "author": "663highland",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "JP|Tokyo": {
+  "id": "6d495f9758beb06c",
+  "dir": "stops/img",
+  "file": "Tokyo_Skytree_at_night_(Iki)_(cropped).jpg",
+  "author": "Kakidai",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0",
+  "fit": true
+ },
+ "KE|Mombasa": {
+  "id": "317b8d8b3d35131a",
+  "dir": "places",
+  "file": "Mombasa_Island.jpg",
+  "author": "Leo Hempstone",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "KE|Nairobi": {
+  "id": "e5da4ef54e4ea384",
+  "dir": "places",
+  "file": "Nairobi_skyline_from_Gem_Hotel.jpg",
+  "author": "Daniel Case",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "KH|Angkor Wat": {
+  "id": "a59ab1529e0d8e16",
+  "dir": "places",
+  "file": "Angkor_Wat.jpg",
+  "author": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "KH|Siem Reap": {
+  "id": "530fd3b46d36ab09",
+  "dir": "places",
+  "file": "Front_porch_of_Wat_Damnak.jpg",
+  "author": "Willuconquer",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "KN|Basseterre": {
+  "id": "d66306196835e41d",
+  "dir": "places",
+  "file": "St._Kitts,_Karibik_-_Marina_in_Basseterre_-_panoramio.jpg",
+  "author": "giggel",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "KN|Charlestown": {
+  "id": "bebff76428ba818f",
+  "dir": "places",
+  "file": "Nevis_Charlestown.jpg",
+  "author": "Aaron Vos",
+  "license": "CC BY-SA 2.5",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "KN|Newcastle": {
+  "id": "ba21a4782e85d674",
+  "dir": "places",
+  "file": "Vance_Amory_Airport_facade,_June_2006.jpg",
+  "author": "Yusuke Toyoda",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "LC|Castries": {
+  "id": "193de46377294663",
+  "dir": "places",
+  "file": "View_of_Castries_Saint_Lucia_Day248bdriveb.jpg",
+  "author": "Chensiyuan",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "MA|Agadir": {
+  "id": "9d7c47449bf804a9",
+  "dir": "places",
+  "file": "South_view_sea_side_from_Kasbah_of_Agadir_Oufella_(cropped).jpg",
+  "author": "Abdeaitali",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MA|Kazablanka": {
+  "id": "a62dc6bea45e6da5",
+  "dir": "places",
+  "file": "Casa_finance_city_6_(cropped).jpg",
+  "author": "Chah.salah",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "MA|Marakeş": {
+  "id": "cc3a40c82a47fdd1",
+  "dir": "stops/img",
+  "file": "%22Ein_lebendiger_Ort,_der_von_Touristen_und_Einheimischen_gleicherma%C3%9Fen_gesch%C3%A4tzt_wird%22._08.jpg",
+  "author": "Holger Uwe Schmitt",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MA|Oualidia": {
+  "id": "ab92ba940eab5011",
+  "dir": "places",
+  "file": "Oualidia_la_plage-photo_Bertrand_SOUBEYRAND.jpg",
+  "author": "Bertrand SOUBEYRAND",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MA|Rabat": {
+  "id": "534337b91717c6dc",
+  "dir": "places",
+  "file": "%22Eine_beeindruckende_Festung%22._09.jpg",
+  "author": "Holger Uwe Schmitt",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MA|Temara": {
+  "id": "c84d7de0a81ef618",
+  "dir": "places",
+  "file": "%D9%85%D8%B4%D9%87%D8%AF_%D8%BA%D8%B1%D9%88%D8%A8_%D8%B9%D9%84%D9%89_%D8%B3%D8%A7%D8%AD%D9%84_%D8%A7%D9%84%D9%87%D8%B1%D9%87%D9%88%D8%B1%D8%A9_%D8%AA%D9%85%D8%A7%D8%B1%D8%A9.jpg",
+  "author": "نجية بنت محمد",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MA|Şafşavan": {
+  "id": "0d6b14fcb36a6f3e",
+  "dir": "stops/img",
+  "file": "Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg",
+  "author": "Badr Rachadi",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MM|Bagan": {
+  "id": "5402856015237e62",
+  "dir": "stops/img",
+  "file": "Bagan,_Burma.jpg",
+  "author": "Corto Maltese 1999",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "MM|İnle Gölü": {
+  "id": "ef6235de9393e726",
+  "dir": "stops/img",
+  "file": "Inle_Lake_(Myanmar).jpg",
+  "author": "Marc Veraart from Haarlem, Netherlands",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "MO|Makao": {
+  "id": "e21bda5d74ef2f7a",
+  "dir": "places",
+  "file": "Aerial_view_of_Macau_at_night.jpg",
+  "author": "Melv_L - MACASR",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "MQ|Fort-de-France": {
+  "id": "70d749d8342469b2",
+  "dir": "places",
+  "file": "Fort-de-france-harbor.jpg",
+  "author": "Scott S Bateman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "NL|Alkmaar": {
+  "id": "42b970c2472dc9d8",
+  "dir": "places",
+  "file": "Alkmaar_-_Bierkade_zaterdagochtend.jpg",
+  "author": "A. Bakker",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "NL|Almere Stad": {
+  "id": "fe5dcc6fb232c21a",
+  "dir": "places",
+  "file": "Skyline_Almere.jpg",
+  "author": "Bart Winkelhuijzen",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "NL|Amsterdam": {
+  "id": "d06446c442ddda9a",
+  "dir": "stops/img",
+  "file": "Amsterdam_Royal_Palace_1699.jpg",
+  "author": "C messier",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "NL|Lahey": {
+  "id": "87b4f4c6a617bc96",
+  "dir": "places",
+  "file": "Den_Haag_Skyline_1.jpg",
+  "author": "Zairon",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "NL|Leiden": {
+  "id": "52800398ec2554a9",
+  "dir": "places",
+  "file": "Rapenburg_Leiden_Centrum.jpg",
+  "author": "Roger Veringmeier",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "NL|Maastricht": {
+  "id": "f52dc497750835b9",
+  "dir": "places",
+  "file": "Maastricht_sunset.jpg",
+  "author": "Bert Kaufmann",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "NL|Rotterdam": {
+  "id": "655fa7c7d27461cc",
+  "dir": "places",
+  "file": "A_view_of_Rotterdam,_taken_from_the_roof_of_the_Maassilo,_Rotterdam,_The_Netherlands.jpg",
+  "author": "Rob Oo",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "NL|Utrecht": {
+  "id": "19e38ff68fba4d5e",
+  "dir": "places",
+  "file": "Utrecht_Canals_-_July_2006.jpg",
+  "author": "Diliff",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "PR|San Juan": {
+  "id": "4ae5b9733acae7c4",
+  "dir": "places",
+  "file": "2013_Old_San_Juan_01.JPG",
+  "author": "Farragutful",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "PT|Lizbon": {
+  "id": "c6a6c5d47c1c53fc",
+  "dir": "stops/img",
+  "file": "Lisbon_(36831596786)_(cropped).jpg",
+  "author": "Deensel",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "PY|Concepción": {
+  "id": "bf62286f31f27cf2",
+  "dir": "places",
+  "file": "Aerial_view_of_Avenida_Agust%C3%ADn_Fernando_de_Pinedo_looking_south.jpg",
+  "author": "Cmasi",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "PY|Encarnación": {
+  "id": "0cf5d5017407f7d6",
+  "dir": "places",
+  "file": "J38_025_Encarnaci%C3%B3n,_Avenida_Costanera_Republica_del_Paraguay.jpg",
+  "author": "Falk2",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TH|Bangkok": {
+  "id": "48f666bcdc8d8571",
+  "dir": "stops/img",
+  "file": "4Y1A1159_Bangkok_(33536795515).jpg",
+  "author": "Ninara from Helsinki, Finland",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TH|Krabi": {
+  "id": "9a9581140b6f1bb5",
+  "dir": "places",
+  "file": "Wat_Tham_Sua_18.jpg",
+  "author": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TH|Pattaya": {
+  "id": "ba65891653402b39",
+  "dir": "places",
+  "file": "Pattaya_beach_from_view_point.jpg",
+  "author": "Sergey S. Dukachev",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TH|Phi Phi Adaları": {
+  "id": "8b883c7929566ba3",
+  "dir": "places",
+  "file": "KohPhiPhi.JPG",
+  "author": "Luxure",
+  "license": "CC BY 3.0 au",
+  "terms": "https://creativecommons.org/licenses/by/3.0/au/deed.en"
+ },
+ "TH|Phuket": {
+  "id": "f49f54c7dbd6c81f",
+  "dir": "places",
+  "file": "Phuket_Aerial.jpg",
+  "author": "Bennypc",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Alanya": {
+  "id": "c7889a6b2269f9c2",
+  "dir": "places",
+  "file": "Alanyafromcastle.JPG",
+  "author": "Ozgurmulazimoglu",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Ankara": {
+  "id": "1c3e7fe617d70b51",
+  "dir": "places",
+  "file": "Ankara_from_bus_station.jpg",
+  "author": "Boubacar Amadou Cisse",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Antalya": {
+  "id": "824975a19ab13375",
+  "dir": "places",
+  "file": "Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+  "author": "Esginmurat",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Belek": {
+  "id": "e2319a557b647be4",
+  "dir": "places",
+  "file": "Belek_820DSC_0372_(48307298676).jpg",
+  "author": "János Korom Dr. from Wien, Austria",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "TR|Bodrum": {
+  "id": "3f80439001560268",
+  "dir": "places",
+  "file": "Sunset_over_Bodrum_I.jpg",
+  "author": "The 3B's",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Edirne": {
+  "id": "172f23828157c39d",
+  "dir": "places",
+  "file": "Selimiye_Mosque_and_The_Statue_of_Architect_Sinan_-_panoramio.jpg",
+  "author": "Tevfik Teker",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "TR|Efes": {
+  "id": "3b9071c6b01f8d89",
+  "dir": "places",
+  "file": "Ephesus_Celsus_Library_Fa%C3%A7ade.jpg",
+  "author": "Benh LIEU SONG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Gelibolu Yarımadası": {
+  "id": "9279b687982e2ce9",
+  "dir": "places",
+  "file": "View_of_Anzac_Cove_-_Gallipoli_Peninsula_-_Dardanelles_-_Turkey_-_01_(5734713946).jpg",
+  "author": "Adam Jones from Kelowna, BC, Canada",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "TR|Kapadokya": {
+  "id": "c015d3bd63f8e1bb",
+  "dir": "stops/img",
+  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+  "author": "Arian Zwegers from Brussels, Belgium",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Konya": {
+  "id": "f5637ef11423fe7f",
+  "dir": "places",
+  "file": "Mevlana_Konya.jpg",
+  "author": "Intension",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Mardin": {
+  "id": "8b829e3a98d04ac0",
+  "dir": "stops/img",
+  "file": "Mardin,_Mardin_Merkez-Mardin,_Turkey_-_panoramio_(1).jpg",
+  "author": "Ben Bender",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Marmaris": {
+  "id": "4009bf6b91d7e6c4",
+  "dir": "places",
+  "file": "Marmaris_harbor_(aerial_view),_Mu%C4%9Fla_Province,_southwest_Turkey,_Mediterranean.jpg",
+  "author": "Mstyslav Chernov",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Nevşehir": {
+  "id": "c015d3bd63f8e1bb",
+  "dir": "stops/img",
+  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+  "author": "Arian Zwegers from Brussels, Belgium",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Pamukkale": {
+  "id": "777d72e20fdffec0",
+  "dir": "places",
+  "file": "Pamukkale,_Denizli_2026_68.jpg",
+  "author": "Biologg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Side": {
+  "id": "17a422618800c433",
+  "dir": "places",
+  "file": "Sunrise_apollo_side.jpg",
+  "author": "Saffron Blaze",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Trabzon": {
+  "id": "aa13c4b09a460bba",
+  "dir": "places",
+  "file": "Trebisonda,_ex-chiesa_della_panagia_Chrysokephalos,_oggi_moschea_fatih,_esterno_01.jpg",
+  "author": "Francesco Bini",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|İstanbul": {
+  "id": "f7bf6d5b5c740a59",
+  "dir": "places",
+  "file": "Historical_peninsula_and_modern_skyline_of_Istanbul.jpg",
+  "author": "Hunanuk",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "TR|İzmir": {
+  "id": "d3548924dfa569fa",
+  "dir": "places",
+  "file": "Konak_Pier_03.jpg",
+  "author": "BSRF",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Şanlıurfa": {
+  "id": "7f7a78367eb88aa5",
+  "dir": "places",
+  "file": "Mevlid-i_Halil_Mosque_19.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "US|Boston": {
+  "id": "43410d329973d3a4",
+  "dir": "places",
+  "file": "Boston_-Massachusetts_State_House_(48718911666).jpg",
+  "author": "Ajay Suresh from New York, NY, USA",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "US|Miami": {
+  "id": "d319967ae56743ff",
+  "dir": "places",
+  "file": "Little_Havana,_Miami,_Florida_2021_-_Welcome.jpg",
+  "author": "Sharon Hahn Darlin",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "US|New York": {
+  "id": "61d6916c2f001b05",
+  "dir": "stops/img",
+  "file": "View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg",
+  "author": "Dllu",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "US|Orlando": {
+  "id": "c76fee2f85e98a64",
+  "dir": "places",
+  "file": "Orlando,_Florida_(cropped).jpg",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "US|Walt Disney World": {
+  "id": "12b8395f7f50433d",
+  "dir": "places",
+  "file": "Cinderella_Castle,_Magic_Kingdom_(2026).jpg",
+  "author": "TheWanderingTraders",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "VA|Vatikan": {
+  "id": "c7a94aa4fc63f5ff",
+  "dir": "places",
+  "file": "Vatican_City_and_St._Peter_Square_evening_twilight_aerial_view.jpg",
+  "author": "lafiguradelpadre Congreso",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "VC|Kingstown": {
+  "id": "93daee320416486a",
+  "dir": "places",
+  "file": "Kingstown.jpg",
+  "author": "Acp",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "VG|Road Town": {
+  "id": "ba55a9e2b9bd81c6",
+  "dir": "places",
+  "file": "Roadtown,_Tortola.jpg",
+  "author": "Henry A-W",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "VN|Ha Long Körfezi": {
+  "id": "3a7688f61d7854e8",
+  "dir": "stops/img",
+  "file": "Ha_Long_Bay_in_2019.jpg",
+  "author": "Taewangkorea",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "VN|Hanoi": {
+  "id": "fa0777ce64148a6f",
+  "dir": "places",
+  "file": "Hanoi_skyline_with_Ba_Vi_Mountain.jpg",
+  "author": "Quangnlnhe182394",
+  "license": "CC0",
+  "terms": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "VN|Ho Chi Minh": {
+  "id": "28de5530253d149b",
+  "dir": "places",
+  "file": "Ho_Chi_Minh_City,_City_Hall,_2020-01_CN-03.jpg",
+  "author": "Steffen Schmitz",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "VN|Mekong Deltası": {
+  "id": "86e607df09762038",
+  "dir": "places",
+  "file": "C%E1%BA%A7u_Cao_L%C3%A3nh.jpg",
+  "author": "Bùi Thụy Đào Nguyên",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "XN|Gazimağusa": {
+  "id": "5bbbe8f8fcc3d752",
+  "dir": "places",
+  "file": "ST._NICHOLAS_CATHEDRAL,_FAMAGUSTA,_CYPRUS.jpg",
+  "author": "JERRYE AND ROY KLOTZ MD",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "XN|Girne": {
+  "id": "ad56f26eb54c9d3e",
+  "dir": "stops/img",
+  "file": "Kyrenia_-_Blick_vom_Kastell_2c_Hafen.jpg",
+  "author": "Xenophon",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "XN|Lefkoşa": {
+  "id": "77c5dd12255f46bf",
+  "dir": "places",
+  "file": "Nicosia_Buyuk_Han_02.jpg",
+  "author": "MatthiasKabel",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ }
+}

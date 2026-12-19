@@ -14,8 +14,6 @@ import {
   atlas,
   root,
   order,
-  cover,
-  picture,
   placeName,
   norm,
   stops,
@@ -34,16 +32,43 @@ import Heritage from './Heritage';
 import ShareDialog from '@/components/journey/ShareDialog';
 import type { PublicPlan } from '@/lib/atlas/plans';
 import type { Marks } from '@/lib/atlas/heritage';
+import { countryPhoto, localCoverKey, localCoverSet, noCovers, type Covers, type StockSet } from '@/lib/atlas/covers';
 import PhotoFilm from './PhotoFilm';
 
-type Props = { cc?: string; book: Book; log: Log; local?: boolean; plans: PublicPlan[]; marks?: Marks };
+type Props = {
+  cc?: string;
+  book: Book;
+  log: Log;
+  local?: boolean;
+  plans: PublicPlan[];
+  marks?: Marks;
+  covers?: Covers;
+  stock?: StockSet;
+};
 export function useLang() {
   return useLanguage((s) => s.language);
 }
 
-export default function Atlas({ cc, book, log, local, plans, marks }: Props) {
+export default function Atlas({ cc, book, log, local, plans, marks, covers = noCovers, stock }: Props) {
   const [visits, setVisits] = useState<Log>();
   if (local && visits) log = visits;
+  // Yerel atölyede fotoğraf seçimleri bu tarayıcıda durur; canlı sitede sunucudan gelir.
+  const [picked, setPicked] = useState<Covers>();
+  useEffect(() => {
+    if (!local) return;
+    const read = () => {
+      try {
+        const parsed = localCoverSet.safeParse(JSON.parse(localStorage.getItem(localCoverKey) || '{}'));
+        setPicked(parsed.success ? parsed.data : noCovers);
+      } catch {
+        setPicked(noCovers);
+      }
+    };
+    read();
+    window.addEventListener('storage', read);
+    return () => window.removeEventListener('storage', read);
+  }, [local]);
+  if (picked) covers = picked;
   const l = useLang(),
     tr = l === 'tr';
   const [tab, view] = useState(0),
@@ -202,7 +227,7 @@ export default function Atlas({ cc, book, log, local, plans, marks }: Props) {
     <main className="at" lang={l}>
       <TravelNav active={cc ? 'countries' : groups[tab]} l={l} owner={owner} jump={cc ? undefined : jump} />
       {cc ? (
-        <Country {...{ cc, book, log, l }} />
+        <Country {...{ cc, book, log, l, covers, stock }} editor={owner || local} local={local} />
       ) : (
         <>
           {tab === 0 && (
@@ -333,14 +358,15 @@ export default function Atlas({ cc, book, log, local, plans, marks }: Props) {
                     </div>
                     <div className="at-cards">
                       {chapters.map((c, i) => {
-                        const ph = cover(book[c]);
+                        const ph = countryPhoto(c, book[c], covers, undefined, 900);
                         return (
                           <Link key={c} className="at-card" href={href(c)}>
                             {ph && (
                               <img
-                                src={picture(ph.url, 900)}
-                                alt={ph[l]}
-                                style={{ objectPosition: c === 'TR' ? '50% 35%' : 'center' }}
+                                src={ph.src}
+                                alt={ph.frame?.[l] || byCode[c][l]}
+                                loading={i > 5 ? 'lazy' : undefined}
+                                style={{ objectPosition: c === 'TR' && ph.frame ? '50% 35%' : 'center' }}
                               />
                             )}
                             <div className="at-label">
@@ -352,10 +378,11 @@ export default function Atlas({ cc, book, log, local, plans, marks }: Props) {
                                     : 'Europe and Asia'
                                   : continent[byCode[c].k][l]}
                               </span>
-                              {ph?.sample ? (
+                              {ph && !ph.own ? (
                                 <span>{tr ? 'Temsili' : 'Sample'}</span>
                               ) : (
-                                ph && !ph.verified && <span>{tr ? 'Konum adayı' : 'Provisional'}</span>
+                                ph?.frame &&
+                                !ph.frame.verified && <span>{tr ? 'Konum adayı' : 'Provisional'}</span>
                               )}
                             </div>
                             <div className="at-cardtitle">

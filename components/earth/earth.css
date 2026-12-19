@@ -79,7 +79,8 @@
 }
 .eg-stats {
   justify-content: space-between;
-  width: min(100%, 302px);
+  align-items: flex-end;
+  width: min(100%, 340px);
   gap: 16px;
 }
 .eg-stats span {
@@ -106,6 +107,10 @@
   font: 500 clamp(32px, 3.2vw, 55px)/1 var(--ser);
   color: white;
   font-variant-numeric: lining-nums;
+}
+.eg-stats .eg-countries b {
+  font-size: clamp(54px, 5.6vw, 96px);
+  color: #7ad79c;
 }
 .eg-stats span + span {
   border-left: 1px solid #cfcfcf43;
@@ -542,6 +547,9 @@
 }
 .eg-full .eg-stats b {
   font-size: 23px;
+}
+.eg-full .eg-stats .eg-countries b {
+  font-size: 31px;
 }
 @media (max-width: 420px) {
   .eg-full .eg-stats {

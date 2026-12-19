@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { heritageID, type Log, type Place } from './model';
+import { heritageID, names, norm, type Log, type Place } from './model';
 
 // UNESCO Dünya Mirası Listesi (data.unesco.org, whc001, CC BY-SA 4.0). Liste yalnız Dünya Mirasları sekmesinde,
 // ayrı bir parça olarak yüklenir; tools/atlas-heritage.mjs ile yenilenir.
@@ -42,9 +42,25 @@ function km(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   return 12742 * Math.asin(Math.sqrt(Math.min(1, h)));
 }
 
+// Alanın adı şehrin adını taşıyorsa ("Rio de Janeiro: Carioca Landscapes…", "Historic Centre of Naples") UNESCO
+// noktası şehir merkezinden birkaç kilometre uzakta olsa da o şehri gezen alanı görmüştür.
+const NAMED_KM = 30;
+function namedAfter(site: Site, p: Place) {
+  const title = ' ' + norm(site.name).replace(/[^a-z0-9]+/g, ' ') + ' ';
+  return [p.n, names[p.n]]
+    .filter((n): n is string => !!n)
+    .map((n) =>
+      norm(n)
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim(),
+    )
+    .some((n) => n.length >= 4 && title.includes(' ' + n + ' '));
+}
+
 /**
- * Gördüğüm miras alanları: bir durağın adı alanla eşleşiyorsa (heritageID) ya da aynı ülkedeki bir durak alanın
- * noktasına yakınsa (şehirde 4 km, diğer yerlerde 12 km). Her alan için en yakın durak döner.
+ * Gördüğüm miras alanları: bir durağın adı alanla eşleşiyorsa (heritageID), aynı ülkedeki bir durak alanın
+ * noktasına yakınsa (şehirde 4 km, diğer yerlerde 12 km) ya da alan o durağın adını taşıyor ve 30 km içindeyse.
+ * Her alan için en yakın durak döner.
  */
 export function seenSites(log: Log, list: Site[]) {
   const seen = new Map<number, Place>();
@@ -59,7 +75,7 @@ export function seenSites(log: Log, list: Site[]) {
     for (const p of log.places) {
       if (!s.cc.includes(p.cc) && !p.also?.some((c) => s.cc.includes(c))) continue;
       const d = km(p, s);
-      if (d <= (p.k === 'c' ? 4 : 12) && d < near) {
+      if ((d <= (p.k === 'c' ? 4 : 12) || (d <= NAMED_KM && namedAfter(s, p))) && d < near) {
         best = p;
         near = d;
       }

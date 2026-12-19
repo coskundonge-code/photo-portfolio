@@ -6,9 +6,10 @@ import { PLAN_KEY, planChange, sharedPlans } from '@/lib/atlas/plans';
 import { initial, Log, stops } from '@/lib/atlas/model';
 import { chapterPoints } from '@/lib/atlas/checklist';
 import { HERITAGE_KEY, heritageChange } from '@/lib/atlas/heritage';
+import { COVER_KEY, coverChange } from '@/lib/atlas/covers';
 
-// Ülke olmayan ayrılmış kayıtlar: seyahat planı ve miras düzeltmeleri.
-const reserved = new Set([PLAN_KEY, HERITAGE_KEY]);
+// Ülke olmayan ayrılmış kayıtlar: seyahat planı, miras düzeltmeleri ve ülke/şehir fotoğrafı seçimleri.
+const reserved = new Set([PLAN_KEY, HERITAGE_KEY, COVER_KEY]);
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -25,11 +26,14 @@ export async function GET(req: Request) {
     ? query.eq('state', 'draft').eq('cc', PLAN_KEY)
     : params.has('miras')
       ? query.eq('state', 'draft').eq('cc', HERITAGE_KEY)
-      : query.in('state', ['draft', 'public']));
+      : params.has('kapak')
+        ? query.eq('state', 'draft').eq('cc', COVER_KEY)
+        : query.in('state', ['draft', 'public']));
   if (error) return send({ error: 'kurulum' }, 503);
   const drafts = data.filter((row) => row.state === 'draft');
   const planner = drafts.find((row) => row.cc === PLAN_KEY);
   const heritage = drafts.find((row) => row.cc === HERITAGE_KEY);
+  const covers = drafts.find((row) => row.cc === COVER_KEY);
   // The published story may reference photos or trip stops already removed from its draft.
   const publishedPoints = Object.fromEntries(
     data
@@ -44,6 +48,11 @@ export async function GET(req: Request) {
       seen: heritage?.content?.seen ?? [],
       unseen: heritage?.content?.unseen ?? [],
       rev: heritage?.rev ?? 0,
+    },
+    covers: {
+      countries: covers?.content?.countries ?? {},
+      places: covers?.content?.places ?? {},
+      rev: covers?.rev ?? 0,
     },
   });
 }
@@ -92,6 +101,20 @@ export async function PUT(req: Request) {
       base_revision: parsed.data.rev,
       working: marks,
       released: marks,
+    });
+    if (error) return send({ error: 'kayit' }, 503);
+    return data === -1 ? send({ error: 'cakisma' }, 409) : send({ rev: data });
+  }
+  if (body && typeof body === 'object' && 'kind' in body && body.kind === 'covers') {
+    const parsed = coverChange.safeParse(body);
+    if (!parsed.success) return send({ error: 'bicim' }, 400);
+    const { rev, countries, places } = parsed.data;
+    const choices = { countries, places };
+    const { data, error } = await s.supabase.rpc('save_atlas_chapter', {
+      country_code: COVER_KEY,
+      base_revision: rev,
+      working: choices,
+      released: choices,
     });
     if (error) return send({ error: 'kayit' }, 503);
     return data === -1 ? send({ error: 'cakisma' }, 409) : send({ rev: data });
