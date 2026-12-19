@@ -1,19 +1,9 @@
 'use client';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import {
-  geoDistance,
-  geoMercator,
-  geoEquirectangular,
-  geoGraticule10,
-  geoNaturalEarth1,
-  geoOrthographic,
-  geoPath,
-} from 'd3-geo';
+import { geoMercator, geoGraticule10, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { geography } from '@/lib/atlas/geography';
 import {
   Camera,
-  Globe2,
-  Layers,
   Map as MapIcon,
   Maximize2,
   Minimize2,
@@ -43,8 +33,8 @@ import {
 
 type World = Awaited<ReturnType<typeof geography>>;
 type XY = [number, number];
-const sky =
-  'https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png';
+// Gidilen her ülke aynı tonla boyanır: tek ziyaret düzeyi ("Gezdim").
+export const VISITED_FILL = '#d19a4a';
 const grid = geoGraticule10();
 export default function MapView({
   log,
@@ -72,7 +62,7 @@ export default function MapView({
   const [world, setWorld] = useState<World>(),
     [fail, setFail] = useState(false),
     [retry, setRetry] = useState(0);
-  const [mode, change] = useState<'flat' | 'globe' | 'sat' | 'photo'>('flat');
+  const [mode, change] = useState<'flat' | 'photo'>('flat');
   const [zoom, setZoom] = useState(1),
     [shift, pan] = useState<XY>([0, 0]),
     [full, expand] = useState(false);
@@ -110,9 +100,7 @@ export default function MapView({
     highlight('');
     choose(undefined);
   }, [year]);
-  const globe = mode === 'globe',
-    sat = mode === 'sat',
-    photo = mode === 'photo',
+  const photo = mode === 'photo',
     w = 1000,
     h = compact ? 660 : 515;
   const proj = useMemo(() => {
@@ -133,14 +121,9 @@ export default function MapView({
       );
       return Number.isFinite(p.scale()) ? p : p.center(bounds[0]).scale(3300).translate([500, 330]);
     }
-    if (globe)
-      return geoOrthographic()
-        .scale(236 * zoom)
-        .translate([500, 255])
-        .rotate([shift[0] * 0.32 - 42, Math.min(82, Math.max(-82, -18 - shift[1] * 0.32))]);
-    const p = sat ? geoEquirectangular().scale(157) : geoNaturalEarth1().scale(176);
+    const p = geoNaturalEarth1().scale(176);
     return p.translate([500 + shift[0], 290 + shift[1]]).scale(p.scale() * zoom);
-  }, [route, globe, sat, zoom, shift]);
+  }, [route, zoom, shift]);
   const tiles = useMemo(() => {
     if (!compact) return [];
     const span = 2 * Math.PI * proj.scale();
@@ -173,8 +156,7 @@ export default function MapView({
   const visited = ccList(log),
     focus = chosen || hover;
   const known = (c: string) => visited.includes(c) && (!years || years.includes(c));
-  const at = (coords: XY) =>
-    globe && geoDistance(proj.invert!([500, 255])!, coords) > Math.PI / 2 ? null : proj(coords);
+  const at = (coords: XY) => proj(coords);
   const showCountries = !compact && !photo && zoom >= countryZoom && zoom < cityZoom;
   const labels = showCountries ? countryLabels(l, at, known, w, h, 21, zoom) : [];
   const icon = (c: string) => cover(book[c]);
@@ -201,8 +183,6 @@ export default function MapView({
   }, [book, log, proj, photo, zoom, year, years, compact]);
   const controls = [
     ['flat', MapIcon, tr ? 'Harita' : 'Map'],
-    ['globe', Globe2, tr ? 'Küre' : 'Globe'],
-    ['sat', Layers, tr ? 'Uydu' : 'Satellite'],
     ['photo', Camera, tr ? 'Fotoğraflar' : 'Photos'],
   ] as const;
   const clear = () => {
@@ -213,8 +193,8 @@ export default function MapView({
   };
   const zoomTo = (n: number) => {
     const k = Math.max(1, Math.min(12, n));
-    if (k === 1 && !globe) pan([0, 0]);
-    else if (!globe) pan([(shift[0] * k) / zoom, (shift[1] * k) / zoom]);
+    if (k === 1) pan([0, 0]);
+    else pan([(shift[0] * k) / zoom, (shift[1] * k) / zoom]);
     if (k < cityZoom && !photo) choose(undefined);
     setZoom(k);
   };
@@ -233,8 +213,6 @@ export default function MapView({
   // Keep SVG attributes identical across JS engines with slightly different projection precision.
   const rounded = (v: number) => Math.round(v * 1000) / 1000;
   const routePoints = route?.map((p) => at([p.lng, p.lat])!.map(rounded));
-  const origin = proj([-180, 90])!,
-    span = proj.scale() * Math.PI * 2;
   return (
     <div className={'at-map ' + (full ? 'is-full ' : '') + (compact ? 'is-route' : '')} ref={viewport}>
       {year && (
@@ -276,14 +254,14 @@ export default function MapView({
         }}
         onPointerMove={(e) => {
           const d = drag.current;
-          if (!d || !e.buttons || (!globe && zoom === 1)) return;
+          if (!d || !e.buttons || zoom === 1) return;
           const x = e.clientX - d.x,
             y = e.clientY - d.y;
           if (!d.moved && Math.hypot(x, y) < 5) return;
           d.moved = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           highlight('');
-          const bound = (n: number, b: number) => (globe ? n : Math.max(-b, Math.min(b, n)));
+          const bound = (n: number, b: number) => Math.max(-b, Math.min(b, n));
           pan([
             bound(d.from[0] + x * d.ratio, w * zoom * 0.46),
             bound(d.from[1] + y * d.ratio, h * zoom * 0.45),
@@ -297,45 +275,15 @@ export default function MapView({
         onPointerCancel={() => (drag.current = null)}
         onPointerLeave={() => highlight('')}
         style={{
-          touchAction: globe || zoom > 1 ? 'none' : 'pan-y',
-          cursor: globe || zoom > 1 ? 'grab' : undefined,
+          touchAction: zoom > 1 ? 'none' : 'pan-y',
+          cursor: zoom > 1 ? 'grab' : undefined,
         }}
       >
         <defs>
-          <radialGradient id={id + 'water'} cx="35%" cy="32%" r="69%">
-            <stop stopColor="#2b2b2b" />
-            <stop offset=".84" stopColor="#151515" />
-            <stop offset="1" stopColor="#0a0a0a" />
-          </radialGradient>
-          <radialGradient id={id + 'shade'} cx="34%" cy="34%" r=".69">
-            <stop offset=".52" stopColor="#000000" stopOpacity={0} />
-            <stop offset="1" stopColor="#000000" stopOpacity=".67" />
-          </radialGradient>
           <clipPath id={id + 'frame'}>
             <circle r="31" />
           </clipPath>
         </defs>
-        {globe && (
-          <circle
-            cx="500"
-            cy="255"
-            r={236 * zoom}
-            fill={`url(#${id}water)`}
-            stroke="#8a8a8a"
-            strokeWidth="1.4"
-          />
-        )}
-        {sat && (
-          <image
-            href={sky}
-            x={origin[0]}
-            y={origin[1]}
-            width={span}
-            height={span / 2}
-            opacity={0.9}
-            onError={() => change('flat')}
-          />
-        )}
         <path
           fill="none"
           stroke="#d6d6d6"
@@ -345,9 +293,6 @@ export default function MapView({
         />
         {shapes?.map(({ cc, d }, i) => {
           const seen = known(cc);
-          const shade = ['#7a5424', '#a8762f', '#d19a4a', '#f0c987'][
-            (log.countries[cc]?.lv || log.cache[cc]?.[2] || 1) - 1
-          ];
           return (
             <path
               key={i}
@@ -357,19 +302,13 @@ export default function MapView({
                   ? route?.some((p) => p.cc === cc)
                     ? '#4a4a4a'
                     : '#2a2a2a'
-                  : sat
-                    ? focus === cc
-                      ? '#deb87488'
-                      : seen
-                        ? '#e6b45a88'
-                        : 'transparent'
-                    : focus === cc
-                      ? '#e7bd78'
-                      : seen
-                        ? shade
-                        : '#3a3a3a'
+                  : focus === cc
+                    ? '#e7bd78'
+                    : seen
+                      ? VISITED_FILL
+                      : '#3a3a3a'
               }
-              stroke={sat ? '#ffffff50' : '#161616'}
+              stroke="#161616"
               strokeWidth={compact ? 1.25 : 0.78}
               className={seen && !compact ? 'at-hit' : ''}
               onMouseEnter={() => highlight(seen ? cc : '')}
@@ -378,7 +317,6 @@ export default function MapView({
             />
           );
         })}
-        {globe && <circle cx="500" cy="255" r={236 * zoom} fill={`url(#${id}shade)`} pointerEvents="none" />}
         {labels.map(({ cc, x, y, seen, label }) => (
           <g
             key={cc}
@@ -582,24 +520,16 @@ export default function MapView({
             ))}
           </div>
           <div className="at-legend">
-            {sat ? (
-              'NASA · Blue Marble'
-            ) : photo ? (
+            {photo ? (
               tr ? (
                 'Konumu belirlenen kareler'
               ) : (
                 'Located photographs'
               )
-            ) : globe ? (
-              tr ? (
-                'Döndürmek için sürükle'
-              ) : (
-                'Drag to rotate'
-              )
             ) : (
               <>
                 <i />
-                {tr ? 'Gittiğim yerler' : 'Visited'}
+                {tr ? 'Gezdim' : 'Visited'}
                 <i />
                 {tr ? 'Seçili rotalar' : 'Featured routes'}
               </>

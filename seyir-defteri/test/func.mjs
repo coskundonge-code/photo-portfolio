@@ -39,10 +39,11 @@ await C.part('1. site sürümü, sahibi: /b/app.html?yalniz=1', async () => {
   ok(((await txt(page, '#layer .sheet-h h2')) || '').includes('Peru'), 'haritadan Peru kartı açıldı → ' + (await txt(page, '#layer .sheet-h h2')));
   // kart #app'in dışında (#layer) durur: düzenlerken düğmeleri gerçekten çizilmeli, üstte olmalı ve gerçek fare tıklamasıyla çalışmalı
   const vb = await page.evaluate(() => { const b = document.querySelector('#layer [data-act=visit]'); if (!b) return null; const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y); return { x, y, w: Math.round(r.width), h: Math.round(r.height), hit: !!top && (top === b || b.contains(top)), layer: document.querySelector('#layer').className, edits: Array.from(document.querySelectorAll('#layer [data-edit]')).filter((e) => e.getClientRects().length > 0).length }; });
-  ok(!!vb && vb.w > 0 && vb.h >= 44 && vb.hit && vb.layer === 'editing' && vb.edits > 0, 'düzenlerken ülke kartındaki “Gittim” düğmesi çiziliyor, üstte ve en az 44 px (#layer.editing) → ' + JSON.stringify(vb));
+  ok(!!vb && vb.w > 0 && vb.h >= 44 && vb.hit && vb.layer === 'editing' && vb.edits > 0, 'düzenlerken ülke kartındaki “Gezdim” düğmesi çiziliyor, üstte ve en az 44 px (#layer.editing) → ' + JSON.stringify(vb));
   await page.mouse.click(vb ? vb.x : 0, vb ? vb.y : 0);
-  ok(await until(async () => (await tally(page)).startsWith('44/')), 'Peru gittim → ' + (await tally(page)));
-  ok(await has(page, '#layer [data-act=unvisit]'), 'kart güncellendi (çıkar düğmesi)');
+  ok(await until(async () => (await tally(page)).startsWith('44/')), 'Peru gezdim → ' + (await tally(page)));
+  const kt = await page.evaluate(() => { const b = document.querySelector('#layer .vtog'); return b ? [b.getAttribute('data-act'), b.getAttribute('aria-pressed'), b.textContent.trim(), (document.querySelector('#layer .pill') || {}).textContent] : null; });
+  ok(JSON.stringify(kt) === '["unvisit","true","Gezdim","Gezdim"]', 'kart güncellendi: tek düğme “Gezdim” açık (basınca çıkarır), durum “Gezdim” → ' + JSON.stringify(kt));
   await covered(page);
   await click(page, '#layer [data-act=country]');
   await countryReady(page, 'pe');
@@ -63,8 +64,8 @@ await C.part('1. site sürümü, sahibi: /b/app.html?yalniz=1', async () => {
   await type(page, '#pk-n', 'Machu Picchu'); await page.select('#pk-k', 's'); await click(page, '[data-act=picksave]');
   ok(await until(async () => (await tally(page)) === '44/128/15'), 'haritadan yer eklendi → ' + (await tally(page)));
   await covered(page);
-  await click(page, '[data-act=lv][data-lv="3"]');
-  ok(await until(() => page.evaluate(() => { const b = document.querySelector('[data-act=lv][data-lv="3"]'); return !!b && b.getAttribute('aria-pressed') === 'true'; })), 'düzey elle 3 seçildi');
+  const one = await page.evaluate(() => { const b = document.querySelector('#v-ulke .vtog'); return { tog: b ? [b.getAttribute('data-act'), b.getAttribute('aria-pressed'), b.textContent.trim()] : null, lv: document.querySelectorAll('[data-act=lv], .lvsel').length, secs: Array.from(document.querySelectorAll('#v-ulke .sec h2')).map((h) => h.textContent).join(), cov: (document.querySelector('#v-ulke .cov-t') || {}).textContent }; });
+  ok(JSON.stringify(one.tog) === '["unvisit","true","Gezdim"]' && one.lv === 0 && one.secs.startsWith('Bölgeler,') && !/Tanışıklık/.test(one.secs) && /^2\/\d+bölgeye ayak bastım$/.test(one.cov || ''), 'ülke sayfasında tek durum: “Gezdim” açık, düzey seçimi yok, Bölgeler yalnızca sayı → ' + JSON.stringify(one));
   await type(page, '#cp-note', NOTE);
   await until(async () => (await note(page, 'PE')) === NOTE);
   await page.reload({ waitUntil: 'networkidle0' });
@@ -128,12 +129,21 @@ await C.part('1. site sürümü, sahibi: /b/app.html?yalniz=1', async () => {
   // Peru'yu çıkar
   await go(page, 'ulke-pe');
   await countryReady(page, 'pe');
+  // yerleri olan ülkeyi çıkarmak önce sayfa içi şeritle sorulur; Vazgeç düğmeyi geri getirir
   await click(page, '#v-ulke [data-act=unvisit]');
+  const ask = await until(() => page.evaluate(() => { const c = document.querySelector('#v-ulke .confirm'); return c ? c.textContent : false; }));
+  ok(ask === 'Peru çıkarılırsa eklediğim 2 yer de silinir.ÇıkarVazgeç' && (await tally(page)).startsWith('44/'), '“Gezdim” kapatılınca önce soruluyor (2 yer silinecek), sayılar değişmedi → ' + JSON.stringify(ask) + ', ' + (await tally(page)));
+  await click(page, '#v-ulke [data-act=unvisitno]');
+  ok(await until(() => page.evaluate(() => { const b = document.querySelector('#v-ulke .vtog'); return !document.querySelector('#v-ulke .confirm') && !!b && b.getAttribute('aria-pressed') === 'true' && document.activeElement === b; })) && (await tally(page)).startsWith('44/'), 'Vazgeç: şerit kalktı, “Gezdim” açık kaldı (odak düğmede), hiçbir şey silinmedi → ' + (await tally(page)));
+  await click(page, '#v-ulke [data-act=unvisit]');
+  await until(() => has(page, '#v-ulke [data-act=unvisit2]'));
+  await click(page, '#v-ulke [data-act=unvisit2]');
   await until(async () => (await tally(page)).startsWith('43/'));
+  ok((await page.evaluate(() => { const b = document.querySelector('#v-ulke .vtog'); return b ? [b.getAttribute('data-act'), b.getAttribute('aria-pressed'), b.textContent.trim()].join() : null; })) === 'visit,false,Gezdim', 'Çıkar: Peru gezdiklerimden çıktı, düğme kapalı (“Gezdim”, basınca ekler)');
   await go(page, 'harita');
   await until(async () => (await view(page)) === 'harita');
   ok((await tally(page)) === '43/129/14', 'Peru çıkarıldı (2 yeriyle) → ' + (await tally(page)));
-  // indirilen yedek geri yüklenir: ülke, yerler, not, düzey ve fotoğraf yerine gelir
+  // indirilen yedek geri yüklenir: ülke, yerler, not ve fotoğraf yerine gelir
   if (backup) {
     fs.mkdirSync(OUT, { recursive: true });
     const yf = path.join(OUT, 'yedek.json'); fs.writeFileSync(yf, backupText);
@@ -142,8 +152,8 @@ await C.part('1. site sürümü, sahibi: /b/app.html?yalniz=1', async () => {
     await covered(page);
     await go(page, 'ulke-pe');
     await countryReady(page, 'pe');
-    const back = await page.evaluate(() => ({ note: document.querySelector('#cp-note').value, lv: document.querySelector('[data-act=lv][data-lv="3"]').getAttribute('aria-pressed'), foto: Array.from(document.querySelectorAll('#v-ulke .photos img')).map((i) => i.getAttribute('src').slice(0, 23)) }));
-    ok(back.note === NOTE && back.lv === 'true' && back.foto.length === 1 && back.foto[0] === 'data:image/jpeg;base64,', 'yedekten yükleme: Peru’nun notu, elle seçilen düzeyi ve fotoğrafı yerinde → ' + JSON.stringify(back));
+    const back = await page.evaluate(() => ({ note: document.querySelector('#cp-note').value, lv: document.querySelector('#v-ulke .vtog').getAttribute('aria-pressed'), foto: Array.from(document.querySelectorAll('#v-ulke .photos img')).map((i) => i.getAttribute('src').slice(0, 23)) }));
+    ok(back.note === NOTE && back.lv === 'true' && back.foto.length === 1 && back.foto[0] === 'data:image/jpeg;base64,', 'yedekten yükleme: Peru’nun notu, “Gezdim” durumu ve fotoğrafı yerinde → ' + JSON.stringify(back));
   }
   clean(page, ok, 'site sürümü, sahibi');
   await ctx.close();
@@ -158,7 +168,7 @@ await C.part('2. tek dosyalık sürüm: /tek/seyir-defteri.html', async () => {
   await mapClick(page, 'PE');
   // özgün (deniz) görünümde de: düzenlerken karttaki düğme çizilir ve gerçek fare tıklamasıyla çalışır
   const vb = await page.evaluate(() => { const b = document.querySelector('#layer [data-act=visit]'); if (!b) return null; const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y); return { x, y, w: Math.round(r.width), h: Math.round(r.height), hit: !!top && (top === b || b.contains(top)), layer: document.querySelector('#layer').className }; });
-  ok(!!vb && vb.w > 0 && vb.h >= 38 && vb.hit && vb.layer === 'editing', 'tek dosya: düzenlerken ülke kartındaki “Gittim” düğmesi çiziliyor ve üstte (#layer.editing) → ' + JSON.stringify(vb));
+  ok(!!vb && vb.w > 0 && vb.h >= 38 && vb.hit && vb.layer === 'editing', 'tek dosya: düzenlerken ülke kartındaki “Gezdim” düğmesi çiziliyor ve üstte (#layer.editing) → ' + JSON.stringify(vb));
   await page.mouse.click(vb ? vb.x : 0, vb ? vb.y : 0);
   await until(async () => (await tally(page)).startsWith('44/'));
   await covered(page);
@@ -213,7 +223,7 @@ await C.part('3. yayın turu: sahibinin yedeği → makeSeed → build → ziyar
   if (!backup) { ok(false, 'yayın turu: 1. bölümde yedek alınamadı'); return; }
   const r = makeSeed(backup, { now: Date.now(), current: { seed: fixture(), files: [] } });
   const rep = r.report.join('\n');
-  ok(Object.keys(r.seed.countries).length === 44 && r.seed.places.length === 145 && r.seed.rev === backup.state.t && r.seed.t === r.seed.rev && !('phDel' in r.seed) && r.seed.countries.PE.lv === 3 && r.seed.countries.PE.note === NOTE,
+  ok(Object.keys(r.seed.countries).length === 44 && r.seed.places.length === 145 && r.seed.rev === backup.state.t && r.seed.t === r.seed.rev && !('phDel' in r.seed) && !('lv' in r.seed.countries.PE) && r.seed.countries.PE.note === NOTE,
     'makeSeed tarayıcıdan inen yedeği kabul etti: 44 ülke, 145 yer, rev = yedeğin zamanı → ' + [Object.keys(r.seed.countries).length, r.seed.places.length, r.seed.rev === backup.state.t].join(', '));
   ok(backup.state.plans.length === 2 && r.seed.plans.length === 0 && /yedekteki 2 plan YAYINLANMIYOR/.test(rep), 'planlar yayınlanmadı (yedekte ' + backup.state.plans.length + ', yayında ' + r.seed.plans.length + ')');
   ok(r.photoList.length === 1 && r.photoFiles.length === 1 && /^photos\/[a-z0-9]{1,24}\.jpg$/.test(r.photoList[0].data) && r.photoList[0].cc === 'PE' && /Ülkeler: 1 eklendi, 0 çıktı/.test(rep) && /\+ Peru/.test(rep),
@@ -227,8 +237,8 @@ await C.part('3. yayın turu: sahibinin yedeği → makeSeed → build → ziyar
   ok((await tabs(page)) === 'harita,ulkeler,karne,album', 'planlar yayınlanmadığı için Planlar sekmesi yok, fotoğraf olduğu için Albüm var → ' + (await tabs(page)));
   await go(page, 'ulke-pe');
   await countryReady(page, 'pe');
-  const pe = await until(() => page.evaluate(() => { const L = document.querySelectorAll('#v-ulke .photos img'); return L.length === 1 && L[0].naturalWidth > 0 ? { src: L[0].getAttribute('src'), note: (document.querySelector('#v-ulke .notev') || {}).textContent, on: document.querySelectorAll('#cmap path.rg.on').length, how: document.querySelector('#v-ulke .cov .cap').textContent } : false; }));
-  ok(!!pe && pe.src === r.photoList[0].data && pe.note === NOTE && pe.on === 2 && pe.how === 'elle seçildi', 'ziyaretçi Peru sayfasında notu, fotoğrafı (dosyadan), 2 boyalı bölgeyi ve elle seçilen düzeyi görüyor → ' + JSON.stringify(pe));
+  const pe = await until(() => page.evaluate(() => { const L = document.querySelectorAll('#v-ulke .photos img'); return L.length === 1 && L[0].naturalWidth > 0 ? { src: L[0].getAttribute('src'), note: (document.querySelector('#v-ulke .notev') || {}).textContent, on: document.querySelectorAll('#cmap path.rg.on').length, how: document.querySelector('#v-ulke .cp-head .pill').textContent, cov: (document.querySelector('#v-ulke .cov-t b') || {}).textContent } : false; }));
+  ok(!!pe && pe.src === r.photoList[0].data && pe.note === NOTE && pe.on === 2 && pe.how === 'Gezdim' && /^2\/\d+$/.test(pe.cov || ''), 'ziyaretçi Peru sayfasında notu, fotoğrafı (dosyadan), 2 boyalı bölgeyi ve tek durumu (“Gezdim”) görüyor → ' + JSON.stringify(pe));
   ok((await page.evaluate(() => localStorage.length)) === 0, 'ziyaretçi sayfası tarayıcıya bir şey yazmadı → localStorage.length ' + (await page.evaluate(() => localStorage.length)));
   clean(page, ok, 'yayınlanan sayfa');
   await ctx.close();

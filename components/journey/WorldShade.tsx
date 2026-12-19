@@ -1,8 +1,7 @@
 'use client';
-import { memo, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { geoNaturalEarth1, geoPath, type GeoProjection } from 'd3-geo';
 import { geography } from '@/lib/atlas/geography';
-import { SHADES } from '@/lib/atlas/journey';
 import { byCode } from '@/lib/atlas/model';
 
 export const MAP_W = 1000,
@@ -53,40 +52,3 @@ export function useWorld() {
   }, []);
   return w;
 }
-
-type Props = {
-  world?: World;
-  order: string[];
-  levels: Record<string, number>;
-  /** Boyanan ülke sayısı (açılış animasyonu); verilmezse hepsi boyalı. */
-  shown?: number;
-  label: string;
-  className?: string;
-};
-function WorldShade({ world, order, levels, shown = order.length, label, className }: Props) {
-  if (!world) return <div className={'jr-map-wait ' + (className || '')} aria-hidden />;
-  const rank = new Map(order.map((cc, i) => [cc, i]));
-  const tone = (cc: string) => {
-    const i = rank.get(cc);
-    return i !== undefined && i < shown ? SHADES[levels[cc] || 1] : undefined;
-  };
-  return (
-    <svg
-      className={'jr-world ' + (className || '')}
-      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-      role="img"
-      aria-label={label}
-      preserveAspectRatio="xMidYMid meet"
-    >
-      {world.shapes.map((s) => {
-        const fill = tone(s.cc);
-        return <path key={s.cc} d={s.d} data-on={fill ? '' : undefined} style={fill ? { fill } : undefined} />;
-      })}
-      {smallDots(world, order).map((p) => {
-        const fill = tone(p.cc);
-        return fill ? <circle key={p.cc} cx={p.x} cy={p.y} r={5.5} style={{ fill }} /> : null;
-      })}
-    </svg>
-  );
-}
-export default memo(WorldShade);

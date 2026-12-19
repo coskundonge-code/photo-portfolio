@@ -11,16 +11,6 @@
   flex: 1;
   min-width: 0;
 }
-.at .at-regional-icon {
-  justify-content: center;
-  width: 42px;
-}
-.at .at-regional-icon svg {
-  margin: 0;
-}
-.at .at-regional-icon:hover {
-  background: #e9e9e9;
-}
 .rp {
   font-variant-numeric: tabular-nums;
 }
@@ -32,15 +22,15 @@
   background: linear-gradient(115deg, #222222, #333333);
   color: #fefefe;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  padding: 34px 0;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 26px 0;
   gap: 20px 0;
 }
 .rp-totals div {
   padding-left: clamp(18px, 2.6vw, 55px);
   border-left: 1px solid #ffffff33;
 }
-.rp-totals div:first-child {
+.rp-totals div:nth-child(odd) {
   border: none;
 }
 .rp-totals b {
@@ -81,20 +71,6 @@
 .rp-grid p.at-note {
   margin: 10px 0 0;
 }
-.rp-share {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 6px 0;
-}
-.rp-share > b {
-  font: 500 40px/1.25 var(--ser);
-  color: #5c5c5c;
-  width: 90px;
-}
-.rp-share span {
-  flex: 1;
-}
 .rp progress {
   height: 4px;
   display: block;
@@ -109,20 +85,6 @@
 }
 .rp progress::-webkit-progress-value {
   background: #6c6c6c;
-}
-.rp-share progress {
-  margin-top: 9px;
-}
-.rp-meter {
-  display: grid;
-  grid-template-columns: minmax(120px, 32%) 1fr 70px;
-  gap: 14px;
-  padding: 9px 0;
-  align-items: center;
-}
-.rp-meter b {
-  text-align: right;
-  font: 12px var(--mono);
 }
 .rp-extreme {
   display: grid;
@@ -146,29 +108,12 @@
   font-size: 19px;
   color: var(--ink);
 }
-.rp-levels,
 .rp-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
   font-size: 13px;
   margin: 13px 0;
-}
-.rp-levels span {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.rp-country-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 20px;
-  margin-bottom: 14px;
-}
-.rp .rp-grid .rp-country-head h3 {
-  margin: 0;
 }
 .rp-countries {
   columns: 270px 4;
@@ -196,11 +141,6 @@
   object-fit: cover;
   box-shadow: 0 0 0 1px #0000001a;
 }
-.rp .rp-detail-title {
-  margin: 0 0 14px;
-  font: 500 clamp(24px, 2.6vw, 34px) / 1.1 var(--ser, serif);
-  letter-spacing: -0.01em;
-}
 .rp-countries a:hover span {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -214,28 +154,6 @@
 .rp-countries svg {
   opacity: 0.55;
   flex-shrink: 0;
-}
-.rp-continents {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  column-gap: 4vw;
-}
-.rp [data-level] {
-  flex: none;
-  height: 9px;
-  width: 9px;
-  /* Açılış kartı, paylaşım görseli ve rapor kartlarıyla aynı dört ton */
-  background: #f4e4c6;
-  box-shadow: inset 0 0 0 1px #0000000f;
-}
-.rp [data-level='2'] {
-  background: #e6c48c;
-}
-.rp [data-level='3'] {
-  background: var(--cd-v3);
-}
-.rp [data-level='4'] {
-  background: var(--cd-v4);
 }
 .rp-tags b {
   margin-left: 5px;
@@ -275,11 +193,7 @@
 }
 @media (max-width: 900px) {
   .rp-totals {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 20px 0;
-  }
-  .rp-totals div:nth-child(4) {
-    border: none;
   }
   .rp-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -291,10 +205,6 @@
   }
   .rp .rp-grid h3 {
     margin-bottom: 15px;
-  }
-  .rp-share > b {
-    font-size: 34px;
-    width: 68px;
   }
 }
 @media (max-width: 560px) {
@@ -313,10 +223,6 @@
   }
   .rp-extreme a {
     font-size: 12px;
-  }
-  .rp-meter {
-    gap: 6px;
-    font-size: 14px;
   }
 }
 
@@ -493,6 +399,98 @@
     gap: 6px;
   }
   .rp-add span {
+    display: none;
+  }
+}
+
+/* Gezdiğim Ülkeler: kıtalara göre ülkeler */
+.rp-atlas {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+.rp-conts {
+  display: grid;
+  gap: 30px;
+}
+.at .rp-cont h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: clamp(26px, 2.2vw, 36px);
+}
+.rp-cont h3 small {
+  font: 13px var(--mono);
+  color: #616161;
+  letter-spacing: 0;
+}
+.rp-cont progress {
+  max-width: 260px;
+  margin-bottom: 10px;
+}
+.rp-cont .rp-countries svg {
+  color: var(--cd-v4);
+  opacity: 0.8;
+}
+i.rp-flag {
+  display: inline-block;
+  background: #e5e5e5;
+}
+
+/* Seyahat Planı */
+.rp-plan-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px 5vw;
+  margin: 8px 0 clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+.rp .rp-plans h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: clamp(26px, 2.2vw, 36px);
+}
+.rp .rp-plans h3 svg {
+  color: var(--cd-v4);
+}
+.rp-again {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--cd-v4);
+  font-size: 12.5px;
+}
+.rp-plan-left {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.rp-plan-top .jx-card {
+  grid-column: auto;
+}
+.rp-plan-top.jx {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.rp .at-heading .rp-edit {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .rp-plan-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  /* Telefonda ülkeler iki sütun; bölge payını alttaki ince çizgi gösterir. */
+  .rp-cont .rp-countries {
+    column-width: auto;
+    column-count: 2;
+    column-gap: 14px;
+  }
+  .rp-cont .rp-countries a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .rp-cont .rp-countries b {
     display: none;
   }
 }

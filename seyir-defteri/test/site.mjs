@@ -46,7 +46,8 @@ const injected = (t) => t.evaluate(() => ({
   nodes: document.querySelectorAll('img[src="x"], #app script, #layer script, #app iframe, #layer iframe, #app object, #app embed').length,
 }));
 const P1 = 'Gittiğim ülkeler, şehirler ve yerler. Haritada bir ülkeye dokun; ayrıntısı açılır.';
-const P2 = 'Ton koyulaştıkça ülkeyi daha iyi tanıyorum: Uğradım, Gördüm, Gezdim, Avucumun içi. Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar.';
+const P2 = 'Haritada boyalı her ülkeyi gezdim. Ülke sayfasında ayak bastığım bölgeler (il, eyalet) de boyanır.';
+const LEVELS = /Uğradım|Gördüm|Avucumun|Tanışıklık|Düzey|düzey/; // eski dört kademe ve adları hiçbir ekranda görünmemeli
 const SOURCES = ['Natural Earth', 'GeoNames', 'mledoze/countries', 'country-flag-icons', 'D3'];
 const YOU = /tanıdıkların|payın|Gittiğin|gittiğin|bastığın|bastın|gitmedin|gitmediğin|tuttun|Evdesin|Düzenle/; // ziyaretçiye görünen metinde “sen” dili ve düzenleme ipucu olmamalı
 const YOU2 = /tanıdıkların|payın/; // bunlar gizli öğelerde de olmamalı
@@ -67,7 +68,9 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   ok(even(B, 390), 'üç sekme 390 px ekranı boşluksuz ve eşit paylaşıyor → ' + J(B));
   ok((await page.evaluate(() => document.querySelector('#lg-plan').hidden)) && (await shown(page, '#lg-plan')) === 0, 'plan yokken göstergedeki “Planda” gizli');
   ok((await shown(page, '[data-edit]')) === 0, 'harita sekmesinde hiçbir [data-edit] öğesi çizilmiyor (' + (await count(page, '[data-edit]')) + ' öğe, hepsi gizli)');
-  ok((await txt(page, '#extra h2')) === 'En iyi tanıdıklarım' && ((await txt(page, '#extra .sub')) || '').startsWith('Ayak bastığım bölge'), 'harita yan listesi birinci tekil kişiyle → ' + (await txt(page, '#extra h2')) + ' / ' + (await txt(page, '#extra .sub')));
+  ok((await txt(page, '#extra h2')) === 'En çok bölgesini gezdiğim ülkeler' && ((await txt(page, '#extra .sub')) || '').startsWith('Ayak bastığım bölge') && (await txt(page, '#extra .row-s')) === '9/16 bölge', 'harita yan listesi birinci tekil kişiyle, kademe adı yerine bölge sayısı → ' + (await txt(page, '#extra h2')) + ' / ' + (await txt(page, '#extra .sub')) + ' / ' + (await txt(page, '#extra .row-s')));
+  const lg = await page.evaluate(() => ({ sw: Array.from(document.querySelectorAll('.legend > span')).filter((e) => e.getClientRects().length > 0).map((e) => e.textContent.trim()), ramp: document.querySelectorAll('.ramp, .ramp-b').length, painted: new Set(Array.from(document.querySelectorAll('#wmap path.c.v')).map((p) => getComputedStyle(p).fill)).size, fill: (document.querySelector('#wmap path.c.v') ? getComputedStyle(document.querySelector('#wmap path.c.v')).fill : ''), swatch: getComputedStyle(document.querySelector('#lg-vis i')).backgroundColor }));
+  ok(J(lg.sw) === J(['Gezdim', 'Şehir, yer']) && lg.ramp === 0 && lg.painted === 1 && lg.fill === 'rgb(209, 154, 74)' && lg.swatch === lg.fill, 'gösterge tek örnek (“Gezdim”), kademe şeridi yok; gezilen bütün ülkeler tek renk (#d19a4a), göstergedeki örnek de aynı → ' + J(lg));
   await note();
   // hakkında penceresi
   // sade görünümde telefonda ziyaretçiye üst şerit çizilmez: #b-set yerinde durur ama görünmez, aynı pencereyi haritanın sonundaki “Hakkında ve kaynaklar” satırı açar
@@ -92,12 +95,12 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   // ülke kartı ve ülke sayfası
   await mapClick(page, 'TR');
   const sheet = await page.evaluate(() => { const s = document.querySelector('#layer .sheet'); return s ? { pill: (s.querySelector('.pill') || {}).textContent, cov: (s.querySelector('.mono') || {}).textContent, chips: s.querySelectorAll('.chip').length, open: s.querySelector('[data-act=country]').getClientRects().length > 0 } : null; });
-  ok(((await sheetTitle(page)) || '').includes('Türkiye') && !!sheet && sheet.pill === 'Gittim · Avucumun içi' && sheet.cov === '12/81 bölge' && sheet.chips === 15 && sheet.open && (await shown(page, '[data-edit]')) === 0, 'haritada Türkiye’ye dokununca kart açılıyor, düzenleme düğmesi yok → ' + J(sheet));
+  ok(((await sheetTitle(page)) || '').includes('Türkiye') && !!sheet && sheet.pill === 'Gezdim' && sheet.cov === '12/81 bölge' && sheet.chips === 15 && sheet.open && (await shown(page, '[data-edit]')) === 0, 'haritada Türkiye’ye dokununca kart açılıyor, düzenleme düğmesi yok → ' + J(sheet));
   await click(page, '#layer [data-act=country]');
   await countryReady(page, 'tr');
   ok((await hash(page)) === '#ulke-tr' && (await view(page)) === 'ulke' && (await txt(page, '#v-ulke h1')) === 'Türkiye', 'ülke sayfası açıldı → ' + (await hash(page)) + ', ' + (await txt(page, '#v-ulke h1')));
   ok(await until(async () => (await count(page, '#cmap path.rg.on')) === 12) && (await count(page, '#cmap path.rg')) === 81, 'Türkiye haritası: 81 bölgeden 12’si boyalı → ' + (await count(page, '#cmap path.rg.on')) + '/' + (await count(page, '#cmap path.rg')));
-  ok((await secs(page)) === 'Tanışıklık,Şehirler,Yerler,Künye,Komşular', 'ülke sayfasında Not ve Fotoğraflar bölümü yok → ' + (await secs(page)));
+  ok((await secs(page)) === 'Bölgeler,Şehirler,Yerler,Künye,Komşular', 'ülke sayfasında Not ve Fotoğraflar bölümü yok; kademe yerine “Bölgeler” → ' + (await secs(page)));
   const tr = await page.evaluate(() => ({ cov: document.querySelector('#v-ulke .cov-t').textContent, dist: document.querySelector('#cp-dist').textContent, places: document.querySelectorAll('#v-ulke .pl-i').length }));
   ok(tr.cov.includes('bölgeye ayak bastım') && tr.dist === 'Ev burası' && tr.places === 17 && (await shown(page, '[data-edit]')) === 0, 'ülke sayfası: 17 yer, birinci tekil kişi, [data-edit] çizilmiyor → ' + J(tr));
   await page.evaluate(() => document.querySelector('#cmap path.rg:not(.on)').dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -107,20 +110,20 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   const before = await page.evaluate(() => document.querySelector('#v-ulke').innerHTML.length);
   const tried = await page.evaluate(() => {
     const hit = [];
-    for (const s of ['#v-ulke [data-act=unvisit]', '#b-pick', '#v-ulke [data-act=lv][data-lv="1"]', '#v-ulke [data-act=delplace]', '#b-edit', '#mapbox [data-act=add]']) { const e = document.querySelector(s); if (e) { e.click(); hit.push(s); } }
+    for (const s of ['#v-ulke [data-act=unvisit]', '#b-pick', '#v-ulke [data-act=delplace]', '#b-edit', '#mapbox [data-act=add]']) { const e = document.querySelector(s); if (e) { e.click(); hit.push(s); } }
     const q = document.querySelector('#cp-q'); if (q) { q.value = 'ank'; q.dispatchEvent(new Event('input', { bubbles: true })); hit.push('#cp-q'); }
     return hit.length;
   });
   await (await page.$('#f-import')).uploadFile(path.join(FIX, 'seed.json'));
   await until(() => has(page, '#layer .sheet, #cp-sugg *, #pk-n'), 600); // bir şey olacaksa bu sürede olurdu (arama 140 ms sonra çalışır)
-  const after = await page.evaluate(() => ({ editing: document.querySelector('#app').classList.contains('editing'), sheet: !!document.querySelector('#layer').firstChild, sugg: document.querySelector('#cp-sugg').innerHTML, pick: document.querySelector('#cp-map').classList.contains('picking'), pill: document.querySelector('#v-ulke .cp-head .pill').textContent, places: document.querySelectorAll('#v-ulke .pl-i').length, lv: document.querySelectorAll('#v-ulke [data-act=lv][aria-pressed=true]').length, toast: document.querySelector('#toast').textContent, len: document.querySelector('#v-ulke').innerHTML.length }));
-  ok(tried === 7 && !after.editing && !after.sheet && after.sugg === '' && !after.pick && after.pill === 'Gittim' && after.places === 17 && after.lv === 0 && after.toast === '' && after.len === before && (await tally(page)) === '43/127/14', 'gizli düğmelere betikle tıklamak (çıkar, haritadan yer ekle, düzey, sil, düzenle, ekle), gizli arama kutusu ve yedek yükleme hiçbir şeyi değiştirmedi (' + tried + ' deneme) → ' + J(after) + ', ' + (await tally(page)));
+  const after = await page.evaluate(() => ({ editing: document.querySelector('#app').classList.contains('editing'), sheet: !!document.querySelector('#layer').firstChild, sugg: document.querySelector('#cp-sugg').innerHTML, pick: document.querySelector('#cp-map').classList.contains('picking'), pill: document.querySelector('#v-ulke .cp-head .pill').textContent, places: document.querySelectorAll('#v-ulke .pl-i').length, lv: document.querySelectorAll('[data-act=lv]').length, toast: document.querySelector('#toast').textContent, len: document.querySelector('#v-ulke').innerHTML.length }));
+  ok(tried === 6 && !after.editing && !after.sheet && after.sugg === '' && !after.pick && after.pill === 'Gezdim' && after.places === 17 && after.lv === 0 && after.toast === '' && after.len === before && (await tally(page)) === '43/127/14', 'gizli düğmelere betikle tıklamak (çıkar, haritadan yer ekle, sil, düzenle, ekle), gizli arama kutusu ve yedek yükleme hiçbir şeyi değiştirmedi; düzey düğmesi hiç yok (' + tried + ' deneme) → ' + J(after) + ', ' + (await tally(page)));
   await click(page, '#v-ulke [data-act=back]');
   ok(await until(async () => (await view(page)) === 'harita'), 'ülke sayfasındaki Geri düğmesi haritaya döndürdü → ' + (await view(page)) + ' ' + (await hash(page)));
   // gidilmemiş ülke: kart ve sayfa
   await mapClick(page, 'PE');
   const hit = [await click(page, '#layer [data-act=visit]'), await click(page, '#layer [data-act=wish]')];
-  ok(hit[0] && hit[1] && (await txt(page, '#layer .pill')) === 'Henüz gitmedim' && (await tally(page)) === '43/127/14' && (await shown(page, '[data-edit]')) === 0, 'gidilmemiş ülke kartı (Peru): gizli “Gittim” ve “İstek listesine ekle” düğmelerine betikle tıklamak işlemiyor → ' + (await txt(page, '#layer .pill')) + ', ' + (await tally(page)) + ', tıklanan ' + J(hit));
+  ok(hit[0] && hit[1] && (await txt(page, '#layer .pill')) === 'Henüz gitmedim' && (await tally(page)) === '43/127/14' && (await shown(page, '[data-edit]')) === 0, 'gidilmemiş ülke kartı (Peru): gizli “Gezdim” ve “İstek listesine ekle” düğmelerine betikle tıklamak işlemiyor → ' + (await txt(page, '#layer .pill')) + ', ' + (await tally(page)) + ', tıklanan ' + J(hit));
   await click(page, '#layer [data-act=country]');
   await countryReady(page, 'pe');
   ok((await secs(page)) === 'Künye,Komşular' && (await txt(page, '#v-ulke .cp-head .pill')) === 'Gitmedim', 'gidilmemiş ülke sayfasında yalnızca Künye ve Komşular → ' + (await secs(page)));
@@ -129,7 +132,7 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   await click(page, '.tab[data-tab=ulkeler]');
   await until(async () => (await view(page)) === 'ulkeler');
   const chips = await page.evaluate(() => Array.from(document.querySelectorAll('#l-f [data-act=filter]')).map((b) => b.textContent.trim()).join('|'));
-  ok(chips === 'Gittiklerim 43|Tümü 251' && (await count(page, '#l-rows .row')) === 43 && (await shown(page, '[data-edit]')) === 0, 'ülkeler listesi: “Planda” süzgeci yok, 43 satır, [data-edit] çizilmiyor → ' + chips + ', ' + (await count(page, '#l-rows .row')) + ' satır');
+  ok(chips === 'Gezdiklerim 43|Tümü 251' && (await count(page, '#l-rows .row')) === 43 && (await shown(page, '[data-edit]')) === 0, 'ülkeler listesi: “Planda” süzgeci yok, 43 satır, [data-edit] çizilmiyor → ' + chips + ', ' + (await count(page, '#l-rows .row')) + ' satır');
   await type(page, '#l-q', 'isvic');
   ok(await until(async () => (await count(page, '#l-rows .row')) === 1) && (await txt(page, '#l-rows .row-t')) === 'İsviçre', 'arama çalışıyor: “isvic” → ' + (await txt(page, '#l-rows .row-t')));
   await type(page, '#l-q', '');
@@ -147,10 +150,12 @@ await part('1. ziyaretçi, plansız ve fotoğrafsız: /a/app.html?yalniz=1 (tele
   await click(page, '.tab[data-tab=karne]');
   await until(async () => (await view(page)) === 'karne');
   const kt = await txt(page, '#v-karne');
-  ok(kt.includes('Dünyadaki payım') && kt.includes('Gittiğim ülkelerin karalardaki payı') && kt.includes('Ülkeler') && !kt.includes('A’dan Z’ye') && !kt.includes('Sıradaki eşik') && !kt.includes('×2 ve üstü') && kt.includes('oranından çıkar.') && !kt.includes('elle değiştiril') && (await shown(page, '[data-edit]')) === 0, 'karne birinci tekil kişiyle, düzenleme ipucu yok, [data-edit] çizilmiyor (“Dünyadaki payım”)');
+  ok(kt.includes('Dünyadaki payım') && kt.includes('Gittiğim ülkelerin karalardaki payı') && kt.includes('Ülkeler') && !kt.includes('A’dan Z’ye') && !kt.includes('Sıradaki eşik') && !kt.includes('×2 ve üstü') && kt.includes('Gezdim 43') && kt.includes('ayak bastığım bölgeler (il, eyalet)') && !LEVELS.test(kt) && !kt.includes('elle değiştiril') && (await count(page, '#v-karne .lvbar, #v-karne .lvkey')) === 0 && (await shown(page, '[data-edit]')) === 0, 'karne birinci tekil kişiyle, tek durum (“Gezdim 43”), kademe çubuğu ve düzey notu yok, düzenleme ipucu yok, [data-edit] çizilmiyor (“Dünyadaki payım”)');
   await note();
   const you = texts.map((x) => (YOU.exec(x) || [''])[0]).concat(wholes.map((x) => (YOU2.exec(x) || [''])[0])).filter(Boolean);
-  const mine = ['En iyi tanıdıklarım', 'Dünyadaki payım'].filter((x) => texts.join(' | ').includes(x));
+  const mine = ['En çok bölgesini gezdiğim ülkeler', 'Dünyadaki payım'].filter((x) => texts.join(' | ').includes(x));
+  const old = texts.concat(wholes).map((x) => (LEVELS.exec(x) || [''])[0]).filter(Boolean);
+  ok(old.length === 0, 'gezilen ' + texts.length + ' ekranda eski kademe adları (Uğradım, Gördüm, Avucumun içi, Tanışıklık, düzey) yok, gizli öğelerde de' + (old.length ? ' → ' + J(old) : ''));
   ok(you.length === 0 && mine.length === 2 && texts.length === 6, 'gezilen ' + texts.length + ' ekranda “tanıdıkların”, “payın” yok (gizli öğelerde de); görünen metinde ikinci kişi ve “Düzenle” ipucu yok; birinci kişi yerinde → bulunan: ' + J(mine) + (you.length ? ', olmaması gereken: ' + J(you) : ''));
   // gizli sekmeye derin bağlantı
   const len = await page.evaluate(() => history.length);
@@ -181,7 +186,7 @@ await part('2. ziyaretçi, planlı ve fotoğraflı: /p/app.html?yalniz=1', async
   await click(page, '.tab[data-tab=ulkeler]');
   await until(async () => (await view(page)) === 'ulkeler');
   const chips = await page.evaluate(() => Array.from(document.querySelectorAll('#l-f [data-act=filter]')).map((b) => b.textContent.trim()).join('|'));
-  ok(chips === 'Gittiklerim 43|Planda 2|Tümü 251', 'ülkeler listesinde “Planda” süzgeci var → ' + chips);
+  ok(chips === 'Gezdiklerim 43|Planda 2|Tümü 251', 'ülkeler listesinde “Planda” süzgeci var → ' + chips);
   // planlar
   await click(page, '.tab[data-tab=planlar]');
   await until(async () => (await view(page)) === 'planlar');
@@ -209,10 +214,10 @@ await part('2. ziyaretçi, planlı ve fotoğraflı: /p/app.html?yalniz=1', async
   // ülke sayfalarında fotoğraf bölümü yalnızca fotoğraf varsa
   await go(page, 'ulke-tr');
   await countryReady(page, 'tr');
-  ok((await secs(page)) === 'Tanışıklık,Şehirler,Yerler,Künye,Fotoğraflar,Komşular' && await until(() => page.evaluate(() => { const L = document.querySelectorAll('#v-ulke .photos img'); return L.length === 1 && L[0].naturalWidth > 0 && L[0].getAttribute('src') === 'photos/fa1.jpg'; })), 'fotoğrafı olan ülkede (Türkiye) Fotoğraflar bölümü var → ' + (await secs(page)));
+  ok((await secs(page)) === 'Bölgeler,Şehirler,Yerler,Künye,Fotoğraflar,Komşular' && await until(() => page.evaluate(() => { const L = document.querySelectorAll('#v-ulke .photos img'); return L.length === 1 && L[0].naturalWidth > 0 && L[0].getAttribute('src') === 'photos/fa1.jpg'; })), 'fotoğrafı olan ülkede (Türkiye) Fotoğraflar bölümü var → ' + (await secs(page)));
   await go(page, 'ulke-de');
   await countryReady(page, 'de');
-  ok((await secs(page)) === 'Tanışıklık,Şehirler,Künye,Komşular', 'fotoğrafı olmayan ülkede (Almanya) yok → ' + (await secs(page)));
+  ok((await secs(page)) === 'Bölgeler,Şehirler,Künye,Komşular', 'fotoğrafı olmayan ülkede (Almanya) yok → ' + (await secs(page)));
   await go(page, 'ulke-is');
   await countryReady(page, 'is');
   ok((await txt(page, '#v-ulke .cp-head .pill')) === 'Planda' && (await secs(page)) === 'Yerler,Künye' && (await count(page, '#v-ulke .pl-i')) === 2 && (await count(page, '#cmap path.rg.pl')) === 2, 'planlanan ülke (İzlanda, komşusu yok): 2 durak ve planlanan 2 bölge görünüyor → ' + (await count(page, '#v-ulke .pl-i')) + ' durak, ' + (await secs(page)) + ', ' + (await count(page, '#cmap path.rg.pl')) + ' bölge');
@@ -288,7 +293,8 @@ await part('3. sitede sahibi: /a/app.html?yalniz=1 + adminAuth', async () => {
   ok(((await txt(page, '#v-album .empty')) || '').endsWith('Fotoğraflar bu cihazda saklanır; yayınlanınca herkes görür.'), 'boş albüm metni site sürümüne göre → ' + (await txt(page, '#v-album .empty')));
   await click(page, '.tab[data-tab=karne]');
   await until(async () => (await view(page)) === 'karne');
-  ok(((await txt(page, '#v-karne')) || '').includes('oranından çıkar; ülke sayfasından elle değiştirilebilir.'), 'karnedeki düzey notu sahibinde elle değiştirmeyi de söylüyor');
+  const okt = (await txt(page, '#v-karne')) || '';
+  ok(okt.includes('ayak bastığım bölgeler (il, eyalet)') && !okt.includes('elle değiştiril') && !LEVELS.test(okt), 'sahibinde de karnede düzey notu ve elle değiştirme ipucu yok; yalnızca bölge sayısının açıklaması');
   await click(page, '.tab[data-tab=harita]');
   await until(async () => (await view(page)) === 'harita');
   // düzenleme
@@ -360,8 +366,8 @@ await part('3. sitede sahibi: /a/app.html?yalniz=1 + adminAuth', async () => {
     await go(page, h);
     walk.push(h.startsWith('ulke-') ? await countryReady(page, h.slice(5)) : await until(async () => (await view(page)) === h));
     if (h === 'ulke-it') {
-      const it = await page.evaluate(() => ({ how: document.querySelector('#v-ulke .cov .cap').textContent, lv: Array.from(document.querySelectorAll('#v-ulke [data-act=lv][aria-pressed=true]')).map((b) => b.getAttribute('data-lv')).join() }));
-      ok(it.how === 'elle seçildi' && it.lv === '3' && (await secs(page)).startsWith('Tanışıklık,Şehirler,'), 'geçerli düzey (3) yedekten alındı; sahibi şehirsiz ülkede de Şehirler bölümünü görüyor → ' + J(it) + ' | ' + (await secs(page)));
+      const it = await page.evaluate(() => { const b = document.querySelector('#v-ulke .vtog'); return { lv: document.querySelectorAll('[data-act=lv]').length, cov: document.querySelectorAll('#v-ulke .cov').length, pill: document.querySelector('#v-ulke .cp-head .pill').textContent, tog: b ? [b.getAttribute('data-act'), b.getAttribute('aria-pressed'), b.textContent.trim()] : null, old: /Uğradım|Gördüm|Avucumun|elle seçildi/.test(document.querySelector('#v-ulke').textContent) }; });
+      ok(it.lv === 0 && it.cov === 0 && it.pill === 'Gezdim' && J(it.tog) === J(['unvisit', 'true', 'Gezdim']) && !it.old && (await secs(page)).startsWith('Şehirler,'), 'yedekteki eski düzey (3) okunuyor ama gösterilmiyor: tek durum “Gezdim”, düzey seçimi yok, yer eklenmemiş ülkede Bölgeler yok; sahibi şehirsiz ülkede de Şehirler bölümünü görüyor → ' + J(it) + ' | ' + (await secs(page)));
     }
     if (h === 'planlar') {
       ok((await txt(page, '#v-planlar .plan h3')) === X && (await txt(page, '#v-planlar .plan .notev')) === IMG && (await txt(page, '#v-planlar .plan-w')) === 'Bir gün', 'plan başlığı ve notu düz metin; bozuk tarih atılmış → ' + (await txt(page, '#v-planlar .plan h3')));
@@ -378,8 +384,8 @@ await part('3. sitede sahibi: /a/app.html?yalniz=1 + adminAuth', async () => {
       await click(page, '#lightbox [data-act=lbclose]');
     }
     if (h === 'ulke-tr') {
-      const t = await page.evaluate(() => ({ n: document.querySelector('#v-ulke .pl-i b').textContent, kind: document.querySelector('#v-ulke .pl-i small').textContent, note: document.querySelector('#cp-note').value, notev: document.querySelector('#v-ulke .notev').textContent, auto: document.querySelector('#v-ulke .cov .cap').textContent, lv: document.querySelectorAll('#v-ulke [data-act=lv][aria-pressed=true]').length }));
-      ok(t.n === IMG && t.kind.startsWith('<b onmouseover=window.__xss=1> · ') && t.note === '<script>window.__xss=1</script>' + X && t.notev === t.note && t.auto === 'otomatik' && t.lv === 0, 'ülke sayfası: yer adı, türü ve not düz metin; bozuk düzey yok sayılmış (otomatik) → ' + J([t.n, t.kind, t.auto]));
+      const t = await page.evaluate(() => ({ n: document.querySelector('#v-ulke .pl-i b').textContent, kind: document.querySelector('#v-ulke .pl-i small').textContent, note: document.querySelector('#cp-note').value, notev: document.querySelector('#v-ulke .notev').textContent, cov: document.querySelector('#v-ulke .cov-t').textContent, lv: document.querySelectorAll('[data-act=lv]').length }));
+      ok(t.n === IMG && t.kind.startsWith('<b onmouseover=window.__xss=1> · ') && t.note === '<script>window.__xss=1</script>' + X && t.notev === t.note && t.cov === '1/81bölgeye ayak bastım' && t.lv === 0, 'ülke sayfası: yer adı, türü ve not düz metin; bozuk düzey sayfaya hiç yazılmıyor (yalnızca bölge sayısı) → ' + J([t.n, t.kind, t.cov]));
     }
     if (h === 'ulke-jp') ok((await txt(page, '#v-ulke .cp-head .pill')) === 'Planda' && (await txt(page, '#v-ulke .pl-i b')) === SVG, 'planlanan durak adı düz metin → ' + (await txt(page, '#v-ulke .pl-i b')));
   }
@@ -552,7 +558,7 @@ await part('6. her sürüm, masaüstü 1280×800 ve telefon 390×760', async () 
       const page = await open(ctx, S.origin + u, { vp, single: o.single });
       const t = o.framed ? await inner(page) : page;
       const r = await ready(t);
-      const m = await t.evaluate(() => { const b = document.querySelector('#mapbox').getBoundingClientRect(); return { paths: document.querySelectorAll('#wmap path[data-cc]').length, painted: document.querySelectorAll('#wmap path.v1, #wmap path.v2, #wmap path.v3, #wmap path.v4').length, pins: document.querySelectorAll('#wmap .pins circle').length, box: [Math.round(b.width), Math.round(b.height)], w: innerWidth }; });
+      const m = await t.evaluate(() => { const b = document.querySelector('#mapbox').getBoundingClientRect(); return { paths: document.querySelectorAll('#wmap path[data-cc]').length, painted: document.querySelectorAll('#wmap path.c.v').length, pins: document.querySelectorAll('#wmap .pins circle').length, box: [Math.round(b.width), Math.round(b.height)], w: innerWidth }; });
       ok(!!r && m.paths > 200 && m.painted >= 30 && m.pins === PINS + (o.plans ? STOPS : 0) && m.box[0] > m.w * 0.6 && m.box[1] >= 200 && (await tally(t)) === '43/127/14' && (await view(t)) === 'harita', u + ' ' + vn + ': dünya haritası çizildi → ' + m.paths + ' ülke yolu, ' + m.painted + ' boyalı, ' + m.pins + ' işaret (beklenen ' + (PINS + (o.plans ? STOPS : 0)) + '), harita ' + m.box.join('×') + ', ' + (await tally(t)));
       if (!o.single) {
         const hd = await t.evaluate(() => { const m = (n) => (document.querySelector('meta[name="' + n + '"]') || { content: null }).content; return { lang: document.documentElement.lang, meta: ['robots', 'googlebot', 'sd-mode', 'sd-owner', 'sd-host'].map(m).join(' | '), far: Array.from(document.querySelectorAll('[src],[href]')).map((e) => e.getAttribute('src') || e.getAttribute('href') || '').filter((x) => /^(https?:)?\/\//.test(x)) }; });
@@ -589,7 +595,7 @@ await part('7. kötü niyetli yedek yayınlanırsa: yedek → makeSeed → build
   for (const h of ['ulkeler', 'karne', 'planlar', 'album', 'ulke-tr', 'ulke-de', 'ulke-it', 'ulke-jp', 'harita']) {
     await go(page, h);
     walk.push(!!(h.startsWith('ulke-') ? await countryReady(page, h.slice(5)) : await until(async () => (await view(page)) === h)));
-    if (h === 'ulke-it') it = [await secs(page), await txt(page, '#v-ulke .cov .cap'), await txt(page, '#v-ulke .cp-head .pill')];
+    if (h === 'ulke-it') it = [await secs(page), await count(page, '#v-ulke .cov, [data-act=lv]'), await txt(page, '#v-ulke .cp-head .pill')];
     if (h === 'planlar') walk.push((await txt(page, '#v-planlar .plan h3')) === X && (await txt(page, '#v-planlar .plan .notev')) === IMG);
     if (h === 'album') {
       const al = await until(() => page.evaluate(() => { const L = Array.from(document.querySelectorAll('#v-album .photos button > img')); return L.length && L.every((i) => i.complete) ? L.map((i) => [i.getAttribute('src'), i.naturalWidth, i.getAttribute('alt')]) : false; }));
@@ -607,7 +613,7 @@ await part('7. kötü niyetli yedek yayınlanırsa: yedek → makeSeed → build
   }
   const inj = await injected(page);
   ok(walk.every(Boolean) && walk.length === 16, 'bütün ekranlar gezildi; adlar, notlar, plan ve fotoğraf açıklaması düz metin olarak görünüyor → ' + J(walk));
-  ok(J(it) === J(['Tanışıklık,Künye,Komşular', 'elle seçildi', 'Gittim']), 'şehri, yeri, notu ve fotoğrafı olmayan ülkede (İtalya) ziyaretçi yalnızca Tanışıklık, Künye, Komşular görüyor; elle seçilen düzey yayında → ' + J(it));
+  ok(J(it) === J(['Künye,Komşular', 0, 'Gezdim']), 'şehri, yeri, notu ve fotoğrafı olmayan ülkede (İtalya) ziyaretçi yalnızca Künye ve Komşular görüyor; yayındaki eski düzey (3) gösterilmiyor, durum “Gezdim” → ' + J(it));
   ok(inj.xss === 'undefined' && inj.proto === ',' && inj.on === 0 && inj.nodes === 0 && page.rec.dlg.length === 0, 'ziyaretçide hiçbir şey çalışmadı: window.__xss tanımsız, sızmış öğe ya da olay özniteliği yok, pencere yok → ' + J(inj));
   ok(nothing(await kept(page)), 'ziyaretçi bir şey saklamadı → ' + J(await kept(page)));
   clean(page, ok, 'kötü niyetli yayın');
@@ -620,13 +626,13 @@ await part('8. boş veri yayınlanırsa (ülke yok, tek plan): /e/app.html?yalni
   const page = await open(ctx, S.origin + '/e/app.html?yalniz=1', { init: spy });
   await ready(page);
   const texts = [];
-  const B = await boxes(page), m = await page.evaluate(() => ({ painted: document.querySelectorAll('#wmap path.v1, #wmap path.v2, #wmap path.v3, #wmap path.v4, #wmap path.pl').length, pins: document.querySelectorAll('#wmap .pins circle').length, extra: document.querySelector('#extra').textContent.trim() }));
+  const B = await boxes(page), m = await page.evaluate(() => ({ painted: document.querySelectorAll('#wmap path.c.v, #wmap path.pl').length, pins: document.querySelectorAll('#wmap .pins circle').length, extra: document.querySelector('#extra').textContent.trim() }));
   ok((await cls(page)) === 'site visitor' && (await tally(page)) === '0/0/0' && m.painted === 0 && (await view(page)) === 'harita', 'boş veriyle ziyaretçi sayfası açılıyor: sayılar sıfır, boyalı ülke yok → ' + (await tally(page)) + ', ' + m.painted + ' boyalı ülke, ' + m.pins + ' işaret');
   ok((await tabs(page)) === 'harita,ulkeler,karne,planlar' && even(B, 390), 'dört sekme (Albüm gizli) 390 px ekranı boşluksuz ve eşit paylaşıyor → ' + (await tabs(page)) + ' ' + J(B));
   ok(m.extra === '', 'harita yan listesi boş; ziyaretçiye yönerge yazılmıyor → ' + J(m.extra));
   texts.push(await seen(page));
   await click(page, '.tab[data-tab=ulkeler]');
-  ok(await until(async () => (await view(page)) === 'ulkeler' && (await txt(page, '#l-rows .empty')) === 'Bu listede ülke yok.'), 'ülkeler (Gittiklerim): yalın tek satır → ' + (await txt(page, '#l-rows .empty')));
+  ok(await until(async () => (await view(page)) === 'ulkeler' && (await txt(page, '#l-rows .empty')) === 'Bu listede ülke yok.'), 'ülkeler (Gezdiklerim): yalın tek satır → ' + (await txt(page, '#l-rows .empty')));
   await click(page, '#l-f [data-act=filter][data-f=p]');
   ok(await until(async () => (await txt(page, '#l-rows .empty')) === 'Planda ülke yok.'), 'ülkeler (Planda): yalın tek satır, yönerge yok → ' + (await txt(page, '#l-rows .empty')));
   texts.push(await seen(page));

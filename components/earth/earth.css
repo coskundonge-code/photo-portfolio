@@ -914,3 +914,12 @@
   border-top: 1px solid #ffffff24;
   overflow-wrap: anywhere;
 }
+
+/* Açılış animasyonu: ülkeler boyanırken işaretler ve kapaklar bekler, sonra yumuşakça belirir. */
+.eg-pin {
+  transition: opacity 0.7s var(--cd-ease, ease);
+}
+.eg-lighting .eg-pin {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -52,7 +52,8 @@
      Düzen: tek ekran uygulama; üstte başlık, altta sekmeler, ortada harita ya da kayan sayfa. */
   --paper:#F2F6F7; --card:#FFFFFF; --sea:#DDEBF0; --ink:#0E2333; --ink2:#4B6070; --line:#C8D5DC;
   --land:#EFE7CC; --land2:#E4E8E2; --landline:#B8AE8E;
-  --v1:#B9DED4; --v2:#72BFB3; --v3:#2F948C; --v4:#0D5B60;
+  --v1:#B9DED4; --v2:#72BFB3; --v3:#2F948C; --v4:#0D5B60; /* vurgu tonları (çubuk, bölge, rozet); kademe değil */
+  --vis:#d19a4a; /* gezilen ülke: her görünümde tek renk (açık ve koyu temada aynı) */
   --mark:#C1177A; --marksoft:#F5D7E8; --onmark:#FFFFFF;
   --f-d:'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;
   --f-b:'Barlow','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -134,9 +135,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .pill.v{background:var(--v4);color:var(--paper)}
 .pill.p{background:var(--marksoft);color:var(--mark)}
 .pill.n{border:1px solid var(--line);color:var(--ink2)}
-.pips{display:inline-flex;gap:2px;flex:none}
-.pips i{width:6px;height:14px;border-radius:1px;background:var(--line)}
-.pips.l1 i:nth-child(-n+1),.pips.l2 i:nth-child(-n+2),.pips.l3 i:nth-child(-n+3),.pips.l4 i:nth-child(-n+4){background:var(--v3)}
+/* listede gezilen ülke: tek onay işareti */
+.vmark{display:inline-flex;flex:none;color:var(--v3)}
+.vmark .ic{width:18px;height:18px}
+/* sahibinin “Gezdim” düğmesi: kapalıyken düz, açıkken gezilen ülke renginde */
+.btn.vtog[aria-pressed="true"]{background:var(--vis);border-color:var(--vis);color:#171717}
 
 /* ---------- harita sekmesi ---------- */
 #v-harita{overflow-y:auto}
@@ -158,15 +161,14 @@ svg.wm,svg.cm{display:block;width:100%;height:100%;user-select:none;-webkit-user
 .grat{fill:none;stroke:var(--line);stroke-width:.6;vector-effect:non-scaling-stroke;opacity:.75;pointer-events:none}
 .grat.sp{stroke-dasharray:4 4;opacity:.9}
 path.c{fill:var(--land);stroke:var(--landline);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
-path.c.v1{fill:var(--v1)}path.c.v2{fill:var(--v2)}path.c.v3{fill:var(--v3)}path.c.v4{fill:var(--v4)}
+path.c.v{fill:var(--vis)}
 path.c.pl{fill:var(--marksoft);stroke:var(--mark);stroke-dasharray:3 2;stroke-width:1}
 path.c.sel,path.rg.sel{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:none}
 path.c.zz{pointer-events:none}
 .dot{fill:var(--land);stroke:var(--landline);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;display:none}
 .zk3 .dot{display:block}
-.dot.v1,.dot.v2,.dot.v3,.dot.v4,.dot.pl{display:block}
-.dot.v1{fill:var(--v1)}.dot.v2{fill:var(--v2)}.dot.v3{fill:var(--v3)}.dot.v4{fill:var(--v4)}
-.dot.v1,.dot.v2,.dot.v3,.dot.v4{stroke:var(--ink);stroke-width:1}
+.dot.v,.dot.pl{display:block}
+.dot.v{fill:var(--vis);stroke:var(--ink);stroke-width:1}
 .dot.pl{fill:var(--marksoft);stroke:var(--mark);stroke-width:1.2}
 .pin{pointer-events:none;stroke-width:1;vector-effect:non-scaling-stroke}
 .pin.pc{fill:var(--ink);stroke:var(--card)}
@@ -185,12 +187,9 @@ path.c.zz{pointer-events:none}
 .fab{position:absolute;right:10px;bottom:10px;box-shadow:0 2px 8px rgba(14,35,51,.25)}
 .ctl{padding:12px 16px 6px;display:flex;flex-direction:column;gap:12px}
 .legend{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
-.ramp{display:inline-flex;align-items:center;gap:7px}
-.ramp-b{display:inline-flex;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.ramp-b i{width:20px;height:11px}
-.ramp-b i:nth-child(1){background:var(--v1)}.ramp-b i:nth-child(2){background:var(--v2)}.ramp-b i:nth-child(3){background:var(--v3)}.ramp-b i:nth-child(4){background:var(--v4)}
 .sw{display:inline-flex;align-items:center;gap:6px}
 .sw i{width:18px;height:11px;border-radius:2px;background:var(--marksoft);box-shadow:inset 0 0 0 1px var(--mark)}
+.sw.vis i{background:var(--vis);box-shadow:none}
 .sw.pinl i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--card),0 0 0 2.5px var(--line)}
 .conts{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .conts::-webkit-scrollbar{display:none}
@@ -239,12 +238,10 @@ button.row:hover .row-t{text-decoration:underline;text-underline-offset:3px}
 .crow{display:grid;grid-template-columns:128px 1fr 54px;gap:10px;align-items:center;padding:7px 0;font-size:14px}
 .crow .bar{height:8px}
 .crow .frac{font-family:var(--f-m);font-size:12px;color:var(--ink2);text-align:right}
-.lvbar{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px;margin-bottom:10px}
-.lvbar i{display:block;min-width:3px}
-.lvbar i:nth-child(1){background:var(--v1)}.lvbar i:nth-child(2){background:var(--v2)}.lvbar i:nth-child(3){background:var(--v3)}.lvbar i:nth-child(4){background:var(--v4)}
-.lvkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
-.lvkey span{display:inline-flex;align-items:center;gap:6px}
-.lvkey i{width:10px;height:10px;border-radius:2px}
+.viskey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.viskey span{display:inline-flex;align-items:center;gap:6px}
+.viskey i{width:10px;height:10px;border-radius:2px;background:var(--vis)}
+.viskey b{color:var(--ink)}
 .ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .ext div{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ext b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -292,7 +289,6 @@ path.rg.pl{fill:var(--marksoft)}
 .cov-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .cov-t b{font:700 34px/1 var(--f-d)}
 .cov .bar{height:10px}
-.lvsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .pl-i{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .pl-i:last-of-type{border-bottom:0}
 .pl-i .gl{width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}
@@ -386,7 +382,8 @@ a.btn{text-decoration:none}
 }
 /* Seyir Defteri — "sade" görünüm: galeri duvarı.
    Sitenin kendi dili: beyaz sayfa, ince çizgi, köşeli biçim, hafif büyük rakam, küçük büyük harfli etiket.
-   Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda var.
+   Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda ve
+   gezilen ülkelerde (tek amber ton, --vis) var.
    Fotoğraflar sitedeki gibi asılır: açık gri duvar, siyah çerçeve, beyaz paspartu, kırpılmamış kare.
    Yalnızca site sürümüne eklenir (scripts/assemble.mjs); her kural :root[data-skin="sade"] altındadır,
    "deniz" görünümüne dokunmaz. Yazı tipleri sitenin: DM Sans (metin, etiket) ve Cormorant Garamond (büyük sayılar, sayfa başlıkları);
@@ -398,7 +395,7 @@ a.btn{text-decoration:none}
   color-scheme:light;
   --paper:#fff; --card:#fff; --sea:#fff; --ink:#171717; --ink2:#737373; --line:#e5e5e5;
   --land:#e5e5e5; --land2:#f5f5f5; --landline:#fff;
-  --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717;
+  --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717; /* gri vurgu tonları (bölge); kademe değil */
   --mark:#171717; --marksoft:#f5f5f5; --onmark:#fff;
   --f-d:'DM Sans',system-ui,sans-serif; --f-b:'DM Sans',system-ui,sans-serif; --f-m:'DM Sans',system-ui,sans-serif;
   --f-h:'Cormorant Garamond',Georgia,serif; /* büyük sayılar ve sayfa başlıkları (sitenin adıyla aynı yazı) */
@@ -475,10 +472,9 @@ a.btn{text-decoration:none}
 /* planda / taslak: kesik çizgi (renksiz ayırt edilir) */
 :root[data-skin="sade"] .pill.p{background:none;border:1px dashed var(--ink2);color:#404040}
 :root[data-skin="sade"] .pill.n{border-color:var(--line);color:var(--ink2)}
-/* düzey göstergesi: dört küçük kare; dolu olanlar siyah (kaç kare dolu, o düzey) */
-:root[data-skin="sade"] .pips{gap:3px}
-:root[data-skin="sade"] .pips i{width:7px;height:7px;border-radius:0;background:var(--line)}
-:root[data-skin="sade"] .pips.l1 i:nth-child(-n+1),:root[data-skin="sade"] .pips.l2 i:nth-child(-n+2),:root[data-skin="sade"] .pips.l3 i:nth-child(-n+3),:root[data-skin="sade"] .pips.l4 i:nth-child(-n+4){background:var(--ink)}
+/* listede gezilen ülke: ince siyah onay işareti */
+:root[data-skin="sade"] .vmark{color:var(--ink)}
+:root[data-skin="sade"] .vmark .ic{width:16px;height:16px}
 :root[data-skin="sade"] .bar{height:2px!important;min-width:48px;border-radius:0;background:var(--line)}
 :root[data-skin="sade"] .bar i{border-radius:0;background:var(--ink)}
 :root[data-skin="sade"] .rows{min-width:0}
@@ -520,7 +516,7 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"] .wm.picked path.c:not(.sel),:root[data-skin="sade"] .wm.picked .dot{opacity:.4}
 :root[data-skin="sade"] .wm.picked .coast{opacity:.45}
 :root[data-skin="sade"] .dot{stroke:var(--coast);stroke-width:.6}
-:root[data-skin="sade"] .dot.v1,:root[data-skin="sade"] .dot.v2,:root[data-skin="sade"] .dot.v3,:root[data-skin="sade"] .dot.v4{stroke:#fff;stroke-width:.8}
+:root[data-skin="sade"] .dot.v{stroke:#fff;stroke-width:.8}
 :root[data-skin="sade"] .dot.pl{fill:#fff;stroke:#404040;stroke-width:1;stroke-dasharray:1.6 1.2}
 :root[data-skin="sade"] .pin.pc{fill:var(--ink);stroke:#fff;stroke-width:.6}
 :root[data-skin="sade"] .pin.ps{fill:#fff;stroke:var(--ink);stroke-width:.9}
@@ -550,11 +546,10 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"] .tally-s b{font-weight:500;color:var(--ink)}
 :root[data-skin="sade"] .ctl{margin:0 var(--pad);padding:16px 0 12px;gap:4px;border-top:1px solid var(--line)}
 :root[data-skin="sade"] .legend{gap:8px 20px;font-size:12px;line-height:1.4;color:var(--ink2)}
-:root[data-skin="sade"] .ramp{gap:8px}
-:root[data-skin="sade"] .ramp-b{gap:2px;border-radius:0;box-shadow:none;overflow:visible}
-:root[data-skin="sade"] .ramp-b i{width:10px;height:10px}
 :root[data-skin="sade"] .sw{gap:8px}
 :root[data-skin="sade"] .sw i{width:16px;height:10px;border:1px dashed #404040;border-radius:0;background:var(--hatch) #fff;box-shadow:none}
+/* gezilen ülke: haritadaki tek renk, düz örnek */
+:root[data-skin="sade"] .sw.vis i{border:0;background:var(--vis)}
 :root[data-skin="sade"] .sw.pinl i{width:6px;height:6px;border:0;border-radius:50%;background:var(--ink);box-shadow:none}
 /* kıta kısayolları: yazı bağlantıları; sığmayınca alt satıra geçer (yana kaymaz) */
 :root[data-skin="sade"] .conts{flex-wrap:wrap;gap:0;margin:0;padding:0;overflow:visible}
@@ -614,11 +609,10 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"] .share-r .bar{margin-top:10px}
 :root[data-skin="sade"] .crow{grid-template-columns:132px minmax(0,1fr) 52px;gap:16px;padding:9px 0;font-size:15px}
 :root[data-skin="sade"] .crow .frac{color:var(--ink2);font:400 13px/1 var(--f-b)}
-:root[data-skin="sade"] .lvbar{height:6px;margin-bottom:14px;border-radius:0}
-:root[data-skin="sade"] .lvkey{gap:6px 20px;margin-bottom:12px;font-size:13px}
-:root[data-skin="sade"] .lvkey span{gap:8px}
-:root[data-skin="sade"] .lvkey i{width:8px;height:8px;border-radius:0}
-:root[data-skin="sade"] .lvkey b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .viskey{gap:6px 20px;margin-bottom:12px;font-size:13px}
+:root[data-skin="sade"] .viskey span{gap:8px}
+:root[data-skin="sade"] .viskey i{width:8px;height:8px;border-radius:0}
+:root[data-skin="sade"] .viskey b{font-weight:500;color:var(--ink)}
 :root[data-skin="sade"] .kc .row{min-height:48px}
 :root[data-skin="sade"] .ext{gap:20px 16px}
 :root[data-skin="sade"] .ext div{gap:2px}
@@ -681,9 +675,6 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"] .kv b{font-weight:400}
 :root[data-skin="sade"] .cov-t{gap:12px;margin-bottom:14px;color:#404040}
 :root[data-skin="sade"] .cov-t b{color:var(--ink);font:500 28px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
-:root[data-skin="sade"] .lvsel{gap:0;margin-top:16px}
-:root[data-skin="sade"] .lvsel .chip{min-height:44px;margin:0 -1px -1px 0;padding:0 14px;border:1px solid var(--ink);color:var(--ink);font-size:13px;font-weight:500}
-:root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 :root[data-skin="sade"] .pl-i{gap:12px;min-height:52px;padding:8px 0}
 :root[data-skin="sade"] .pl-i .gl,:root[data-skin="sade"] .sugg .gl,:root[data-skin="sade"] .row .gl{flex:none;width:6px!important;height:6px!important;margin:0 3px;border-radius:50%;background:var(--ink)}
 :root[data-skin="sade"] .pl-i .gl.s{width:8px!important;height:8px!important;margin:0 2px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -751,7 +742,7 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"] #toast span{max-width:min(100%,480px);padding:12px 20px;border-radius:0;background:var(--ink);color:#fff;font:500 13px/1.4 var(--f-b);letter-spacing:.025em;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* ---------- düzenleme: temel kural gizli parçaları "revert" ile açar; düzen isteyenler burada yeniden kurulur ---------- */
-:root[data-skin="sade"] .editing .acts[data-edit],:root[data-skin="sade"] .editing .plan-a[data-edit],:root[data-skin="sade"] .editing .lvsel[data-edit],:root[data-skin="sade"] .editing .adder[data-edit]{display:flex!important}
+:root[data-skin="sade"] .editing .acts[data-edit],:root[data-skin="sade"] .editing .plan-a[data-edit],:root[data-skin="sade"] .editing .adder[data-edit]{display:flex!important}
 :root[data-skin="sade"] .editing .btn[data-edit]{display:inline-flex!important}
 :root[data-skin="sade"] .editing .del[data-edit]{display:grid!important}
 :root[data-skin="sade"] .editing .ibtn[data-edit]{display:inline-grid!important}
@@ -907,7 +898,6 @@ a.btn{text-decoration:none}
   :root[data-skin="sade"] .cp-body{padding:8px var(--gut) 64px 56px}
   :root[data-skin="sade"] .sec{padding:28px 0}
   :root[data-skin="sade"] .del{width:36px;height:36px;margin-right:-12px}
-  :root[data-skin="sade"] .lvsel .chip{min-height:40px}
   :root[data-skin="sade"] .cp-body .photos{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
   :root[data-skin="sade"] .cp-body .photos button{border-width:4px}
   :root[data-skin="sade"] #v-album .photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -945,18 +935,13 @@ a.btn{text-decoration:none}
   :root[data-skin="sade"] .inp:hover{border-color:#a3a3a3}
   :root[data-skin="sade"] .inp:focus:hover{border-color:var(--ink)}
   :root[data-skin="sade"] path.c:hover{fill:#d4d4d4}
-  :root[data-skin="sade"] path.c.v1:hover{fill:#919191}
-  :root[data-skin="sade"] path.c.v2:hover{fill:#636363}
-  :root[data-skin="sade"] path.c.v3:hover{fill:#303030}
-  :root[data-skin="sade"] path.c.v4:hover{fill:#000}
+  :root[data-skin="sade"] path.c.v:hover{fill:var(--vis);filter:brightness(.88)}
   :root[data-skin="sade"] path.c.pl:hover{fill:url(#sd-hatch);stroke:#000;stroke-width:1.2}
   :root[data-skin="sade"] path.rg:hover{fill:#d4d4d4}
   :root[data-skin="sade"] path.rg.on:hover{fill:#404040}
   :root[data-skin="sade"] path.rg.pl:hover{fill:url(#sd-hatch-c);stroke:#000;stroke-width:1.2}
   :root[data-skin="sade"] button.chip:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-  :root[data-skin="sade"] #l-f .chip:hover,:root[data-skin="sade"] .lvsel .chip:hover{text-decoration:none}
-  :root[data-skin="sade"] .lvsel .chip:hover{background:#f5f5f5}
-  :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
+  :root[data-skin="sade"] #l-f .chip:hover{text-decoration:none}
   :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
 }
 
@@ -970,15 +955,16 @@ a.btn{text-decoration:none}
 :root.sd-atlas .cp-body>.sd-journey{margin:12px 0 18px}
 :root.sd-atlas .visitor .mw:not(.full) .about{grid-column:1/-1}
 /* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
-   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
-   keşif derinliğine göre dört kademe amber. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
+   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gezilenlerin
+   hepsi tek amber ton (--vis; kademe yok). Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
    Yalnızca site sürümüne eklenir; her kural :root[data-skin="sade"][data-harita="gece"] altındadır.
    Kapatmak: scripts/assemble.mjs'teki data-harita="gece" kaldırılır (ya da karşılaştırma için adrese ?harita=gri).
    Renkler sitenin ortak paletidir (galeri duvarı): nötr griler, renk fotoğraflardan; tek vurgu amber / altın.
-   Hepsi aşağıdaki değişkenlerdedir; gösterge, karne çubuğu ve düzey anahtarı da --v1…--v4'ü kullanır. */
+   Hepsi aşağıdaki değişkenlerdedir; göstergedeki “Gezdim” örneği ve karne de --vis'i kullanır. */
 :root[data-skin="sade"][data-harita="gece"]{
   --wm-flat:1;
-  /* keşif derinliği, açıktan koyuya: Uğradım, Gördüm, Gezdim, Avucumun içi */
+  --vis:#d19a4a;     /* gezilen ülke: tek renk */
+  /* amber vurgu tonları, açıktan koyuya (planda taraması, seçili bölge, sayı); kademe değil */
   --v1:#f4e4c6; --v2:#e6c48c; --v3:#c98f42; --v4:#8f5718;
   --night:#161616;   /* harita zemini (gece levhası) */
   --unseen:#f5f5f5;  /* gidilmemiş ülke (galeri duvarı) */
@@ -994,10 +980,7 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"][data-harita="gece"] .sphere,:root[data-skin="sade"][data-harita="gece"] .grat,:root[data-skin="sade"][data-harita="gece"] .coast{display:none}
 /* sınır: yarı saydam nötr ince çizgi; yakınlaşınca kalınlaşmaz */
 :root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--edge);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-:root[data-skin="sade"][data-harita="gece"] path.c.v1{fill:var(--v1)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v2{fill:var(--v2)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v3{fill:var(--v3)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v4{fill:var(--v4)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v{fill:var(--vis)}
 :root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#d4d4d4}
 /* planda: açık zemin üstünde amber tarama, kesik kenar */
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch rect{fill:var(--unseen)}
@@ -1007,7 +990,7 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"][data-harita="gece"] .wm.picked path.c:not(.sel),:root[data-skin="sade"][data-harita="gece"] .wm.picked .dot{opacity:.45}
 /* minik ülkeler (harita ölçeğinde şekli kaybolanlar) */
 :root[data-skin="sade"][data-harita="gece"] .dot{fill:var(--unseen);stroke:var(--night);stroke-width:.6}
-:root[data-skin="sade"][data-harita="gece"] .dot.v1,:root[data-skin="sade"][data-harita="gece"] .dot.v2,:root[data-skin="sade"][data-harita="gece"] .dot.v3,:root[data-skin="sade"][data-harita="gece"] .dot.v4{stroke:#fff;stroke-width:.9}
+:root[data-skin="sade"][data-harita="gece"] .dot.v{fill:var(--vis);stroke:#fff;stroke-width:.9}
 :root[data-skin="sade"][data-harita="gece"] .dot.pl{fill:var(--unseen);stroke:var(--v3)}
 /* şehir ve yer işaretleri: amber üstünde koyu nokta, beyaz kenar */
 :root[data-skin="sade"][data-harita="gece"] .pin.pc{fill:var(--night);stroke:#fff;stroke-width:.7}
@@ -1020,11 +1003,7 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"][data-harita="gece"] .lb .snd{fill:var(--v1)}
 @media (hover:hover){
   :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#e5e5e5}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v2:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v3:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{filter:brightness(.88)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover{fill:var(--v1)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v2:hover{fill:var(--v2)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v3:hover{fill:var(--v3)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v:hover{fill:var(--vis);filter:brightness(.88)}
   :root[data-skin="sade"][data-harita="gece"] path.c.pl:hover{fill:url(#sd-hatch);stroke:var(--v4);stroke-width:1.2}
 }
 /* işaret düğmesi: yalnızca bu görünümde var; basılıyken amber */
@@ -1033,16 +1012,19 @@ a.btn{text-decoration:none}
 :root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:rgba(180,83,9,.18)}
 
 /* ---------- ülke haritası ve "planda" işaretleri: dünya haritasıyla aynı renkler ----------
-   gidilen bölge orta amber (seçili ya da üstüne gelinen bir ton koyu); planda taraması, göstergedeki örnek ve plan şeridi amber */
+   gidilen bölge gezilen ülkeyle aynı amber (seçili ya da üstüne gelinen bir ton koyu); planda taraması, göstergedeki örnek ve plan şeridi amber */
 :root[data-skin="sade"][data-harita="gece"]{--hatch:repeating-linear-gradient(135deg,var(--v3) 0 .8px,transparent .8px 3.6px)}
-:root[data-skin="sade"][data-harita="gece"] path.rg.on{fill:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.rg.on{fill:var(--vis)}
 :root[data-skin="sade"][data-harita="gece"] path.rg.on.sel{fill:var(--v4)}
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch-c path{stroke:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] path.rg.pl{stroke:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] .sw i{border-color:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] .plan::before{border-top-color:var(--v3)}
+/* sahibinin “Gezdim” düğmesi açıkken haritadaki renkte */
+:root[data-skin="sade"][data-harita="gece"] .btn.vtog[aria-pressed="true"]{background:var(--vis);border-color:var(--vis);color:#171717}
 @media (hover:hover){
   :root[data-skin="sade"][data-harita="gece"] path.rg.on:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] .btn.vtog[aria-pressed="true"]:hover{background:var(--vis);border-color:var(--vis);filter:brightness(.92)}
   :root[data-skin="sade"][data-harita="gece"] path.rg.pl:hover{stroke:var(--v4)}
 }
 
@@ -1778,7 +1760,7 @@ a.btn{text-decoration:none}
         </div>
         <div class="ctl">
           <div class="legend">
-            <span class="ramp">Uğradım <span class="ramp-b"><i></i><i></i><i></i><i></i></span> Avucumun içi</span>
+            <span class="sw vis" id="lg-vis"><i></i>Gezdim</span>
             <span class="sw" id="lg-plan"><i></i>Planda</span>
             <span class="sw pinl"><i></i>Şehir, yer</span>
           </div>
@@ -2043,7 +2025,8 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const nf = new Intl.NumberFormat('tr-TR');
 const fmt = (n) => nf.format(Math.round(n));
 const pct = (a, b) => { if (!b) return '0'; const v = (a / b) * 100; return v > 0 && v < 10 ? nf.format(Math.round(v * 10) / 10) : String(Math.round(v)); };
-const LV = ['', 'Uğradım', 'Gördüm', 'Gezdim', 'Avucumun içi'];
+/* gidilen ülkenin tek durumu: kademe yok, ülke ya gezildi ya gezilmedi */
+const VIS = 'Gezdim';
 const CONT = { EU: 'Avrupa', AS: 'Asya', AF: 'Afrika', NA: 'Kuzey Amerika', SA: 'Güney Amerika', OC: 'Okyanusya', AN: 'Antarktika' };
 const CONT_ORDER = ['EU', 'AS', 'AF', 'NA', 'SA', 'OC', 'AN'];
 const TABS = ['harita', 'ulkeler', 'karne', 'planlar', 'album'];
@@ -2240,6 +2223,8 @@ function derive() {
 }
 const uid = (p) => p + (S.nextId++);
 const status = (cc) => (S.countries[cc] && S.countries[cc].s === 'v' ? 'v' : D.plan[cc] ? 'p' : '');
+/* eski dört kademeli düzey (1–4): yalnızca ortak istatistik verisi (SD.travelStats) bunu ister; arayüzde gösterilmez.
+   Kayıtta kalmış elle seçilmiş düzey (lv) okunur ama hiçbir yerde görünmez, dönüştürülmez de. */
 function level(cc) {
   const c = S.countries[cc];
   if (!c || c.s !== 'v') return 0;
@@ -2247,7 +2232,8 @@ function level(cc) {
   if (S.cache[cc]) return S.cache[cc][2];
   return SD.autoLevel(M[cc].ar, cc === S.owner.home.cc, 0, 0, (D.by[cc] || []).length);
 }
-const cls = (cc) => { const st = status(cc); return st === 'v' ? 'v' + level(cc) : st === 'p' ? 'pl' : ''; };
+/* haritadaki sınıf: gezilen her ülke aynı renk (v), planda olan taralı (pl) */
+const cls = (cc) => { const st = status(cc); return st === 'v' ? 'v' : st === 'p' ? 'pl' : ''; };
 /* sitede sahibi: kayıt durumu üst çubukta görünür (app-sync.js) */
 function draftSync() { liveShow(); }
 /* değişiklik zamanı hep ileri gider: cihazın saati sunucununkinden geride olsa da yeni değişiklik “yeni” sayılır */
@@ -2416,7 +2402,13 @@ function closeSheet(silent) {
   if (b && inside && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* öğe artık odaklanamıyor */ } }
   if (f && !silent) f();
 }
-const pips = (l) => '<span class="pips l' + l + '" title="' + esc(LV[l] || '') + '"><i></i><i></i><i></i><i></i></span>';
+/* listede gezilen ülkenin işareti: tek onay simgesi */
+const visMark = () => '<span class="vmark" role="img" aria-label="' + VIS + '" title="' + VIS + '">' + I.check + '</span>';
+/* sahibinin tek düğmesi: “Gezdim” açık / kapalı (açıkken basınca ülke gezdiklerinden çıkar) */
+const visBtn = (cc) => {
+  const on = status(cc) === 'v';
+  return '<button class="btn vtog" data-act="' + (on ? 'unvisit' : 'visit') + '" data-cc="' + cc + '" aria-pressed="' + on + '" title="' + (on ? 'Gezdiklerimden çıkar' : 'Gezdiklerime ekle') + '">' + (on ? I.check : I.plus) + VIS + '</button>';
+};
 const countText = (cc) => {
   const L = D.by[cc] || [];
   const c = L.filter((p) => p.k === 'c').length, s = L.length - c;
@@ -2589,7 +2581,7 @@ function wmMarkers() {
     const xy = P(m.ll[0], m.ll[1]);
     const n = (D.by[m.c] || []).length;
     const bb = WM.bb[m.c];
-    L.push({ kind: 'c', cc: m.c, text: m.tr, snd: st === 'v' && n ? String(n) : '', x: xy[0], y: xy[1], pr: (st === 'v' ? 100 + level(m.c) * 10 : 50) + Math.min(n, 9), bw: bb ? bb[1][0] - bb[0][0] : 0, tiny: !!m.ti || !m.sh, st: st });
+    L.push({ kind: 'c', cc: m.c, text: m.tr, snd: st === 'v' && n ? String(n) : '', x: xy[0], y: xy[1], pr: st === 'v' ? 100 + Math.min(n, 49) : 50 + Math.min(n, 9), bw: bb ? bb[1][0] - bb[0][0] : 0, tiny: !!m.ti || !m.sh, st: st });
   }
   for (const p of pins) { if (!p.n) continue; const xy = P(p.lat, p.lng); L.push({ kind: 'p', text: p.n, x: xy[0], y: xy[1], pr: p.c === 'pp' ? 5 : 10, st: p.c === 'pp' ? 'p' : 'v' }); }
   L.sort((a, b) => b.pr - a.pr);
@@ -2687,12 +2679,13 @@ function renderTally() {
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);
   $('#conts').innerHTML = '<button class="chip" data-act="cont" data-k="">Dünya</button>' + Object.keys(CONT_BOX).map((k) => '<button class="chip" data-act="cont" data-k="' + k + '">' + CONT[k] + '</button>').join('');
-  const top = D.visited.map((cc) => ({ cc, c: S.cache[cc] || [0, 0, level(cc)], n: (D.by[cc] || []).length }))
-    .filter((x) => x.c[1] > 1)
+  // sıralama: ayak bastığım bölgelerin (il, eyalet) oranı; kademe adı yok, yalnızca sayı
+  const top = D.visited.map((cc) => ({ cc, c: S.cache[cc] || [0, 0], n: (D.by[cc] || []).length }))
+    .filter((x) => x.c[1] > 1 && x.c[0] > 0)
     .sort((a, b) => b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.n - a.n).slice(0, 8);
   $('#extra').innerHTML = top.length
-    ? '<h2>En iyi tanıdıklarım</h2><p class="sub" style="margin-bottom:6px">Ayak bastığım bölge (il, eyalet) sayısına göre.</p><div class="rows">' + top.map((x) =>
-      '<button class="row" data-act="country" data-cc="' + x.cc + '">' + flag(x.cc) + '<span class="row-m"><span class="row-t">' + esc(M[x.cc].tr) + '</span><span class="row-s">' + esc(LV[level(x.cc)]) + '</span></span><span class="bar"><i style="width:' + Math.round((x.c[0] / x.c[1]) * 100) + '%"></i></span><span class="frac num">' + x.c[0] + '/' + x.c[1] + '</span></button>').join('') + '</div>'
+    ? '<h2>En çok bölgesini gezdiğim ülkeler</h2><p class="sub" style="margin-bottom:6px">Ayak bastığım bölge (il, eyalet) sayısına göre.</p><div class="rows">' + top.map((x) =>
+      '<button class="row" data-act="country" data-cc="' + x.cc + '">' + flag(x.cc) + '<span class="row-m"><span class="row-t">' + esc(M[x.cc].tr) + '</span><span class="row-s num">' + x.c[0] + '/' + x.c[1] + ' bölge</span></span><span class="bar"><i style="width:' + Math.round((x.c[0] / x.c[1]) * 100) + '%"></i></span></button>').join('') + '</div>'
     : VISITOR ? '' : '<p class="empty">Haritaya bir ülkeye dokunarak başla. Gittiğin yerleri eklemek için önce Düzenle’ye bas.</p>';
 }
 
@@ -2704,7 +2697,7 @@ function countrySheet(cc) {
   const st = status(cc);
   const L = D.by[cc] || [];
   const c = S.cache[cc];
-  const stPill = st === 'v' ? '<span class="pill v">Gittim · ' + esc(LV[level(cc)]) + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Henüz gitmedim</span>';
+  const stPill = st === 'v' ? '<span class="pill v">' + VIS + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Henüz gitmedim</span>';
   const facts = [CONT[m.k], m.cap ? 'Başkent ' + m.cap : '', m.pop ? popText(m.pop) + ' kişi' : ''].filter(Boolean).join(' · ');
   let body = '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + stPill + (st === 'v' && c && c[1] > 1 ? '<span class="mono num">' + c[0] + '/' + c[1] + ' bölge</span>' : '') + '</div>';
   body += '<p class="sub">' + esc(facts) + '</p>';
@@ -2712,8 +2705,7 @@ function countrySheet(cc) {
   const stops = D.stops.filter((s) => s.cc === cc);
   if (stops.length) body += '<div class="chips">' + stops.map((s) => '<span class="chip" style="border-color:var(--mark);color:var(--mark)">' + esc(s.n) + '</span>').join('') + '</div>';
   body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button>' + journeyLink(cc) + '</div>';
-  body += '<div class="acts" data-edit>' +
-    (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
+  body += '<div class="acts" data-edit>' + visBtn(cc) +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') + '</div>';
   openSheet(flag(cc, 'lg') + ' <span style="vertical-align:middle">' + esc(m.tr) + '</span>', body, () => { ui.sheetCC = null; wmSelect(null); }, 'cs');
   ui.sheetCC = cc;
@@ -3240,8 +3232,8 @@ function renderCountry() {
   const st = status(cc), L = (D.by[cc] || []).slice().sort((a, b) => a.n.localeCompare(b.n, 'tr'));
   const cities = L.filter((p) => p.k === 'c'), sights = L.filter((p) => p.k === 's');
   const stops = D.stops.filter((s) => s.cc === cc);
-  const c = S.cache[cc], lv = level(cc), manual = S.countries[cc] && S.countries[cc].lv;
-  const stPill = st === 'v' ? '<span class="pill v">Gittim</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Gitmedim</span>';
+  const c = S.cache[cc];
+  const stPill = st === 'v' ? '<span class="pill v">' + VIS + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Gitmedim</span>';
   const place = (p, planned) => '<div class="pl-i"><span class="gl ' + (planned ? 'p' : p.k === 's' ? 's' : '') + '"></span><span class="nm"><b>' + esc(p.n) + '</b><small>' + placeSub(p, planned) + '</small></span>' + (planned ? '' : '<button class="del" data-edit data-act="delplace" data-id="' + esc(p.id) + '" aria-label="' + esc(p.n) + ' sil">' + I.trash + '</button>') + '</div>';
   const ph = PH.list.filter((p) => p.cc === cc);
   const note = (S.countries[cc] && S.countries[cc].note) || '';
@@ -3252,17 +3244,13 @@ function renderCountry() {
   h += '<div class="cp-grid">' + (CP.guide ? guideIntro(cc, CP.guide, stPill) : '') + '<div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
   if (CP.guide) h += '<div class="map-source">NASA Blue Marble · Natural Earth · GeoNames</div>';
   h += '<div class="cp-body">' + journeyLink(cc);
-  // durum düğmeleri
-  h += '<div class="sec" data-edit><div class="acts">' +
-    (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
+  // durum düğmeleri: tek durum, “Gezdim” açık / kapalı
+  h += '<div class="sec" data-edit><div class="acts">' + visBtn(cc) +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') +
     '<button class="btn" data-act="pick" id="b-pick">' + I.pin + 'Haritadan yer ekle</button></div><div id="pickform"></div></div>';
-  // kapsama
-  if (st === 'v') {
-    h += '<div class="sec cov"><div class="sec-h"><h2>Tanışıklık</h2><span class="cap">' + (manual ? 'elle seçildi' : 'otomatik') + '</span></div>';
-    if (c && c[1] > 1) h += '<div class="cov-t"><b class="num">' + c[0] + '/' + c[1] + '</b><span>bölgeye ayak bastım · <b style="font:inherit;font-weight:600">' + esc(LV[lv]) + '</b></span></div><div class="bar"><i style="width:' + Math.round((c[0] / c[1]) * 100) + '%"></i></div>';
-    else h += '<div class="cov-t"><b>' + esc(LV[lv]) + '</b></div>';
-    h += '<div class="lvsel" data-edit>' + [1, 2, 3, 4].map((i) => '<button class="chip" data-act="lv" data-lv="' + i + '" aria-pressed="' + (manual === i) + '">' + LV[i] + '</button>').join('') + (manual ? '<button class="chip" data-act="lv" data-lv="0">Otomatiğe dön</button>' : '') + '</div></div>';
+  // bölgeler: ayak bastığım il / eyalet sayısı (kademe yok; bölgesi olmayan ya da henüz yer eklenmemiş ülkede gösterilmez)
+  if (st === 'v' && c && c[1] > 1 && c[0] > 0) {
+    h += '<div class="sec cov"><div class="sec-h"><h2>Bölgeler</h2></div><div class="cov-t"><b class="num">' + c[0] + '/' + c[1] + '</b><span>bölgeye ayak bastım</span></div><div class="bar"><i style="width:' + Math.round((c[0] / c[1]) * 100) + '%"></i></div></div>';
   }
   // şehirler ve yerler (ziyaretçide boş bölüm gösterilmez)
   if (cities.length || !VISITOR) h += '<div class="sec"><div class="sec-h"><h2>Şehirler</h2><span class="cap num" data-u="şehir">' + cities.length + '</span></div>' + (cities.length ? cities.map((p) => place(p)).join('') : '<p class="sub">Henüz şehir yok.</p>') +
@@ -3454,13 +3442,30 @@ async function citySuggest(cc, q) {
 /* ----- değişiklikler ----- */
 function touch(cc) { delete S.cache[cc]; }
 function setVisited(cc, on) {
-  if (on) { S.countries[cc] = Object.assign({}, S.countries[cc], { s: 'v' }); touch(cc); commit(M[cc].tr + ' gittiklerine eklendi.'); }
+  if (on) { S.countries[cc] = Object.assign({}, S.countries[cc], { s: 'v' }); touch(cc); commit(M[cc].tr + ' gezdiklerine eklendi.'); }
   else {
     const n = (D.by[cc] || []).filter((p) => p.cc === cc).length;
     S.places = S.places.filter((p) => p.cc !== cc);
     delete S.countries[cc]; touch(cc);
     commit(M[cc].tr + ' çıkarıldı' + (n ? ' (' + n + ' yer ile birlikte).' : '.'));
   }
+}
+/* “Gezdim” kapatılınca ülkeye eklenmiş yerler de silinir: yer varsa önce düğmenin yerinde bir şeritle sorulur.
+   Şerit yalnızca sayfada durur (kayıt yok); sayfa yeniden çizilirse vazgeçilmiş sayılır. */
+function unvisitAsk(t, cc) {
+  const n = (D.by[cc] || []).filter((p) => p.cc === cc).length;
+  const box = t && t.parentNode;
+  if (!n || !box) { setVisited(cc, false); return; }
+  t.outerHTML = '<div class="confirm"><span>' + esc(M[cc].tr) + ' çıkarılırsa eklediğim ' + n + ' yer de silinir.</span><button class="btn sm mk" data-act="unvisit2" data-cc="' + cc + '">Çıkar</button><button class="btn sm" data-act="unvisitno" data-cc="' + cc + '">Vazgeç</button></div>';
+  const no = box.querySelector('[data-act=unvisitno]');
+  if (no) no.focus({ preventScroll: true });
+}
+function unvisitKeep(t, cc) {
+  const strip = t.closest('.confirm'), box = strip && strip.parentNode;
+  if (!strip) return;
+  strip.outerHTML = visBtn(cc);
+  const b = box.querySelector('.vtog');
+  if (b) b.focus({ preventScroll: true });
 }
 function wishPlan() {
   let pl = S.plans.find((p) => p.id === 'wish');
@@ -3500,7 +3505,7 @@ function renderList() {
     v.innerHTML = '<div class="wrap" style="padding-top:0"><div class="lhead"><label class="field"><span>Ülke ara</span><input class="inp" id="l-q" type="search" placeholder="Ülke adı" autocomplete="off"></label><div class="lhead-r" id="l-f"></div></div><div id="l-rows"></div></div>';
     $('#l-q').value = ui.q;
   }
-  $('#l-f').innerHTML = [['v', 'Gittiklerim', nV], ['p', 'Planda', nP], ['a', 'Tümü', META.length]].filter((f) => !(NOPLAN && f[0] === 'p')).map((f) => '<button class="chip" data-act="filter" data-f="' + f[0] + '" aria-pressed="' + (ui.filter === f[0]) + '">' + f[1] + ' <span class="num">' + f[2] + '</span></button>').join('') +
+  $('#l-f').innerHTML = [['v', 'Gezdiklerim', nV], ['p', 'Planda', nP], ['a', 'Tümü', META.length]].filter((f) => !(NOPLAN && f[0] === 'p')).map((f) => '<button class="chip" data-act="filter" data-f="' + f[0] + '" aria-pressed="' + (ui.filter === f[0]) + '">' + f[1] + ' <span class="num">' + f[2] + '</span></button>').join('') +
     '<select class="inp" id="l-cont" aria-label="Kıta"><option value="">Tüm kıtalar</option>' + CONT_ORDER.map((k) => '<option value="' + k + '"' + (ui.cont === k ? ' selected' : '') + '>' + CONT[k] + '</option>').join('') + '</select>';
   const k = SD.fold(ui.q);
   let L = META.filter((m) => {
@@ -3515,13 +3520,14 @@ function renderList() {
   const rows = L.map((m) => {
     const st = status(m.c);
     const sub = st === 'v' ? (countText(m.c) || 'Yer eklenmedi') : st === 'p' ? 'Planda' : CONT[m.k];
-    const right = st === 'v' ? pips(level(m.c)) : st === 'p' ? '<span class="pill p">Plan</span>' : '';
+    const right = st === 'v' ? visMark() : st === 'p' ? '<span class="pill p">Plan</span>' : '';
     return '<button class="row" data-act="country" data-cc="' + m.c + '">' + flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + esc(sub) + '</span></span>' + right + I.go + '</button>';
   }).join('');
   $('#l-rows').innerHTML = rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">' + (k ? '“' + esc(ui.q) + '” için ülke bulunamadı.' : ui.filter === 'p' ? 'Planda ülke yok.' + (VISITOR ? '' : ' Bir ülke sayfasından istek listene ekleyebilirsin.') : 'Bu listede ülke yok.') + '</p>';
 }
 
 /* ===== karne ===== */
+/* ortak hesap (sitenin Next.js sayfalarıyla aynı); içindeki düzey sayımı (o.lv) burada gösterilmez */
 function stats() {
   return SD.travelStats(S, META, D.visited, level, kmBetween, CONT_ORDER);
 }
@@ -3543,12 +3549,12 @@ function renderKarne() {
     '<div class="share-r"><b class="num">%' + pct(o.pop, o.popAll) + '</b><div>Dünya nüfusunun bu ülkelerde yaşayan kısmı<div class="bar"><i style="width:' + (o.pop / o.popAll) * 100 + '%"></i></div></div></div>' +
     '</div><p class="note">Kara payı Antarktika hariç ülke yüzölçümlerinden, nüfus payı Natural Earth tahminlerinden hesaplanır.</p></div>';
   h += '<div class="kc h"><h2>Kıtalar</h2>' + o.conts.map((c) => '<div class="crow"><span>' + CONT[c.k] + '</span><span class="bar"><i style="width:' + (c.all ? (c.v / c.all) * 100 : 0) + '%"></i></span><span class="frac num">' + c.v + '/' + c.all + '</span></div>').join('') + '</div>';
-  h += '<div class="kc country-list"><h2>Ülkeler</h2><div class="lvbar">' + [1, 2, 3, 4].map((i) => (o.lv[i] ? '<i style="flex:' + o.lv[i] + '"></i>' : '<i style="flex:0;min-width:0"></i>')).join('') + '</div><div class="lvkey">' + [1, 2, 3, 4].map((i) => '<span><i style="background:var(--v' + i + ')"></i>' + LV[i] + ' <b class="num">' + o.lv[i] + '</b></span>').join('') + '</div>' +
+  h += '<div class="kc country-list"><h2>Ülkeler</h2><p class="viskey"><span><i></i>' + VIS + ' <b class="num">' + o.n + '</b></span></p>' +
     '<div class="country-columns">' + D.visited.slice().sort((a, b) => M[a].tr.localeCompare(M[b].tr, 'tr')).map((cc) => {
       const c = S.cache[cc];
       return '<button class="row" data-act="country" data-cc="' + cc + '">' + flag(cc) + '<span class="row-m"><span class="row-t">' + esc(M[cc].tr) + '</span></span>' + (c && c[1] ? '<span class="frac num">' + c[0] + '/' + c[1] + '</span>' : '') + '</button>';
     }).join('') + '</div>' +
-    '<p class="note">Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar' + (VISITOR ? '.' : '; ülke sayfasından elle değiştirilebilir.') + '</p></div>';
+    '<p class="note">Sağdaki sayı, ayak bastığım bölgeler (il, eyalet) / ülkenin bütün bölgeleri.</p></div>';
   if (o.north) {
     h += '<div class="kc h"><h2>Uç noktalar</h2><div class="ext">' +
       '<div><span class="cap">En kuzey</span>' + pl(o.north) + '</div><div><span class="cap">En güney</span>' + pl(o.south) + '</div>' +
@@ -3576,8 +3582,8 @@ function planCard(pl) {
   if (pl.note) h += '<p class="notev">' + esc(pl.note) + '</p>';
   if (!ccs.length && !pl.note) h += '<p class="sub">Bu listeye henüz ülke eklenmedi.</p>';
   if (ui.confirm === pl.id) h += '<div class="confirm"><span>Plan silinsin mi?</span><button class="btn sm mk" data-act="plandel2" data-id="' + esc(pl.id) + '">Sil</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
-  else if (ui.confirm === 'done:' + pl.id) h += '<div class="confirm"><span>Ülkeler ve duraklar gittiklerine eklenir, plan kapanır.</span><button class="btn sm mk" data-act="plandone2" data-id="' + esc(pl.id) + '">Tamam, gittim</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
-  else h += '<div class="plan-a" data-edit>' + (ccs.length ? '<button class="btn sm mk" data-act="plandone" data-id="' + esc(pl.id) + '">' + I.check + 'Gittim</button>' : '') + '<button class="btn sm" data-act="planedit" data-id="' + esc(pl.id) + '">Düzenle</button><button class="btn sm" data-act="plandel" data-id="' + esc(pl.id) + '">Sil</button></div>';
+  else if (ui.confirm === 'done:' + pl.id) h += '<div class="confirm"><span>Ülkeler ve duraklar gezdiklerine eklenir, plan kapanır.</span><button class="btn sm mk" data-act="plandone2" data-id="' + esc(pl.id) + '">Tamam, gezdim</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
+  else h += '<div class="plan-a" data-edit>' + (ccs.length ? '<button class="btn sm mk" data-act="plandone" data-id="' + esc(pl.id) + '">' + I.check + VIS + '</button>' : '') + '<button class="btn sm" data-act="planedit" data-id="' + esc(pl.id) + '">Düzenle</button><button class="btn sm" data-act="plandel" data-id="' + esc(pl.id) + '">Sil</button></div>';
   return h + '</article>';
 }
 function renderPlans() {
@@ -3642,7 +3648,7 @@ function planDone(id) {
   (pl.stops || []).forEach((s) => { if (M[s.cc] && !S.places.some((p) => p.cc === s.cc && SD.fold(p.n) === SD.fold(s.n))) S.places.push({ id: uid('p'), cc: s.cc, n: s.n, lat: s.lat, lng: s.lng, k: 'c' }); });
   S.plans = S.plans.filter((p) => p.id !== id);
   ui.confirm = null;
-  commit('Hayırlı olsun. ' + (pl.title || 'Plan') + ' gittiklerine eklendi.');
+  commit('Hayırlı olsun. ' + (pl.title || 'Plan') + ' gezdiklerine eklendi.');
 }
 
 /* ===== albüm ===== */
@@ -3694,7 +3700,7 @@ function lightbox(id) {
 
 /* ===== ekle penceresi ===== */
 function addSheet() {
-  openSheet('Deftere ekle', '<label class="field"><span>Ülke ya da şehir ara</span><input class="inp" id="add-q" type="search" placeholder="Örn. Viyana, Fas, Tokyo" autocomplete="off"></label><div id="add-r"><p class="sub">Şehri eklediğinde ülkesi de gittiklerine geçer. Listede olmayan küçük yerleri ülke sayfasındaki “Haritadan yer ekle” ile işaretleyebilirsin.</p></div>');
+  openSheet('Deftere ekle', '<label class="field"><span>Ülke ya da şehir ara</span><input class="inp" id="add-q" type="search" placeholder="Örn. Viyana, Fas, Tokyo" autocomplete="off"></label><div id="add-r"><p class="sub">Şehri eklediğinde ülkesi de gezdiklerine geçer. Listede olmayan küçük yerleri ülke sayfasındaki “Haritadan yer ekle” ile işaretleyebilirsin.</p></div>');
   setTimeout(() => { const i = $('#add-q'); if (i) i.focus(); }, 60);
 }
 async function addSearch(q) {
@@ -3704,8 +3710,8 @@ async function addSearch(q) {
   if (!$('#add-q') || $('#add-q').value !== q) return;
   if (SD.fold(q).length < 2) { box.innerHTML = ''; return; }
   const row = (inner, btns) => '<div class="row">' + inner + btns + '</div>';
-  box.innerHTML = (r.c.length ? '<p class="cap">Ülkeler</p><div class="rows">' + r.c.map((m) => row(flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + (status(m.c) === 'v' ? 'Gittiklerinde' : CONT[m.k]) + '</span></span>', status(m.c) === 'v' ? '<button class="btn sm" data-act="country" data-cc="' + m.c + '">Aç</button>' : '<button class="btn sm mk" data-act="visit" data-cc="' + m.c + '">Gittim</button><button class="btn sm" data-act="wish" data-cc="' + m.c + '">İstek</button>')).join('') + '</div>' : '') +
-    (r.p.length ? '<p class="cap" style="margin-top:10px">Şehirler</p><div class="rows">' + r.p.map((p) => { const have = (D.by[p.cc] || []).some((x) => SD.fold(x.n) === SD.fold(p.n)); return row('<span class="gl" style="width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none"></span><span class="row-m"><span class="row-t">' + esc(p.n) + '</span><span class="row-s">' + esc(M[p.cc].tr) + '</span></span>', have ? '<span class="pill v">Var</span>' : '<button class="btn sm mk" data-act="addcity" data-cc="' + p.cc + '" data-n="' + esc(p.n) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '">Gittim</button>'); }).join('') + '</div>' : '') || '<p class="sub">' + (r.err ? 'Şehir listesi yüklenemedi; ülke adıyla arayabilirsin.' : 'Sonuç yok. Başka bir yazımla dene.') + '</p>';
+  box.innerHTML = (r.c.length ? '<p class="cap">Ülkeler</p><div class="rows">' + r.c.map((m) => row(flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + (status(m.c) === 'v' ? 'Gezdiklerinde' : CONT[m.k]) + '</span></span>', status(m.c) === 'v' ? '<button class="btn sm" data-act="country" data-cc="' + m.c + '">Aç</button>' : '<button class="btn sm mk" data-act="visit" data-cc="' + m.c + '">' + VIS + '</button><button class="btn sm" data-act="wish" data-cc="' + m.c + '">İstek</button>')).join('') + '</div>' : '') +
+    (r.p.length ? '<p class="cap" style="margin-top:10px">Şehirler</p><div class="rows">' + r.p.map((p) => { const have = (D.by[p.cc] || []).some((x) => SD.fold(x.n) === SD.fold(p.n)); return row('<span class="gl" style="width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none"></span><span class="row-m"><span class="row-t">' + esc(p.n) + '</span><span class="row-s">' + esc(M[p.cc].tr) + '</span></span>', have ? '<span class="pill v">Var</span>' : '<button class="btn sm mk" data-act="addcity" data-cc="' + p.cc + '" data-n="' + esc(p.n) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '">' + VIS + '</button>'); }).join('') + '</div>' : '') || '<p class="sub">' + (r.err ? 'Şehir listesi yüklenemedi; ülke adıyla arayabilirsin.' : 'Sonuç yok. Başka bir yazımla dene.') + '</p>';
 }
 
 /* ===== hakkında (ziyaretçi), ayarlar ve veri (sahibi) ===== */
@@ -3713,7 +3719,7 @@ const CREDITS = 'Harita: Natural Earth (kamu malı). Şehirler: GeoNames (CC BY 
 function aboutSheet() {
   openSheet('Seyir Defteri hakkında',
     '<p>Gittiğim ülkeler, şehirler ve yerler. Haritada bir ülkeye dokun; ayrıntısı açılır.</p>' +
-    '<p>Ton koyulaştıkça ülkeyi daha iyi tanıyorum: Uğradım, Gördüm, Gezdim, Avucumun içi. Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar.</p>' +
+    '<p>Haritada boyalı her ülkeyi gezdim. Ülke sayfasında ayak bastığım bölgeler (il, eyalet) de boyanır.</p>' +
     '<p class="credits">' + CREDITS + '</p>');
 }
 function settingsSheet() {
@@ -4121,7 +4127,9 @@ function onClick(ev) {
     case 'country': ui.sheetCC = null; closeSheet(true); wmSelect(null); go('ulke-' + cc.toLowerCase()); break;
     case 'back': goBack(); break;
     case 'visit': setVisited(cc, true); break;
-    case 'unvisit': setVisited(cc, false); break;
+    case 'unvisit': unvisitAsk(t, cc); break;
+    case 'unvisit2': setVisited(cc, false); break;
+    case 'unvisitno': unvisitKeep(t, cc); break;
     case 'wish': setWish(cc, true); break;
     case 'unwish': setWish(cc, false); break;
     case 'czin': cpZoom(1.8); break;
@@ -4132,13 +4140,6 @@ function onClick(ev) {
       const n = $('#pk-n') ? $('#pk-n').value.trim() : '';
       if (!n) { toast('Yerin adını yaz.'); break; }
       if (CP.tmp) addPlace(ui.cc, n, CP.tmp.lat, CP.tmp.lng, $('#pk-k').value);
-      break;
-    }
-    case 'lv': {
-      const lv = +t.getAttribute('data-lv');
-      if (!S.countries[ui.cc]) break;
-      if (lv) S.countries[ui.cc].lv = lv; else delete S.countries[ui.cc].lv;
-      commit(lv ? 'Düzey: ' + LV[lv] : 'Düzey otomatik hesaplanıyor.');
       break;
     }
     case 'delplace': delPlace(id); break;

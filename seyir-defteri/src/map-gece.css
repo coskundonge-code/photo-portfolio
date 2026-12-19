@@ -1,13 +1,14 @@
 /* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
-   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
-   keşif derinliğine göre dört kademe amber. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
+   Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gezilenlerin
+   hepsi tek amber ton (--vis; kademe yok). Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
    Yalnızca site sürümüne eklenir; her kural :root[data-skin="sade"][data-harita="gece"] altındadır.
    Kapatmak: scripts/assemble.mjs'teki data-harita="gece" kaldırılır (ya da karşılaştırma için adrese ?harita=gri).
    Renkler sitenin ortak paletidir (galeri duvarı): nötr griler, renk fotoğraflardan; tek vurgu amber / altın.
-   Hepsi aşağıdaki değişkenlerdedir; gösterge, karne çubuğu ve düzey anahtarı da --v1…--v4'ü kullanır. */
+   Hepsi aşağıdaki değişkenlerdedir; göstergedeki “Gezdim” örneği ve karne de --vis'i kullanır. */
 :root[data-skin="sade"][data-harita="gece"]{
   --wm-flat:1;
-  /* keşif derinliği, açıktan koyuya: Uğradım, Gördüm, Gezdim, Avucumun içi */
+  --vis:#d19a4a;     /* gezilen ülke: tek renk */
+  /* amber vurgu tonları, açıktan koyuya (planda taraması, seçili bölge, sayı); kademe değil */
   --v1:#f4e4c6; --v2:#e6c48c; --v3:#c98f42; --v4:#8f5718;
   --night:#161616;   /* harita zemini (gece levhası) */
   --unseen:#f5f5f5;  /* gidilmemiş ülke (galeri duvarı) */
@@ -23,10 +24,7 @@
 :root[data-skin="sade"][data-harita="gece"] .sphere,:root[data-skin="sade"][data-harita="gece"] .grat,:root[data-skin="sade"][data-harita="gece"] .coast{display:none}
 /* sınır: yarı saydam nötr ince çizgi; yakınlaşınca kalınlaşmaz */
 :root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--edge);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-:root[data-skin="sade"][data-harita="gece"] path.c.v1{fill:var(--v1)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v2{fill:var(--v2)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v3{fill:var(--v3)}
-:root[data-skin="sade"][data-harita="gece"] path.c.v4{fill:var(--v4)}
+:root[data-skin="sade"][data-harita="gece"] path.c.v{fill:var(--vis)}
 :root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#d4d4d4}
 /* planda: açık zemin üstünde amber tarama, kesik kenar */
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch rect{fill:var(--unseen)}
@@ -36,7 +34,7 @@
 :root[data-skin="sade"][data-harita="gece"] .wm.picked path.c:not(.sel),:root[data-skin="sade"][data-harita="gece"] .wm.picked .dot{opacity:.45}
 /* minik ülkeler (harita ölçeğinde şekli kaybolanlar) */
 :root[data-skin="sade"][data-harita="gece"] .dot{fill:var(--unseen);stroke:var(--night);stroke-width:.6}
-:root[data-skin="sade"][data-harita="gece"] .dot.v1,:root[data-skin="sade"][data-harita="gece"] .dot.v2,:root[data-skin="sade"][data-harita="gece"] .dot.v3,:root[data-skin="sade"][data-harita="gece"] .dot.v4{stroke:#fff;stroke-width:.9}
+:root[data-skin="sade"][data-harita="gece"] .dot.v{fill:var(--vis);stroke:#fff;stroke-width:.9}
 :root[data-skin="sade"][data-harita="gece"] .dot.pl{fill:var(--unseen);stroke:var(--v3)}
 /* şehir ve yer işaretleri: amber üstünde koyu nokta, beyaz kenar */
 :root[data-skin="sade"][data-harita="gece"] .pin.pc{fill:var(--night);stroke:#fff;stroke-width:.7}
@@ -49,11 +47,7 @@
 :root[data-skin="sade"][data-harita="gece"] .lb .snd{fill:var(--v1)}
 @media (hover:hover){
   :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#e5e5e5}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v2:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v3:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{filter:brightness(.88)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover{fill:var(--v1)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v2:hover{fill:var(--v2)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v3:hover{fill:var(--v3)}
-  :root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] path.c.v:hover{fill:var(--vis);filter:brightness(.88)}
   :root[data-skin="sade"][data-harita="gece"] path.c.pl:hover{fill:url(#sd-hatch);stroke:var(--v4);stroke-width:1.2}
 }
 /* işaret düğmesi: yalnızca bu görünümde var; basılıyken amber */
@@ -62,16 +56,19 @@
 :root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:rgba(180,83,9,.18)}
 
 /* ---------- ülke haritası ve "planda" işaretleri: dünya haritasıyla aynı renkler ----------
-   gidilen bölge orta amber (seçili ya da üstüne gelinen bir ton koyu); planda taraması, göstergedeki örnek ve plan şeridi amber */
+   gidilen bölge gezilen ülkeyle aynı amber (seçili ya da üstüne gelinen bir ton koyu); planda taraması, göstergedeki örnek ve plan şeridi amber */
 :root[data-skin="sade"][data-harita="gece"]{--hatch:repeating-linear-gradient(135deg,var(--v3) 0 .8px,transparent .8px 3.6px)}
-:root[data-skin="sade"][data-harita="gece"] path.rg.on{fill:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.rg.on{fill:var(--vis)}
 :root[data-skin="sade"][data-harita="gece"] path.rg.on.sel{fill:var(--v4)}
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch-c path{stroke:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] path.rg.pl{stroke:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] .sw i{border-color:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] .plan::before{border-top-color:var(--v3)}
+/* sahibinin “Gezdim” düğmesi açıkken haritadaki renkte */
+:root[data-skin="sade"][data-harita="gece"] .btn.vtog[aria-pressed="true"]{background:var(--vis);border-color:var(--vis);color:#171717}
 @media (hover:hover){
   :root[data-skin="sade"][data-harita="gece"] path.rg.on:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] .btn.vtog[aria-pressed="true"]:hover{background:var(--vis);border-color:var(--vis);filter:brightness(.92)}
   :root[data-skin="sade"][data-harita="gece"] path.rg.pl:hover{stroke:var(--v4)}
 }
 

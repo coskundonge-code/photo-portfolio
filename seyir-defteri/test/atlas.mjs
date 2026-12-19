@@ -54,21 +54,40 @@ try {
   await firstMap.waitForSelector('#tally[lang=en]');
   await open('/atlas?dil=tr', '.at-geo path');
   await wait('nav button[title="English"]');
-  assert.equal(await count('.at-cards a'), 3);
-  assert.equal(await text('[data-page=stats] span'), 'Seyahatname');
+  // Seyahatler dört sekmedir. Ziyaretçi düzenleme sekmesini görmez.
+  assert.deepEqual(await page.$$eval('.sd-rail a', (a) => a.map((e) => e.dataset.page)), [
+    'countries',
+    'album',
+    'heritage',
+    'plan',
+  ]);
+  assert.deepEqual(await page.$$eval('.sd-rail a span', (a) => a.map((e) => e.textContent)), [
+    'Gezdiğim Ülkeler',
+    'Fotoğraflar',
+    'Dünya Mirasları',
+    'Seyahat Planı',
+  ]);
+  assert.equal(await text('.sd-rail [aria-current=page]'), 'Gezdiğim Ülkeler');
   assert.match(await text('.at-counts button'), /^43\s*Ülke$/);
+  // Haritada iki görünüm kalır: harita ve fotoğraflar. Gidilen her ülke aynı tonla boyanır.
+  assert.deepEqual(await page.$$eval('.at-switch button', (b) => b.map((e) => e.textContent)), [
+    'Harita',
+    'Fotoğraflar',
+  ]);
+  assert.deepEqual(
+    await page.$$eval('.at-geo path.at-hit', (paths) => [...new Set(paths.map((e) => e.getAttribute('fill')))]),
+    ['#d19a4a'],
+  );
+  assert.match(await text('.at-legend'), /Gezdim/);
   await click('.at-tools button:first-child');
   await wait('.at-country-label text');
   assert.equal(await count('.at-hit[aria-label="İstanbul"]'), 0);
   await click('.at-tools button:nth-child(3)');
-  assert.match(await text('.at-cards'), /Kamboçya[\s\S]*Türkiye[\s\S]*Japonya/);
-  await click('.at-switch button:nth-child(2)');
-  await wait('.at-switch button:nth-child(2)[aria-pressed=true]');
   await click('.at-tools button:last-child');
   await wait('.at-map.is-full');
   await page.keyboard.press('Escape');
   await page.waitForSelector('.at-map.is-full', { hidden: true });
-  await click('.at-switch button:nth-child(4)');
+  await click('.at-switch button:nth-child(2)');
   await wait('.at-hit image');
   assert.equal(await count('.at-hit image'), 2);
   assert.deepEqual(await page.$$eval('.at-hit text', (els) => els.map((e) => e.textContent).sort()), [
@@ -80,48 +99,55 @@ try {
   await click('.at-switch button:first-child');
   await click('nav button[title="English"]');
   await wait('main[lang=en]');
-  assert.match(await text('.at-intro h1'), /Travel\s+Log/);
+  assert.match(await text('.at-intro h1'), /Countries\s+I’ve visited/);
   await click('nav button[title="Türkçe"]');
   await wait('main[lang=tr]');
-  console.log('OK map, globe, fullscreen, 6 located images, TR/EN');
+  console.log('OK four tabs, one visited colour, photo mode, fullscreen, 6 located images, TR/EN');
   await click('.at-search');
   await wait('.at-finder input');
   await page.type('.at-finder input', 'Kyoto');
   await wait('.at-finder a[href*="japonya?durak=p84"]');
   assert.equal(await count('.at-finder a'), 1);
   await click('.at-finder button[aria-label="Kapat"]');
-  await click('[data-page=countries]');
-  await wait('.at-results input');
-  await page.type('.at-results input', 'Cappadocia');
-  await wait('.at-results a[href*="turkiye?durak=p14"]');
-  await click('[data-page=stats]');
-  await wait('a[href*="whc.unesco.org/en/list/668"]');
-  assert.equal(await count('[data-report]'), 9);
-  assert.equal(await text('.rp h2'), 'Seyahatname');
-  await checkMetrics(['Yeri belirlenmiş kare']);
-  assert.equal(await text('.rp-totals span'), 'Ülke');
+  await click('.at-search');
+  await wait('.at-finder input');
+  assert.equal(await page.$eval('.at-finder input', (e) => e.value), '');
+  await page.type('.at-finder input', 'Cappadocia');
+  await wait('.at-finder a[href*="turkiye?durak=p14"]');
+  await click('.at-finder button[aria-label="Kapat"]');
+  // Gezdiğim Ülkeler: kıtalara göre ülkeler, eğlenceli kartlar ve kısa bilgiler.
+  await wait('.rp-cont');
   assert.deepEqual(await page.$$eval('.rp-totals b', (els) => els.map((el) => el.firstChild.textContent)), [
-    '43',
     '36',
-    '6',
-    '127',
-    '14',
     '29',
+    '29',
+    '25',
   ]);
-  const checks = [
-    '%17',
-    '%26',
-    '%21',
-    '14.948 km',
-    '8.072 deniz mili',
-    'Gidilmedik Ülkeler · 208',
-    '29 resmî dil',
-    '25 para birimi',
-  ];
+  const checks = ['%17', '%26', '%21', '14.948 km', '8.072 deniz mili'];
   const report = await text('.rp');
   for (const label of checks) assert.ok(report.includes(label), label);
-  assert.doesNotMatch(report, /A’dan Z’ye|Eksik harfler|Sıradaki eşik|Tanışıklık|Çarpan|Kapı komşuları/);
-  assert.equal(await text('#plan h3'), 'Seyahat Planım');
+  assert.doesNotMatch(report, /Uğradım|Gördüm|Avucumun içi|Seyahatname/);
+  const list = await page.$$eval('.rp-countries li a', (items) =>
+    items.map((a) => (a.getBoundingClientRect().height ? a.querySelector('span').innerText : '')),
+  );
+  assert.equal(list.length, 43);
+  assert.ok(list.every(Boolean));
+  assert.ok(list.includes('Vatikan'));
+  for (const group of await page.$$eval('.rp-cont', (cs) =>
+    cs.map((c) => [...c.querySelectorAll('.rp-countries span')].map((e) => e.innerText)),
+  ))
+    assert.deepEqual(
+      group,
+      [...group].sort((a, b) => a.localeCompare(b, 'tr')),
+    );
+  assert.match(await text('.rp-countries a[href$="/turkiye"]'), /12\/81 il/);
+  // Seyahat Planı: sıradaki yolculuklar, hedef ve gidilmedik ülkeler.
+  await click('[data-page=plan]');
+  await wait('.rp-routes li');
+  assert.match(page.url(), /#plan$/);
+  assert.match(await text('#plan h3'), /Sıradaki yolculuklar/);
+  assert.match(await text('.rp'), /Gidilmedik Ülkeler · 208/);
+  assert.match(await page.$eval('.jx-goal', (e) => e.textContent), /Sonraki hedefim/);
   assert.equal(await count('.rp-routes li'), 12);
   await click('.rp-expand');
   const remaining = await page.$$eval('.rp-routes li', (es) => es.map((e) => e.dataset.cc));
@@ -136,29 +162,31 @@ try {
   assert.equal(await count('.rp-routes li'), 0);
   await click('.rp-filters button');
   assert.equal(await count('.rp-routes li'), 12);
-  assert.equal(await count('.rp [data-report=coverage] a[href$="ulke-tr"]'), 1);
-  assert.equal(await text('[data-report=coverage] h3'), 'Ülkeler');
-  const list = await page.$$eval('.rp-countries li a', (items) =>
-    items.map((a) => (a.getBoundingClientRect().height ? a.querySelector('span').innerText : '')),
+  // Dünya Mirasları: gördüklerim, kıta kıta seçki, kaçırdıklarım ve sıradaki ülkeler.
+  await click('[data-page=heritage]');
+  await wait('.hx-seen > li');
+  assert.match(page.url(), /#miras$/);
+  assert.equal(await count('.hx-tiles [data-seen] a[href$="/668/"]'), 1);
+  assert.equal(await count('.hx-tiles [data-seen] a[href$="/357/"]'), 1);
+  assert.equal(await count('.hx-cont'), 6);
+  assert.equal(await count('.hx-rich li'), 10);
+  assert.equal(await count('.hx-seen > li'), 15);
+  await click('.hx-more');
+  assert.equal(await count('.hx-seen a[href="https://whc.unesco.org/en/list/668/"]'), 1);
+  assert.equal(
+    Number(await text('.hx-score p b')),
+    await page.$$eval('.hx-seen > li', (l) => l.length),
   );
-  assert.equal(list.length, 43);
-  assert.ok(list.every(Boolean));
-  assert.deepEqual(
-    list,
-    [...list].sort((a, b) => a.localeCompare(b, 'tr')),
-  );
-  assert.ok(list.includes('Vatikan'));
-  assert.match(await text('.rp [data-report=coverage] a[href$="ulke-tr"]'), /12 \/ 81/);
-  await click('.rp a[href$="#karne"]');
-  await wait('iframe[data-sd-atlas]');
+  assert.match(await text('.hx-source'), /UNESCO[\s\S]*CC BY-SA 4\.0/);
+  await open('?dil=tr#karne', 'iframe[data-sd-atlas]');
   const details = await (await page.$('iframe')).contentFrame();
   await details.waitForSelector('#v-karne .kc');
-  assert.equal(await details.$$eval('#v-karne .kc', (els) => els.length), 9);
   const old = await details.$eval('#v-karne', (el) => el.innerText);
-  for (const label of checks)
-    assert.ok(old.replace('25 ayrı para birimi', '25 para birimi').includes(label), 'classic ' + label);
-  assert.equal(await count('[data-page=plans]'), 0);
-  await click('[data-page=map]');
+  for (const label of [...checks, 'Gidilmedik Ülkeler · 208', '29 resmî dil'])
+    assert.ok(old.includes(label), 'classic ' + label);
+  assert.equal(await count('[data-page=edit]'), 0);
+  assert.equal(await text('.sd-rail [aria-current=page]'), 'Gezdiğim Ülkeler');
+  await open('?dil=tr#harita', 'iframe[data-sd-atlas]');
   await details.waitForSelector('#v-harita:not([hidden]) #wmap path');
   // The two menus live outside the frame. Keep the entire world and zoom tools above the fold.
   for (const [width, height] of [
@@ -205,11 +233,11 @@ try {
   await details.click('.cp-body .sd-journey');
   await wait('.at-banner');
   assert.match(page.url(), /turkiye/);
-  await click('[data-page=trips]');
+  await click('[data-page=countries]');
   await wait('.at-hero');
   await wait('nav button[title="English"]');
   await wait('.at-hero .at-geo path');
-  console.log('OK classic map tools, region to story, 9 sections and matching statistics');
+  console.log('OK plan, heritage, classic report and map tools, region to story');
   await click('.at-time');
   await click('.at-line button:nth-child(3)');
   await wait('.at-line a');
@@ -217,6 +245,8 @@ try {
   await click('.at-time');
   await click('[data-page=album]');
   await wait('.at-album button');
+  assert.match(await text('.at-cards'), /Kamboçya[\s\S]*Türkiye[\s\S]*Japonya/);
+  assert.equal(await count('.at-hero, .at-geo'), 0);
   assert.equal(await count('.at-album button'), 31);
   await click('.at-filters button:nth-child(2)');
   await page.waitForFunction(() => document.querySelectorAll('.at-album button').length < 31);
@@ -257,7 +287,7 @@ try {
   );
   await escape();
   await page.waitForFunction(() => !document.fullscreenElement);
-  console.log('OK bilingual search, timeline, UNESCO, album, fullscreen cinema and fit toggle');
+  console.log('OK bilingual search, timeline, album without a map, fullscreen cinema and fit toggle');
   async function checkMetrics(expected) {
     const cells = await page.$$eval('.at-metrics > div', (items) =>
       items.map((item) => ({
@@ -270,11 +300,6 @@ try {
       cells.map((cell) => cell.label),
       expected,
     );
-    if (expected.length === 1) {
-      assert.equal(await count('.rp .at-metrics + .at-note'), 0);
-      assert.equal(cells[0].width, await page.$eval('.rp .at-metrics', (e) => e.clientWidth));
-      return;
-    }
     assert.equal(cells[0].top, cells[1].top);
     assert.ok(Math.abs(cells[0].width - cells[1].width) <= 1);
   }
@@ -286,9 +311,10 @@ try {
     assert.match(await text('.at-allstops'), /St\. John/);
     assert.equal(await count('.at-next'), 0);
     assert.doesNotMatch(await text('.at'), /More journeys|Diğer yolculuklar/i);
-    assert.equal(await text('[data-page=countries]'), lang === 'tr' ? 'Yolculuklar' : 'Journeys');
+    assert.equal(await text('[data-page=countries]'), lang === 'tr' ? 'Gezdiğim Ülkeler' : 'Countries');
+    assert.equal(await text('.sd-rail [aria-current=page]'), lang === 'tr' ? 'Gezdiğim Ülkeler' : 'Countries');
   }
-  console.log('OK country pages omit suggested journeys and keep the journeys menu');
+  console.log('OK country pages omit suggested journeys and keep the countries tab active');
   await page.setViewport({ width: 360, height: 800, isMobile: true, hasTouch: true });
   for (const path of ['atlas', 'kambocya', 'turkiye', 'japonya', 'atolye']) {
     await open('/' + path + '?dil=tr', path === 'atolye' ? '.vc-summary' : '.at-geo .at-hit circle');
@@ -311,15 +337,21 @@ try {
     }
   }
   console.log('OK country pages show only stops and regions, desktop and mobile');
-  await open('/atlas?dil=tr#stats', '.rp-totals');
+  // Eski bağlantılar yeni sekmelere gider: #stats ve #countries Gezdiğim Ülkeler'e, #gidilmedik Seyahat Planı'na.
+  await open('/atlas?dil=tr#stats', '.rp-cont');
   await fits();
-  await checkMetrics(['Yeri belirlenmiş kare']);
+  assert.equal(await text('.sd-rail [aria-current=page]'), 'Gezdiğim Ülkeler');
+  await open('/atlas?dil=tr#gidilmedik', '#gidilmedik');
+  await fits();
+  assert.equal(await text('.sd-rail [aria-current=page]'), 'Seyahat Planı');
+  await open('/atlas?dil=tr#miras', '.hx-hero');
+  await fits();
   await click('nav button[title="English"]');
-  await wait('main[lang=en] .rp');
-  await checkMetrics(['Located frames']);
+  await wait('main[lang=en] .hx-hero');
+  assert.equal(await text('.hx-hero h2'), 'World Heritage');
   await click('nav button[title="Türkçe"]');
   await wait('main[lang=tr] .rp');
-  console.log('OK travelogue shows only located frames, TR/EN');
+  console.log('OK legacy links open the new tabs, mobile widths, TR/EN');
   await click('[data-page=album]');
   await wait('.at-album');
   await fits();

@@ -6,7 +6,7 @@ function renderList() {
     v.innerHTML = '<div class="wrap" style="padding-top:0"><div class="lhead"><label class="field"><span>Ülke ara</span><input class="inp" id="l-q" type="search" placeholder="Ülke adı" autocomplete="off"></label><div class="lhead-r" id="l-f"></div></div><div id="l-rows"></div></div>';
     $('#l-q').value = ui.q;
   }
-  $('#l-f').innerHTML = [['v', 'Gittiklerim', nV], ['p', 'Planda', nP], ['a', 'Tümü', META.length]].filter((f) => !(NOPLAN && f[0] === 'p')).map((f) => '<button class="chip" data-act="filter" data-f="' + f[0] + '" aria-pressed="' + (ui.filter === f[0]) + '">' + f[1] + ' <span class="num">' + f[2] + '</span></button>').join('') +
+  $('#l-f').innerHTML = [['v', 'Gezdiklerim', nV], ['p', 'Planda', nP], ['a', 'Tümü', META.length]].filter((f) => !(NOPLAN && f[0] === 'p')).map((f) => '<button class="chip" data-act="filter" data-f="' + f[0] + '" aria-pressed="' + (ui.filter === f[0]) + '">' + f[1] + ' <span class="num">' + f[2] + '</span></button>').join('') +
     '<select class="inp" id="l-cont" aria-label="Kıta"><option value="">Tüm kıtalar</option>' + CONT_ORDER.map((k) => '<option value="' + k + '"' + (ui.cont === k ? ' selected' : '') + '>' + CONT[k] + '</option>').join('') + '</select>';
   const k = SD.fold(ui.q);
   let L = META.filter((m) => {
@@ -21,13 +21,14 @@ function renderList() {
   const rows = L.map((m) => {
     const st = status(m.c);
     const sub = st === 'v' ? (countText(m.c) || 'Yer eklenmedi') : st === 'p' ? 'Planda' : CONT[m.k];
-    const right = st === 'v' ? pips(level(m.c)) : st === 'p' ? '<span class="pill p">Plan</span>' : '';
+    const right = st === 'v' ? visMark() : st === 'p' ? '<span class="pill p">Plan</span>' : '';
     return '<button class="row" data-act="country" data-cc="' + m.c + '">' + flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + esc(sub) + '</span></span>' + right + I.go + '</button>';
   }).join('');
   $('#l-rows').innerHTML = rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">' + (k ? '“' + esc(ui.q) + '” için ülke bulunamadı.' : ui.filter === 'p' ? 'Planda ülke yok.' + (VISITOR ? '' : ' Bir ülke sayfasından istek listene ekleyebilirsin.') : 'Bu listede ülke yok.') + '</p>';
 }
 
 /* ===== karne ===== */
+/* ortak hesap (sitenin Next.js sayfalarıyla aynı); içindeki düzey sayımı (o.lv) burada gösterilmez */
 function stats() {
   return SD.travelStats(S, META, D.visited, level, kmBetween, CONT_ORDER);
 }
@@ -49,12 +50,12 @@ function renderKarne() {
     '<div class="share-r"><b class="num">%' + pct(o.pop, o.popAll) + '</b><div>Dünya nüfusunun bu ülkelerde yaşayan kısmı<div class="bar"><i style="width:' + (o.pop / o.popAll) * 100 + '%"></i></div></div></div>' +
     '</div><p class="note">Kara payı Antarktika hariç ülke yüzölçümlerinden, nüfus payı Natural Earth tahminlerinden hesaplanır.</p></div>';
   h += '<div class="kc h"><h2>Kıtalar</h2>' + o.conts.map((c) => '<div class="crow"><span>' + CONT[c.k] + '</span><span class="bar"><i style="width:' + (c.all ? (c.v / c.all) * 100 : 0) + '%"></i></span><span class="frac num">' + c.v + '/' + c.all + '</span></div>').join('') + '</div>';
-  h += '<div class="kc country-list"><h2>Ülkeler</h2><div class="lvbar">' + [1, 2, 3, 4].map((i) => (o.lv[i] ? '<i style="flex:' + o.lv[i] + '"></i>' : '<i style="flex:0;min-width:0"></i>')).join('') + '</div><div class="lvkey">' + [1, 2, 3, 4].map((i) => '<span><i style="background:var(--v' + i + ')"></i>' + LV[i] + ' <b class="num">' + o.lv[i] + '</b></span>').join('') + '</div>' +
+  h += '<div class="kc country-list"><h2>Ülkeler</h2><p class="viskey"><span><i></i>' + VIS + ' <b class="num">' + o.n + '</b></span></p>' +
     '<div class="country-columns">' + D.visited.slice().sort((a, b) => M[a].tr.localeCompare(M[b].tr, 'tr')).map((cc) => {
       const c = S.cache[cc];
       return '<button class="row" data-act="country" data-cc="' + cc + '">' + flag(cc) + '<span class="row-m"><span class="row-t">' + esc(M[cc].tr) + '</span></span>' + (c && c[1] ? '<span class="frac num">' + c[0] + '/' + c[1] + '</span>' : '') + '</button>';
     }).join('') + '</div>' +
-    '<p class="note">Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar' + (VISITOR ? '.' : '; ülke sayfasından elle değiştirilebilir.') + '</p></div>';
+    '<p class="note">Sağdaki sayı, ayak bastığım bölgeler (il, eyalet) / ülkenin bütün bölgeleri.</p></div>';
   if (o.north) {
     h += '<div class="kc h"><h2>Uç noktalar</h2><div class="ext">' +
       '<div><span class="cap">En kuzey</span>' + pl(o.north) + '</div><div><span class="cap">En güney</span>' + pl(o.south) + '</div>' +
@@ -82,8 +83,8 @@ function planCard(pl) {
   if (pl.note) h += '<p class="notev">' + esc(pl.note) + '</p>';
   if (!ccs.length && !pl.note) h += '<p class="sub">Bu listeye henüz ülke eklenmedi.</p>';
   if (ui.confirm === pl.id) h += '<div class="confirm"><span>Plan silinsin mi?</span><button class="btn sm mk" data-act="plandel2" data-id="' + esc(pl.id) + '">Sil</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
-  else if (ui.confirm === 'done:' + pl.id) h += '<div class="confirm"><span>Ülkeler ve duraklar gittiklerine eklenir, plan kapanır.</span><button class="btn sm mk" data-act="plandone2" data-id="' + esc(pl.id) + '">Tamam, gittim</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
-  else h += '<div class="plan-a" data-edit>' + (ccs.length ? '<button class="btn sm mk" data-act="plandone" data-id="' + esc(pl.id) + '">' + I.check + 'Gittim</button>' : '') + '<button class="btn sm" data-act="planedit" data-id="' + esc(pl.id) + '">Düzenle</button><button class="btn sm" data-act="plandel" data-id="' + esc(pl.id) + '">Sil</button></div>';
+  else if (ui.confirm === 'done:' + pl.id) h += '<div class="confirm"><span>Ülkeler ve duraklar gezdiklerine eklenir, plan kapanır.</span><button class="btn sm mk" data-act="plandone2" data-id="' + esc(pl.id) + '">Tamam, gezdim</button><button class="btn sm" data-act="plancancel">Vazgeç</button></div>';
+  else h += '<div class="plan-a" data-edit>' + (ccs.length ? '<button class="btn sm mk" data-act="plandone" data-id="' + esc(pl.id) + '">' + I.check + VIS + '</button>' : '') + '<button class="btn sm" data-act="planedit" data-id="' + esc(pl.id) + '">Düzenle</button><button class="btn sm" data-act="plandel" data-id="' + esc(pl.id) + '">Sil</button></div>';
   return h + '</article>';
 }
 function renderPlans() {
@@ -148,7 +149,7 @@ function planDone(id) {
   (pl.stops || []).forEach((s) => { if (M[s.cc] && !S.places.some((p) => p.cc === s.cc && SD.fold(p.n) === SD.fold(s.n))) S.places.push({ id: uid('p'), cc: s.cc, n: s.n, lat: s.lat, lng: s.lng, k: 'c' }); });
   S.plans = S.plans.filter((p) => p.id !== id);
   ui.confirm = null;
-  commit('Hayırlı olsun. ' + (pl.title || 'Plan') + ' gittiklerine eklendi.');
+  commit('Hayırlı olsun. ' + (pl.title || 'Plan') + ' gezdiklerine eklendi.');
 }
 
 /* ===== albüm ===== */
@@ -200,7 +201,7 @@ function lightbox(id) {
 
 /* ===== ekle penceresi ===== */
 function addSheet() {
-  openSheet('Deftere ekle', '<label class="field"><span>Ülke ya da şehir ara</span><input class="inp" id="add-q" type="search" placeholder="Örn. Viyana, Fas, Tokyo" autocomplete="off"></label><div id="add-r"><p class="sub">Şehri eklediğinde ülkesi de gittiklerine geçer. Listede olmayan küçük yerleri ülke sayfasındaki “Haritadan yer ekle” ile işaretleyebilirsin.</p></div>');
+  openSheet('Deftere ekle', '<label class="field"><span>Ülke ya da şehir ara</span><input class="inp" id="add-q" type="search" placeholder="Örn. Viyana, Fas, Tokyo" autocomplete="off"></label><div id="add-r"><p class="sub">Şehri eklediğinde ülkesi de gezdiklerine geçer. Listede olmayan küçük yerleri ülke sayfasındaki “Haritadan yer ekle” ile işaretleyebilirsin.</p></div>');
   setTimeout(() => { const i = $('#add-q'); if (i) i.focus(); }, 60);
 }
 async function addSearch(q) {
@@ -210,8 +211,8 @@ async function addSearch(q) {
   if (!$('#add-q') || $('#add-q').value !== q) return;
   if (SD.fold(q).length < 2) { box.innerHTML = ''; return; }
   const row = (inner, btns) => '<div class="row">' + inner + btns + '</div>';
-  box.innerHTML = (r.c.length ? '<p class="cap">Ülkeler</p><div class="rows">' + r.c.map((m) => row(flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + (status(m.c) === 'v' ? 'Gittiklerinde' : CONT[m.k]) + '</span></span>', status(m.c) === 'v' ? '<button class="btn sm" data-act="country" data-cc="' + m.c + '">Aç</button>' : '<button class="btn sm mk" data-act="visit" data-cc="' + m.c + '">Gittim</button><button class="btn sm" data-act="wish" data-cc="' + m.c + '">İstek</button>')).join('') + '</div>' : '') +
-    (r.p.length ? '<p class="cap" style="margin-top:10px">Şehirler</p><div class="rows">' + r.p.map((p) => { const have = (D.by[p.cc] || []).some((x) => SD.fold(x.n) === SD.fold(p.n)); return row('<span class="gl" style="width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none"></span><span class="row-m"><span class="row-t">' + esc(p.n) + '</span><span class="row-s">' + esc(M[p.cc].tr) + '</span></span>', have ? '<span class="pill v">Var</span>' : '<button class="btn sm mk" data-act="addcity" data-cc="' + p.cc + '" data-n="' + esc(p.n) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '">Gittim</button>'); }).join('') + '</div>' : '') || '<p class="sub">' + (r.err ? 'Şehir listesi yüklenemedi; ülke adıyla arayabilirsin.' : 'Sonuç yok. Başka bir yazımla dene.') + '</p>';
+  box.innerHTML = (r.c.length ? '<p class="cap">Ülkeler</p><div class="rows">' + r.c.map((m) => row(flag(m.c) + '<span class="row-m"><span class="row-t">' + esc(m.tr) + '</span><span class="row-s">' + (status(m.c) === 'v' ? 'Gezdiklerinde' : CONT[m.k]) + '</span></span>', status(m.c) === 'v' ? '<button class="btn sm" data-act="country" data-cc="' + m.c + '">Aç</button>' : '<button class="btn sm mk" data-act="visit" data-cc="' + m.c + '">' + VIS + '</button><button class="btn sm" data-act="wish" data-cc="' + m.c + '">İstek</button>')).join('') + '</div>' : '') +
+    (r.p.length ? '<p class="cap" style="margin-top:10px">Şehirler</p><div class="rows">' + r.p.map((p) => { const have = (D.by[p.cc] || []).some((x) => SD.fold(x.n) === SD.fold(p.n)); return row('<span class="gl" style="width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none"></span><span class="row-m"><span class="row-t">' + esc(p.n) + '</span><span class="row-s">' + esc(M[p.cc].tr) + '</span></span>', have ? '<span class="pill v">Var</span>' : '<button class="btn sm mk" data-act="addcity" data-cc="' + p.cc + '" data-n="' + esc(p.n) + '" data-lat="' + p.lat + '" data-lng="' + p.lng + '">' + VIS + '</button>'); }).join('') + '</div>' : '') || '<p class="sub">' + (r.err ? 'Şehir listesi yüklenemedi; ülke adıyla arayabilirsin.' : 'Sonuç yok. Başka bir yazımla dene.') + '</p>';
 }
 
 /* ===== hakkında (ziyaretçi), ayarlar ve veri (sahibi) ===== */
@@ -219,7 +220,7 @@ const CREDITS = 'Harita: Natural Earth (kamu malı). Şehirler: GeoNames (CC BY 
 function aboutSheet() {
   openSheet('Seyir Defteri hakkında',
     '<p>Gittiğim ülkeler, şehirler ve yerler. Haritada bir ülkeye dokun; ayrıntısı açılır.</p>' +
-    '<p>Ton koyulaştıkça ülkeyi daha iyi tanıyorum: Uğradım, Gördüm, Gezdim, Avucumun içi. Düzey, ayak bastığım bölgelerin (il, eyalet) oranından çıkar.</p>' +
+    '<p>Haritada boyalı her ülkeyi gezdim. Ülke sayfasında ayak bastığım bölgeler (il, eyalet) de boyanır.</p>' +
     '<p class="credits">' + CREDITS + '</p>');
 }
 function settingsSheet() {
