@@ -5,7 +5,8 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const nf = new Intl.NumberFormat('tr-TR');
 const fmt = (n) => nf.format(Math.round(n));
 const pct = (a, b) => { if (!b) return '0'; const v = (a / b) * 100; return v > 0 && v < 10 ? nf.format(Math.round(v * 10) / 10) : String(Math.round(v)); };
-const LV = ['', 'Uğradım', 'Gördüm', 'Gezdim', 'Avucumun içi'];
+/* gidilen ülkenin tek durumu: kademe yok, ülke ya gezildi ya gezilmedi */
+const VIS = 'Gezdim';
 const CONT = { EU: 'Avrupa', AS: 'Asya', AF: 'Afrika', NA: 'Kuzey Amerika', SA: 'Güney Amerika', OC: 'Okyanusya', AN: 'Antarktika' };
 const CONT_ORDER = ['EU', 'AS', 'AF', 'NA', 'SA', 'OC', 'AN'];
 const TABS = ['harita', 'ulkeler', 'karne', 'planlar', 'album'];
@@ -202,6 +203,8 @@ function derive() {
 }
 const uid = (p) => p + (S.nextId++);
 const status = (cc) => (S.countries[cc] && S.countries[cc].s === 'v' ? 'v' : D.plan[cc] ? 'p' : '');
+/* eski dört kademeli düzey (1–4): yalnızca ortak istatistik verisi (SD.travelStats) bunu ister; arayüzde gösterilmez.
+   Kayıtta kalmış elle seçilmiş düzey (lv) okunur ama hiçbir yerde görünmez, dönüştürülmez de. */
 function level(cc) {
   const c = S.countries[cc];
   if (!c || c.s !== 'v') return 0;
@@ -209,7 +212,8 @@ function level(cc) {
   if (S.cache[cc]) return S.cache[cc][2];
   return SD.autoLevel(M[cc].ar, cc === S.owner.home.cc, 0, 0, (D.by[cc] || []).length);
 }
-const cls = (cc) => { const st = status(cc); return st === 'v' ? 'v' + level(cc) : st === 'p' ? 'pl' : ''; };
+/* haritadaki sınıf: gezilen her ülke aynı renk (v), planda olan taralı (pl) */
+const cls = (cc) => { const st = status(cc); return st === 'v' ? 'v' : st === 'p' ? 'pl' : ''; };
 /* sitede sahibi: kayıt durumu üst çubukta görünür (app-sync.js) */
 function draftSync() { liveShow(); }
 /* değişiklik zamanı hep ileri gider: cihazın saati sunucununkinden geride olsa da yeni değişiklik “yeni” sayılır */
@@ -378,7 +382,13 @@ function closeSheet(silent) {
   if (b && inside && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* öğe artık odaklanamıyor */ } }
   if (f && !silent) f();
 }
-const pips = (l) => '<span class="pips l' + l + '" title="' + esc(LV[l] || '') + '"><i></i><i></i><i></i><i></i></span>';
+/* listede gezilen ülkenin işareti: tek onay simgesi */
+const visMark = () => '<span class="vmark" role="img" aria-label="' + VIS + '" title="' + VIS + '">' + I.check + '</span>';
+/* sahibinin tek düğmesi: “Gezdim” açık / kapalı (açıkken basınca ülke gezdiklerinden çıkar) */
+const visBtn = (cc) => {
+  const on = status(cc) === 'v';
+  return '<button class="btn vtog" data-act="' + (on ? 'unvisit' : 'visit') + '" data-cc="' + cc + '" aria-pressed="' + on + '" title="' + (on ? 'Gezdiklerimden çıkar' : 'Gezdiklerime ekle') + '">' + (on ? I.check : I.plus) + VIS + '</button>';
+};
 const countText = (cc) => {
   const L = D.by[cc] || [];
   const c = L.filter((p) => p.k === 'c').length, s = L.length - c;

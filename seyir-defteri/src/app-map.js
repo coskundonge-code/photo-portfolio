@@ -140,7 +140,7 @@ function wmMarkers() {
     const xy = P(m.ll[0], m.ll[1]);
     const n = (D.by[m.c] || []).length;
     const bb = WM.bb[m.c];
-    L.push({ kind: 'c', cc: m.c, text: m.tr, snd: st === 'v' && n ? String(n) : '', x: xy[0], y: xy[1], pr: (st === 'v' ? 100 + level(m.c) * 10 : 50) + Math.min(n, 9), bw: bb ? bb[1][0] - bb[0][0] : 0, tiny: !!m.ti || !m.sh, st: st });
+    L.push({ kind: 'c', cc: m.c, text: m.tr, snd: st === 'v' && n ? String(n) : '', x: xy[0], y: xy[1], pr: st === 'v' ? 100 + Math.min(n, 49) : 50 + Math.min(n, 9), bw: bb ? bb[1][0] - bb[0][0] : 0, tiny: !!m.ti || !m.sh, st: st });
   }
   for (const p of pins) { if (!p.n) continue; const xy = P(p.lat, p.lng); L.push({ kind: 'p', text: p.n, x: xy[0], y: xy[1], pr: p.c === 'pp' ? 5 : 10, st: p.c === 'pp' ? 'p' : 'v' }); }
   L.sort((a, b) => b.pr - a.pr);
@@ -238,12 +238,13 @@ function renderTally() {
   const nm = (S.owner.name || '').trim();
   $('#brand-s').textContent = (nm ? nm + ' · ' : '') + S.owner.home.n + ' ' + dms(S.owner.home.lat, S.owner.home.lng);
   $('#conts').innerHTML = '<button class="chip" data-act="cont" data-k="">Dünya</button>' + Object.keys(CONT_BOX).map((k) => '<button class="chip" data-act="cont" data-k="' + k + '">' + CONT[k] + '</button>').join('');
-  const top = D.visited.map((cc) => ({ cc, c: S.cache[cc] || [0, 0, level(cc)], n: (D.by[cc] || []).length }))
-    .filter((x) => x.c[1] > 1)
+  // sıralama: ayak bastığım bölgelerin (il, eyalet) oranı; kademe adı yok, yalnızca sayı
+  const top = D.visited.map((cc) => ({ cc, c: S.cache[cc] || [0, 0], n: (D.by[cc] || []).length }))
+    .filter((x) => x.c[1] > 1 && x.c[0] > 0)
     .sort((a, b) => b.c[0] / b.c[1] - a.c[0] / a.c[1] || b.n - a.n).slice(0, 8);
   $('#extra').innerHTML = top.length
-    ? '<h2>En iyi tanıdıklarım</h2><p class="sub" style="margin-bottom:6px">Ayak bastığım bölge (il, eyalet) sayısına göre.</p><div class="rows">' + top.map((x) =>
-      '<button class="row" data-act="country" data-cc="' + x.cc + '">' + flag(x.cc) + '<span class="row-m"><span class="row-t">' + esc(M[x.cc].tr) + '</span><span class="row-s">' + esc(LV[level(x.cc)]) + '</span></span><span class="bar"><i style="width:' + Math.round((x.c[0] / x.c[1]) * 100) + '%"></i></span><span class="frac num">' + x.c[0] + '/' + x.c[1] + '</span></button>').join('') + '</div>'
+    ? '<h2>En çok bölgesini gezdiğim ülkeler</h2><p class="sub" style="margin-bottom:6px">Ayak bastığım bölge (il, eyalet) sayısına göre.</p><div class="rows">' + top.map((x) =>
+      '<button class="row" data-act="country" data-cc="' + x.cc + '">' + flag(x.cc) + '<span class="row-m"><span class="row-t">' + esc(M[x.cc].tr) + '</span><span class="row-s num">' + x.c[0] + '/' + x.c[1] + ' bölge</span></span><span class="bar"><i style="width:' + Math.round((x.c[0] / x.c[1]) * 100) + '%"></i></span></button>').join('') + '</div>'
     : VISITOR ? '' : '<p class="empty">Haritaya bir ülkeye dokunarak başla. Gittiğin yerleri eklemek için önce Düzenle’ye bas.</p>';
 }
 
@@ -255,7 +256,7 @@ function countrySheet(cc) {
   const st = status(cc);
   const L = D.by[cc] || [];
   const c = S.cache[cc];
-  const stPill = st === 'v' ? '<span class="pill v">Gittim · ' + esc(LV[level(cc)]) + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Henüz gitmedim</span>';
+  const stPill = st === 'v' ? '<span class="pill v">' + VIS + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Henüz gitmedim</span>';
   const facts = [CONT[m.k], m.cap ? 'Başkent ' + m.cap : '', m.pop ? popText(m.pop) + ' kişi' : ''].filter(Boolean).join(' · ');
   let body = '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + stPill + (st === 'v' && c && c[1] > 1 ? '<span class="mono num">' + c[0] + '/' + c[1] + ' bölge</span>' : '') + '</div>';
   body += '<p class="sub">' + esc(facts) + '</p>';
@@ -263,8 +264,7 @@ function countrySheet(cc) {
   const stops = D.stops.filter((s) => s.cc === cc);
   if (stops.length) body += '<div class="chips">' + stops.map((s) => '<span class="chip" style="border-color:var(--mark);color:var(--mark)">' + esc(s.n) + '</span>').join('') + '</div>';
   body += '<div class="acts"><button class="btn pri" data-act="country" data-cc="' + cc + '">Ülke sayfasını aç</button>' + journeyLink(cc) + '</div>';
-  body += '<div class="acts" data-edit>' +
-    (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
+  body += '<div class="acts" data-edit>' + visBtn(cc) +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') + '</div>';
   openSheet(flag(cc, 'lg') + ' <span style="vertical-align:middle">' + esc(m.tr) + '</span>', body, () => { ui.sheetCC = null; wmSelect(null); }, 'cs');
   ui.sheetCC = cc;

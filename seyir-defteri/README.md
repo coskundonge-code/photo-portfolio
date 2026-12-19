@@ -27,10 +27,11 @@ app/seyir-defteri/             ← sitenin sayfası: menüyü çizer, uygulamay�
   eklenince). Sade görünüm sitenin galeri sayfasının dilini izler: nötr griler, köşeli biçim, DM Sans (metin, etiket) ve
   Cormorant Garamond (büyük sayılar, sayfa başlıkları; `--f-h`); yazı tipi dosyaları `fonts/` klasöründe (`src/fonts.css`).
 - Sade görünümde harita **gece haritasıdır** (`src/map-gece.css`, `<html data-harita="gece">`): koyu zemin, gidilmemiş
-  ülkeler açık gri, gidilenler keşif derinliğine göre dört amber ton; düz (Miller) izdüşüm, Antarktika kırpılır, çerçeve ve
+  ülkeler açık gri, gezilenlerin hepsi tek amber ton (kademe yok); düz (Miller) izdüşüm, Antarktika kırpılır, çerçeve ve
   enlem-boylam ağı yoktur. Haritanın üstündeki bantta ülke, şehir, yer sayısı ve dünyanın yüzdesi yazar.
-  - Renkler `map-gece.css`'in başındaki değişkenlerdedir (sitenin ortak paleti): `--v1`…`--v4` dört amber kademe
-    (#f4e4c6, #e6c48c, #c98f42, #8f5718; gösterge, karne çubuğu, ülke haritası ve planda taraması da bunları kullanır),
+  - Renkler `map-gece.css`'in başındaki değişkenlerdedir (sitenin ortak paleti): `--vis` gezilen ülke (#d19a4a; her
+    görünümde aynı, `style.css`'te de tanımlı; göstergedeki “Gezdim” örneği, karne ve ülke haritasındaki gidilen bölge de
+    bunu kullanır), `--v1`…`--v4` amber vurgu tonları (#f4e4c6, #e6c48c, #c98f42, #8f5718; planda taraması, seçili bölge),
     `--night` levha (#161616), `--unseen` gidilmemiş ülke (#f5f5f5), `--edge` sınır çizgisi, `--pick` seçili ülke ve ev
     (altın #f3cb92), `--amber` açık zeminde vurgu (#b45309).
   - Eski gri harita: adrese `?harita=gri`. Kalıcı dönmek için `scripts/assemble.mjs`'te site `<html>` etiketinden
@@ -142,7 +143,7 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
 
 ```
 { v:1, rev, t, owner:{name, home:{n,cc,lat,lng}},
-  countries:{ "TR":{s:"v", lv?, note?} },                       // s:"v" = gidildi; lv = elle seçilen düzey (1–4)
+  countries:{ "TR":{s:"v", lv?, note?} },                       // s:"v" = gezildi; lv = eski elle seçilen düzey (okunur, gösterilmez)
   places:[ {id, cc, n, lat, lng, k:"c"|"s", kind?, also?} ],    // c = şehir, s = yer
   plans:[ {id, title, when:"YYYY-AA"|"", note, ccs:[], stops:[{n,cc,lat,lng}]} ],
   cache:{ "TR":[dokunulanBölge, toplamBölge, otomatikDüzey] },
@@ -153,8 +154,12 @@ Modül sistemi yoktur: `assemble.mjs`, `shared.js` + `app-*.js` dosyalarını s�
   Canlı kaydın durumu `seyir-defteri:v1:sync` → `{ base, saved }` (sunucudaki son bilinen sürüm, son kaydedilen düzenleme).
 - Açılışta tarayıcıdaki kayıt, sayfaya gömülü yayın verisinden yeniyse (`kayıt.t >= seed.rev`) kayıt kullanılır.
 - “Planda” durumu planlardan türetilir; istek listesi `id:"wish"` olan plandır.
-- Düzey: ev ülkesi 4; 2.500 km²'den küçük ülke 4; dokunulan bölge oranı ≥ %50 → 4; ≥ %25 ya da ≥ 8 yer → 3;
-  ≥ %10 ya da ≥ 3 yer → 2; aksi 1 (Uğradım, Gördüm, Gezdim, Avucumun içi). Sahibi ülke sayfasından elle de seçebilir.
+- Gidilen ülkenin tek durumu vardır: **Gezdim** (`s:"v"`). Sahibi bunu ülke kartında ve ülke sayfasında tek düğmeyle
+  açıp kapatır; ülkeye eklenmiş yer varsa kapatmadan önce sayfa içi şeritle sorulur (yerler de silinir).
+- Düzey (1–4) yalnızca veride kalır, arayüzde gösterilmez: önbellekteki otomatik düzey ve ortak istatistik (`SD.travelStats`,
+  sitenin Next.js sayfaları da kullanır) içindir. Eski kayıtlardaki `lv` okunur, dönüştürülmez. Hesap: ev ülkesi 4;
+  2.500 km²'den küçük ülke 4; dokunulan bölge oranı ≥ %50 → 4; ≥ %25 ya da ≥ 8 yer → 3; ≥ %10 ya da ≥ 3 yer → 2; aksi 1.
+  Ülke sayfası ve harita listesi kademe yerine ayak basılan bölge sayısını gösterir (“12/81 bölge”).
 
 ### Veri hakkında bilinmesi gerekenler
 

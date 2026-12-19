@@ -1,6 +1,7 @@
 /* Seyir Defteri — "sade" görünüm: galeri duvarı.
    Sitenin kendi dili: beyaz sayfa, ince çizgi, köşeli biçim, hafif büyük rakam, küçük büyük harfli etiket.
-   Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda var.
+   Harita asılı bir baskı gibi durur: beyaz üstünde gri tonlar, ince kıyı çizgisi, çevresi boş. Renk yalnızca bayraklarda ve
+   gezilen ülkelerde (tek amber ton, --vis) var.
    Fotoğraflar sitedeki gibi asılır: açık gri duvar, siyah çerçeve, beyaz paspartu, kırpılmamış kare.
    Yalnızca site sürümüne eklenir (scripts/assemble.mjs); her kural :root[data-skin="sade"] altındadır,
    "deniz" görünümüne dokunmaz. Yazı tipleri sitenin: DM Sans (metin, etiket) ve Cormorant Garamond (büyük sayılar, sayfa başlıkları);
@@ -12,7 +13,7 @@
   color-scheme:light;
   --paper:#fff; --card:#fff; --sea:#fff; --ink:#171717; --ink2:#737373; --line:#e5e5e5;
   --land:#e5e5e5; --land2:#f5f5f5; --landline:#fff;
-  --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717;
+  --v1:#a3a3a3; --v2:#737373; --v3:#404040; --v4:#171717; /* gri vurgu tonları (bölge); kademe değil */
   --mark:#171717; --marksoft:#f5f5f5; --onmark:#fff;
   --f-d:'DM Sans',system-ui,sans-serif; --f-b:'DM Sans',system-ui,sans-serif; --f-m:'DM Sans',system-ui,sans-serif;
   --f-h:'Cormorant Garamond',Georgia,serif; /* büyük sayılar ve sayfa başlıkları (sitenin adıyla aynı yazı) */
@@ -89,10 +90,9 @@
 /* planda / taslak: kesik çizgi (renksiz ayırt edilir) */
 :root[data-skin="sade"] .pill.p{background:none;border:1px dashed var(--ink2);color:#404040}
 :root[data-skin="sade"] .pill.n{border-color:var(--line);color:var(--ink2)}
-/* düzey göstergesi: dört küçük kare; dolu olanlar siyah (kaç kare dolu, o düzey) */
-:root[data-skin="sade"] .pips{gap:3px}
-:root[data-skin="sade"] .pips i{width:7px;height:7px;border-radius:0;background:var(--line)}
-:root[data-skin="sade"] .pips.l1 i:nth-child(-n+1),:root[data-skin="sade"] .pips.l2 i:nth-child(-n+2),:root[data-skin="sade"] .pips.l3 i:nth-child(-n+3),:root[data-skin="sade"] .pips.l4 i:nth-child(-n+4){background:var(--ink)}
+/* listede gezilen ülke: ince siyah onay işareti */
+:root[data-skin="sade"] .vmark{color:var(--ink)}
+:root[data-skin="sade"] .vmark .ic{width:16px;height:16px}
 :root[data-skin="sade"] .bar{height:2px!important;min-width:48px;border-radius:0;background:var(--line)}
 :root[data-skin="sade"] .bar i{border-radius:0;background:var(--ink)}
 :root[data-skin="sade"] .rows{min-width:0}
@@ -134,7 +134,7 @@
 :root[data-skin="sade"] .wm.picked path.c:not(.sel),:root[data-skin="sade"] .wm.picked .dot{opacity:.4}
 :root[data-skin="sade"] .wm.picked .coast{opacity:.45}
 :root[data-skin="sade"] .dot{stroke:var(--coast);stroke-width:.6}
-:root[data-skin="sade"] .dot.v1,:root[data-skin="sade"] .dot.v2,:root[data-skin="sade"] .dot.v3,:root[data-skin="sade"] .dot.v4{stroke:#fff;stroke-width:.8}
+:root[data-skin="sade"] .dot.v{stroke:#fff;stroke-width:.8}
 :root[data-skin="sade"] .dot.pl{fill:#fff;stroke:#404040;stroke-width:1;stroke-dasharray:1.6 1.2}
 :root[data-skin="sade"] .pin.pc{fill:var(--ink);stroke:#fff;stroke-width:.6}
 :root[data-skin="sade"] .pin.ps{fill:#fff;stroke:var(--ink);stroke-width:.9}
@@ -164,11 +164,10 @@
 :root[data-skin="sade"] .tally-s b{font-weight:500;color:var(--ink)}
 :root[data-skin="sade"] .ctl{margin:0 var(--pad);padding:16px 0 12px;gap:4px;border-top:1px solid var(--line)}
 :root[data-skin="sade"] .legend{gap:8px 20px;font-size:12px;line-height:1.4;color:var(--ink2)}
-:root[data-skin="sade"] .ramp{gap:8px}
-:root[data-skin="sade"] .ramp-b{gap:2px;border-radius:0;box-shadow:none;overflow:visible}
-:root[data-skin="sade"] .ramp-b i{width:10px;height:10px}
 :root[data-skin="sade"] .sw{gap:8px}
 :root[data-skin="sade"] .sw i{width:16px;height:10px;border:1px dashed #404040;border-radius:0;background:var(--hatch) #fff;box-shadow:none}
+/* gezilen ülke: haritadaki tek renk, düz örnek */
+:root[data-skin="sade"] .sw.vis i{border:0;background:var(--vis)}
 :root[data-skin="sade"] .sw.pinl i{width:6px;height:6px;border:0;border-radius:50%;background:var(--ink);box-shadow:none}
 /* kıta kısayolları: yazı bağlantıları; sığmayınca alt satıra geçer (yana kaymaz) */
 :root[data-skin="sade"] .conts{flex-wrap:wrap;gap:0;margin:0;padding:0;overflow:visible}
@@ -228,11 +227,10 @@
 :root[data-skin="sade"] .share-r .bar{margin-top:10px}
 :root[data-skin="sade"] .crow{grid-template-columns:132px minmax(0,1fr) 52px;gap:16px;padding:9px 0;font-size:15px}
 :root[data-skin="sade"] .crow .frac{color:var(--ink2);font:400 13px/1 var(--f-b)}
-:root[data-skin="sade"] .lvbar{height:6px;margin-bottom:14px;border-radius:0}
-:root[data-skin="sade"] .lvkey{gap:6px 20px;margin-bottom:12px;font-size:13px}
-:root[data-skin="sade"] .lvkey span{gap:8px}
-:root[data-skin="sade"] .lvkey i{width:8px;height:8px;border-radius:0}
-:root[data-skin="sade"] .lvkey b{font-weight:500;color:var(--ink)}
+:root[data-skin="sade"] .viskey{gap:6px 20px;margin-bottom:12px;font-size:13px}
+:root[data-skin="sade"] .viskey span{gap:8px}
+:root[data-skin="sade"] .viskey i{width:8px;height:8px;border-radius:0}
+:root[data-skin="sade"] .viskey b{font-weight:500;color:var(--ink)}
 :root[data-skin="sade"] .kc .row{min-height:48px}
 :root[data-skin="sade"] .ext{gap:20px 16px}
 :root[data-skin="sade"] .ext div{gap:2px}
@@ -295,9 +293,6 @@
 :root[data-skin="sade"] .kv b{font-weight:400}
 :root[data-skin="sade"] .cov-t{gap:12px;margin-bottom:14px;color:#404040}
 :root[data-skin="sade"] .cov-t b{color:var(--ink);font:500 28px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
-:root[data-skin="sade"] .lvsel{gap:0;margin-top:16px}
-:root[data-skin="sade"] .lvsel .chip{min-height:44px;margin:0 -1px -1px 0;padding:0 14px;border:1px solid var(--ink);color:var(--ink);font-size:13px;font-weight:500}
-:root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 :root[data-skin="sade"] .pl-i{gap:12px;min-height:52px;padding:8px 0}
 :root[data-skin="sade"] .pl-i .gl,:root[data-skin="sade"] .sugg .gl,:root[data-skin="sade"] .row .gl{flex:none;width:6px!important;height:6px!important;margin:0 3px;border-radius:50%;background:var(--ink)}
 :root[data-skin="sade"] .pl-i .gl.s{width:8px!important;height:8px!important;margin:0 2px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -365,7 +360,7 @@
 :root[data-skin="sade"] #toast span{max-width:min(100%,480px);padding:12px 20px;border-radius:0;background:var(--ink);color:#fff;font:500 13px/1.4 var(--f-b);letter-spacing:.025em;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* ---------- düzenleme: temel kural gizli parçaları "revert" ile açar; düzen isteyenler burada yeniden kurulur ---------- */
-:root[data-skin="sade"] .editing .acts[data-edit],:root[data-skin="sade"] .editing .plan-a[data-edit],:root[data-skin="sade"] .editing .lvsel[data-edit],:root[data-skin="sade"] .editing .adder[data-edit]{display:flex!important}
+:root[data-skin="sade"] .editing .acts[data-edit],:root[data-skin="sade"] .editing .plan-a[data-edit],:root[data-skin="sade"] .editing .adder[data-edit]{display:flex!important}
 :root[data-skin="sade"] .editing .btn[data-edit]{display:inline-flex!important}
 :root[data-skin="sade"] .editing .del[data-edit]{display:grid!important}
 :root[data-skin="sade"] .editing .ibtn[data-edit]{display:inline-grid!important}
@@ -521,7 +516,6 @@
   :root[data-skin="sade"] .cp-body{padding:8px var(--gut) 64px 56px}
   :root[data-skin="sade"] .sec{padding:28px 0}
   :root[data-skin="sade"] .del{width:36px;height:36px;margin-right:-12px}
-  :root[data-skin="sade"] .lvsel .chip{min-height:40px}
   :root[data-skin="sade"] .cp-body .photos{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
   :root[data-skin="sade"] .cp-body .photos button{border-width:4px}
   :root[data-skin="sade"] #v-album .photos{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -559,18 +553,13 @@
   :root[data-skin="sade"] .inp:hover{border-color:#a3a3a3}
   :root[data-skin="sade"] .inp:focus:hover{border-color:var(--ink)}
   :root[data-skin="sade"] path.c:hover{fill:#d4d4d4}
-  :root[data-skin="sade"] path.c.v1:hover{fill:#919191}
-  :root[data-skin="sade"] path.c.v2:hover{fill:#636363}
-  :root[data-skin="sade"] path.c.v3:hover{fill:#303030}
-  :root[data-skin="sade"] path.c.v4:hover{fill:#000}
+  :root[data-skin="sade"] path.c.v:hover{fill:var(--vis);filter:brightness(.88)}
   :root[data-skin="sade"] path.c.pl:hover{fill:url(#sd-hatch);stroke:#000;stroke-width:1.2}
   :root[data-skin="sade"] path.rg:hover{fill:#d4d4d4}
   :root[data-skin="sade"] path.rg.on:hover{fill:#404040}
   :root[data-skin="sade"] path.rg.pl:hover{fill:url(#sd-hatch-c);stroke:#000;stroke-width:1.2}
   :root[data-skin="sade"] button.chip:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-  :root[data-skin="sade"] #l-f .chip:hover,:root[data-skin="sade"] .lvsel .chip:hover{text-decoration:none}
-  :root[data-skin="sade"] .lvsel .chip:hover{background:#f5f5f5}
-  :root[data-skin="sade"] .lvsel .chip[aria-pressed="true"]:hover{background:#404040;border-color:#404040}
+  :root[data-skin="sade"] #l-f .chip:hover{text-decoration:none}
   :root[data-skin="sade"] .photos button:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(0,0,0,.36)}
 }
 

@@ -3,7 +3,8 @@
      Düzen: tek ekran uygulama; üstte başlık, altta sekmeler, ortada harita ya da kayan sayfa. */
   --paper:#F2F6F7; --card:#FFFFFF; --sea:#DDEBF0; --ink:#0E2333; --ink2:#4B6070; --line:#C8D5DC;
   --land:#EFE7CC; --land2:#E4E8E2; --landline:#B8AE8E;
-  --v1:#B9DED4; --v2:#72BFB3; --v3:#2F948C; --v4:#0D5B60;
+  --v1:#B9DED4; --v2:#72BFB3; --v3:#2F948C; --v4:#0D5B60; /* vurgu tonları (çubuk, bölge, rozet); kademe değil */
+  --vis:#d19a4a; /* gezilen ülke: her görünümde tek renk (açık ve koyu temada aynı) */
   --mark:#C1177A; --marksoft:#F5D7E8; --onmark:#FFFFFF;
   --f-d:'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;
   --f-b:'Barlow','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -85,9 +86,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.45}
 .pill.v{background:var(--v4);color:var(--paper)}
 .pill.p{background:var(--marksoft);color:var(--mark)}
 .pill.n{border:1px solid var(--line);color:var(--ink2)}
-.pips{display:inline-flex;gap:2px;flex:none}
-.pips i{width:6px;height:14px;border-radius:1px;background:var(--line)}
-.pips.l1 i:nth-child(-n+1),.pips.l2 i:nth-child(-n+2),.pips.l3 i:nth-child(-n+3),.pips.l4 i:nth-child(-n+4){background:var(--v3)}
+/* listede gezilen ülke: tek onay işareti */
+.vmark{display:inline-flex;flex:none;color:var(--v3)}
+.vmark .ic{width:18px;height:18px}
+/* sahibinin “Gezdim” düğmesi: kapalıyken düz, açıkken gezilen ülke renginde */
+.btn.vtog[aria-pressed="true"]{background:var(--vis);border-color:var(--vis);color:#171717}
 
 /* ---------- harita sekmesi ---------- */
 #v-harita{overflow-y:auto}
@@ -109,15 +112,14 @@ svg.wm,svg.cm{display:block;width:100%;height:100%;user-select:none;-webkit-user
 .grat{fill:none;stroke:var(--line);stroke-width:.6;vector-effect:non-scaling-stroke;opacity:.75;pointer-events:none}
 .grat.sp{stroke-dasharray:4 4;opacity:.9}
 path.c{fill:var(--land);stroke:var(--landline);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
-path.c.v1{fill:var(--v1)}path.c.v2{fill:var(--v2)}path.c.v3{fill:var(--v3)}path.c.v4{fill:var(--v4)}
+path.c.v{fill:var(--vis)}
 path.c.pl{fill:var(--marksoft);stroke:var(--mark);stroke-dasharray:3 2;stroke-width:1}
 path.c.sel,path.rg.sel{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:none}
 path.c.zz{pointer-events:none}
 .dot{fill:var(--land);stroke:var(--landline);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;display:none}
 .zk3 .dot{display:block}
-.dot.v1,.dot.v2,.dot.v3,.dot.v4,.dot.pl{display:block}
-.dot.v1{fill:var(--v1)}.dot.v2{fill:var(--v2)}.dot.v3{fill:var(--v3)}.dot.v4{fill:var(--v4)}
-.dot.v1,.dot.v2,.dot.v3,.dot.v4{stroke:var(--ink);stroke-width:1}
+.dot.v,.dot.pl{display:block}
+.dot.v{fill:var(--vis);stroke:var(--ink);stroke-width:1}
 .dot.pl{fill:var(--marksoft);stroke:var(--mark);stroke-width:1.2}
 .pin{pointer-events:none;stroke-width:1;vector-effect:non-scaling-stroke}
 .pin.pc{fill:var(--ink);stroke:var(--card)}
@@ -136,12 +138,9 @@ path.c.zz{pointer-events:none}
 .fab{position:absolute;right:10px;bottom:10px;box-shadow:0 2px 8px rgba(14,35,51,.25)}
 .ctl{padding:12px 16px 6px;display:flex;flex-direction:column;gap:12px}
 .legend{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
-.ramp{display:inline-flex;align-items:center;gap:7px}
-.ramp-b{display:inline-flex;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.ramp-b i{width:20px;height:11px}
-.ramp-b i:nth-child(1){background:var(--v1)}.ramp-b i:nth-child(2){background:var(--v2)}.ramp-b i:nth-child(3){background:var(--v3)}.ramp-b i:nth-child(4){background:var(--v4)}
 .sw{display:inline-flex;align-items:center;gap:6px}
 .sw i{width:18px;height:11px;border-radius:2px;background:var(--marksoft);box-shadow:inset 0 0 0 1px var(--mark)}
+.sw.vis i{background:var(--vis);box-shadow:none}
 .sw.pinl i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--card),0 0 0 2.5px var(--line)}
 .conts{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .conts::-webkit-scrollbar{display:none}
@@ -190,12 +189,10 @@ button.row:hover .row-t{text-decoration:underline;text-underline-offset:3px}
 .crow{display:grid;grid-template-columns:128px 1fr 54px;gap:10px;align-items:center;padding:7px 0;font-size:14px}
 .crow .bar{height:8px}
 .crow .frac{font-family:var(--f-m);font-size:12px;color:var(--ink2);text-align:right}
-.lvbar{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px;margin-bottom:10px}
-.lvbar i{display:block;min-width:3px}
-.lvbar i:nth-child(1){background:var(--v1)}.lvbar i:nth-child(2){background:var(--v2)}.lvbar i:nth-child(3){background:var(--v3)}.lvbar i:nth-child(4){background:var(--v4)}
-.lvkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
-.lvkey span{display:inline-flex;align-items:center;gap:6px}
-.lvkey i{width:10px;height:10px;border-radius:2px}
+.viskey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.viskey span{display:inline-flex;align-items:center;gap:6px}
+.viskey i{width:10px;height:10px;border-radius:2px;background:var(--vis)}
+.viskey b{color:var(--ink)}
 .ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .ext div{display:flex;flex-direction:column;gap:1px;min-width:0}
 .ext b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -243,7 +240,6 @@ path.rg.pl{fill:var(--marksoft)}
 .cov-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .cov-t b{font:700 34px/1 var(--f-d)}
 .cov .bar{height:10px}
-.lvsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .pl-i{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .pl-i:last-of-type{border-bottom:0}
 .pl-i .gl{width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}

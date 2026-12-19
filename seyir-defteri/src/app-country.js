@@ -7,8 +7,8 @@ function renderCountry() {
   const st = status(cc), L = (D.by[cc] || []).slice().sort((a, b) => a.n.localeCompare(b.n, 'tr'));
   const cities = L.filter((p) => p.k === 'c'), sights = L.filter((p) => p.k === 's');
   const stops = D.stops.filter((s) => s.cc === cc);
-  const c = S.cache[cc], lv = level(cc), manual = S.countries[cc] && S.countries[cc].lv;
-  const stPill = st === 'v' ? '<span class="pill v">Gittim</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Gitmedim</span>';
+  const c = S.cache[cc];
+  const stPill = st === 'v' ? '<span class="pill v">' + VIS + '</span>' : st === 'p' ? '<span class="pill p">Planda</span>' : '<span class="pill n">Gitmedim</span>';
   const place = (p, planned) => '<div class="pl-i"><span class="gl ' + (planned ? 'p' : p.k === 's' ? 's' : '') + '"></span><span class="nm"><b>' + esc(p.n) + '</b><small>' + placeSub(p, planned) + '</small></span>' + (planned ? '' : '<button class="del" data-edit data-act="delplace" data-id="' + esc(p.id) + '" aria-label="' + esc(p.n) + ' sil">' + I.trash + '</button>') + '</div>';
   const ph = PH.list.filter((p) => p.cc === cc);
   const note = (S.countries[cc] && S.countries[cc].note) || '';
@@ -19,17 +19,13 @@ function renderCountry() {
   h += '<div class="cp-grid">' + (CP.guide ? guideIntro(cc, CP.guide, stPill) : '') + '<div class="cp-map" id="cp-map"><svg class="cm" id="cmap" role="img" aria-label="' + esc(m.tr) + ' haritası"></svg><div class="zc"><button class="ibtn" data-act="czin" aria-label="Yakınlaştır">' + I.plus + '</button><button class="ibtn" data-act="czout" aria-label="Uzaklaştır">' + I.minus + '</button><button class="ibtn" data-act="cfit" aria-label="Haritayı sığdır">' + I.fit + '</button></div><div class="cp-cap" id="cp-cap"></div></div>';
   if (CP.guide) h += '<div class="map-source">NASA Blue Marble · Natural Earth · GeoNames</div>';
   h += '<div class="cp-body">' + journeyLink(cc);
-  // durum düğmeleri
-  h += '<div class="sec" data-edit><div class="acts">' +
-    (st === 'v' ? '<button class="btn" data-act="unvisit" data-cc="' + cc + '">Gittiklerimden çıkar</button>' : '<button class="btn mk" data-act="visit" data-cc="' + cc + '">' + I.check + 'Gittim</button>') +
+  // durum düğmeleri: tek durum, “Gezdim” açık / kapalı
+  h += '<div class="sec" data-edit><div class="acts">' + visBtn(cc) +
     (st === 'p' ? '<button class="btn" data-act="unwish" data-cc="' + cc + '">Plandan çıkar</button>' : st === '' ? '<button class="btn" data-act="wish" data-cc="' + cc + '">İstek listesine ekle</button>' : '') +
     '<button class="btn" data-act="pick" id="b-pick">' + I.pin + 'Haritadan yer ekle</button></div><div id="pickform"></div></div>';
-  // kapsama
-  if (st === 'v') {
-    h += '<div class="sec cov"><div class="sec-h"><h2>Tanışıklık</h2><span class="cap">' + (manual ? 'elle seçildi' : 'otomatik') + '</span></div>';
-    if (c && c[1] > 1) h += '<div class="cov-t"><b class="num">' + c[0] + '/' + c[1] + '</b><span>bölgeye ayak bastım · <b style="font:inherit;font-weight:600">' + esc(LV[lv]) + '</b></span></div><div class="bar"><i style="width:' + Math.round((c[0] / c[1]) * 100) + '%"></i></div>';
-    else h += '<div class="cov-t"><b>' + esc(LV[lv]) + '</b></div>';
-    h += '<div class="lvsel" data-edit>' + [1, 2, 3, 4].map((i) => '<button class="chip" data-act="lv" data-lv="' + i + '" aria-pressed="' + (manual === i) + '">' + LV[i] + '</button>').join('') + (manual ? '<button class="chip" data-act="lv" data-lv="0">Otomatiğe dön</button>' : '') + '</div></div>';
+  // bölgeler: ayak bastığım il / eyalet sayısı (kademe yok; bölgesi olmayan ya da henüz yer eklenmemiş ülkede gösterilmez)
+  if (st === 'v' && c && c[1] > 1 && c[0] > 0) {
+    h += '<div class="sec cov"><div class="sec-h"><h2>Bölgeler</h2></div><div class="cov-t"><b class="num">' + c[0] + '/' + c[1] + '</b><span>bölgeye ayak bastım</span></div><div class="bar"><i style="width:' + Math.round((c[0] / c[1]) * 100) + '%"></i></div></div>';
   }
   // şehirler ve yerler (ziyaretçide boş bölüm gösterilmez)
   if (cities.length || !VISITOR) h += '<div class="sec"><div class="sec-h"><h2>Şehirler</h2><span class="cap num" data-u="şehir">' + cities.length + '</span></div>' + (cities.length ? cities.map((p) => place(p)).join('') : '<p class="sub">Henüz şehir yok.</p>') +
@@ -221,13 +217,30 @@ async function citySuggest(cc, q) {
 /* ----- değişiklikler ----- */
 function touch(cc) { delete S.cache[cc]; }
 function setVisited(cc, on) {
-  if (on) { S.countries[cc] = Object.assign({}, S.countries[cc], { s: 'v' }); touch(cc); commit(M[cc].tr + ' gittiklerine eklendi.'); }
+  if (on) { S.countries[cc] = Object.assign({}, S.countries[cc], { s: 'v' }); touch(cc); commit(M[cc].tr + ' gezdiklerine eklendi.'); }
   else {
     const n = (D.by[cc] || []).filter((p) => p.cc === cc).length;
     S.places = S.places.filter((p) => p.cc !== cc);
     delete S.countries[cc]; touch(cc);
     commit(M[cc].tr + ' çıkarıldı' + (n ? ' (' + n + ' yer ile birlikte).' : '.'));
   }
+}
+/* “Gezdim” kapatılınca ülkeye eklenmiş yerler de silinir: yer varsa önce düğmenin yerinde bir şeritle sorulur.
+   Şerit yalnızca sayfada durur (kayıt yok); sayfa yeniden çizilirse vazgeçilmiş sayılır. */
+function unvisitAsk(t, cc) {
+  const n = (D.by[cc] || []).filter((p) => p.cc === cc).length;
+  const box = t && t.parentNode;
+  if (!n || !box) { setVisited(cc, false); return; }
+  t.outerHTML = '<div class="confirm"><span>' + esc(M[cc].tr) + ' çıkarılırsa eklediğim ' + n + ' yer de silinir.</span><button class="btn sm mk" data-act="unvisit2" data-cc="' + cc + '">Çıkar</button><button class="btn sm" data-act="unvisitno" data-cc="' + cc + '">Vazgeç</button></div>';
+  const no = box.querySelector('[data-act=unvisitno]');
+  if (no) no.focus({ preventScroll: true });
+}
+function unvisitKeep(t, cc) {
+  const strip = t.closest('.confirm'), box = strip && strip.parentNode;
+  if (!strip) return;
+  strip.outerHTML = visBtn(cc);
+  const b = box.querySelector('.vtog');
+  if (b) b.focus({ preventScroll: true });
 }
 function wishPlan() {
   let pl = S.plans.find((p) => p.id === 'wish');

@@ -110,7 +110,9 @@ function onClick(ev) {
     case 'country': ui.sheetCC = null; closeSheet(true); wmSelect(null); go('ulke-' + cc.toLowerCase()); break;
     case 'back': goBack(); break;
     case 'visit': setVisited(cc, true); break;
-    case 'unvisit': setVisited(cc, false); break;
+    case 'unvisit': unvisitAsk(t, cc); break;
+    case 'unvisit2': setVisited(cc, false); break;
+    case 'unvisitno': unvisitKeep(t, cc); break;
     case 'wish': setWish(cc, true); break;
     case 'unwish': setWish(cc, false); break;
     case 'czin': cpZoom(1.8); break;
@@ -121,13 +123,6 @@ function onClick(ev) {
       const n = $('#pk-n') ? $('#pk-n').value.trim() : '';
       if (!n) { toast('Yerin adını yaz.'); break; }
       if (CP.tmp) addPlace(ui.cc, n, CP.tmp.lat, CP.tmp.lng, $('#pk-k').value);
-      break;
-    }
-    case 'lv': {
-      const lv = +t.getAttribute('data-lv');
-      if (!S.countries[ui.cc]) break;
-      if (lv) S.countries[ui.cc].lv = lv; else delete S.countries[ui.cc].lv;
-      commit(lv ? 'Düzey: ' + LV[lv] : 'Düzey otomatik hesaplanıyor.');
       break;
     }
     case 'delplace': delPlace(id); break;
