@@ -251,6 +251,7 @@ export default function Studio({ local = false }: { local?: boolean }) {
           Fotoğrafların ülkeleri
         </Link>
         <Link href={local ? '/seyir-defteri/atolye/plan' : '/admin/seyir-defteri/plan'}>Seyahat Planım</Link>
+        <Link href={local ? '/seyir-defteri/atolye/miras' : '/admin/seyir-defteri/miras'}>Dünya Mirasları</Link>
         <Link href={atlas} target="_blank">
           Atlası aç <ArrowUpRight size={16} />
         </Link>

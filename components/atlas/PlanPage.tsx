@@ -61,7 +61,12 @@ export default function PlanPage({
       </div>
       <div className="rp-plan-top jx">
         <div className="rp-plan-left">
-          <section data-report="plans" id="plan" className="rp-plans">
+          <section
+            data-report="plans"
+            id="plan"
+            className="rp-plans"
+            data-ready={!local || preview !== undefined || undefined}
+          >
             <h3>
               <CalendarDays size={20} aria-hidden /> {t('Sıradaki yolculuklar', 'Coming up')}
             </h3>

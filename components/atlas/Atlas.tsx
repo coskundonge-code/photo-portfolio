@@ -33,14 +33,15 @@ import PlanPage from './PlanPage';
 import Heritage from './Heritage';
 import ShareDialog from '@/components/journey/ShareDialog';
 import type { PublicPlan } from '@/lib/atlas/plans';
+import type { Marks } from '@/lib/atlas/heritage';
 import PhotoFilm from './PhotoFilm';
 
-type Props = { cc?: string; book: Book; log: Log; local?: boolean; plans: PublicPlan[] };
+type Props = { cc?: string; book: Book; log: Log; local?: boolean; plans: PublicPlan[]; marks?: Marks };
 export function useLang() {
   return useLanguage((s) => s.language);
 }
 
-export default function Atlas({ cc, book, log, local, plans }: Props) {
+export default function Atlas({ cc, book, log, local, plans, marks }: Props) {
   const [visits, setVisits] = useState<Log>();
   if (local && visits) log = visits;
   const l = useLang(),
@@ -406,7 +407,7 @@ export default function Atlas({ cc, book, log, local, plans }: Props) {
                 <PhotoFacts log={log} book={book} l={l} />
               </>
             )}
-            {tab === 2 && <Heritage log={log} l={l} />}
+            {tab === 2 && <Heritage log={log} l={l} marks={marks} local={local} owner={owner} />}
             {tab === 3 && <PlanPage log={log} l={l} local={local} owner={owner} plans={plans} />}
           </div>
           <dialog

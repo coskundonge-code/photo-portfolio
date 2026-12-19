@@ -357,7 +357,8 @@ try {
   await page.tap('[aria-controls="gallery-tools"]');
   await wait('.gl-filters select');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  await visit('/contact', '#contact-subject');
+  // A fresh visit opens in English by design; ask for Turkish explicitly.
+  await visit('/contact?dil=tr', '#contact-subject');
   await verifyContact('tr');
   await shot('iletisim-mobil');
   console.log('OK phone pinch, tap, menu and gallery');

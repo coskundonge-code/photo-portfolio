@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { anonClient } from '@/lib/travelLog';
 import { PLAN_KEY, publishedPlans, type PublicPlan } from './plans';
+import { HERITAGE_KEY, heritageMarks, noMarks, type Marks } from './heritage';
 import { initial, defaults, Book, Log } from './model';
 export const localPreview =
   process.env.ATLAS_LOCAL_PREVIEW === '1' &&
@@ -10,6 +11,7 @@ export const readAtlas = cache(async () => {
   const book: Book = defaults(localPreview);
   const released = new Set<string>();
   let plans: PublicPlan[] = [];
+  let marks: Marks = noMarks;
   const db = localPreview ? null : anonClient();
   if (db) {
     const [main, chapters] = await Promise.all([
@@ -22,6 +24,9 @@ export const readAtlas = cache(async () => {
       if (row.cc === PLAN_KEY) {
         const items = publishedPlans.safeParse(row.content?.entries);
         if (items.success) plans = items.data;
+      } else if (row.cc === HERITAGE_KEY) {
+        const read = heritageMarks.safeParse(row.content);
+        if (read.success) marks = read.data;
       } else if (log.countries[row.cc]?.s === 'v') {
         book[row.cc] = row.content;
         released.add(row.cc);
@@ -38,5 +43,5 @@ export const readAtlas = cache(async () => {
           en: 'Seventeen stops from Istanbul to the Aegean coast, Cappadocia and Şanlıurfa.',
         };
     }
-  return { book, log, plans, local: localPreview, published: Array.from(released) };
+  return { book, log, plans, marks, local: localPreview, published: Array.from(released) };
 });

@@ -1,9 +1,18 @@
+import { z } from 'zod';
 import { heritageID, type Log, type Place } from './model';
 
 // UNESCO Dünya Mirası Listesi (data.unesco.org, whc001, CC BY-SA 4.0). Liste yalnız Dünya Mirasları sekmesinde,
 // ayrı bir parça olarak yüklenir; tools/atlas-heritage.mjs ile yenilenir.
 export type Kind = 'C' | 'N' | 'M';
-export type Site = { id: number; name: string; cc: string[]; lat: number; lng: number; kind: Kind; danger: boolean };
+export type Site = {
+  id: number;
+  name: string;
+  cc: string[];
+  lat: number;
+  lng: number;
+  kind: Kind;
+  danger: boolean;
+};
 export type Sites = { year: number; source: string; license: string; list: Site[] };
 
 let cache: Promise<Sites> | undefined;
@@ -57,6 +66,27 @@ export function seenSites(log: Log, list: Site[]) {
     }
     if (best) seen.set(s.id, best);
   }
+  return seen;
+}
+
+// Sahibinin elle düzeltmeleri. Planlar gibi atlas_chapters tablosunda, ülke olmayan ayrılmış bir kodla durur:
+// "seen" duraklara uzak olsa da gördüklerim, "unseen" yakın bir durak yüzünden yanlışlıkla sayılanlar.
+export const HERITAGE_KEY = 'ZH';
+export const localHeritageKey = 'atlas-local-heritage-v1';
+const siteIds = z.array(z.number().int().positive().max(99999)).max(1500);
+export const heritageMarks = z.object({ seen: siteIds, unseen: siteIds });
+export const heritageChange = heritageMarks.extend({
+  kind: z.literal('heritage'),
+  rev: z.number().int().nonnegative().safe(),
+});
+export type Marks = z.infer<typeof heritageMarks>;
+export const noMarks: Marks = { seen: [], unseen: [] };
+
+/** Otomatik eşleşmeye sahibinin düzeltmeleri uygulanır. Elle eklenen alanın durağı yoktur. */
+export function markedSites(log: Log, list: Site[], marks: Marks = noMarks) {
+  const seen: Map<number, Place | undefined> = seenSites(log, list);
+  for (const id of marks.unseen) seen.delete(id);
+  for (const id of marks.seen) if (!seen.has(id)) seen.set(id, undefined);
   return seen;
 }
 

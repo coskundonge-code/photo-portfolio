@@ -53,7 +53,7 @@ try {
   await click('nav button[title="English"]');
   await firstMap.waitForSelector('#tally[lang=en]');
   await open('/atlas?dil=tr', '.at-geo path');
-  await wait('nav button[title="English"]');
+  await wait('nav button[title="English"][aria-pressed="false"]');
   // Seyahatler dört sekmedir. Ziyaretçi düzenleme sekmesini görmez.
   assert.deepEqual(await page.$$eval('.sd-rail a', (a) => a.map((e) => e.dataset.page)), [
     'countries',
@@ -235,7 +235,7 @@ try {
   assert.match(page.url(), /turkiye/);
   await click('[data-page=countries]');
   await wait('.at-hero');
-  await wait('nav button[title="English"]');
+  await wait('nav button[title="English"][aria-pressed="false"]');
   await wait('.at-hero .at-geo path');
   console.log('OK plan, heritage, classic report and map tools, region to story');
   await click('.at-time');

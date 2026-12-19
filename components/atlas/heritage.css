@@ -16,6 +16,15 @@
     radial-gradient(ellipse 70% 90% at 85% 0%, #3a3a3a 0%, transparent 70%),
     linear-gradient(115deg, #161616, #2b2b2b);
 }
+.hx-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--cd-gold);
+  font: 500 13.5px var(--cd-sans);
+  border-bottom: 1px solid currentColor;
+}
 .hx-kicker {
   margin: 0 0 12px;
   color: var(--cd-gold);
@@ -324,4 +333,97 @@
   .hx-tiles a {
     transition: none;
   }
+}
+
+/* Sahibin miras düzeltme ekranı (plan ekranının düzenini kullanır) */
+.hx-editor .hx-tools {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hx-editor .hx-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+.hx-editor .hx-find input {
+  border: 0;
+  background: transparent;
+  padding: 11px 0;
+  outline: none;
+}
+.hx-editor .hx-find:focus-within {
+  outline: 2px solid #8f5718;
+  outline-offset: 1px;
+}
+.hx-editor .hx-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hx-editor .hx-views button[aria-pressed='true'] {
+  background: #252525;
+  color: #f4cd90;
+  border-color: #252525;
+}
+.hx-pick {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+}
+.hx-pick li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  border-top: 1px solid #ececec;
+}
+.hx-pick li:first-child {
+  border-top: 0;
+}
+.hx-pick li[data-seen] {
+  background: linear-gradient(90deg, #f6e3c3, #fff 70%);
+}
+.hx-editor .hx-pick label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  cursor: pointer;
+  font-weight: 400;
+}
+.hx-pick input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: #8f5718;
+}
+.hx-pick span {
+  display: grid;
+  min-width: 0;
+}
+.hx-pick b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hx-pick small {
+  color: #666;
+  font-size: 12.5px;
+}
+.hx-editor .hx-pick a {
+  flex: none;
+  color: #8f5718;
+  padding: 8px;
+}
+.hx-editor .hx-more-note {
+  margin: 12px 0 0;
+  font-size: 13px;
 }

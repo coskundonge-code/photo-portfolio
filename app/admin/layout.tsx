@@ -20,6 +20,7 @@ import {
   Users,
   Mail,
   MapPin,
+  Landmark,
   Loader2
 } from 'lucide-react';
 
@@ -128,6 +129,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       { href: '/admin/seyir-defteri', label: 'Ülkeler ve şehirler', icon: Globe },
       { href: '/admin/seyir-defteri/fotograflar', label: 'Fotoğrafların ülkeleri', icon: MapPin },
       { href: '/admin/seyir-defteri/plan', label: 'Seyahat Planım', icon: CalendarDays },
+      { href: '/admin/seyir-defteri/miras', label: 'Dünya Mirasları', icon: Landmark },
     ] : []),
     { href: '/admin/messages', label: unread ? `Mesajlar (${unread})` : 'Mesajlar', icon: Mail },
     { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },

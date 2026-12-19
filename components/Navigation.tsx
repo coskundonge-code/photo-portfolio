@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, type ReactNode } from 'react';
+import { Fragment, useState, useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, X, User, ShoppingBag, Globe, LogOut } from 'lucide-react';
+import { Menu, X, User, ShoppingBag, LogOut } from 'lucide-react';
 import { Settings as SettingsType, Project } from '@/lib/types';
 import { useLanguage } from '@/lib/language';
 import { useAuth } from '@/lib/auth';
@@ -218,17 +218,34 @@ export default function Navigation({ settings, actions }: NavigationProps) {
                 </button>
               )}
 
-              {/* Language Switcher - Single Click Toggle */}
-              <button
-                onClick={() => setLanguage(language === 'en' ? 'tr' : 'en')}
-                className="p-2 hover:opacity-60 transition-opacity flex items-center gap-1"
-                title={language === 'en' ? 'Türkçe' : 'English'}
+              {/* Dil seçimi: TR | EN, seçili olan koyu */}
+              <div
+                className="flex items-center text-[13px] font-medium tracking-wider"
+                role="group"
+                aria-label={language === 'tr' ? 'Dil' : 'Language'}
               >
-                <Globe className="w-5 h-5" strokeWidth={1.5} />
-                <span className="text-xs font-medium hidden sm:inline">
-                  {language === 'en' ? 'TR' : 'EN'}
-                </span>
-              </button>
+                {(['tr', 'en'] as const).map((code, i) => (
+                  <Fragment key={code}>
+                    {i > 0 && (
+                      <span aria-hidden className="opacity-30">
+                        |
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      lang={code}
+                      title={code === 'tr' ? 'Türkçe' : 'English'}
+                      aria-pressed={language === code}
+                      onClick={() => setLanguage(code)}
+                      className={`min-h-[40px] min-w-[34px] px-1.5 transition-opacity ${
+                        language === code ? 'font-semibold' : 'opacity-50 hover:opacity-100'
+                      }`}
+                    >
+                      {code.toUpperCase()}
+                    </button>
+                  </Fragment>
+                ))}
+              </div>
 
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -255,16 +272,6 @@ export default function Navigation({ settings, actions }: NavigationProps) {
               <Link href="/about" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.about')}</Link>
               <Link href="/contact" className="block text-lg" onClick={() => setIsMenuOpen(false)}>{t('nav.contact')}</Link>
 
-              {/* Mobile Language Switcher - Single Click Toggle */}
-              <div className="pt-4 border-t border-neutral-200">
-                <button
-                  onClick={() => { setLanguage(language === 'en' ? 'tr' : 'en'); setIsMenuOpen(false); }}
-                  className="text-lg font-medium flex items-center gap-2"
-                >
-                  <Globe className="w-5 h-5" />
-                  {language === 'en' ? 'Türkçe' : 'English'}
-                </button>
-              </div>
             </div>
           </div>
         )}
