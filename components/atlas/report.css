@@ -185,6 +185,21 @@
   font-size: 14px;
   min-height: 37px;
   border-bottom: 1px solid var(--rule);
+  /* il / bölge doluluğu: alt çizginin üstünde ince bir çubuk */
+  background: linear-gradient(#3b85d4, #3b85d4) left bottom / var(--p, 0%) 2px no-repeat;
+}
+.rp-flag {
+  flex: none;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #0000001a;
+}
+.rp .rp-detail-title {
+  margin: 0 0 14px;
+  font: 500 clamp(24px, 2.6vw, 34px) / 1.1 var(--ser, serif);
+  letter-spacing: -0.01em;
 }
 .rp-countries a:hover span {
   text-decoration: underline;
@@ -209,16 +224,18 @@
   flex: none;
   height: 9px;
   width: 9px;
-  background: #a2c6df;
+  /* Açılış kartı, paylaşım görseli ve rapor kartlarıyla aynı dört ton */
+  background: #bfe3f3;
+  box-shadow: inset 0 0 0 1px #0000000f;
 }
 .rp [data-level='2'] {
-  background: #699ec5;
+  background: #7fb5ec;
 }
 .rp [data-level='3'] {
-  background: #206b9c;
+  background: #3b85d4;
 }
 .rp [data-level='4'] {
-  background: #0a325d;
+  background: #2050c0;
 }
 .rp-tags b {
   margin-left: 5px;

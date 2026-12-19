@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useEffect, useMemo, type ComponentProps } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback, type ComponentProps } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight,
@@ -13,11 +13,14 @@ import {
   X,
   ChevronRight,
   Route,
+  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/language';
 import { atlas, root, ccList, cover, Log, Book, byCode, norm, placeName, world, localVisitPreview } from '@/lib/atlas/model';
 import { ATLAS_ENABLED } from '@/lib/features';
 import Globe, { destination } from './Globe';
+import Intro from '@/components/journey/Intro';
+import ShareDialog from '@/components/journey/ShareDialog';
 import './earth.css';
 
 type PhotoCredit = { author: string; file: string; terms: string; license: string };
@@ -76,6 +79,10 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const [visits, setVisits] = useState<Log>();
   if (local && visits) log = visits;
   const [q, type] = useState('');
+  // Açılış kartı oturumdaki ilk ziyarette gelir (Intro karar verir); küre arkada hazır bekler.
+  const [intro, showIntro] = useState(true);
+  const [replay, setReplay] = useState(0);
+  const [sharing, share] = useState(false);
   const search = useRef<HTMLDialogElement>(null),
     credits = useRef<HTMLDialogElement>(null);
   const l = useLanguage((s) => s.language),
@@ -100,11 +107,13 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
       } catch {}
     }
     const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !search.current?.open && !credits.current?.open) expand(false);
+      if (e.key === 'Escape' && !search.current?.open && !credits.current?.open && !document.querySelector('.js-dialog[open]'))
+        expand(false);
     };
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [local, covers]);
+  const closeIntro = useCallback(() => showIntro(false), []);
   const query = norm(q.trim());
   const hits = useMemo(() => {
     const countries = world
@@ -181,9 +190,29 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
               <BarChart3 size={17} />
               {t('Seyahatname', 'Travelogue')}
             </Link>
+            <button
+              className="eg-summary"
+              onClick={() => {
+                setReplay((n) => n + 1);
+                showIntro(true);
+              }}
+            >
+              <Sparkles size={17} />
+              {t('Özet', 'Summary')}
+            </button>
           </div>
         </section>
       )}
+      <Intro
+        log={log}
+        l={l}
+        open={intro}
+        replay={replay}
+        report={stats}
+        onClose={closeIntro}
+        onShare={() => share(true)}
+      />
+      <ShareDialog log={log} l={l} open={sharing} onClose={() => share(false)} />
       <div className="eg-base">
         <a href={root + '#harita'}>
           <MapIcon size={17} strokeWidth={1.6} />

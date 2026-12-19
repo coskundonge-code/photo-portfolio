@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUpRight, MapPin, Camera } from 'lucide-react';
 import {
   Book,
@@ -18,6 +18,8 @@ import {
 import { travelStats, degrees, visitLevel } from '@/lib/atlas/statistics';
 import { calendarOrder, type PublicPlan } from '@/lib/atlas/plans';
 import Destinations from './Destinations';
+import JourneyReport from '@/components/journey/JourneyReport';
+import { flags } from '@/lib/atlas/journey';
 import './report.css';
 
 const region = (cc: string) => root + '#ulke-' + cc.toLowerCase();
@@ -66,6 +68,14 @@ export default function Report({
   plans: PublicPlan[];
 }) {
   const [preview, setPreview] = useState<PublicPlan[]>();
+  const [flagSet, setFlags] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    flags().then((f) => live && setFlags(f));
+    return () => {
+      live = false;
+    };
+  }, []);
   useEffect(() => {
     if (!local) return;
     let active = true;
@@ -144,6 +154,8 @@ export default function Report({
           <ArrowUpRight size={16} />
         </a>
       </div>
+      <JourneyReport log={log} l={l} plans={upcoming} />
+      <h3 className="rp-detail-title">{t('Ayrıntılı döküm', 'In detail')}</h3>
       <div className="rp-totals" data-report="summary" aria-label={t('Özet', 'Summary')}>
         {features.map(([key, n, max]) => (
           <div key={key}>
@@ -174,8 +186,23 @@ export default function Report({
               const level = visitLevel(log, cc);
               return (
                 <li key={cc}>
-                  <a href={region(cc)} data-cc={cc}>
+                  <a
+                    href={region(cc)}
+                    data-cc={cc}
+                    style={
+                      coverage?.[1] > 0
+                        ? ({ '--p': Math.round((100 * coverage[0]) / coverage[1]) + '%' } as CSSProperties)
+                        : undefined
+                    }
+                  >
                     <i data-level={level} title={levels[level - 1]} />
+                    {flagSet[cc] && (
+                      <img
+                        className="rp-flag"
+                        src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSet[cc])}
+                        alt=""
+                      />
+                    )}
                     <span>{country(cc)}</span>
                     {coverage?.[1] > 0 && (
                       <b>

@@ -41,9 +41,14 @@ try {
   const zoomed = () =>
     page.waitForFunction(() => Number(document.querySelector('.eg-zone').dataset.zoom) > 1.2);
   await page.setViewport({ width: 1440, height: 900 });
-  const labels = () => page.$eval('.eg-stats small', (nodes) => nodes.map((el) => el.textContent));
+  const labels = () => page.$$eval('.eg-stats small', (nodes) => nodes.map((el) => el.textContent));
   const english = ['Continents', 'Countries', 'Cities'];
   await visit('/', '.eg[lang=en] .eg-surface canvas');
+  // The first visit in a session opens the animated summary over the globe. Later visits go straight to the globe.
+  await page.waitForSelector('.jr[data-open][data-state=done]');
+  assert.equal(await page.$eval('.jr-num', (e) => e.textContent), '43');
+  await click('.jr-go');
+  await page.waitForSelector('.jr[aria-hidden=true]');
   assert.deepEqual(await labels(), english);
   await page.evaluate(() =>
     localStorage.setItem('language-storage', JSON.stringify({ state: { language: 'tr' }, version: 0 })),
