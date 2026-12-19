@@ -1219,6 +1219,13 @@ body:has(.at-dialog[open]) {
   .at-banner > img {
     object-position: 60% 50% !important;
   }
+  /* Telefonda başlık fotoğrafın ortasına düşer: açık renkli fotoğraflarda da okunsun. */
+  .at-banner::before {
+    background: linear-gradient(#0f0f0f80, #0f0f0f40 24%, #0f0f0f8c 46%, #111111e6 80%);
+  }
+  .at-banner .at-title {
+    text-shadow: 0 1px 14px #00000080;
+  }
   .at-metrics {
     grid-template-columns: 1fr 1fr;
   }
@@ -1478,5 +1485,69 @@ body:has(.at-dialog[open]) {
   }
   .at * {
     transition: none !important;
+  }
+}
+/* Seyir notları: şehirler ve yerler fotoğraflı kartlarla. Kart durağı haritada açar. */
+.at-placecards {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 14px;
+  max-width: 780px;
+}
+.at-placecards button,
+.at-placecards .at-placemore {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.at-placecards img,
+.at-placecards i,
+.at-placecards .at-placemore b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9e9e9;
+  color: #8a8a8a;
+  transition: opacity 0.25s ease;
+}
+.at-placecards span,
+.at-placecards .at-placemore {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.at-placecards .at-placemore b {
+  font-family: var(--ser);
+  font-weight: 400;
+  font-size: 34px;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+}
+.at-placecards button:hover img,
+.at-placecards .at-placemore:hover b {
+  opacity: 0.82;
+}
+.at-placecards button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .at-placecards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
   }
 }

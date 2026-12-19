@@ -192,6 +192,18 @@ try {
   );
   assert.equal(thumbs.filter((s) => !s).length, 1);
   assert.equal(thumbs.filter((s) => s.startsWith('data:image/jpeg')).length, 1);
+  // Seyir notları kutusu: duraklar fotoğraflı kartlarla görünür, kart durağı haritada açar.
+  const cards = await p.$$eval('.at-placecards li button', (es) =>
+    es.map((e) => [e.querySelector('img')?.getAttribute('src') || '', e.querySelector('span').textContent]),
+  );
+  assert.ok(cards.length >= 2);
+  assert.ok(cards.filter(([src]) => src).length >= cards.length - 1);
+  await p.click('.at-placecards li:nth-child(2) button');
+  await p.waitForFunction(
+    (name) => document.querySelector('.at-stoplist button[aria-pressed=true]')?.textContent.includes(name),
+    {},
+    cards[1][1],
+  );
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas?kapak')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas?miras')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);

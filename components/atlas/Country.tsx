@@ -33,6 +33,8 @@ import {
   distance,
   tags,
   emptyChapter,
+  type Place,
+  type Chapter,
 } from '@/lib/atlas/model';
 import { commons, countryPhoto, stopPhoto, type Covers, type Shown, type StockSet } from '@/lib/atlas/covers';
 import MapView from './Map';
@@ -175,6 +177,53 @@ export function Album({ frames, l }: { frames: Frame[]; l: Lang }) {
     </>
   );
 }
+const stopEvent = 'atlas-stop';
+/** Seyir notları kutusunda şehirler ve yerler fotoğraflı kartlarla görünür; kart durağı haritada açar. */
+function PlaceCards({ list, ch, covers, stock, l, log, cc }: { list: Place[]; ch?: Chapter } & Context) {
+  if (!list.length) return null;
+  // Önerilen gezi sırası esas; kendi fotoğrafı olan duraklar öne, şehirler yerlerden önce gelir.
+  const order = orderedStops(log, cc),
+    base = [...order, ...list.filter((p) => !order.some((o) => o.id === p.id))],
+    rank = (p: Place) => (stopPhoto(p, ch, covers, stock)?.own ? 0 : 2) + (p.k === 'c' ? 0 : 1);
+  const tr = l === 'tr',
+    sorted = base.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map((x) => x.p),
+    shown = sorted.length > 6 ? sorted.slice(0, 5) : sorted,
+    more = sorted.length - shown.length;
+  return (
+    <ul className="at-placecards">
+      {shown.map((p) => {
+        const img = stopPhoto(p, ch, covers, stock);
+        return (
+          <li key={p.id}>
+            <button
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent(stopEvent, { detail: p.id }));
+                document.getElementById('rota')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              {img ? (
+                <img src={img.src} alt="" loading="lazy" />
+              ) : (
+                <i>
+                  <MapPin size={22} strokeWidth={1.4} />
+                </i>
+              )}
+              <span>{placeName(p, l)}</span>
+            </button>
+          </li>
+        );
+      })}
+      {more > 0 && (
+        <li>
+          <a href="#rota" className="at-placemore">
+            <b>+{more}</b>
+            {tr ? 'durak daha' : 'more stops'}
+          </a>
+        </li>
+      )}
+    </ul>
+  );
+}
 function Trail({ log, l, cc, book, covers, stock }: Context) {
   const [a, change] = useState(0),
     [trip, pick] = useState(''),
@@ -189,8 +238,19 @@ function Trail({ log, l, cc, book, covers, stock }: Context) {
     trip === 'all' ||
     (!trip && extra && !!link && allStops.some((p) => p.id === link) && !suggested.some((p) => p.id === link));
   const overviewText = tr ? 'Tüm duraklar' : 'All stops';
+  const [ping, again] = useState(0);
   useEffect(() => {
     focus(new URLSearchParams(location.search).get('durak') || '');
+    // Seyir notlarındaki fotoğraflı kartlar durağı buradan açar.
+    const open = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (typeof id !== 'string') return;
+      pick('');
+      focus(id);
+      again((n) => n + 1);
+    };
+    window.addEventListener(stopEvent, open);
+    return () => window.removeEventListener(stopEvent, open);
   }, []);
   const route = useMemo(() => {
     if (overview) return allStops;
@@ -204,7 +264,7 @@ function Trail({ log, l, cc, book, covers, stock }: Context) {
           0,
         ),
       );
-  }, [link, route]);
+  }, [link, route, ping]);
   const active = Math.min(a, route.length - 1),
     pt = route[active];
   if (!pt) return null;
@@ -370,11 +430,11 @@ export default function Country(props: Context) {
             <h1>{c[l]}</h1>
             <p>
               {cities} {tr ? 'şehir' : cities === 1 ? 'city' : 'cities'} &nbsp; · &nbsp; {list.length - cities}{' '}
-              {tr ? 'yer' : 'places'}
+              {tr ? 'yer' : list.length - cities === 1 ? 'place' : 'places'}
               {frames.length > 0 && (
                 <>
                   {' '}
-                  &nbsp; · &nbsp; {frames.length} {tr ? 'fotoğraf' : 'photographs'}
+                  &nbsp; · &nbsp; {frames.length} {tr ? 'fotoğraf' : frames.length === 1 ? 'photograph' : 'photographs'}
                 </>
               )}
             </p>
@@ -441,7 +501,7 @@ export default function Country(props: Context) {
                   : 'Provisional photographs are excluded from the map until confirmed.'}
               </small>
             )}
-            {!ch.caption[l] && <p>{list.map((p) => placeName(p, l)).join(' · ')}</p>}
+            <PlaceCards {...props} list={list} ch={book[cc]} />
           </div>
         </div>
         {cc === 'KH' && ['web-9', 'web-11', 'web-13'].every((id) => frames.some((f) => f.id === id)) && (
