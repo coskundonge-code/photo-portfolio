@@ -26,7 +26,11 @@ try {
     await page.evaluate(() => document.fonts.ready);
   };
   const count = (s) => page.$$eval(s, (es) => es.length);
-  const home = () => visit('/?dil=tr', '.eg-surface canvas');
+  // Pins appear once the countries have lit up.
+  const home = async () => {
+    await visit('/?dil=tr', '.eg-surface canvas');
+    await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
+  };
   const tool = (label) => click('.eg-tools button[aria-label="' + label + '"]');
   const shot = async (name) => {
     if (process.env.EARTH_SHOTS)

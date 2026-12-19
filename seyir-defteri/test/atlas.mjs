@@ -75,7 +75,7 @@ try {
     'Fotoğraflar',
   ]);
   assert.deepEqual(
-    await page.$$eval('.at-geo .at-hit', (paths) => [...new Set(paths.map((e) => e.getAttribute('fill')))]),
+    await page.$$eval('.at-geo path.at-hit', (paths) => [...new Set(paths.map((e) => e.getAttribute('fill')))]),
     ['#d19a4a'],
   );
   assert.match(await text('.at-legend'), /Gezdim/);
@@ -108,8 +108,10 @@ try {
   await page.type('.at-finder input', 'Kyoto');
   await wait('.at-finder a[href*="japonya?durak=p84"]');
   assert.equal(await count('.at-finder a'), 1);
-  await page.click('.at-finder input', { clickCount: 3 });
-  await page.keyboard.press('Backspace');
+  await click('.at-finder button[aria-label="Kapat"]');
+  await click('.at-search');
+  await wait('.at-finder input');
+  assert.equal(await page.$eval('.at-finder input', (e) => e.value), '');
   await page.type('.at-finder input', 'Cappadocia');
   await wait('.at-finder a[href*="turkiye?durak=p14"]');
   await click('.at-finder button[aria-label="Kapat"]');
@@ -145,7 +147,7 @@ try {
   assert.match(page.url(), /#plan$/);
   assert.match(await text('#plan h3'), /Sıradaki yolculuklar/);
   assert.match(await text('.rp'), /Gidilmedik Ülkeler · 208/);
-  assert.match(await text('.jx-goal'), /Sonraki hedefim/);
+  assert.match(await page.$eval('.jx-goal', (e) => e.textContent), /Sonraki hedefim/);
   assert.equal(await count('.rp-routes li'), 12);
   await click('.rp-expand');
   const remaining = await page.$$eval('.rp-routes li', (es) => es.map((e) => e.dataset.cc));
@@ -162,18 +164,21 @@ try {
   assert.equal(await count('.rp-routes li'), 12);
   // Dünya Mirasları: gördüklerim, kıta kıta seçki, kaçırdıklarım ve sıradaki ülkeler.
   await click('[data-page=heritage]');
-  await wait('.hx-seen a[href="https://whc.unesco.org/en/list/668/"]');
+  await wait('.hx-seen > li');
   assert.match(page.url(), /#miras$/);
   assert.equal(await count('.hx-tiles [data-seen] a[href$="/668/"]'), 1);
   assert.equal(await count('.hx-tiles [data-seen] a[href$="/357/"]'), 1);
   assert.equal(await count('.hx-cont'), 6);
   assert.equal(await count('.hx-rich li'), 10);
+  assert.equal(await count('.hx-seen > li'), 15);
+  await click('.hx-more');
+  assert.equal(await count('.hx-seen a[href="https://whc.unesco.org/en/list/668/"]'), 1);
   assert.equal(
-    Number(await text('.hx-score b')),
+    Number(await text('.hx-score p b')),
     await page.$$eval('.hx-seen > li', (l) => l.length),
   );
   assert.match(await text('.hx-source'), /UNESCO[\s\S]*CC BY-SA 4\.0/);
-  await open('#karne', 'iframe[data-sd-atlas]');
+  await open('?dil=tr#karne', 'iframe[data-sd-atlas]');
   const details = await (await page.$('iframe')).contentFrame();
   await details.waitForSelector('#v-karne .kc');
   const old = await details.$eval('#v-karne', (el) => el.innerText);
@@ -181,7 +186,7 @@ try {
     assert.ok(old.includes(label), 'classic ' + label);
   assert.equal(await count('[data-page=edit]'), 0);
   assert.equal(await text('.sd-rail [aria-current=page]'), 'Gezdiğim Ülkeler');
-  await open('#harita', 'iframe[data-sd-atlas]');
+  await open('?dil=tr#harita', 'iframe[data-sd-atlas]');
   await details.waitForSelector('#v-harita:not([hidden]) #wmap path');
   // The two menus live outside the frame. Keep the entire world and zoom tools above the fold.
   for (const [width, height] of [
