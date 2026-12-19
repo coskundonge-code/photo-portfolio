@@ -1,8 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check, Landmark, Mountain, Trees, AlertTriangle, type LucideIcon } from 'lucide-react';
-import { Lang, Log, byCode, ccList, continent, href, placeName } from '@/lib/atlas/model';
+import { Lang, Log, byCode, ccList, continent, href, placeName, root } from '@/lib/atlas/model';
 import { flags } from '@/lib/atlas/journey';
-import { loadSites, picks, seenSites, siteLink, type Kind, type Sites } from '@/lib/atlas/heritage';
+import {
+  heritageMarks,
+  loadSites,
+  localHeritageKey,
+  markedSites,
+  noMarks,
+  picks,
+  siteLink,
+  type Kind,
+  type Marks,
+  type Sites,
+} from '@/lib/atlas/heritage';
 import counts from '@/lib/atlas/heritage-counts.json';
 import './report.css';
 import './heritage.css';
@@ -13,7 +24,19 @@ const twins: Record<number, number[]> = { 303: [355] };
 const firstPage = 15;
 
 /** Dünya Mirasları sekmesi: gördüğüm UNESCO alanları, kıta kıta mutlaka görülmesi gerekenler ve sıradaki ülkeler. */
-export default function Heritage({ log, l }: { log: Log; l: Lang }) {
+export default function Heritage({
+  log,
+  l,
+  marks = noMarks,
+  local,
+  owner,
+}: {
+  log: Log;
+  l: Lang;
+  marks?: Marks;
+  local?: boolean;
+  owner?: boolean;
+}) {
   const tr = l === 'tr',
     t = (a: string, b: string) => (tr ? a : b);
   const [data, set] = useState<Sites>();
@@ -30,7 +53,25 @@ export default function Heritage({ log, l }: { log: Log; l: Lang }) {
       live = false;
     };
   }, []);
-  const seen = useMemo(() => (data ? seenSites(log, data.list) : new Map()), [data, log]);
+  // Yerel atölyede düzeltmeler bu tarayıcıda durur; canlı sitede sunucudan gelir.
+  const [draft, setDraft] = useState<Marks>();
+  useEffect(() => {
+    if (!local) return;
+    const read = () => {
+      try {
+        const parsed = heritageMarks.safeParse(JSON.parse(localStorage.getItem(localHeritageKey) || '{}'));
+        setDraft(parsed.success ? parsed.data : noMarks);
+      } catch {
+        setDraft(noMarks);
+      }
+    };
+    read();
+    window.addEventListener('storage', read);
+    return () => window.removeEventListener('storage', read);
+  }, [local]);
+  const fixes = draft ?? marks;
+  const seen = useMemo(() => (data ? markedSites(log, data.list, fixes) : new Map()), [data, log, fixes]);
+  const editor = local ? root + '/atolye/miras' : owner ? '/admin/seyir-defteri/miras' : undefined;
   const kinds = {
     C: t('Kültürel', 'Cultural'),
     N: t('Doğal', 'Natural'),
@@ -95,6 +136,11 @@ export default function Heritage({ log, l }: { log: Log; l: Lang }) {
         <div>
           <p className="hx-kicker">UNESCO · {t('Dünya Mirası Listesi', 'World Heritage List')}</p>
           <h2 id="hx-title">{t('Dünya Mirasları', 'World Heritage')}</h2>
+          {editor && (
+            <a className="hx-edit" href={editor}>
+              {t('Gördüklerimi düzenle', 'Edit sites I have seen')} <ArrowUpRight size={15} />
+            </a>
+          )}
           <p className="hx-lead">
             {t(
               'Gezdiğim yerlerde gördüğüm miras alanları ve sırada bekleyenler.',
@@ -188,7 +234,7 @@ export default function Heritage({ log, l }: { log: Log; l: Lang }) {
           {mine.length ? (
             <ul className="hx-seen">
               {(everything ? mine : mine.slice(0, firstPage)).map((s) => {
-                const p = seen.get(s.id)!;
+                const p = seen.get(s.id);
                 const I = icons[s.kind];
                 return (
                   <li key={s.id}>
@@ -198,10 +244,16 @@ export default function Heritage({ log, l }: { log: Log; l: Lang }) {
                         {s.name} ↗
                       </a>
                       <small>
-                        <a href={href(p.cc) + '?durak=' + encodeURIComponent(p.id) + '#rota'}>
-                          {placeName(p, l)}
-                        </a>{' '}
-                        · {country(p.cc)}
+                        {p ? (
+                          <>
+                            <a href={href(p.cc) + '?durak=' + encodeURIComponent(p.id) + '#rota'}>
+                              {placeName(p, l)}
+                            </a>{' '}
+                            · {country(p.cc)}
+                          </>
+                        ) : (
+                          s.cc.map(country).join(' · ')
+                        )}
                         {s.danger && (
                           <em className="hx-danger">
                             {' '}

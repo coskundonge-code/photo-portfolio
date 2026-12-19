@@ -13,11 +13,11 @@ export const dynamic = 'force-dynamic';
 type Props = { params: { slug: string } };
 async function resolvePage(id: string) {
   if (!TRAVEL_LOG_ENABLED || !ATLAS_ENABLED) notFound();
-  const { book, log, local, plans } = await readAtlas();
+  const { book, log, local, plans, marks } = await readAtlas();
   // The local studio keeps new visits in the browser. Public routes still require a saved visit.
   const cc = (local ? Object.keys(byCode) : ccList(log)).find((c) => slug(c) === id);
   if (!cc && id !== 'atlas') notFound();
-  return { book, log, local, cc, plans };
+  return { book, log, local, cc, plans, marks };
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cc, book } = await resolvePage(params.slug);

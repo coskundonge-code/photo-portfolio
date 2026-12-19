@@ -5,6 +5,10 @@ import { change, publicChapter } from '@/lib/atlas/validation';
 import { PLAN_KEY, planChange, sharedPlans } from '@/lib/atlas/plans';
 import { initial, Log, stops } from '@/lib/atlas/model';
 import { chapterPoints } from '@/lib/atlas/checklist';
+import { HERITAGE_KEY, heritageChange } from '@/lib/atlas/heritage';
+
+// Ülke olmayan ayrılmış kayıtlar: seyahat planı ve miras düzeltmeleri.
+const reserved = new Set([PLAN_KEY, HERITAGE_KEY]);
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -16,22 +20,31 @@ export async function GET(req: Request) {
   const s = await sessionClient(req);
   if (s?.role !== 'admin') return send({ error: 'yetki' }, 403);
   const query = s.supabase.from('atlas_chapters').select('cc,content,rev,state');
-  const { data, error } = await (new URL(req.url).searchParams.has('plans')
+  const params = new URL(req.url).searchParams;
+  const { data, error } = await (params.has('plans')
     ? query.eq('state', 'draft').eq('cc', PLAN_KEY)
-    : query.in('state', ['draft', 'public']));
+    : params.has('miras')
+      ? query.eq('state', 'draft').eq('cc', HERITAGE_KEY)
+      : query.in('state', ['draft', 'public']));
   if (error) return send({ error: 'kurulum' }, 503);
   const drafts = data.filter((row) => row.state === 'draft');
   const planner = drafts.find((row) => row.cc === PLAN_KEY);
+  const heritage = drafts.find((row) => row.cc === HERITAGE_KEY);
   // The published story may reference photos or trip stops already removed from its draft.
   const publishedPoints = Object.fromEntries(
     data
-      .filter((row) => row.state === 'public' && row.cc !== PLAN_KEY)
+      .filter((row) => row.state === 'public' && !reserved.has(row.cc))
       .map((row) => [row.cc, chapterPoints(row.content)]),
   );
   return send({
-    rows: drafts.filter((row) => row.cc !== PLAN_KEY),
+    rows: drafts.filter((row) => !reserved.has(row.cc)),
     publishedPoints,
     planner: { entries: planner?.content?.entries ?? [], rev: planner?.rev ?? 0 },
+    heritage: {
+      seen: heritage?.content?.seen ?? [],
+      unseen: heritage?.content?.unseen ?? [],
+      rev: heritage?.rev ?? 0,
+    },
   });
 }
 
@@ -59,6 +72,26 @@ export async function PUT(req: Request) {
       base_revision: rev,
       working: { entries },
       released: { entries: sharedPlans(entries) },
+    });
+    if (error) return send({ error: 'kayit' }, 503);
+    return data === -1 ? send({ error: 'cakisma' }, 409) : send({ rev: data });
+  }
+  if (body && typeof body === 'object' && 'kind' in body && body.kind === 'heritage') {
+    const parsed = heritageChange.safeParse(body);
+    if (!parsed.success) return send({ error: 'bicim' }, 400);
+    const { default: sites } = await import('@/lib/atlas/heritage-sites.json');
+    const known = new Set((sites.sites as [number][]).map(([id]) => id));
+    const clean = (ids: number[]) => Array.from(new Set(ids)).sort((a, b) => a - b);
+    const seen = clean(parsed.data.seen),
+      unseen = clean(parsed.data.unseen);
+    if ([...seen, ...unseen].some((id) => !known.has(id)) || seen.some((id) => unseen.includes(id)))
+      return send({ error: 'alan' }, 400);
+    const marks = { seen, unseen };
+    const { data, error } = await s.supabase.rpc('save_atlas_chapter', {
+      country_code: HERITAGE_KEY,
+      base_revision: parsed.data.rev,
+      working: marks,
+      released: marks,
     });
     if (error) return send({ error: 'kayit' }, 503);
     return data === -1 ? send({ error: 'cakisma' }, 409) : send({ rev: data });

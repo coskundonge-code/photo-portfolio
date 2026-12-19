@@ -97,11 +97,27 @@ try {
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) select', (e) => e.value), 'JO');
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) .plan-share input', (e) => e.checked), false);
   assert.match(await p.$eval('.plan-row:nth-last-of-type(2) .plan-fields input', (e) => e.value), /Petra/);
+  // Dünya Mirasları: yanlış sayılanı kaldır, durağı olmayanı ekle; sekme hemen güncellenir.
+  await go('atolye/miras', '.hx-editor fieldset:not([disabled]) .hx-pick input[value="668"]');
+  await p.click('.hx-pick input[value="668"]');
+  await p.type('.hx-find input', 'Taj');
+  await wait('.hx-pick input[value="252"]');
+  await p.click('.hx-pick input[value="252"]');
+  assert.match(await p.$eval('.plan-editor footer strong', (e) => e.textContent), /1 eklenen · 1 kaldırılan/);
+  await p.click('.plan-editor footer button');
+  await p.waitForFunction(() =>
+    document.querySelector('.plan-editor output')?.textContent.includes('kaydedildi'),
+  );
+  await go('atlas?dil=tr#miras', '.hx-seen > li');
+  assert.equal(await p.$$eval('.hx-tiles [data-seen] a[href$="/668/"]', (x) => x.length), 0);
+  assert.equal(await p.$$eval('.hx-tiles [data-seen] a[href$="/252/"]', (x) => x.length), 1);
+  assert.equal(await p.$eval('.hx-edit', (a) => a.getAttribute('href')), '/seyir-defteri/atolye/miras');
+  assert.equal((await fetch(base + '/api/seyir-defteri/atlas?miras')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);
   assert.deepEqual(errors, []);
   assert.deepEqual(writes, []);
   console.log(
-    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, access control',
+    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, heritage fixes, access control',
   );
 } finally {
   await browser.close();
