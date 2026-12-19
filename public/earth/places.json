@@ -809,6 +809,14 @@
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "KH|Koh Kong": {
+  "id": "ceafa22ee9167080",
+  "dir": "places",
+  "file": "Kohkongbridge2007.jpg",
+  "author": "Tony Hobbs",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
  "KH|Siem Reap": {
   "id": "530fd3b46d36ab09",
   "dir": "places",
@@ -912,6 +920,22 @@
   "author": "Corto Maltese 1999",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "MM|Tangyan": {
+  "id": "5953edf14196c8f7",
+  "dir": "places",
+  "file": "%E1%81%BD%E1%80%BC%E1%82%83%E1%80%B8%E1%80%9C%E1%80%B0%E1%80%84%E1%80%BA_%E1%80%99%E1%82%81%E1%82%83%E1%82%87%E1%80%99%E1%80%AF%E1%81%BC%E1%80%AD_%E1%80%90%E1%81%A2%E1%80%84%E1%80%BA%E1%82%89%E1%80%9A%E1%81%A2%E1%81%BC%E1%80%BA%E1%80%B8_Mahamyatmuni_monastery_Tangyan.jpg",
+  "author": "Saosukgam",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "MM|Yangon": {
+  "id": "28b74d0dd2d7b0b2",
+  "dir": "places",
+  "file": "ShwedagonPagoda.jpg",
+  "author": "Jean-Marie Hullot",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
  },
  "MM|İnle Gölü": {
   "id": "ef6235de9393e726",
@@ -1041,6 +1065,14 @@
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
  },
+ "TH|Ko Samui": {
+  "id": "7c518ea8b58e6072",
+  "dir": "places",
+  "file": "Koh_Samui_Lipa_Noi2.jpg",
+  "author": "Manfred Werner",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "TH|Krabi": {
   "id": "9a9581140b6f1bb5",
   "dir": "places",
@@ -1097,6 +1129,22 @@
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "TR|Aydın": {
+  "id": "a60a7a545660f05c",
+  "dir": "places",
+  "file": "MonumentAyd%C4%B1n_(3).JPG",
+  "author": "CeeGee",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Balıkesir": {
+  "id": "69c2846244822a10",
+  "dir": "places",
+  "file": "Bal%C4%B1kesirSaatKulesi.jpg",
+  "author": "Hustle77",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "TR|Belek": {
   "id": "e2319a557b647be4",
   "dir": "places",
@@ -1105,6 +1153,14 @@
   "license": "CC BY-SA 2.0",
   "terms": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "TR|Bilecik": {
+  "id": "0d435d14ad372104",
+  "dir": "places",
+  "file": "Bilecik.jpg",
+  "author": "Samet Berber",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "TR|Bodrum": {
   "id": "3f80439001560268",
   "dir": "places",
@@ -1112,6 +1168,30 @@
   "author": "The 3B's",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Bolu": {
+  "id": "b8446c452c0c920b",
+  "dir": "places",
+  "file": "Bolu_Beyazit_Cami_7526.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Bursa": {
+  "id": "42e81a49c7bd2111",
+  "dir": "places",
+  "file": "Bursa_image.jpg",
+  "author": "Metuboy",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Denizli": {
+  "id": "4cf221bd3101f238",
+  "dir": "places",
+  "file": "Pamukale_Turkey_2013_4.jpg",
+  "author": "Karelj",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "TR|Edirne": {
   "id": "172f23828157c39d",
@@ -1129,6 +1209,22 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "TR|Eskişehir": {
+  "id": "1dc3f6a96cc42931",
+  "dir": "places",
+  "file": "Sazova_Park_2.jpg",
+  "author": "BSRF",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Gaziantep": {
+  "id": "cbe834c5644ab0cf",
+  "dir": "places",
+  "file": "AntepKale2_(cropped).jpg",
+  "author": "Klaus-Peter Simon",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "TR|Gelibolu Yarımadası": {
   "id": "9279b687982e2ce9",
   "dir": "places",
@@ -1137,6 +1233,30 @@
   "license": "CC BY-SA 2.0",
   "terms": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "TR|Giresun": {
+  "id": "59bbd8d0ae581be3",
+  "dir": "places",
+  "file": "Giresun_Kalesinden_Giresun-Do%C4%9Fu_Taraf%C4%B1.jpg",
+  "author": "Mkadioglu2020",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Gümüşhane": {
+  "id": "25ccee299e129bbd",
+  "dir": "places",
+  "file": "G%C3%BCm%C3%BC%C5%9Fhane_Genel.JPG",
+  "author": "Ghanevalilik",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Hatay": {
+  "id": "b972bf80c991e0b3",
+  "dir": "places",
+  "file": "Antakya_Views_from_hill_at_SE_in_1990%27s_05.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "TR|Kapadokya": {
   "id": "c015d3bd63f8e1bb",
   "dir": "stops/img",
@@ -1144,6 +1264,38 @@
   "author": "Arian Zwegers from Brussels, Belgium",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Karabük": {
+  "id": "c3504d2cbaf22ad2",
+  "dir": "places",
+  "file": "Karab%C3%BCk_view_8028.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Kars": {
+  "id": "b1482ca142b90f2d",
+  "dir": "places",
+  "file": "Holy_Apostles_Church_of_Kars_001.jpg",
+  "author": "Ben Men Lyun",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Kastamonu": {
+  "id": "fffe8cd91ba4a465",
+  "dir": "places",
+  "file": "Kastamonu1.jpg",
+  "author": "Bertramz",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Kayseri": {
+  "id": "c75049eba4b7994e",
+  "dir": "places",
+  "file": "Mount_Erciyes_(Argaeus),_Turkey_(31870998063).jpg",
+  "author": "Carole Raddato from FRANKFURT, Germany",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "TR|Konya": {
   "id": "f5637ef11423fe7f",
@@ -1169,6 +1321,14 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "TR|Nevşehir": {
+  "id": "c015d3bd63f8e1bb",
+  "dir": "stops/img",
+  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+  "author": "Arian Zwegers from Brussels, Belgium",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
  "TR|Pamukkale": {
   "id": "777d72e20fdffec0",
   "dir": "places",
@@ -1192,6 +1352,14 @@
   "author": "Francesco Bini",
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Çanakkale": {
+  "id": "b44f848df16bdb02",
+  "dir": "places",
+  "file": "Havadan_cnk.jpg",
+  "author": "Myamya",
+  "license": "Public domain",
+  "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
  },
  "TR|İstanbul": {
   "id": "f7bf6d5b5c740a59",
@@ -1321,22 +1489,6 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
- "XN|Lefkoşa": {
-  "id": "77c5dd12255f46bf",
-  "dir": "places",
-  "file": "Nicosia_Buyuk_Han_02.jpg",
-  "author": "MatthiasKabel",
-  "license": "CC BY-SA 3.0",
-  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
- },
- "TR|Nevşehir": {
-  "id": "c015d3bd63f8e1bb",
-  "dir": "stops/img",
-  "file": "Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
-  "author": "Arian Zwegers from Brussels, Belgium",
-  "license": "CC BY 2.0",
-  "terms": "https://creativecommons.org/licenses/by/2.0"
- },
  "XN|Girne": {
   "id": "ad56f26eb54c9d3e",
   "dir": "stops/img",
@@ -1344,5 +1496,13 @@
   "author": "Xenophon",
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "XN|Lefkoşa": {
+  "id": "77c5dd12255f46bf",
+  "dir": "places",
+  "file": "Nicosia_Buyuk_Han_02.jpg",
+  "author": "MatthiasKabel",
+  "license": "CC BY-SA 3.0",
+  "terms": "http://creativecommons.org/licenses/by-sa/3.0/"
  }
 }
