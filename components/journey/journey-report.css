@@ -1,6 +1,5 @@
 /* ---------- Seyahatname: rapor kartları ---------- */
 .jx {
-  --mint: var(--cd-gold);
   --navy: var(--cd-night);
   --lav: var(--cd-mat);
   --sky: var(--cd-v4);
@@ -73,132 +72,9 @@
   background: linear-gradient(90deg, var(--cd-v3), var(--sky));
 }
 
-/* Özet: açılış kartının aynısı, sayfa içinde */
-.jx-hero {
-  grid-column: 1 / span 8;
-  grid-row: span 2;
-  color: #fff;
-  background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, #383838 0%, transparent 70%),
-    linear-gradient(180deg, #161616 0%, #2a2a2a 62%, #3d3d3d 100%);
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
-.jx-kicker {
-  margin: 0;
-  color: var(--mint);
-  font: 700 11.5px/1.3 'DM Sans', sans-serif;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.jx-hero-head {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2.4vw, 22px);
-}
-.jx-big {
-  color: var(--mint);
-  font: 500 clamp(84px, 11vw, 140px) / 0.8 var(--cd-ser);
-  letter-spacing: -0.045em;
-}
-.jx-hero-head strong {
-  display: block;
-  font: 500 clamp(28px, 3.6vw, 46px) / 1 var(--cd-ser);
-}
-.jx-hero-head span {
-  display: block;
-  margin-top: 6px;
-  color: #ffffffb8;
-  font-size: clamp(14px, 1.5vw, 18px);
-}
-.jx-hero-head em {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--mint);
-}
-.jx .jx-map {
-  max-height: none;
-  min-height: 0;
-}
-.jx-hero-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.jx-hero-foot dl {
-  display: flex;
-  gap: clamp(20px, 3vw, 38px);
-  margin: 0;
-}
-.jx-hero-foot dl div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.jx-hero-foot dd {
-  margin: 0;
-  font: 500 clamp(24px, 2.6vw, 34px) / 1 var(--cd-ser);
-}
-.jx-hero-foot dt {
-  margin-top: 3px;
-  color: #ffffffa6;
-  font: 700 10px/1 'DM Sans', sans-serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.jx-share {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 0;
-  color: var(--navy);
-  background: var(--mint);
-  font: 700 15px/1 'DM Sans', sans-serif;
-  cursor: pointer;
-}
-.jx-share:hover {
-  background: #f7dcb0;
-}
-.jx-share:focus-visible,
-.jx-card :is(a, button):focus-visible {
-  outline: 2px solid var(--cd-v3);
-  outline-offset: 3px;
-}
-.jx-hero .jx-share:focus-visible {
-  outline-color: var(--mint);
-}
-.jx-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: #ffffffc4;
-  font-size: 12.5px;
-}
-.jx-legend li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.jx-legend i {
-  width: 20px;
-  height: 8px;
-  border-radius: 0;
-}
-.jx-legend b {
-  color: #fff;
-}
-
 /* Gezgin tipi */
 .jx-type {
-  grid-column: 9 / span 4;
+  grid-column: span 6;
   background: var(--lav);
   color: #1e1e1e;
 }
@@ -231,7 +107,7 @@
 
 /* Dünya ve ben: halkalar */
 .jx-world {
-  grid-column: 9 / span 4;
+  grid-column: span 6;
 }
 .jx-rings {
   display: grid;
@@ -273,10 +149,12 @@
 }
 
 /* Hedef, kilometre, harfler */
-.jx-goal,
+.jx-goal {
+  grid-column: span 4;
+}
 .jx-km,
 .jx-abc {
-  grid-column: span 4;
+  grid-column: span 6;
 }
 .jx-goal-num {
   margin: 0;
@@ -589,10 +467,6 @@
   .jx-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jx-hero {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
   .jx-type,
   .jx-world,
   .jx-goal,
@@ -622,19 +496,8 @@
     width: 34px;
     height: 34px;
   }
-  .jx-share {
-    width: 100%;
-    justify-content: center;
-  }
   .jx-near-list li:nth-child(n + 9) {
     display: none;
-  }
-  .jx-legend {
-    gap: 6px 12px;
-    font-size: 12px;
-  }
-  .jx-legend i {
-    width: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

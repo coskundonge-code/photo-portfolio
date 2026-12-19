@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { Share2 } from 'lucide-react';
 import { travelStats } from '@/lib/atlas/statistics';
 import {
   alphabet,
@@ -8,19 +7,14 @@ import {
   flags,
   initials,
   journey,
-  levelNames,
   nextGoal,
-  percentOf,
   possessive,
   roundTrips,
-  SHADES,
   travellerType,
 } from '@/lib/atlas/journey';
 import { byCode, ccList, href, Lang, Log } from '@/lib/atlas/model';
 import type { PublicPlan } from '@/lib/atlas/plans';
-import WorldShade, { useWorld } from './WorldShade';
 import CountryCloseup from './CountryCloseup';
-import ShareDialog from './ShareDialog';
 import './journey-report.css';
 
 const EARTH = 40075,
@@ -49,13 +43,7 @@ const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };
 
-export default function JourneyReport({ log, l, plans = [] }: { log: Log; l: Lang; plans?: PublicPlan[] }) {
-  const tr = l === 'tr',
-    t = (a: string, b: string) => (tr ? a : b);
-  const j = useMemo(() => journey(log), [log]);
-  const o = useMemo(() => travelStats(log), [log]);
-  const world = useWorld();
-  const [sharing, share] = useState(false);
+function useFlags() {
   const [flagSet, setFlags] = useState<Record<string, string>>({});
   useEffect(() => {
     let live = true;
@@ -64,16 +52,34 @@ export default function JourneyReport({ log, l, plans = [] }: { log: Log; l: Lan
       live = false;
     };
   }, []);
-  if (!j.countries) return null;
+  return (cc: string) =>
+    flagSet[cc] ? (
+      <img className="jx-flag" src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSet[cc])} alt="" />
+    ) : (
+      <span className="jx-flag jx-flag-empty">{cc}</span>
+    );
+}
 
+function format(l: Lang) {
   const fmt = (n: number, d = 0) => n.toLocaleString(l, { maximumFractionDigits: d, minimumFractionDigits: 0 });
   const pct = (n: number, d: number) => {
     const v = d ? (100 * n) / d : 0;
     const s = fmt(v > 0 && v < 10 ? Math.round(v * 10) / 10 : Math.round(v), 1);
-    return tr ? '%' + s : s + '%';
+    return l === 'tr' ? '%' + s : s + '%';
   };
+  return { fmt, pct };
+}
+
+/** Gezdiğim Ülkeler sekmesindeki eğlenceli kartlar: gezgin tipi, dünyadaki payım, kilometreler, harfler, ülkeler yakından. */
+export default function JourneyReport({ log, l }: { log: Log; l: Lang }) {
+  const tr = l === 'tr',
+    t = (a: string, b: string) => (tr ? a : b);
+  const j = useMemo(() => journey(log), [log]);
+  const o = useMemo(() => travelStats(log), [log]);
+  if (!j.countries) return null;
+
+  const { fmt, pct } = format(l);
   const type = travellerType(j.continents.length, l);
-  const names = levelNames(l);
   const km = roundTrips(log);
   const span = (hours: number) => {
     const day = hours / 24;
@@ -88,99 +94,16 @@ export default function JourneyReport({ log, l, plans = [] }: { log: Log; l: Lan
     [t('Bisikletle', 'By bike'), 20],
     [t('Yürüyerek', 'On foot'), 5],
   ];
-  const goal = nextGoal(j.countries);
   const letters = alphabet(l);
   const have = initials(log, l);
   const got = letters.filter((x) => have.has(x)).length;
-  const levelCount = (k: number) => Object.values(j.levels).filter((v) => v === k).length;
-  const neighbours = o.nb.slice(0, 12);
-  // Hedefe giden yol: önce paylaşılan planlar, sonra gittiğim ülkelere en çok komşu olanlar.
-  const seen = new Set(ccList(log));
-  const candidates: { cc: string; note: string }[] = [];
-  for (const p of plans) {
-    if (seen.has(p.cc) || candidates.some((c) => c.cc === p.cc) || !byCode[p.cc]) continue;
-    const [y, m] = (p.month || '').split('-').map(Number);
-    const when = y && m ? `${MONTHS[l][m - 1]} ${y}` : '';
-    candidates.push({ cc: p.cc, note: t('Planlı', 'Planned') + (when ? ' · ' + when : '') });
-  }
-  for (const [cc, k] of o.nb) {
-    if (candidates.length >= 3) break;
-    if (candidates.some((c) => c.cc === cc)) continue;
-    candidates.push({
-      cc,
-      note: tr ? `Gittiğim ${k} ülkeye komşu` : `Borders ${k} countr${k === 1 ? 'y' : 'ies'} I visited`,
-    });
-  }
-  const flagImg = (cc: string) =>
-    flagSet[cc] ? (
-      <img className="jx-flag" src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSet[cc])} alt="" />
-    ) : (
-      <span className="jx-flag jx-flag-empty">{cc}</span>
-    );
 
   return (
     <section className="jx" aria-labelledby="jx-title">
       <h3 id="jx-title" className="jx-title">
-        {t('Seyahat raporum', 'My travel report')}
+        {t('Rakamlarla', 'By the numbers')}
       </h3>
       <div className="jx-grid">
-        <article className="jx-card jx-hero">
-          <p className="jx-kicker">{t('Bugüne kadar', 'So far')}</p>
-          <div className="jx-hero-head">
-            <b className="jx-big">{j.countries}</b>
-            <div>
-              <strong>{t('ülke', j.countries === 1 ? 'country' : 'countries')}</strong>
-              <span>
-                {tr ? (
-                  <>
-                    Dünyadaki ülkelerin <em>{percentOf(j.share, l)}</em>
-                  </>
-                ) : (
-                  <>
-                    <em>{percentOf(j.share, l)}</em> of the world’s countries
-                  </>
-                )}
-              </span>
-            </div>
-          </div>
-          <WorldShade
-            world={world}
-            order={j.order}
-            levels={j.levels}
-            shown={j.order.length}
-            label={t('Gittiğim ülkeler haritada', 'Countries I have visited on the map')}
-            className="jx-map"
-          />
-          <div className="jx-hero-foot">
-            <dl>
-              <div>
-                <dt>{t('Şehir', 'Cities')}</dt>
-                <dd>{j.cities}</dd>
-              </div>
-              <div>
-                <dt>{t('Yer', 'Places')}</dt>
-                <dd>{j.places}</dd>
-              </div>
-              <div>
-                <dt>{t('Kıta', 'Continents')}</dt>
-                <dd>{j.continents.length}</dd>
-              </div>
-            </dl>
-            <button className="jx-share" onClick={() => share(true)}>
-              <Share2 size={17} />
-              {t('Görsel olarak paylaş', 'Share as image')}
-            </button>
-          </div>
-          <ul className="jx-legend" aria-label={t('Renklerin anlamı', 'Colour key')}>
-            {names.map((n, k) => (
-              <li key={n}>
-                <i style={{ background: SHADES[k + 1] }} />
-                {n} <b>{levelCount(k + 1)}</b>
-              </li>
-            ))}
-          </ul>
-        </article>
-
         <article className="jx-card jx-type">
           <p className="jx-label">{t('Gezgin tipim', 'My traveller type')}</p>
           <h4>{type.title}</h4>
@@ -199,39 +122,6 @@ export default function JourneyReport({ log, l, plans = [] }: { log: Log; l: Lan
             <Ring value={o.area / (o.areaAll || 1)} label={pct(o.area, o.areaAll)} sub={t('kara yüzölçümü', 'land area')} />
             <Ring value={o.pop / (o.popAll || 1)} label={pct(o.pop, o.popAll)} sub={t('dünya nüfusu', 'world population')} />
           </div>
-        </article>
-
-        <article className="jx-card jx-goal">
-          <p className="jx-label">{t('Sonraki hedefim', 'My next goal')}</p>
-          <p className="jx-goal-num">
-            <b>{goal}</b> {t('ülke', 'countries')}
-          </p>
-          <div className="jx-bar" aria-hidden>
-            <span style={{ width: `${Math.round((100 * j.countries) / goal)}%` }} />
-          </div>
-          <p className="jx-muted">
-            {tr
-              ? `${goal - j.countries} ülke kaldı · şu an ${j.countries}`
-              : `${goal - j.countries} to go · now ${j.countries}`}
-          </p>
-          {candidates.length > 0 && (
-            <>
-              <p className="jx-label jx-sub">{t('Sıradaki adaylar', 'Next candidates')}</p>
-              <ul className="jx-cands">
-                {candidates.slice(0, 3).map(({ cc, note }) => (
-                  <li key={cc}>
-                    <a href={href(cc)}>
-                      {flagImg(cc)}
-                      <span>
-                        <b>{byCode[cc][l]}</b>
-                        <small>{note}</small>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
         </article>
 
         <article className="jx-card jx-km">
@@ -288,30 +178,94 @@ export default function JourneyReport({ log, l, plans = [] }: { log: Log; l: Lan
           </ol>
         </article>
 
-        {neighbours.length > 0 && (
-          <article className="jx-card jx-near">
-            <p className="jx-label">{t('Sınırın öte yanı', 'Just across the border')}</p>
-            <p className="jx-muted">
-              {tr
-                ? `Gittiğim ülkelere sınırı olan ama henüz görmediğim ${o.nb.length} ülke`
-                : `${o.nb.length} countries next to ones I have visited, still waiting`}
-            </p>
-            <ul className="jx-near-list">
-              {neighbours.map(([cc]) => (
-                <li key={cc}>
-                  <a href={href(cc)}>
-                    {flagImg(cc)}
-                    {byCode[cc]?.[l] || cc}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-        )}
-
         <CountryCloseup log={log} l={l} j={j} />
       </div>
-      <ShareDialog log={log} l={l} open={sharing} onClose={() => share(false)} />
     </section>
+  );
+}
+
+/** Seyahat Planı sekmesi: sıradaki ülke sayısı hedefi ve oraya götürecek adaylar. */
+export function NextGoal({ log, l, plans = [] }: { log: Log; l: Lang; plans?: PublicPlan[] }) {
+  const tr = l === 'tr',
+    t = (a: string, b: string) => (tr ? a : b);
+  const o = useMemo(() => travelStats(log), [log]);
+  const flag = useFlags();
+  const n = o.n;
+  const goal = nextGoal(n);
+  // Hedefe giden yol: önce paylaşılan planlar, sonra gittiğim ülkelere en çok komşu olanlar.
+  const seen = new Set(ccList(log));
+  const candidates: { cc: string; note: string }[] = [];
+  for (const p of plans) {
+    if (seen.has(p.cc) || candidates.some((c) => c.cc === p.cc) || !byCode[p.cc]) continue;
+    const [y, m] = (p.month || '').split('-').map(Number);
+    const when = y && m ? `${MONTHS[l][m - 1]} ${y}` : '';
+    candidates.push({ cc: p.cc, note: t('Planlı', 'Planned') + (when ? ' · ' + when : '') });
+  }
+  for (const [cc, k] of o.nb) {
+    if (candidates.length >= 3) break;
+    if (candidates.some((c) => c.cc === cc)) continue;
+    candidates.push({
+      cc,
+      note: tr ? `Gittiğim ${k} ülkeye komşu` : `Borders ${k} countr${k === 1 ? 'y' : 'ies'} I visited`,
+    });
+  }
+  return (
+    <article className="jx-card jx-goal">
+      <p className="jx-label">{t('Sonraki hedefim', 'My next goal')}</p>
+      <p className="jx-goal-num">
+        <b>{goal}</b> {t('ülke', 'countries')}
+      </p>
+      <div className="jx-bar" aria-hidden>
+        <span style={{ width: `${Math.round((100 * n) / goal)}%` }} />
+      </div>
+      <p className="jx-muted">{tr ? `${goal - n} ülke kaldı · şu an ${n}` : `${goal - n} to go · now ${n}`}</p>
+      {candidates.length > 0 && (
+        <>
+          <p className="jx-label jx-sub">{t('Sıradaki adaylar', 'Next candidates')}</p>
+          <ul className="jx-cands">
+            {candidates.slice(0, 3).map(({ cc, note }) => (
+              <li key={cc}>
+                <a href={href(cc)}>
+                  {flag(cc)}
+                  <span>
+                    <b>{byCode[cc][l]}</b>
+                    <small>{note}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </article>
+  );
+}
+
+/** Gittiğim ülkelere sınırı olan ama henüz görmediğim ülkeler. */
+export function Neighbours({ log, l }: { log: Log; l: Lang }) {
+  const tr = l === 'tr';
+  const o = useMemo(() => travelStats(log), [log]);
+  const flag = useFlags();
+  const list = o.nb.slice(0, 12);
+  if (!list.length) return null;
+  return (
+    <article className="jx-card jx-near">
+      <p className="jx-label">{tr ? 'Sınırın öte yanı' : 'Just across the border'}</p>
+      <p className="jx-muted">
+        {tr
+          ? `Gittiğim ülkelere sınırı olan ama henüz görmediğim ${o.nb.length} ülke`
+          : `${o.nb.length} countries next to ones I have visited, still waiting`}
+      </p>
+      <ul className="jx-near-list">
+        {list.map(([cc]) => (
+          <li key={cc}>
+            <a href={href(cc)}>
+              {flag(cc)}
+              {byCode[cc]?.[l] || cc}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }

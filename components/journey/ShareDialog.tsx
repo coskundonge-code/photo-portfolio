@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Link2, Share2, X } from 'lucide-react';
 import { Lang, Log, byCode } from '@/lib/atlas/model';
-import { MINT, SHADES, journey, percentOf, type Journey } from '@/lib/atlas/journey';
+import { LAND, MINT, VISITED, journey, percentOf, type Journey } from '@/lib/atlas/journey';
 import { MAP_H, MAP_W, smallDots, useWorld, type World } from './WorldShade';
 import './journey.css';
 
@@ -29,10 +29,10 @@ function drawMap(g: Pen, w: World, j: Journey, x: number, y: number, width: numb
   g.lineJoin = 'round';
   g.strokeStyle = '#0b0b0b';
   g.lineWidth = 1.15 / s;
+  const seen = new Set(j.order);
   for (const shape of w.shapes) {
     const p = new Path2D(shape.d);
-    const lv = j.levels[shape.cc];
-    g.fillStyle = lv ? SHADES[lv] : SHADES[0];
+    g.fillStyle = seen.has(shape.cc) ? VISITED : LAND;
     g.fill(p);
     g.stroke(p);
   }
@@ -40,7 +40,7 @@ function drawMap(g: Pen, w: World, j: Journey, x: number, y: number, width: numb
   for (const d of smallDots(w, j.order)) {
     g.beginPath();
     g.arc(d.x, d.y, 6, 0, Math.PI * 2);
-    g.fillStyle = SHADES[j.levels[d.cc] || 1];
+    g.fillStyle = VISITED;
     g.fill();
     g.stroke();
   }

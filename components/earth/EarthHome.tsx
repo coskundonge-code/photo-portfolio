@@ -10,14 +10,12 @@ import {
   Info,
   X,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/language';
 import { atlas, root, ccList, cover, Log, Book, byCode, norm, placeName, world, localVisitPreview } from '@/lib/atlas/model';
 import { ATLAS_ENABLED } from '@/lib/features';
 import Globe, { destination } from './Globe';
-import Intro from '@/components/journey/Intro';
-import ShareDialog from '@/components/journey/ShareDialog';
+import { journey } from '@/lib/atlas/journey';
 import './earth.css';
 
 type PhotoCredit = { author: string; file: string; terms: string; license: string };
@@ -76,19 +74,49 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const [visits, setVisits] = useState<Log>();
   if (local && visits) log = visits;
   const [q, type] = useState('');
-  // Açılış kartı oturumdaki ilk ziyarette gelir (Intro karar verir); küre arkada hazır bekler.
-  const [intro, showIntro] = useState(true);
-  const [replay, setReplay] = useState(0);
-  const [sharing, share] = useState(false);
+  // Açılış animasyonu kürenin kendisinde oynar: sayılar artarken gezdiğim ülkeler evden uzağa doğru sırayla boyanır,
+  // kapak fotoğrafları en sonda belirir. Her açılışta aynı; ayrı bir kart ya da "Özet" düğmesi yok.
+  const [p, setP] = useState(0);
+  const [phase, setPhase] = useState<'wait' | 'run' | 'done'>('wait');
   const search = useRef<HTMLDialogElement>(null),
     credits = useRef<HTMLDialogElement>(null);
   const l = useLanguage((s) => s.language),
     tr = l === 'tr';
   const t = (a: string, b: string) => (tr ? a : b);
   const codes = useMemo(() => ccList(log), [log]);
+  const order = useMemo(() => journey(log).order, [log]);
   const continents = new Set(codes.map((c) => byCode[c].k)).size;
   const cities = log.places.filter((p) => p.k === 'c').length;
-  const stats = ATLAS_ENABLED ? atlas + '#stats' : root + '#karne';
+  const e = 1 - (1 - p) ** 3;
+  const count = (n: number) => Math.round(e * n);
+  const shown = count(order.length);
+  const lit = useMemo(() => (p < 1 ? new Set(order.slice(0, shown)) : undefined), [p < 1, order, shown]);
+  const start = useCallback(() => setPhase((s) => (s === 'wait' ? 'run' : s)), []);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setP(1);
+      setPhase('done');
+      return;
+    }
+    // Küre yavaş gelirse animasyon onu beklemeden başlar.
+    const id = window.setTimeout(start, 2500);
+    return () => clearTimeout(id);
+  }, [start]);
+  useEffect(() => {
+    if (phase !== 'run') return;
+    let raf = 0;
+    const begin = performance.now() + 350,
+      span = 3600;
+    const step = (now: number) => {
+      const x = Math.min(1, Math.max(0, (now - begin) / span));
+      setP(x);
+      if (x < 1) raf = requestAnimationFrame(step);
+      else setPhase('done');
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [phase]);
+  const stats = ATLAS_ENABLED ? atlas : root + '#karne';
   useEffect(() => {
     const preferred = new URLSearchParams(location.search).get('dil');
     if (preferred === 'tr' || preferred === 'en') useLanguage.getState().setLanguage(preferred);
@@ -109,7 +137,6 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [local, covers]);
-  const closeIntro = useCallback(() => showIntro(false), []);
   const query = norm(q.trim());
   const hits = useMemo(() => {
     const countries = world
@@ -134,17 +161,17 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
     return [...countries, ...places];
   }, [query, codes, log, l]);
   const totals = (
-    <Link href={stats} className="eg-stats">
-      <span>
-        <b>{continents}</b>
+    <Link href={stats} className="eg-stats" data-phase={phase} aria-label={t(`${continents} kıta, ${codes.length} ülke, ${cities} şehir`, `${continents} continents, ${codes.length} countries, ${cities} cities`)}>
+      <span aria-hidden="true">
+        <b>{count(continents)}</b>
         <small>{t('Kıta', 'Continents')}</small>
       </span>
-      <span className="eg-countries">
-        <b>{codes.length}</b>
+      <span className="eg-countries" aria-hidden="true">
+        <b>{count(codes.length)}</b>
         <small>{t('Ülke', 'Countries')}</small>
       </span>
-      <span>
-        <b>{cities}</b>
+      <span aria-hidden="true">
+        <b>{count(cities)}</b>
         <small>{t('Şehir', 'Cities')}</small>
       </span>
     </Link>
@@ -152,7 +179,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   return (
     <main className={'eg' + (full ? ' eg-full' : '')} lang={l}>
       <div className="eg-stars" aria-hidden="true" />
-      <Globe log={log} covers={preview} l={l} full={full} toggle={() => expand(!full)} />
+      <Globe log={log} covers={preview} l={l} full={full} toggle={() => expand(!full)} lit={lit} onReady={start} />
       {full ? (
         totals
       ) : (
@@ -177,31 +204,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
             {t('Ülke, şehir veya yer ara', 'Find a country, city or place')}
             <ArrowUpRight size={17} />
           </button>
-          {/* Yolculuklar, Seyahatname ve ayrıntılı harita üst menüdeki Seyahatler sekmesinde; açılışta yalnız özet kalır. */}
-          <div className="eg-jump">
-            <button
-              className="eg-summary"
-              onClick={() => {
-                setReplay((n) => n + 1);
-                showIntro(true);
-              }}
-            >
-              <Sparkles size={17} />
-              {t('Özet', 'Summary')}
-            </button>
-          </div>
         </section>
       )}
-      <Intro
-        log={log}
-        l={l}
-        open={intro}
-        replay={replay}
-        report={stats}
-        onClose={closeIntro}
-        onShare={() => share(true)}
-      />
-      <ShareDialog log={log} l={l} open={sharing} onClose={() => share(false)} />
       <div className="eg-base">
         <div className="eg-hint">
           <Move size={15} />
@@ -295,7 +299,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
           {ATLAS_ENABLED && (
             <p>
               <Link href={atlas}>
-                {t('Fotoğraf atlası ve zaman çizelgesi', 'Photo atlas and timeline')} ↗
+                {t('Seyahatler', 'Travels')} ↗
               </Link>
             </p>
           )}

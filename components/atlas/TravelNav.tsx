@@ -2,21 +2,32 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Compass, Map, Route, Camera, BarChart3, LockKeyhole } from 'lucide-react';
+import { Globe2, Camera, Landmark, CalendarDays, Pencil } from 'lucide-react';
 import { atlas, root, Lang } from '@/lib/atlas/model';
 import './travel-nav.css';
 
-export const groups = ['trips', 'countries', 'album', 'stats'] as const;
-type Page = (typeof groups)[number] | 'map' | 'plans';
-type Item = [Page, string, string, string, typeof Compass];
+// Seyahatler dört sekmedir. Sıra ve adres parçası (#) burada tanımlanır; Atlas sekme numarasını buradan okur.
+export const groups = ['countries', 'album', 'heritage', 'plan'] as const;
+export const hashes = ['', '#album', '#miras', '#plan'] as const;
+type Page = (typeof groups)[number] | 'edit';
+type Item = [Page, string, string, string, typeof Globe2];
 const links: Item[] = [
-  ['trips', 'Keşfet', 'Explore', atlas, Compass],
-  ['map', 'Haritam', 'My map', root + '#harita', Map],
-  ['countries', 'Yolculuklar', 'Journeys', atlas + '#countries', Route],
+  ['countries', 'Gezdiğim Ülkeler', 'Countries', atlas, Globe2],
   ['album', 'Fotoğraflar', 'Photographs', atlas + '#album', Camera],
-  ['stats', 'Seyahatname', 'Travelogue', atlas + '#stats', BarChart3],
-  ['plans', 'Planlarım', 'My plans', root + '#planlar', LockKeyhole],
+  ['heritage', 'Dünya Mirasları', 'World Heritage', atlas + '#miras', Landmark],
+  ['plan', 'Seyahat Planı', 'Travel plan', atlas + '#plan', CalendarDays],
+  // Yalnız sahibi görür: ülkeleri işaretlediği klasik harita.
+  ['edit', 'Düzenle', 'Edit', root + '#harita', Pencil],
 ];
+
+/** Eski adresler (#stats, #countries, #gidilmedik …) yeni sekmelere gider. */
+export function tabOf(hash: string) {
+  const i = hashes.findIndex((h, k) => k > 0 && h === hash);
+  if (i > 0) return i;
+  if (hash === '#gidilmedik') return 3;
+  return 0;
+}
+
 export function useOwnerMenu() {
   const [owner, set] = useState(false);
   useEffect(() => {
@@ -45,7 +56,7 @@ export function TravelNav({
   children,
   jump,
 }: {
-  active: Page;
+  active?: Page;
   owner: boolean;
   l: Lang;
   children?: ReactNode;
@@ -54,10 +65,10 @@ export function TravelNav({
   const tr = l === 'tr';
   const here = usePathname();
   return (
-    <nav aria-label={tr ? 'Seyir Defteri' : 'Travel Log'} className="sd-rail" lang={l}>
+    <nav aria-label={tr ? 'Seyahatler' : 'Travels'} className="sd-rail" lang={l}>
       <div className="sd-inner">
         {links
-          .filter(([page]) => page !== 'plans' || owner)
+          .filter(([page]) => page !== 'edit' || owner)
           .map(([page, t, en, url, Icon]) => {
             const index = groups.findIndex((k) => k === page);
             // Başka sayfaya giden sekme yerinde geçer (sayfa baştan yüklenmez). Aynı sayfadaki # geçişleri

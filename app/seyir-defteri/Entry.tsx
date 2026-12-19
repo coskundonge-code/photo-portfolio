@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { List, Globe2, BarChart3 } from 'lucide-react';
+import { List, Globe2 } from 'lucide-react';
 import { TravelNav, useOwnerMenu } from '@/components/atlas/TravelNav';
 import { world, href, atlas } from '@/lib/atlas/model';
 import { useLanguage } from '@/lib/language';
@@ -30,11 +30,11 @@ export default function Entry({ local = false }: { local?: boolean }) {
     );
   const report = section === '#karne',
     list = section === '#ulkeler';
-  const Icon = report ? BarChart3 : list ? Globe2 : List;
+  const Icon = report || list ? Globe2 : List;
   const text = report
     ? tr
-      ? 'Seyahatname’ye dön'
-      : 'Back to Travelogue'
+      ? 'Gezdiğim Ülkeler’e dön'
+      : 'Back to my countries'
     : list
       ? tr
         ? 'Dünya haritası'
@@ -42,16 +42,21 @@ export default function Entry({ local = false }: { local?: boolean }) {
       : tr
         ? 'Ülke listesi'
         : 'Country list';
+  // Klasik harita sahibinin düzenleme ekranıdır; ziyaretçi buraya yalnız eski bağlantılarla ya da bir ülkenin bölge
+  // haritasından gelir. Sekme çubuğu yine dört sekmeyi gösterir.
+  const active = report
+    ? 'countries'
+    : section === '#album'
+      ? 'album'
+      : section === '#planlar'
+        ? 'plan'
+        : owner
+          ? 'edit'
+          : undefined;
   return (
     <div className="sd-classic">
-      <TravelNav
-        l={l}
-        owner={owner}
-        active={
-          report ? 'stats' : section === '#planlar' && owner ? 'plans' : section === '#album' ? 'album' : 'map'
-        }
-      >
-        <a href={report ? atlas + '#stats' : list ? '#harita' : '#ulkeler'} aria-label={text} title={text}>
+      <TravelNav l={l} owner={owner} active={active}>
+        <a href={report ? atlas : list ? '#harita' : '#ulkeler'} aria-label={text} title={text}>
           <Icon size={17} />
           <span>{text}</span>
         </a>

@@ -185,12 +185,19 @@ body:has(.at > .sd-rail):not(:has(.at-dialog[open], .at-map.is-full)) {
   .sd-inner a[aria-current='page'] {
     font-weight: 600;
   }
+  /* Dört sekme telefonda eşit paylaşır; uzun adlar iki satıra iner. */
+  .sd-inner > a {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .sd-inner > a span {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
 }
 @media (max-width: 380px) {
   .sd-inner {
     padding: 0 6px;
-  }
-  .sd-inner:has([data-page='plans']) {
-    gap: 8px;
   }
 }

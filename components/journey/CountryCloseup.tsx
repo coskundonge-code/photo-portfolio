@@ -6,7 +6,7 @@ import { geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoContains, ge
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import shared from '@/seyir-defteri/src/shared.js';
 import { geography } from '@/lib/atlas/geography';
-import { flags, levelNames, SHADES, type Journey } from '@/lib/atlas/journey';
+import { flags, VISITED, type Journey } from '@/lib/atlas/journey';
 import { byCode, continent, href, Lang, Log, Place, placeName, stops } from '@/lib/atlas/model';
 
 type Region = Feature<Geometry, { n?: string }>;
@@ -76,7 +76,6 @@ export default function CountryCloseup({ log, l, j }: { log: Log; l: Lang; j: Jo
   const [flagSet, setFlags] = useState<Record<string, string>>({});
   const [data, setData] = useState<{ cc: string; regions: Region[]; index?: Index }>();
   const strip = useRef<HTMLDivElement>(null);
-  const names = levelNames(l);
 
   useEffect(() => {
     let live = true;
@@ -153,7 +152,6 @@ export default function CountryCloseup({ log, l, j }: { log: Log; l: Lang; j: Jo
 
   if (!cc) return null;
   const c = byCode[cc];
-  const level = j.levels[cc] || 1;
   const cities = points.filter((p) => p.k === 'c').length;
   const cached = log.cache[cc];
   const visited = drawing?.total ? drawing.touched : cached?.[0] ?? 0;
@@ -202,7 +200,7 @@ export default function CountryCloseup({ log, l, j }: { log: Log; l: Lang; j: Jo
               data-stale={shown !== drawing || undefined}
             >
               {shown.regions.map((r, k) => (
-                <path key={k} d={r.d} style={{ fill: r.on ? SHADES[Math.max(2, level)] : undefined }} data-on={r.on || undefined}>
+                <path key={k} d={r.d} style={{ fill: r.on ? VISITED : undefined }} data-on={r.on || undefined}>
                   {r.n && <title>{r.n}</title>}
                 </path>
               ))}
@@ -222,8 +220,8 @@ export default function CountryCloseup({ log, l, j }: { log: Log; l: Lang; j: Jo
             <strong>{c[l]}</strong>
           </p>
           <p className="jx-close-meta">
-            <i style={{ background: SHADES[level] }} />
-            {names[level - 1]} · {continent[c.k]?.[l]}
+            <i style={{ background: VISITED }} />
+            {t('Gezdim', 'Visited')} · {continent[c.k]?.[l]}
           </p>
           <dl className="jx-tiles">
             {total > 0 && (

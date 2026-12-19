@@ -44,11 +44,10 @@ try {
   const labels = () => page.$$eval('.eg-stats small', (nodes) => nodes.map((el) => el.textContent));
   const english = ['Continents', 'Countries', 'Cities'];
   await visit('/', '.eg[lang=en] .eg-surface canvas');
-  // The first visit in a session opens the animated summary over the globe. Later visits go straight to the globe.
-  await page.waitForSelector('.jr[data-open][data-state=done]');
-  assert.equal(await page.$eval('.jr-num', (e) => e.textContent), '43');
-  await click('.jr-go');
-  await page.waitForSelector('.jr[aria-hidden=true]');
+  // Every visit animates on the globe itself: the totals count up while visited countries light up. No separate card.
+  assert.equal(await count('.jr, .eg-summary'), 0);
+  await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
+  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('aria-label')), '6 continents, 43 countries, 127 cities');
   assert.deepEqual(await labels(), english);
   await page.evaluate(() =>
     localStorage.setItem('language-storage', JSON.stringify({ state: { language: 'tr' }, version: 0 })),
@@ -76,10 +75,11 @@ try {
     ['43', 'Ülke'],
     ['127', 'Şehir'],
   ];
+  await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
   assert.deepEqual(await totals(), expected);
   // Gezi sayfaları üst menüdeki Seyahatler sekmesinde; açılışta yinelenmez.
   assert.equal(await count('.eg-jump a, .eg-base a'), 0);
-  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('href')), '/seyir-defteri/atlas#stats');
+  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('href')), '/seyir-defteri/atlas');
   await wait('.eg-feature[data-cc=TR] .eg-photo');
   await wait('.eg-feature[data-cc=BR] .eg-photo');
   assert.equal(await count('.eg-feature'), 2);
@@ -136,6 +136,7 @@ try {
   await wait('.eg-zone[data-lon="-37.500"]');
   await tool('Tam ekran');
   await wait('.eg-full .eg-stats');
+  await page.waitForSelector('.eg-stats[data-phase=done]', { timeout: 15000 });
   assert.deepEqual(await totals(), expected);
   await close();
   await page.waitForSelector('.eg-full', { hidden: true });
@@ -206,14 +207,20 @@ try {
   await wait('.at-trail');
   await home();
   await click('.eg-stats');
-  await wait('.rp');
-  assert.equal(await page.$eval('.rp h2', (e) => e.textContent), 'Seyahatname');
-  assert.equal(await count('[data-report]'), 9);
+  await wait('.rp-cont');
+  assert.equal(await page.$eval('.at-intro h1', (e) => e.textContent), 'Gezdiğim Ülkeler');
+  assert.equal(await page.$eval('.sd-rail [aria-current=page]', (e) => e.dataset.page), 'countries');
   await home();
   await click('.site-links a[href="/seyir-defteri/atlas"]');
   await wait('.site-links a[aria-current=page][href="/seyir-defteri/atlas"]');
-  await click('.sd-rail a[data-page=map]');
-  await wait('iframe[data-sd-atlas]');
+  // Seyahatler dört sekmedir; ziyaretçi düzenleme sekmesini görmez.
+  assert.deepEqual(
+    await page.$$eval('.sd-rail a', (a) => a.map((e) => e.dataset.page)),
+    ['countries', 'album', 'heritage', 'plan'],
+  );
+  await click('.sd-rail a[data-page=heritage]');
+  await wait('.hx-hero');
+  assert.match(page.url(), /#miras$/);
   console.log('OK detailed map and report, film, city search and direct links');
   await visit('/work', '.gl-wall [data-photo-id]');
   await click('.site-nav button[title="Türkçe"]');

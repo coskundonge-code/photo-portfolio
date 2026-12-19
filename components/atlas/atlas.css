@@ -164,6 +164,30 @@
   margin-left: auto;
   color: var(--gold);
 }
+/* Haritanın yanındaki küçük işler: resim olarak paylaş, yıllara göre */
+.at-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 18px;
+}
+.at-acts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #d9d9d9;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff38;
+}
+.at-acts button svg {
+  color: var(--gold);
+}
+.at-acts button:hover,
+.at-acts button[aria-expanded='true'] {
+  color: #fff;
+  border-color: var(--gold);
+}
 .at-search:hover {
   background: #ffffff16;
   color: white;
@@ -1046,6 +1070,14 @@ body:has(.at-dialog[open]) {
   .at-search svg {
     width: 15px;
   }
+  .at-acts {
+    grid-column: 1/-1;
+    grid-row: 3;
+    margin-top: 12px;
+  }
+  .at-acts button {
+    font-size: 13px;
+  }
   .at-map {
     height: clamp(280px, 62vw, 510px);
   }
@@ -1184,6 +1216,10 @@ body:has(.at-dialog[open]) {
     grid-column: 1/-1;
     grid-row: 3;
     margin: 8px 0 0;
+  }
+  .at-acts {
+    grid-row: 4;
+    margin-top: 6px;
   }
   .at-counts button {
     flex-direction: row;

@@ -72,12 +72,18 @@ export default function Globe({
   l,
   full,
   toggle,
+  lit,
+  onReady,
 }: {
   log: Log;
   covers: Covers;
   l: Lang;
   full: boolean;
   toggle: () => void;
+  /** Açılış animasyonunda yalnız bu ülkeler boyanır; animasyon bitince verilmez (hepsi boyanır). */
+  lit?: ReadonlySet<string>;
+  /** Küre dokusu ve ülke sınırları hazır olunca bir kez çağrılır. */
+  onReady?: () => void;
 }) {
   const { zone, surface, view, size, busy, ready, command } = useGlobe();
   const { w, h, r } = size,
@@ -104,6 +110,9 @@ export default function Globe({
   useEffect(() => {
     set(undefined);
   }, [view, size]);
+  useEffect(() => {
+    if (ready && countries.length) onReady?.();
+  }, [ready, countries.length, onReady]);
   const projection = useMemo(
     () =>
       geoOrthographic()
@@ -159,15 +168,16 @@ export default function Globe({
       ctx.stroke();
     }
     ctx.beginPath();
+    const paint = lit || visited;
     for (const { f } of countries) {
-      if (visited.has(f.properties.cc)) draw(f);
+      if (paint.has(f.properties.cc)) draw(f);
     }
     ctx.fillStyle = '#e6b45a88';
     ctx.fill();
     ctx.lineWidth = zoom > 2 ? 1.15 : 0.85;
     ctx.strokeStyle = '#ffe2a6c9';
     ctx.stroke();
-  }, [projection, ready, busy, countries, visited, w, h, zoom]);
+  }, [projection, ready, busy, countries, visited, lit, w, h, zoom]);
   const active = hover && countries.find((c) => c.f.properties.cc === hover.cc);
   // Fotoğraf yuvarlak çerçevede: genişlik ve yükseklik eşit.
   const cardWidth = Math.round(Math.min(210, Math.max(150, w * 0.24), w - 20, h * 0.8));
@@ -235,7 +245,7 @@ export default function Globe({
   return (
     <>
       <div
-        className={'eg-zone' + (zoom > 1.06 ? ' eg-close' : '')}
+        className={'eg-zone' + (zoom > 1.06 ? ' eg-close' : '') + (lit ? ' eg-lighting' : '')}
         ref={zone}
         data-zoom={zoom.toFixed(3)}
         data-lon={lon.toFixed(3)}

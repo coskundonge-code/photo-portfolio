@@ -287,7 +287,7 @@ export default function Country(props: Context) {
           <div className="at-crumb">
             <Link href={atlas}>
               <ArrowLeft size={18} />
-              {tr ? 'Seyir Defteri' : 'Travel Log'}
+              {tr ? 'Seyahatler' : 'Travels'}
             </Link>
             <button
               aria-label={tr ? 'Bağlantıyı kopyala' : 'Copy link'}
@@ -416,8 +416,8 @@ export default function Country(props: Context) {
         <Trail key={cc} {...props} />
         <div className="at-heading">
           <h2>{tr ? 'Gezi defteri' : 'Travel notes'}</h2>
-          <a href={atlas + '#stats'}>
-            {tr ? 'Seyahatname' : 'Travelogue'} <ArrowUpRight size={17} />
+          <a href={atlas}>
+            {tr ? 'Gezdiğim Ülkeler' : 'Countries I have visited'} <ArrowUpRight size={17} />
           </a>
         </div>
         <div className="at-metrics">

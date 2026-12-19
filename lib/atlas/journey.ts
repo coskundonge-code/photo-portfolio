@@ -1,22 +1,15 @@
 import { Lang, Log, byCode, ccList, continent, distance, stops } from './model';
-import { travelStats, visitLevel } from './statistics';
+import { travelStats } from './statistics';
 
-// Ziyaret düzeyleri açıktan koyuya dört ton (galerinin sıcak altın ailesi). Haritada, açılış kartında, paylaşım kartında ve
-// Seyahatname'de aynı ton aynı anlama gelir.
-export const SHADES = ['#e5e5e5', '#f4e4c6', '#e6c48c', '#c98f42', '#8f5718'] as const;
+// Tek ziyaret düzeyi: gidilen her ülke "Gezdim" sayılır ve her yerde (harita, paylaşım kartı, ülke yakın planı) aynı sıcak
+// altın tonla boyanır. LAND gidilmemiş kara parçasıdır.
+export const VISITED = '#d19a4a';
+export const LAND = '#e5e5e5';
 export const MINT = '#f3cb92';
-export const NAVY = ['#0b0b0b', '#161616', '#262626'] as const;
-
-export function levelNames(l: Lang) {
-  return l === 'tr'
-    ? ['Uğradım', 'Gördüm', 'Gezdim', 'Avucumun içi']
-    : ['Passed through', 'Visited', 'Explored', 'Know by heart'];
-}
 
 export type Journey = {
   /** Gidilen ülkeler, evden yakına doğru: açılış animasyonu bu sırayla boyar. */
   order: string[];
-  levels: Record<string, number>;
   countries: number;
   all: number;
   /** Dünyadaki ülkelerin yüzdesi (0-100, tam sayı). */
@@ -42,7 +35,6 @@ export function journey(log: Log): Journey {
     return cc === home.cc ? -1 : c ? distance(home, { ...c, id: '', cc, n: '', k: '' }) : 1e9;
   };
   const order = [...codes].sort((a, b) => far(a) - far(b));
-  const levels = Object.fromEntries(codes.map((cc) => [cc, visitLevel(log, cc)]));
   let top: Journey['top'];
   for (const cc of codes) {
     const list = stops(log, cc);
@@ -51,7 +43,6 @@ export function journey(log: Log): Journey {
   }
   return {
     order,
-    levels,
     countries: o.n,
     all: o.all,
     share: o.all ? Math.round((100 * o.n) / o.all) : 0,
