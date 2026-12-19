@@ -68,8 +68,9 @@ export default function Intro({ log, l, open, replay, report, onClose, onShare }
   useEffect(() => {
     if (state !== 'run' || !ready) return;
     let raf = 0;
+    // Sayım göz takip edebilsin diye biraz ağır akar (3,6 sn).
     const start = performance.now() + 350,
-      span = 2700;
+      span = 3600;
     const step = (now: number) => {
       const x = Math.min(1, Math.max(0, (now - start) / span));
       setP(x);

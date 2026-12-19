@@ -61,7 +61,8 @@ try {
   assert.deepEqual(await labels(), english);
   await home();
   assert.deepEqual(await page.$$eval('.site-links a', (a) => a.map((p) => p.textContent)), [
-    'Harita',
+    'Ana Sayfa',
+    'Seyahatler',
     'Galeri',
     'Hakkında',
     'İletişim',
@@ -76,7 +77,9 @@ try {
     ['127', 'Şehir'],
   ];
   assert.deepEqual(await totals(), expected);
-  assert.equal(await page.$eval('.eg-jump a[href$="#stats"]', (e) => e.textContent), 'Seyahatname');
+  // Gezi sayfaları üst menüdeki Seyahatler sekmesinde; açılışta yinelenmez.
+  assert.equal(await count('.eg-jump a, .eg-base a'), 0);
+  assert.equal(await page.$eval('.eg-stats', (e) => e.getAttribute('href')), '/seyir-defteri/atlas#stats');
   await wait('.eg-feature[data-cc=TR] .eg-photo');
   await wait('.eg-feature[data-cc=BR] .eg-photo');
   assert.equal(await count('.eg-feature'), 2);
@@ -202,12 +205,14 @@ try {
   await click('dialog[open] a[href*="japonya?durak="]');
   await wait('.at-trail');
   await home();
-  await click('.eg-jump a[href$="#stats"]');
+  await click('.eg-stats');
   await wait('.rp');
   assert.equal(await page.$eval('.rp h2', (e) => e.textContent), 'Seyahatname');
   assert.equal(await count('[data-report]'), 9);
   await home();
-  await click('.eg-base a');
+  await click('.site-links a[href="/seyir-defteri/atlas"]');
+  await wait('.site-links a[aria-current=page][href="/seyir-defteri/atlas"]');
+  await click('.sd-rail a[data-page=map]');
   await wait('iframe[data-sd-atlas]');
   console.log('OK detailed map and report, film, city search and direct links');
   await visit('/work', '.gl-wall [data-photo-id]');

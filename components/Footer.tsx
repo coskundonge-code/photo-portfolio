@@ -92,17 +92,17 @@ export default function Footer({ settings }: FooterProps) {
                 <Link href="/" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.home')}
                 </Link>
+                {TRAVEL_LOG_ENABLED && (
+                  <Link href={TRAVEL_LOG_URL} className="block text-neutral-600 hover:text-black text-sm transition-colors">
+                    {t('nav.travels')}
+                  </Link>
+                )}
                 <Link href="/gallery" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                   {t('nav.work')}
                 </Link>
                 {SHOP_ENABLED && (
                   <Link href="/shop" className="block text-neutral-600 hover:text-black text-sm transition-colors">
                     {t('nav.shop')}
-                  </Link>
-                )}
-                {TRAVEL_LOG_ENABLED && (
-                  <Link href={TRAVEL_LOG_URL} className="block text-neutral-600 hover:text-black text-sm transition-colors">
-                    {t('nav.travelLog')}
                   </Link>
                 )}
                 <Link href="/about" className="block text-neutral-600 hover:text-black text-sm transition-colors">

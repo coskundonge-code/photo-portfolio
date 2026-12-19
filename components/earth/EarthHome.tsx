@@ -3,16 +3,13 @@ import { useState, useRef, useEffect, useMemo, useCallback, type ComponentProps 
 import Link from 'next/link';
 import {
   ArrowUpRight,
-  BarChart3,
   Search,
   Compass,
-  Map as MapIcon,
   Move,
   Mouse,
   Info,
   X,
   ChevronRight,
-  Route,
   Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '@/lib/language';
@@ -91,8 +88,7 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
   const codes = useMemo(() => ccList(log), [log]);
   const continents = new Set(codes.map((c) => byCode[c].k)).size;
   const cities = log.places.filter((p) => p.k === 'c').length;
-  const stats = ATLAS_ENABLED ? atlas + '#stats' : root + '#karne',
-    trips = ATLAS_ENABLED ? atlas + '#countries' : root + '#ulkeler';
+  const stats = ATLAS_ENABLED ? atlas + '#stats' : root + '#karne';
   useEffect(() => {
     const preferred = new URLSearchParams(location.search).get('dil');
     if (preferred === 'tr' || preferred === 'en') useLanguage.getState().setLanguage(preferred);
@@ -181,15 +177,8 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
             {t('Ülke, şehir veya yer ara', 'Find a country, city or place')}
             <ArrowUpRight size={17} />
           </button>
+          {/* Yolculuklar, Seyahatname ve ayrıntılı harita üst menüdeki Seyahatler sekmesinde; açılışta yalnız özet kalır. */}
           <div className="eg-jump">
-            <Link href={trips}>
-              <Route size={17} />
-              {t('Yolculuklar', 'Journeys')}
-            </Link>
-            <Link href={stats}>
-              <BarChart3 size={17} />
-              {t('Seyahatname', 'Travelogue')}
-            </Link>
             <button
               className="eg-summary"
               onClick={() => {
@@ -214,11 +203,6 @@ export default function EarthHome({ log, covers, local }: { log: Log; covers: Co
       />
       <ShareDialog log={log} l={l} open={sharing} onClose={() => share(false)} />
       <div className="eg-base">
-        <Link href={root + '#harita'}>
-          <MapIcon size={17} strokeWidth={1.6} />
-          {t('Detaylı harita', 'Detailed map')}
-          <ArrowUpRight size={14} />
-        </Link>
         <div className="eg-hint">
           <Move size={15} />
           {t('Sürükle ve döndür', 'Drag to rotate')}
