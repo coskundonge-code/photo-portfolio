@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useMemo, useState, useEffect, useRef, type MouseEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { geoBounds, geoContains, geoDistance, geoOrthographic, geoPath } from 'd3-geo';
@@ -148,11 +149,11 @@ export default function Globe({
     const draw = geoPath(projection, ctx);
     if (!busy || !ready) {
       ctx.lineWidth = zoom > 2 ? 0.85 : 0.52;
-      ctx.strokeStyle = zoom > 2 ? '#cbdfe26e' : '#c2d9e438';
+      ctx.strokeStyle = zoom > 2 ? '#e2e2e26e' : '#d9d9d938';
       ctx.beginPath();
       for (const { f } of countries) draw(f);
       if (!ready) {
-        ctx.fillStyle = '#355867';
+        ctx.fillStyle = '#454545';
         ctx.fill();
       }
       ctx.stroke();
@@ -161,10 +162,10 @@ export default function Globe({
     for (const { f } of countries) {
       if (visited.has(f.properties.cc)) draw(f);
     }
-    ctx.fillStyle = '#10c9b288';
+    ctx.fillStyle = '#e6b45a88';
     ctx.fill();
     ctx.lineWidth = zoom > 2 ? 1.15 : 0.85;
-    ctx.strokeStyle = '#92ffdfc9';
+    ctx.strokeStyle = '#ffe2a6c9';
     ctx.stroke();
   }, [projection, ready, busy, countries, visited, w, h, zoom]);
   const active = hover && countries.find((c) => c.f.properties.cc === hover.cc);
@@ -242,8 +243,8 @@ export default function Globe({
         role="region"
         aria-label={
           tr
-            ? 'Dünya haritası. Turkuaz renk, gezdiğim ülkeleri gösterir. Oklarla döndürün, artı ve eksi ile yakınlaştırıp uzaklaştırın.'
-            : 'World map. Visited countries are turquoise. Use arrow keys to rotate, plus and minus to zoom.'
+            ? 'Dünya haritası. Altın renk, gezdiğim ülkeleri gösterir. Oklarla döndürün, artı ve eksi ile yakınlaştırıp uzaklaştırın.'
+            : 'World map. Visited countries are gold. Use arrow keys to rotate, plus and minus to zoom.'
         }
         onKeyDown={(e) => {
           if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', '+', '=', '-'].includes(e.key)) {
@@ -300,9 +301,10 @@ export default function Globe({
             cc === 'KH' ? y < h * 0.73 : y < Math.min(h * 0.35, Math.max(92, Math.min(171, h * 0.203)));
           const offset = clamp(x, Math.min(72, w * 0.16), w - Math.min(72, w * 0.16)) - x;
           return (
-            <a
+            <Link
               key={point?.id || cc}
               href={destination(cc, seen, point?.id)}
+              prefetch={false}
               aria-label={name}
               data-cc={cc}
               className={
@@ -345,7 +347,7 @@ export default function Globe({
               ) : (
                 <span className="eg-name">{name}</span>
               )}
-            </a>
+            </Link>
           );
         })}
       </div>

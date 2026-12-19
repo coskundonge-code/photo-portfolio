@@ -3,8 +3,8 @@
     15px/1.55 'DM Sans',
     Arial,
     sans-serif;
-  background: #f5f4ef;
-  color: #142b39;
+  background: #f4f4f4;
+  color: #292929;
   min-height: 100vh;
 }
 .as-studio > header,
@@ -26,7 +26,7 @@
   justify-content: space-between;
 }
 .as-studio > header {
-  background: #102735;
+  background: #252525;
   color: #f1cc96;
   padding: 18px 5%;
 }
@@ -56,14 +56,14 @@
 }
 .as-studio p:not(.at p) {
   margin: 18px 0;
-  color: #455964;
+  color: #565656;
 }
 .as-studio p a {
   text-decoration: underline;
 }
 .as-studio .as-status {
   margin: 20px 0;
-  color: #45655f;
+  color: #5f5f5f;
   font-size: 14px;
 }
 .as-studio :where(input, textarea, select, button, .as-file):where(:not(.at *)):where(:not([type='checkbox'])) {
@@ -72,12 +72,12 @@
   justify-content: center;
   gap: 7px;
   font-size: 14px;
-  border: 1px solid #c8cfcd;
+  border: 1px solid #cdcdcd;
   border-radius: 4px;
   padding: 10px 13px;
   text-align: left;
   background: #fff;
-  color: #203443;
+  color: #323232;
   max-width: 100%;
 }
 .as-studio :is(button, .as-file):not(.at *):not(:disabled) {
@@ -88,16 +88,16 @@
   cursor: default;
 }
 .as-studio button:is(.primary, [aria-pressed='true']):not(.at *) {
-  background: #164d51;
-  border-color: #164d51;
+  background: #464646;
+  border-color: #464646;
   color: white;
 }
 .as-studio button:not(.at *):not(:disabled):hover {
-  box-shadow: 0 0 0 2px #ba8846;
+  box-shadow: 0 0 0 2px var(--cd-v3);
 }
 .as-studio .as-nav {
   gap: 5px;
-  border-bottom: 1px solid #ccd2ce;
+  border-bottom: 1px solid #d0d0d0;
   padding-bottom: 16px;
 }
 .as-studio .as-nav button:not(.at *) {
@@ -106,7 +106,7 @@
   font-weight: 500;
 }
 .as-studio .as-nav button[aria-pressed='true']:not(.at *) {
-  background: #142b39;
+  background: #292929;
 }
 .as-studio .as-row {
   gap: 9px;
@@ -124,7 +124,7 @@
   align-items: stretch;
   gap: 14px;
   padding: 12px;
-  border: 1px solid #d8dace;
+  border: 1px solid #d9d9d9;
   border-radius: 5px;
   background: white;
 }
@@ -170,7 +170,7 @@
 .as-selection input[type='checkbox'] {
   width: 17px;
   height: 17px;
-  accent-color: #246061;
+  accent-color: #575757;
 }
 .as-studio .as-file input[type='file'] {
   position: absolute;
@@ -179,7 +179,7 @@
   overflow: hidden;
 }
 .as-file:focus-within {
-  outline: 2px solid #a06422;
+  outline: 2px solid var(--cd-v4);
 }
 .as-contact {
   display: grid;
@@ -197,7 +197,7 @@
   width: 100%;
   height: 178px;
   object-fit: contain;
-  background: #0c1c26;
+  background: #1a1a1a;
   margin-bottom: 10px;
 }
 .as-contact button {
@@ -208,8 +208,8 @@
   position: absolute;
   top: 14px;
   right: 14px;
-  background: #fff8e6;
-  color: #102735;
+  background: #f8f8f8;
+  color: #252525;
   display: flex;
   align-items: center;
   padding: 4px;
@@ -232,12 +232,12 @@
   width: min(100%, 1360px);
   margin-inline: auto;
   bottom: 0;
-  background: #e3eae5;
+  background: #e8e8e8;
   padding: 14px 20px;
-  box-shadow: 0 -8px 26px #10273514;
+  box-shadow: 0 -8px 26px #25252514;
   z-index: 4;
   margin-top: 32px;
-  border-top: 1px solid #b8c6c2;
+  border-top: 1px solid #c3c3c3;
 }
 .as-save span {
   margin-right: auto;

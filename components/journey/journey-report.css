@@ -1,15 +1,16 @@
 /* ---------- Seyahatname: rapor kartları ---------- */
 .jx {
-  --mint: #7cf3a2;
-  --navy: #0b1530;
-  --lav: #e7e3ff;
-  --sky: #2050c0;
+  --mint: var(--cd-gold);
+  --navy: var(--cd-night);
+  --lav: var(--cd-mat);
+  --sky: var(--cd-v4);
   margin: 0 0 clamp(36px, 5vw, 64px);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--cd-sans);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .jx .jx-title {
   margin: 0 0 14px;
-  font: 500 clamp(24px, 2.6vw, 34px) / 1.1 var(--ser, serif);
+  font: 500 clamp(24px, 2.6vw, 34px) / 1.1 var(--cd-ser);
   letter-spacing: -0.01em;
 }
 .jx-grid {
@@ -20,13 +21,11 @@
 .jx-card {
   position: relative;
   min-width: 0;
-  border-radius: 18px;
+  border-radius: 0;
   padding: clamp(18px, 2.2vw, 28px);
-  background: #fff;
-  color: #122731;
-  box-shadow:
-    0 1px 0 #0000000a,
-    0 14px 34px -22px #12273166;
+  background: var(--cd-mat);
+  color: var(--cd-ink);
+  border: 1px solid var(--cd-line);
 }
 .jx-card h3,
 .jx-card h4 {
@@ -37,11 +36,11 @@
   font: 700 11.5px/1.3 'DM Sans', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #4f6670;
+  color: #626262;
 }
 .jx-muted {
   margin: 6px 0 0;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -49,7 +48,7 @@
   flex: none;
   width: 24px;
   height: 17px;
-  border-radius: 3px;
+  border-radius: 0;
   object-fit: cover;
   box-shadow: 0 0 0 1px #0000001a;
 }
@@ -57,21 +56,21 @@
   display: inline-grid;
   place-items: center;
   font: 700 8px/1 'DM Sans', sans-serif;
-  background: #e9eef6;
-  color: #4f6670;
+  background: #e5e5e5;
+  color: #626262;
 }
 .jx-bar {
   height: 8px;
   margin-top: 12px;
-  border-radius: 4px;
-  background: #e9eef6;
+  border-radius: 0;
+  background: #e5e5e5;
   overflow: hidden;
 }
 .jx-bar span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #3b85d4, var(--sky));
+  background: linear-gradient(90deg, var(--cd-v3), var(--sky));
 }
 
 /* Özet: açılış kartının aynısı, sayfa içinde */
@@ -80,8 +79,8 @@
   grid-row: span 2;
   color: #fff;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, #1a3570 0%, transparent 70%),
-    linear-gradient(180deg, #0b1530 0%, #12275a 62%, #1a3a7c 100%);
+    radial-gradient(ellipse 80% 55% at 50% 0%, #383838 0%, transparent 70%),
+    linear-gradient(180deg, #161616 0%, #2a2a2a 62%, #3d3d3d 100%);
   display: grid;
   gap: 14px;
   align-content: start;
@@ -100,12 +99,12 @@
 }
 .jx-big {
   color: var(--mint);
-  font: 700 clamp(84px, 11vw, 140px) / 0.8 'DM Sans', sans-serif;
+  font: 500 clamp(84px, 11vw, 140px) / 0.8 var(--cd-ser);
   letter-spacing: -0.045em;
 }
 .jx-hero-head strong {
   display: block;
-  font: 700 clamp(28px, 3.6vw, 46px) / 1 'DM Sans', sans-serif;
+  font: 500 clamp(28px, 3.6vw, 46px) / 1 var(--cd-ser);
 }
 .jx-hero-head span {
   display: block;
@@ -140,7 +139,7 @@
 }
 .jx-hero-foot dd {
   margin: 0;
-  font: 700 clamp(24px, 2.6vw, 34px) / 1 'DM Sans', sans-serif;
+  font: 500 clamp(24px, 2.6vw, 34px) / 1 var(--cd-ser);
 }
 .jx-hero-foot dt {
   margin-top: 3px;
@@ -156,18 +155,18 @@
   min-height: 46px;
   padding: 0 18px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 0;
   color: var(--navy);
   background: var(--mint);
   font: 700 15px/1 'DM Sans', sans-serif;
   cursor: pointer;
 }
 .jx-share:hover {
-  background: #9af7b8;
+  background: #f7dcb0;
 }
 .jx-share:focus-visible,
 .jx-card :is(a, button):focus-visible {
-  outline: 2px solid #3b85d4;
+  outline: 2px solid var(--cd-v3);
   outline-offset: 3px;
 }
 .jx-hero .jx-share:focus-visible {
@@ -191,7 +190,7 @@
 .jx-legend i {
   width: 20px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .jx-legend b {
   color: #fff;
@@ -201,13 +200,13 @@
 .jx-type {
   grid-column: 9 / span 4;
   background: var(--lav);
-  color: #1d1747;
+  color: #1e1e1e;
 }
 .jx-type .jx-label {
-  color: #5a4fb3;
+  color: #5d5d5d;
 }
 .jx .jx-type h4 {
-  font: 700 clamp(24px, 2.4vw, 30px) / 1.1 'DM Sans', sans-serif;
+  font: 500 clamp(24px, 2.4vw, 30px) / 1.1 var(--cd-ser);
   letter-spacing: -0.01em;
 }
 .jx-type p:not(.jx-label) {
@@ -225,7 +224,7 @@
 }
 .jx-chips li {
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 0;
   background: #ffffffb3;
   font: 700 12.5px/1 'DM Sans', sans-serif;
 }
@@ -252,7 +251,7 @@
 }
 .jx-ring circle {
   fill: none;
-  stroke: #e9eef6;
+  stroke: #e5e5e5;
   stroke-width: 11;
 }
 .jx-ring circle[data-on] {
@@ -268,7 +267,7 @@
 }
 .jx-ring span {
   display: block;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 12.5px;
   line-height: 1.3;
 }
@@ -293,7 +292,7 @@
   font-size: 18px;
 }
 .jx-km-big b {
-  font: 700 clamp(34px, 3.4vw, 44px) / 1 'DM Sans', sans-serif;
+  font: 500 clamp(34px, 3.4vw, 44px) / 1 var(--cd-ser);
   letter-spacing: -0.03em;
 }
 .jx-facts,
@@ -316,12 +315,12 @@
 }
 .jx-speeds li {
   padding: 10px 12px;
-  border-radius: 12px;
-  background: #f2f5fa;
+  border-radius: 0;
+  background: #f5f5f5;
 }
 .jx-speeds span {
   display: block;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 12.5px;
 }
 .jx-speeds b {
@@ -339,9 +338,9 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  border-radius: 9px;
-  background: #f2f5fa;
-  color: #a5b3ba;
+  border-radius: 0;
+  background: #f5f5f5;
+  color: #b1b1b1;
   font: 700 15px/1 'DM Sans', sans-serif;
 }
 .jx-letters li[data-on] {
@@ -365,12 +364,12 @@
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 12px;
-  background: #f2f5fa;
+  border-radius: 0;
+  background: #f5f5f5;
   text-decoration: none;
 }
 .jx-cands a:hover {
-  background: #e3ebf6;
+  background: #eaeaea;
 }
 .jx-cands b {
   display: block;
@@ -378,7 +377,7 @@
 }
 .jx-cands small {
   display: block;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 12.5px;
 }
 
@@ -400,13 +399,13 @@
   gap: 8px;
   min-height: 38px;
   padding: 0 12px 0 8px;
-  border-radius: 999px;
-  background: #f2f5fa;
+  border-radius: 0;
+  background: #f5f5f5;
   font-size: 14px;
   text-decoration: none;
 }
 .jx-near-list a:hover {
-  background: #e3ebf6;
+  background: #eaeaea;
 }
 
 /* Ülkelerim yakından */
@@ -429,7 +428,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-variant-numeric: tabular-nums;
 }
 .jx-close-nav button {
@@ -438,13 +437,13 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid #d5dee6;
+  border: 1px solid #dddddd;
   background: #fff;
-  color: #122731;
+  color: #242424;
   cursor: pointer;
 }
 .jx-close-nav button:hover {
-  background: #f2f5fa;
+  background: #f5f5f5;
 }
 .jx-strip {
   display: flex;
@@ -462,10 +461,10 @@
   gap: 8px;
   min-height: 40px;
   padding: 0 12px 0 8px;
-  border-radius: 999px;
-  border: 1px solid #d5dee6;
+  border-radius: 0;
+  border: 1px solid #dddddd;
   background: #fff;
-  color: #122731;
+  color: #242424;
   font: 500 14px/1 'DM Sans', sans-serif;
   white-space: nowrap;
   scroll-snap-align: center;
@@ -484,8 +483,8 @@
   margin-top: 8px;
 }
 .jx-region {
-  border-radius: 14px;
-  background: #f5f8fc;
+  border-radius: 0;
+  background: #f8f8f8;
 }
 .jx-region svg,
 .jx-region-wait {
@@ -501,7 +500,7 @@
   transition: opacity 0.2s ease;
 }
 .jx-region path {
-  fill: #dfe7f1;
+  fill: #e6e6e6;
   stroke: #fff;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
@@ -529,10 +528,10 @@
 .jx-close-name .jx-flag {
   width: 40px;
   height: 28px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .jx-close-name strong {
-  font: 700 clamp(26px, 2.8vw, 36px) / 1.05 'DM Sans', sans-serif;
+  font: 500 clamp(26px, 2.8vw, 36px) / 1.05 var(--cd-ser);
   letter-spacing: -0.015em;
 }
 .jx-close-meta {
@@ -540,13 +539,13 @@
   align-items: center;
   gap: 8px;
   margin: 10px 0 0;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 14px;
 }
 .jx-close-meta i {
   width: 20px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .jx-tiles {
   display: grid;
@@ -558,8 +557,8 @@
   display: flex;
   flex-direction: column-reverse;
   padding: 12px 14px;
-  border-radius: 12px;
-  background: #f2f5fa;
+  border-radius: 0;
+  background: #f5f5f5;
 }
 .jx-tiles dd {
   margin: 0;
@@ -567,11 +566,11 @@
 }
 .jx-tiles small {
   font-size: 15px;
-  color: #5b6e76;
+  color: #6b6b6b;
 }
 .jx-tiles dt {
   margin-top: 4px;
-  color: #5b6e76;
+  color: #6b6b6b;
   font-size: 12.5px;
 }
 .jx-close-link {
@@ -608,7 +607,7 @@
     gap: 12px;
   }
   .jx-card {
-    border-radius: 16px;
+    border-radius: 0;
   }
   .jx-close-body {
     grid-template-columns: minmax(0, 1fr);

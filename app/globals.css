@@ -2,6 +2,118 @@
 @import '@fontsource/cormorant-garamond/latin-500.css';
 @import '@fontsource/dm-sans/latin-ext-400.css';
 @import '@fontsource/dm-sans/latin-400.css';
+/* Ortak tasarım dili. Esas galeri sayfasıdır: açık gri duvar, beyaz paspartu, siyah çerçeve;
+   renk fotoğraflardan gelir, tek vurgu altındır. Bütün bölümler renk, yazı, köşe ve hareketi buradan alır. */
+:root {
+  --cd-wall: #f5f5f5;
+  --cd-mat: #ffffff;
+  --cd-line: #e5e5e5;
+  --cd-ink: #171717;
+  --cd-ink-2: #525252;
+  --cd-soft: #737373;
+  --cd-frame: #000000;
+  --cd-night: #0b0b0b;
+  --cd-night-2: #161616;
+  --cd-night-3: #262626;
+  --cd-gold: #f3cb92;
+  --cd-amber: #b45309;
+  /* Gittiğim ülkeler: uğradım, gördüm, gezdim, avucumun içi */
+  --cd-v1: #f4e4c6;
+  --cd-v2: #e6c48c;
+  --cd-v3: #c98f42;
+  --cd-v4: #8f5718;
+  --cd-ser: 'Cormorant Garamond', Georgia, serif;
+  --cd-sans: 'DM Sans', system-ui, sans-serif;
+  --cd-shadow: 4px 4px 12px rgba(0, 0, 0, 0.35), 2px 2px 6px rgba(0, 0, 0, 0.2);
+  --cd-fast: 0.2s;
+  --cd-slow: 0.4s;
+  --cd-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Galerinin çerçevesiyle birebir: siyah kenar, iç gölgeli beyaz paspartu, V oluk, gri iç pay.
+   Kullanım: <div class="cd-frame"><div class="cd-groove"><div class="cd-recess">resim</div></div></div> */
+.cd-frame {
+  border: 8px solid var(--cd-frame);
+  background: var(--cd-mat);
+  padding: clamp(14px, 2.2vw, 32px);
+  box-shadow: var(--cd-shadow), inset 15px 15px 35px rgba(0, 0, 0, 0.18), inset 5px 5px 15px rgba(0, 0, 0, 0.12);
+}
+.cd-groove {
+  padding: 3px;
+  background: linear-gradient(145deg, #909090 0%, #b0b0b0 30%, #d0d0d0 70%, #e8e8e8 100%);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4), inset -1px -1px 1px rgba(255, 255, 255, 0.6);
+}
+.cd-recess {
+  padding: 8px;
+  background: #e8e8e8;
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.15), inset 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+/* Galeri dışındaki düz sayfalar: galerinin duvarı, başlıklar Cormorant. */
+.cd-page {
+  background: var(--cd-wall);
+  color: var(--cd-ink);
+}
+.cd-title {
+  font: 500 clamp(40px, 6vw, 60px) / 1.05 var(--cd-ser);
+  letter-spacing: -0.01em;
+}
+.cd-skel {
+  background: linear-gradient(90deg, #ececec 0%, #f7f7f7 50%, #ececec 100%) 0 0 / 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cd-skel {
+    animation: cd-skel 1.4s linear infinite;
+  }
+  @keyframes cd-skel {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Sayfa geçişi: üstte ince kehribar çizgi ve yeni sayfanın yumuşak girişi */
+.cd-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2147483000;
+  height: 2px;
+  background: var(--cd-amber);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.cd-progress[data-state='run'] {
+  opacity: 1;
+  transform: scaleX(0.82);
+  transition:
+    transform 4s cubic-bezier(0.1, 0.7, 0.15, 1),
+    opacity 0.1s;
+}
+.cd-progress[data-state='done'] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform var(--cd-fast) var(--cd-ease),
+    opacity 0.3s 0.15s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cd-enter {
+    animation: cd-enter var(--cd-slow) var(--cd-ease) both;
+  }
+  @keyframes cd-enter {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Gece sayfaları (ana sayfadaki küre) açılırken ilk karede beyaz görünmesin. */
+html:has(main.eg),
+html:has(main.eg) body {
+  background: var(--cd-night);
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -66,7 +178,7 @@
 .site-links a {white-space:nowrap}
 .site-links a[aria-current=page] {color:#111}
 .site-links a[aria-current=page]::after {content:'';position:absolute;background:currentColor;height:1px;inset:auto 0 -3px}
-.site-night {background:transparent;color:#fffaf0;border-color:#ebf3ff1c}
+.site-night {background:transparent;color:#fffaf0;border-color:#ffffff1c}
 .site-night .site-links a {color:#dedfe1}
 .site-night .site-links :is(a:hover,a[aria-current=page]),.site-night .site-wordmark span {color:#f3ce94}
 @media(max-width:1023px){.site-wordmark strong {font-size:24px}.site-wordmark span {font-size:7px}}

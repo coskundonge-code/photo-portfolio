@@ -1,25 +1,19 @@
 /* Seyir Defteri — gece haritası: sade görünümün dünya haritasını koyu bir levhaya taşır.
    Kenardan kenara düz harita (Miller; çerçeve, ızgara ve Antarktika yok), gidilmemiş ülkeler açık, gidilenler
-   keşif derinliğine göre dört kademe mavi. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
+   keşif derinliğine göre dört kademe amber. Haritanın üstünde dört sayılık bant (ülke, şehir, yer, dünyanın yüzdesi).
    Yalnızca site sürümüne eklenir; her kural :root[data-skin="sade"][data-harita="gece"] altındadır.
    Kapatmak: scripts/assemble.mjs'teki data-harita="gece" kaldırılır (ya da karşılaştırma için adrese ?harita=gri).
-   Renk tek değişkendedir: --ton. Kademeler ondan türetilir; gri bir harita için --ton:#525252 yeter. */
+   Renkler sitenin ortak paletidir (galeri duvarı): nötr griler, renk fotoğraflardan; tek vurgu amber / altın.
+   Hepsi aşağıdaki değişkenlerdedir; gösterge, karne çubuğu ve düzey anahtarı da --v1…--v4'ü kullanır. */
 :root[data-skin="sade"][data-harita="gece"]{
   --wm-flat:1;
-  --ton:#2a78b4;
-  /* color-mix desteklemeyen tarayıcı için sabit kademeler (aşağıda --ton'dan yeniden hesaplanır) */
-  --v1:#a6cbe4; --v2:#6ca5d0; --v3:#2a78b4; --v4:#174b72;
-  --night:#18212c;   /* harita zemini */
-  --unseen:#f1f3f5;  /* gidilmemiş ülke */
-  --pick:#f0b43c;    /* seçili ülkenin kenarı */
-}
-@supports (color:color-mix(in oklab,red,blue)){
-  :root[data-skin="sade"][data-harita="gece"]{
-    --v1:color-mix(in oklab,var(--ton) 40%,#fff);
-    --v2:color-mix(in oklab,var(--ton) 68%,#fff);
-    --v3:var(--ton);
-    --v4:color-mix(in oklab,var(--ton) 62%,#000);
-  }
+  /* keşif derinliği, açıktan koyuya: Uğradım, Gördüm, Gezdim, Avucumun içi */
+  --v1:#f4e4c6; --v2:#e6c48c; --v3:#c98f42; --v4:#8f5718;
+  --night:#161616;   /* harita zemini (gece levhası) */
+  --unseen:#f5f5f5;  /* gidilmemiş ülke (galeri duvarı) */
+  --edge:rgba(0,0,0,.24); /* ülke sınırı: açık karada ince gri, amberde bir ton koyu, kıyıda zemine karışır */
+  --pick:#f3cb92;    /* koyu zeminde vurgu (altın): seçili ülkenin kenarı, ev */
+  --amber:#b45309;   /* açık zeminde vurgu: basılı “işaretler” düğmesi */
 }
 
 /* ---------- levha ---------- */
@@ -27,14 +21,14 @@
 :root[data-skin="sade"][data-harita="gece"] .mapbox::after{display:none}
 :root[data-skin="sade"][data-harita="gece"] .wm{overflow:hidden}
 :root[data-skin="sade"][data-harita="gece"] .sphere,:root[data-skin="sade"][data-harita="gece"] .grat,:root[data-skin="sade"][data-harita="gece"] .coast{display:none}
-/* sınır: zeminle aynı renkte ince çizgi; yakınlaşınca kalınlaşmaz */
-:root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--night);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+/* sınır: yarı saydam nötr ince çizgi; yakınlaşınca kalınlaşmaz */
+:root[data-skin="sade"][data-harita="gece"] path.c{fill:var(--unseen);stroke:var(--edge);stroke-width:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 :root[data-skin="sade"][data-harita="gece"] path.c.v1{fill:var(--v1)}
 :root[data-skin="sade"][data-harita="gece"] path.c.v2{fill:var(--v2)}
 :root[data-skin="sade"][data-harita="gece"] path.c.v3{fill:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] path.c.v4{fill:var(--v4)}
-:root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#c9ced4}
-/* planda: açık zemin üstünde mavi tarama, kesik kenar */
+:root[data-skin="sade"][data-harita="gece"] path.c.zz{fill:#d4d4d4}
+/* planda: açık zemin üstünde amber tarama, kesik kenar */
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch rect{fill:var(--unseen)}
 :root[data-skin="sade"][data-harita="gece"] #sd-hatch path{stroke:var(--v3)}
 :root[data-skin="sade"][data-harita="gece"] path.c.pl{fill:url(#sd-hatch);stroke:var(--v3);stroke-width:.9;stroke-dasharray:3 2}
@@ -44,17 +38,17 @@
 :root[data-skin="sade"][data-harita="gece"] .dot{fill:var(--unseen);stroke:var(--night);stroke-width:.6}
 :root[data-skin="sade"][data-harita="gece"] .dot.v1,:root[data-skin="sade"][data-harita="gece"] .dot.v2,:root[data-skin="sade"][data-harita="gece"] .dot.v3,:root[data-skin="sade"][data-harita="gece"] .dot.v4{stroke:#fff;stroke-width:.9}
 :root[data-skin="sade"][data-harita="gece"] .dot.pl{fill:var(--unseen);stroke:var(--v3)}
-/* şehir ve yer işaretleri: mavi üstünde koyu nokta, beyaz kenar */
+/* şehir ve yer işaretleri: amber üstünde koyu nokta, beyaz kenar */
 :root[data-skin="sade"][data-harita="gece"] .pin.pc{fill:var(--night);stroke:#fff;stroke-width:.7}
 :root[data-skin="sade"][data-harita="gece"] .pin.ps{fill:#fff;stroke:var(--night);stroke-width:1}
 :root[data-skin="sade"][data-harita="gece"] .pin.home{fill:var(--pick);stroke:var(--night);stroke-width:1.6}
-/* etiketler: beyaz yazı, koyu hale (her mavi tonda ve zeminde okunur) */
+/* etiketler: beyaz yazı, koyu hale (her amber tonda ve zeminde okunur) */
 :root[data-skin="sade"][data-harita="gece"] .lb{fill:#fff;stroke:var(--night);stroke-width:.26em;paint-order:stroke}
 :root[data-skin="sade"][data-harita="gece"] .lb.city{stroke-width:.26em}
 :root[data-skin="sade"][data-harita="gece"] .lb.pp{fill:#fff}
 :root[data-skin="sade"][data-harita="gece"] .lb .snd{fill:var(--v1)}
 @media (hover:hover){
-  :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#dde3e9}
+  :root[data-skin="sade"][data-harita="gece"] path.c:hover{fill:#e5e5e5}
   :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v2:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v3:hover,:root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{filter:brightness(.88)}
   :root[data-skin="sade"][data-harita="gece"] path.c.v1:hover{fill:var(--v1)}
   :root[data-skin="sade"][data-harita="gece"] path.c.v2:hover{fill:var(--v2)}
@@ -62,10 +56,24 @@
   :root[data-skin="sade"][data-harita="gece"] path.c.v4:hover{fill:var(--v4)}
   :root[data-skin="sade"][data-harita="gece"] path.c.pl:hover{fill:url(#sd-hatch);stroke:var(--v4);stroke-width:1.2}
 }
-/* işaret düğmesi: yalnızca bu görünümde var; basılıyken mavi */
+/* işaret düğmesi: yalnızca bu görünümde var; basılıyken amber */
 :root[data-skin="sade"][data-harita="gece"] #b-pins{display:inline-grid}
-:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"]{color:var(--ton)}
-:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:color-mix(in oklab,var(--ton) 22%,transparent)}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"]{color:var(--amber)}
+:root[data-skin="sade"][data-harita="gece"] #b-pins[aria-pressed="true"] .ic{fill:rgba(180,83,9,.18)}
+
+/* ---------- ülke haritası ve "planda" işaretleri: dünya haritasıyla aynı renkler ----------
+   gidilen bölge orta amber (seçili ya da üstüne gelinen bir ton koyu); planda taraması, göstergedeki örnek ve plan şeridi amber */
+:root[data-skin="sade"][data-harita="gece"]{--hatch:repeating-linear-gradient(135deg,var(--v3) 0 .8px,transparent .8px 3.6px)}
+:root[data-skin="sade"][data-harita="gece"] path.rg.on{fill:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.rg.on.sel{fill:var(--v4)}
+:root[data-skin="sade"][data-harita="gece"] #sd-hatch-c path{stroke:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] path.rg.pl{stroke:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] .sw i{border-color:var(--v3)}
+:root[data-skin="sade"][data-harita="gece"] .plan::before{border-top-color:var(--v3)}
+@media (hover:hover){
+  :root[data-skin="sade"][data-harita="gece"] path.rg.on:hover{fill:var(--v4)}
+  :root[data-skin="sade"][data-harita="gece"] path.rg.pl:hover{stroke:var(--v4)}
+}
 
 /* ---------- sayı bandı: haritanın üstünde, ince dikey çizgilerle ayrılmış dört sayı ---------- */
 :root[data-skin="sade"][data-harita="gece"] .tally{order:-1;padding:20px var(--pad) 20px}
@@ -73,10 +81,10 @@
 :root[data-skin="sade"][data-harita="gece"] .tn{gap:6px;min-width:0;padding:0 12px}
 :root[data-skin="sade"][data-harita="gece"] .tn:first-child{padding-left:0}
 :root[data-skin="sade"][data-harita="gece"] .tn+.tn{border-left:1px solid var(--line)}
-:root[data-skin="sade"][data-harita="gece"] .tn b{font:300 34px/1 var(--f-b);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+:root[data-skin="sade"][data-harita="gece"] .tn b{font:500 34px/1 var(--f-h);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
 :root[data-skin="sade"][data-harita="gece"] .tn span{font:500 10.5px/1.3 var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);overflow-wrap:anywhere}
 :root[data-skin="sade"][data-harita="gece"] .tn-p{display:flex}
-:root[data-skin="sade"][data-harita="gece"] .tn-p b{color:var(--ton)}
+:root[data-skin="sade"][data-harita="gece"] .tn-p b{color:var(--ink)}
 :root[data-skin="sade"][data-harita="gece"] .tally-s{display:none}
 
 /* ---------- telefon: bant, altında kenardan kenara levha, levhanın altında etiket şeridi ---------- */

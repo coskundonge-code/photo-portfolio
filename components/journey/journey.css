@@ -7,8 +7,8 @@
 
 /* ---------- Açılış kartı ---------- */
 .jr {
-  --mint: #7cf3a2;
-  --ink: #0b1530;
+  --mint: var(--cd-gold);
+  --ink: var(--cd-night);
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -23,8 +23,8 @@
     system-ui,
     sans-serif;
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, #1a3570 0%, transparent 70%),
-    linear-gradient(180deg, #0b1530 0%, #12275a 62%, #1a3a7c 100%);
+    radial-gradient(ellipse 80% 55% at 50% 0%, #1f1f1f 0%, transparent 70%),
+    var(--cd-night);
   transform: translateY(-100%);
   visibility: hidden;
   transition:
@@ -91,14 +91,14 @@
 }
 .jr-num {
   color: var(--mint);
-  font: 700 clamp(96px, 27vw, 176px) / 0.8 'DM Sans', sans-serif;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
+  font: 500 clamp(104px, 29vw, 190px) / 0.8 var(--cd-ser);
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
   min-width: 1.2em;
 }
 .jr-head strong {
   display: block;
-  font: 700 clamp(30px, 8.4vw, 54px) / 1 'DM Sans', sans-serif;
+  font: 500 clamp(34px, 9vw, 60px) / 1 var(--cd-ser);
   letter-spacing: -0.02em;
 }
 .jr-head span {
@@ -126,14 +126,14 @@
   margin: 0 auto;
 }
 .jr-world path {
-  fill: #f3f6fb;
-  stroke: #0d1938;
+  fill: #f6f6f6;
+  stroke: #1b1b1b;
   stroke-width: 0.55;
   vector-effect: non-scaling-stroke;
   transition: fill 0.55s ease;
 }
 .jr-world circle {
-  stroke: #0d1938;
+  stroke: #1b1b1b;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -161,8 +161,8 @@
 }
 .jr-side dd {
   margin: 0;
-  font: 700 clamp(20px, 5.2vw, 34px) / 1 'DM Sans', sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 500 clamp(24px, 6vw, 40px) / 1 var(--cd-ser);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .jr-side dt {
   margin-top: 2px;
@@ -189,7 +189,7 @@
 .jr-legend i {
   width: 22px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 .jr-after {
   display: flex;
@@ -240,7 +240,7 @@
   gap: 8px;
   min-height: 48px;
   padding: 0 20px;
-  border-radius: 12px;
+  border-radius: 0;
   font: 700 15px/1 'DM Sans', sans-serif;
   cursor: pointer;
   text-decoration: none;
@@ -249,10 +249,10 @@
   color: var(--ink);
   background: var(--mint);
   border: 0;
-  box-shadow: 0 10px 30px -12px #7cf3a2aa;
+  box-shadow: 0 10px 30px -12px #f3cb92aa;
 }
 .jr-go:hover {
-  background: #9af7b8;
+  background: #f7dcb0;
 }
 .jr-link {
   color: #fff;
@@ -344,9 +344,9 @@
   max-height: calc(100dvh - 24px);
   padding: 0;
   border: 0;
-  border-radius: 22px;
+  border-radius: 0;
   color: #fff;
-  background: linear-gradient(180deg, #0b1530, #172f68);
+  background: linear-gradient(180deg, #161616, #323232);
   box-shadow: 0 30px 80px -20px #000c;
   font:
     400 15px/1.4 'DM Sans',
@@ -354,7 +354,7 @@
     sans-serif;
 }
 .js-dialog::backdrop {
-  background: #050b18cc;
+  background: #0b0b0bcc;
   backdrop-filter: blur(3px);
 }
 .js-dialog > div {
@@ -388,7 +388,7 @@
 .js-formats button {
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: 0;
   color: #fff;
   background: #ffffff14;
   border: 1px solid transparent;
@@ -396,7 +396,7 @@
   cursor: pointer;
 }
 .js-formats button[aria-pressed='true'] {
-  color: #0b1530;
+  color: #161616;
   background: #fff;
 }
 .js-preview {
@@ -411,7 +411,7 @@
   max-height: min(52dvh, 460px);
   width: auto;
   height: auto;
-  border-radius: 14px;
+  border-radius: 0;
   box-shadow: 0 18px 40px -18px #000;
 }
 .js-preview p {
@@ -428,7 +428,7 @@
   justify-content: center;
   gap: 8px;
   min-height: 50px;
-  border-radius: 12px;
+  border-radius: 0;
   color: #fff;
   background: transparent;
   border: 1px solid #ffffff40;
@@ -437,8 +437,8 @@
 }
 .js-buttons .js-main {
   grid-column: 1 / -1;
-  color: #0b1530;
-  background: #7cf3a2;
+  color: #161616;
+  background: #f3cb92;
   border: 0;
 }
 .js-buttons button:disabled {
@@ -449,10 +449,10 @@
   min-height: 1.4em;
   margin: 0;
   text-align: center;
-  color: #7cf3a2;
+  color: #f3cb92;
   font-size: 14px;
 }
 .js-dialog :is(a, button):focus-visible {
-  outline: 2px solid #7cf3a2;
+  outline: 2px solid #f3cb92;
   outline-offset: 3px;
 }
