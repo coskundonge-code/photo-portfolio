@@ -482,7 +482,8 @@ i.rp-flag {
 @media (max-width: 600px) {
   /* Telefonda ülkeler iki sütun; bölge payını alttaki ince çizgi gösterir. */
   .rp-cont .rp-countries {
-    columns: 2;
+    column-width: auto;
+    column-count: 2;
     column-gap: 14px;
   }
   .rp-cont .rp-countries a {
