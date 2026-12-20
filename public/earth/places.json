@@ -144,6 +144,14 @@
   "license": "CC BY 3.0",
   "terms": "https://creativecommons.org/licenses/by/3.0"
  },
+ "BG|Sofya": {
+  "id": "bc3c0001955f36cf",
+  "dir": "places",
+  "file": "Panoramic_view_over_central_Sofia_and_the_Vitosha_Mountain_2017-10-08.jpg",
+  "author": "Deensel",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
  "BR|Fortaleza": {
   "id": "28f1349f465fc8fb",
   "dir": "places",
@@ -231,6 +239,14 @@
   "author": "Thomas Wolf, www.foto-tw.de",
   "license": "CC BY-SA 3.0 de",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "CY|Lefkoşa (Güney)": {
+  "id": "89d43ef3c199465e",
+  "dir": "places",
+  "file": "Nicosia%27s_skyline_2024.jpg",
+  "author": "PomposPompou",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "CZ|Karlovy Vary": {
   "id": "753c5d773a42d336",
@@ -576,6 +592,14 @@
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "GR|Kavála": {
+  "id": "60993cef2df643a5",
+  "dir": "places",
+  "file": "Kavala_(2).JPG",
+  "author": "CeeGee",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "GR|Korfu": {
   "id": "410739c3d3e9dcce",
   "dir": "places",
@@ -583,6 +607,14 @@
   "author": "StefanosKozanis",
   "license": "Public domain",
   "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "GR|Kos": {
+  "id": "16312861ee131568",
+  "dir": "places",
+  "file": "Greece_kos_city.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
  },
  "GR|Rodos": {
   "id": "dcac325cb8314d86",
@@ -1440,6 +1472,14 @@
   "author": "DDohler",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Samsun": {
+  "id": "e313bf2f80d36901",
+  "dir": "places",
+  "file": "Panorama_1919_M%C3%BCzesi_(2).jpg",
+  "author": "Cobija",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "TR|Side": {
   "id": "17a422618800c433",
