@@ -107,6 +107,20 @@
   gap: 14px;
   margin: 16px 0;
 }
+.plan-month {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.plan-editor .plan-clear {
+  justify-self: start;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #6b4513;
+  background: white;
+}
 .plan-editor label {
   font-size: 14px;
   font-weight: 500;

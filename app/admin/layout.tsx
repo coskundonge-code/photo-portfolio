@@ -23,6 +23,7 @@ import {
   Landmark,
   Loader2,
   ImagePlus,
+  PenLine,
 } from 'lucide-react';
 
 const LOGIN_PATH = '/admin/login';
@@ -132,6 +133,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       { href: '/admin/seyir-defteri/plan', label: 'Seyahat Planım', icon: CalendarDays },
       { href: '/admin/seyir-defteri/miras', label: 'Dünya Mirasları', icon: Landmark },
       { href: '/admin/seyir-defteri/kapaklar', label: 'Ülke ve şehir fotoğrafları', icon: ImagePlus },
+      // Herkese açık sayfada düzenleme sekmesi yok; bölgeler ve ülke notları klasik haritada, yalnız girişliyken düzenlenir.
+      { href: '/seyir-defteri#harita', label: 'Bölgeler ve notlar', icon: PenLine },
     ] : []),
     { href: '/admin/messages', label: unread ? `Mesajlar (${unread})` : 'Mesajlar', icon: Mail },
     { href: '/admin/photos', label: 'Fotoğraflar', icon: ImageIcon },

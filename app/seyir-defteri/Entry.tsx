@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { List, Globe2 } from 'lucide-react';
-import { TravelNav, useOwnerMenu } from '@/components/atlas/TravelNav';
+import { TravelNav } from '@/components/atlas/TravelNav';
 import { world, href, atlas } from '@/lib/atlas/model';
 import { useLanguage } from '@/lib/language';
 import TravelLogFrame from './TravelLogFrame';
@@ -11,7 +11,6 @@ const journeys = JSON.stringify(Object.fromEntries(world.map((m) => [m.c, href(m
 // Retain the original iframe and its URL/history bridge throughout map, region, plan and classic report navigation.
 export default function Entry({ local = false }: { local?: boolean }) {
   const [section, select] = useState<string>();
-  const owner = useOwnerMenu();
   const router = useRouter();
   const l = useLanguage((s) => s.language),
     tr = l === 'tr';
@@ -50,12 +49,10 @@ export default function Entry({ local = false }: { local?: boolean }) {
       ? 'album'
       : section === '#planlar'
         ? 'plan'
-        : owner
-          ? 'edit'
-          : undefined;
+        : undefined;
   return (
     <div className="sd-classic">
-      <TravelNav l={l} owner={owner} active={active}>
+      <TravelNav l={l} active={active}>
         <a href={report ? atlas : list ? '#harita' : '#ulkeler'} aria-label={text} title={text}>
           <Icon size={17} />
           <span>{text}</span>

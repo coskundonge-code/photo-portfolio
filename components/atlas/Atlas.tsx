@@ -225,7 +225,7 @@ export default function Atlas({ cc, book, log, local, plans, marks, covers = noC
   const toList = () => document.getElementById('rp-by-continent')?.scrollIntoView({ behavior: 'smooth' });
   return (
     <main className="at" lang={l}>
-      <TravelNav active={cc ? 'countries' : groups[tab]} l={l} owner={owner} jump={cc ? undefined : jump} />
+      <TravelNav active={cc ? 'countries' : groups[tab]} l={l} jump={cc ? undefined : jump} />
       {cc ? (
         <Country {...{ cc, book, log, l, covers, stock }} editor={owner || local} local={local} />
       ) : (

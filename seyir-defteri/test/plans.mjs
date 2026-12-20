@@ -34,6 +34,20 @@ try {
       await p.screenshot({ type: 'jpeg', quality: 92, path: '.atlas-preview/' + name + '.jpg' });
   };
   await p.setViewport({ width: 1440, height: 900 });
+  // Herkese açık sayfada düzenleme sekmesi yok: giriş yapmış sahibi de ziyaretçinin gördüğü dört sekmeyi görür.
+  {
+    const ctx = await browser.createBrowserContext();
+    const o = await ctx.newPage();
+    await o.evaluateOnNewDocument(() => localStorage.setItem('adminAuth', 'true'));
+    await o.goto(base + '/seyir-defteri/atlas?dil=en', { waitUntil: 'load' });
+    await o.waitForSelector('.sd-rail [data-page]');
+    await new Promise((r) => setTimeout(r, 1200));
+    assert.deepEqual(
+      await o.$$eval('.sd-rail [data-page]', (a) => a.map((e) => e.dataset.page)),
+      ['countries', 'album', 'heritage', 'plan'],
+    );
+    await ctx.close();
+  }
   await go('atlas?dil=tr#stats', '.rp-countries li a');
   await shot('all-countries');
   await edit();
@@ -132,6 +146,36 @@ try {
     await p.$eval('#istek', (e) => e.innerText),
     /Machu Picchu[\s\S]*Kolombiya[\s\S]*Sri Lanka[\s\S]*Panama[\s\S]*Bocas del Toro[\s\S]*Fransız Polinezyası[\s\S]*Fakarava/,
   );
+  // İsteğe verilen tarih sonra "Tarihi kaldır" ile silinir (telefonun ay seçicisinde silme yok); tarihsiz kaydedilir.
+  const rows = '[data-list=wish] .plan-row';
+  const month = () =>
+    p.$$eval(rows, (rs) => rs.find((r) => r.querySelector('select').value === 'PF').querySelector('input[type=month]').value);
+  const clears = () =>
+    p.$$eval(rows, (rs) => rs.find((r) => r.querySelector('select').value === 'PF').querySelectorAll('.plan-clear').length);
+  await edit();
+  assert.equal(await clears(), 0);
+  await p.$$eval(
+    rows,
+    (rs, v) => {
+      const i = rs.find((r) => r.querySelector('select').value === 'PF').querySelector('input[type=month]');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, v);
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+    '2028-02',
+  );
+  assert.equal(await month(), '2028-02');
+  assert.equal(await clears(), 1);
+  await save();
+  await go('atlas?dil=tr#plan', '#istek .rp-plan');
+  assert.match(await p.$eval('#istek', (e) => e.innerText), /2028/);
+  await edit();
+  assert.equal(await month(), '2028-02');
+  await p.$$eval(rows, (rs) => rs.find((r) => r.querySelector('select').value === 'PF').querySelector('.plan-clear').click());
+  assert.equal(await month(), '');
+  assert.equal(await clears(), 0);
+  await save();
+  await go('atlas?dil=tr#plan', '#istek .rp-plan');
+  assert.doesNotMatch(await p.$eval('#istek', (e) => e.innerText), /2028/);
   await p.click('.rp-routes [data-cc="JO"] .rp-add');
   await wait('.plan-editor fieldset:not([disabled]) select');
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) select', (e) => e.value), 'JO');
