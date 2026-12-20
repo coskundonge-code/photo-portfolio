@@ -544,6 +544,38 @@
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
  },
+ "GR|Alexandroupoli": {
+  "id": "99f25bae5531a39c",
+  "dir": "places",
+  "file": "%CE%A6%CE%AC%CF%81%CE%BF%CF%82_%CE%91%CE%BB%CE%B5%CE%BE%CE%B1%CE%BD%CE%B4%CF%81%CE%BF%CF%8D%CF%80%CE%BF%CE%BB%CE%B7%CF%82_2.jpg",
+  "author": "Spiridon Ion Cepleanu",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "GR|Chalkída": {
+  "id": "4ac209d313bd0a78",
+  "dir": "places",
+  "file": "%CE%A7%CE%B1%CE%BB%CE%BA%CE%AF%CE%B4%CE%B1_0067.jpg",
+  "author": "C messier",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "GR|Dráma": {
+  "id": "f9b7d5f473eb81cf",
+  "dir": "places",
+  "file": "Drama_by_Miltos_Gikas.jpg",
+  "author": "Miltos Gikas",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "GR|Ioánnina": {
+  "id": "43c2652dc1e1d890",
+  "dir": "places",
+  "file": "Ioannina_island.jpg",
+  "author": "Taspapa",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "GR|Korfu": {
   "id": "410739c3d3e9dcce",
   "dir": "places",
@@ -1193,6 +1225,14 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "TR|Düzce": {
+  "id": "90dbe88f66f23ea1",
+  "dir": "places",
+  "file": "AK%C3%87AKOCA_CENTRAL_MOSQUE,_D%C3%BCzce,_Turkey_-_Murat_%C3%96zsoy_01.jpg",
+  "author": "Murat Özsoy 1958",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "TR|Edirne": {
   "id": "172f23828157c39d",
   "dir": "places",
@@ -1297,6 +1337,22 @@
   "license": "CC BY-SA 2.0",
   "terms": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "TR|Kilis": {
+  "id": "0eb6a24eff2ba9bf",
+  "dir": "places",
+  "file": "Kilis_city_center.jpg",
+  "author": "Brian Dell",
+  "license": "Public domain",
+  "terms": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
+ "TR|Kocaeli": {
+  "id": "49359e2022e7efed",
+  "dir": "places",
+  "file": "Izmit_genel.jpg",
+  "author": "Ucandairebaskani",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "TR|Konya": {
   "id": "f5637ef11423fe7f",
   "dir": "places",
@@ -1304,6 +1360,22 @@
   "author": "Intension",
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Kütahya": {
+  "id": "e793b4d23202f4d4",
+  "dir": "places",
+  "file": "Kutahya_D%C3%B6nenler_Cami_1835.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Manisa": {
+  "id": "d8914415cd82e96f",
+  "dir": "places",
+  "file": "Manisa_Muradiye_Camii_Muradiye_Camii_side_to_southwest_6124.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "TR|Mardin": {
   "id": "8b829e3a98d04ac0",
@@ -1321,6 +1393,14 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "TR|Mersin": {
+  "id": "ac3ca060f2997c5e",
+  "dir": "places",
+  "file": "Mersin-tekneler.jpg",
+  "author": "Mersin Page",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "TR|Nevşehir": {
   "id": "c015d3bd63f8e1bb",
   "dir": "stops/img",
@@ -1328,6 +1408,22 @@
   "author": "Arian Zwegers from Brussels, Belgium",
   "license": "CC BY 2.0",
   "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "TR|Niğde": {
+  "id": "878aeb70ea1fde00",
+  "dir": "places",
+  "file": "Nigde_Kale_1228.jpg",
+  "author": "Dosseman",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Ordu": {
+  "id": "91dce72849107a56",
+  "dir": "places",
+  "file": "Ordu,_Turkey.JPG",
+  "author": "Ahmet Gürsakal",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "TR|Pamukkale": {
   "id": "777d72e20fdffec0",
@@ -1337,6 +1433,14 @@
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "TR|Rize": {
+  "id": "3c545c699ad9e62b",
+  "dir": "places",
+  "file": "Panorama_of_Rize.jpg",
+  "author": "DDohler",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0"
+ },
  "TR|Side": {
   "id": "17a422618800c433",
   "dir": "places",
@@ -1345,11 +1449,35 @@
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "TR|Tekirdağ": {
+  "id": "04593d97f0fcba2a",
+  "dir": "places",
+  "file": "Tekirda%C4%9F_Sahil..._-_panoramio.jpg",
+  "author": "Sinan Şahin",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0"
+ },
  "TR|Trabzon": {
   "id": "aa13c4b09a460bba",
   "dir": "places",
   "file": "Trebisonda,_ex-chiesa_della_panagia_Chrysokephalos,_oggi_moschea_fatih,_esterno_01.jpg",
   "author": "Francesco Bini",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Yalova": {
+  "id": "90fc31aa307d2771",
+  "dir": "places",
+  "file": "Umuttur_Yalova.JPG",
+  "author": "E-92",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TR|Zonguldak": {
+  "id": "8f6ab928a2879a5c",
+  "dir": "places",
+  "file": "Zonguldak_58.jpg",
+  "author": "İncelemeelemani",
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
@@ -1384,6 +1512,14 @@
   "author": "Bernard Gagnon",
   "license": "CC BY-SA 3.0",
   "terms": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "TR|Şırnak": {
+  "id": "bdf23c52386bf5b5",
+  "dir": "places",
+  "file": "%C5%9E%C4%B1rnak_%C5%9Fehir_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg",
+  "author": "Zmangeldi",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "US|Boston": {
   "id": "43410d329973d3a4",
