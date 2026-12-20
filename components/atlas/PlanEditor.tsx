@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowLeft, Plus, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
+import { ArrowUpRight, ArrowLeft, Plus, Trash2, ArrowUp, ArrowDown, X } from 'lucide-react';
 import { atlas, world } from '@/lib/atlas/model';
 import { suggestedRoute } from '@/lib/atlas/destinations';
 import { countryStops } from '@/lib/atlas/countryStops';
@@ -296,15 +296,23 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
                             onChange={(e) => patch(i, { city: e.target.value })}
                           />
                         </label>
-                        <label>
-                          {section.list === 'wish' ? 'Ay (isteğe bağlı)' : 'Planlanan ay'}
-                          <input
-                            type="month"
-                            value={entry.month}
-                            placeholder="YYYY-AA"
-                            onChange={(e) => patch(i, { month: e.target.value })}
-                          />
-                        </label>
+                        <div className="plan-month">
+                          <label>
+                            {section.list === 'wish' ? 'Ay (isteğe bağlı)' : 'Planlanan ay'}
+                            <input
+                              type="month"
+                              value={entry.month}
+                              placeholder="YYYY-AA"
+                              onChange={(e) => patch(i, { month: e.target.value })}
+                            />
+                          </label>
+                          {/* Telefonun ay seçicisinde silme yok; tarih buradan kaldırılır, boş da kalabilir. */}
+                          {entry.month && (
+                            <button type="button" className="plan-clear" onClick={() => patch(i, { month: '' })}>
+                              <X size={14} aria-hidden /> Tarihi kaldır
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <label>
                         Kısa not
