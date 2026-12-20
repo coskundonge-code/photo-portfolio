@@ -56,6 +56,38 @@
 .plan-line strong {
   margin-right: auto;
 }
+.plan-editor .plan-list {
+  margin-top: 30px;
+}
+.plan-editor .plan-list + .plan-list {
+  padding-top: 26px;
+  border-top: 1px solid #d9d9d9;
+}
+.plan-editor .plan-list h2 {
+  font:
+    500 clamp(28px, 3.4vw, 38px)/1.1 'Cormorant Garamond',
+    Georgia,
+    serif;
+}
+.plan-editor .plan-list h2 small {
+  font: 500 14px 'DM Sans', sans-serif;
+  color: #8a5a1c;
+  vertical-align: super;
+}
+.plan-editor .plan-list > p {
+  margin: 6px 0 16px;
+}
+.plan-editor .plan-options {
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.plan-editor .plan-options .plan-share {
+  margin-top: 0;
+}
+.plan-editor .plan-move {
+  font-size: 14px;
+  color: #6b4513;
+}
 .plan-editor button {
   min-height: 38px;
   padding: 6px 12px;

@@ -42,7 +42,7 @@ try {
   await p.select('.plan-row select', 'IT');
   await p.type('.plan-fields input:not([type=month])', 'Roma');
   await p.type('.plan-row textarea', 'Özel deneme notu');
-  await p.click('.plan-editor fieldset > .plan-line button');
+  await p.click('[data-list=trip] .plan-add');
   await p.select('.plan-row:nth-of-type(2) select', 'JP');
   await p.type('.plan-row:nth-of-type(2) .plan-fields input:not([type=month])', 'Kyoto');
   await p.$eval('.plan-row:nth-of-type(2) input[type=month]', (e) => {
@@ -78,7 +78,7 @@ try {
   assert.equal(await p.$$eval('.plan-row select', (es) => es.length), 1);
   assert.equal(await p.$eval('.plan-row select', (el) => el.value), 'IT');
   for (const [cc, month] of [['ES', '2027-05'], ['TR', '2027-01']]) {
-    await p.click('.plan-editor fieldset > .plan-line button');
+    await p.click('[data-list=trip] .plan-add');
     await p.select('.plan-row:nth-last-of-type(2) select', cc);
     await p.$eval('.plan-row:nth-last-of-type(2) input[type=month]', (e, value) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, value);
@@ -92,6 +92,46 @@ try {
   await go('atlas?dil=tr#plan', '.rp-plan time');
   assert.deepEqual(await p.$$eval('.rp-plan time', (es) => es.map((e) => e.dateTime)), ['2027-01', '2027-05']);
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  // Yakında görmek istediklerim: ayrı listede durur, Seyahat Planı sekmesinde kendi başlığıyla görünür.
+  await edit();
+  await p.click('[data-list=wish] .plan-add');
+  await p.select('[data-list=wish] .plan-row select', 'PE');
+  await p.type('[data-list=wish] .plan-fields input:not([type=month])', 'Machu Picchu');
+  await p.click('[data-list=wish] .plan-share input');
+  await save();
+  await go('atlas?dil=tr#plan', '#istek .rp-plan');
+  assert.match(await p.$eval('#istek', (e) => e.innerText), /Yakında görmek istediklerim[\s\S]*Peru[\s\S]*Machu Picchu/);
+  assert.doesNotMatch(await p.$eval('#plan', (e) => e.innerText), /Machu Picchu/);
+  assert.equal(await p.$$eval('#plan .rp-plan', (es) => es.length), 2);
+  // Birkaç ülke tek bağlantıyla istek listesine, özel taslak olarak gelir; sahibi işaretleyip kaydeder.
+  const polynesia = 'Tahiti · Moʻorea · Bora Bora · Rangiroa · Fakarava · Tahaʻa · Papeete';
+  const batch = new URLSearchParams({ ekle: 'CO,LK,PA:Bocas del Toro,PF:' + polynesia, liste: 'istek' });
+  await go('atolye/plan?' + batch, '[data-list=wish] .plan-row');
+  const wished = () =>
+    p.$$eval('[data-list=wish] .plan-row', (rows) =>
+      rows.map((r) => [
+        r.querySelector('select').value,
+        r.querySelector('.plan-fields input:not([type=month])').value,
+        r.querySelector('.plan-share input').checked,
+      ]),
+    );
+  assert.deepEqual((await wished()).slice(-4), [
+    ['CO', '', false],
+    ['LK', '', false],
+    ['PA', 'Bocas del Toro', false],
+    ['PF', polynesia, false],
+  ]);
+  assert.match(await p.$eval('.plan-editor output', (e) => e.textContent), /4 yer özel taslağa eklendi/);
+  await p.$$eval('[data-list=wish] .plan-row', (rows) =>
+    rows.slice(-4).forEach((r) => r.querySelector('.plan-share input').click()),
+  );
+  assert.deepEqual((await wished()).slice(-4).map((r) => r[2]), [true, true, true, true]);
+  await save();
+  await go('atlas?dil=tr#plan', '#istek .rp-plan');
+  assert.match(
+    await p.$eval('#istek', (e) => e.innerText),
+    /Machu Picchu[\s\S]*Kolombiya[\s\S]*Sri Lanka[\s\S]*Panama[\s\S]*Bocas del Toro[\s\S]*Fransız Polinezyası[\s\S]*Fakarava/,
+  );
   await p.click('.rp-routes [data-cc="JO"] .rp-add');
   await wait('.plan-editor fieldset:not([disabled]) select');
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) select', (e) => e.value), 'JO');
@@ -114,12 +154,63 @@ try {
   assert.equal(await p.$$eval('.hx-tiles [data-seen] a[href$="/668/"]', (x) => x.length), 0);
   assert.equal(await p.$$eval('.hx-tiles [data-seen] a[href$="/252/"]', (x) => x.length), 1);
   assert.equal(await p.$eval('.hx-edit', (a) => a.getAttribute('href')), '/seyir-defteri/atolye/miras');
+  // Ülke ve şehir fotoğrafları: galeriden kapak seç, bir durağı gizle, birine bilgisayardan fotoğraf yükle.
+  await go('japonya?dil=tr', '.at-banner img');
+  assert.match(await p.$eval('.at-banner img', (e) => e.getAttribute('src')), /^\/earth\/countries\/JP\.webp$/);
+  assert.match(await p.$eval('.at-byline', (e) => e.textContent), /Temsili fotoğraf · .+ · CC/);
+  const editLink = await p.$eval('.at-photos-edit', (a) => a.getAttribute('href'));
+  assert.equal(editLink, '/seyir-defteri/atolye/kapaklar?ulke=JP');
+  await go(editLink.replace('/seyir-defteri/', ''), '.cv-editor fieldset:not([disabled]) .cv-card');
+  await shot('cover-editor');
+  assert.equal(await p.$eval('.cv-country select', (e) => e.value), 'JP');
+  const card = (kind, i = 0) => `.cv-card[data-kind=${kind}]:nth-of-type(${i + 1})`;
+  assert.equal(await p.$eval(card('countries'), (e) => e.dataset.source), 'stock');
+  const [hidden, uploaded] = await p.$$eval('.cv-card[data-kind=places]', (es) => es.slice(0, 2).map((e) => e.dataset.id));
+  await p.click(card('countries') + ' .cv-acts button');
+  await wait('.cv-dialog .cv-gallery button');
+  const chosen = await p.$eval('.cv-gallery li:nth-child(3) img', (e) => e.getAttribute('src'));
+  await p.click('.cv-gallery li:nth-child(3) button');
+  await p.waitForFunction((s) => document.querySelector(s)?.dataset.source === 'own', {}, card('countries'));
+  await p.click(`.cv-card[data-id=${hidden}] .cv-acts button:last-child`);
+  assert.equal(await p.$eval(`.cv-card[data-id=${hidden}]`, (e) => e.dataset.source), 'hidden');
+  await p.click(`.cv-card[data-id=${uploaded}] .cv-acts button`);
+  await wait('.cv-upload');
+  const file = await p.$('.cv-upload input');
+  await file.uploadFile(new URL('../../public/earth/lights.jpg', import.meta.url).pathname);
+  await p.waitForFunction((id) => document.querySelector(`.cv-card[data-id=${id}]`)?.dataset.source === 'own', {}, uploaded);
+  assert.match(await p.$eval('.plan-editor footer strong', (e) => e.textContent), /3 elle seçim/);
+  await save();
+  await go('japonya?dil=tr', '.at-banner img');
+  const banner = await p.$eval('.at-banner img', (e) => e.getAttribute('src'));
+  assert.match(banner, /^https:\/\/res\.cloudinary\.com\//);
+  assert.equal(banner.split('/').pop(), chosen.split('/').pop());
+  assert.equal(await p.$$eval('.at-byline.at-credit', (x) => x.length), 0);
+  if (await p.$('.at-trail select')) await p.select('.at-trail select', 'all');
+  await p.waitForFunction(() => document.querySelectorAll('.at-stoplist button').length > 2);
+  const thumbs = await p.$$eval('.at-stoplist button .at-stopthumb', (es) =>
+    es.map((e) => (e.tagName === 'IMG' ? e.getAttribute('src') : '')),
+  );
+  assert.equal(thumbs.filter((s) => !s).length, 1);
+  assert.equal(thumbs.filter((s) => s.startsWith('data:image/jpeg')).length, 1);
+  // Seyir notları kutusu: duraklar fotoğraflı kartlarla görünür, kart durağı haritada açar.
+  const cards = await p.$$eval('.at-placecards li button', (es) =>
+    es.map((e) => [e.querySelector('img')?.getAttribute('src') || '', e.querySelector('span').textContent]),
+  );
+  assert.ok(cards.length >= 2);
+  assert.ok(cards.filter(([src]) => src).length >= cards.length - 1);
+  await p.click('.at-placecards li:nth-child(2) button');
+  await p.waitForFunction(
+    (name) => document.querySelector('.at-stoplist button[aria-pressed=true]')?.textContent.includes(name),
+    {},
+    cards[1][1],
+  );
+  assert.equal((await fetch(base + '/api/seyir-defteri/atlas?kapak')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas?miras')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);
   assert.deepEqual(errors, []);
   assert.deepEqual(writes, []);
   console.log(
-    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, heritage fixes, access control',
+    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, heritage fixes, country and city photos, access control',
   );
 } finally {
   await browser.close();

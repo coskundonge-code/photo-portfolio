@@ -195,11 +195,14 @@ export function NextGoal({ log, l, plans = [] }: { log: Log; l: Lang; plans?: Pu
   // Hedefe giden yol: önce paylaşılan planlar, sonra gittiğim ülkelere en çok komşu olanlar.
   const seen = new Set(ccList(log));
   const candidates: { cc: string; note: string }[] = [];
-  for (const p of plans) {
+  // Önce sıradaki yolculuklar, sonra yakında görmek istediklerim.
+  const ordered = [...plans.filter((p) => p.list !== 'wish'), ...plans.filter((p) => p.list === 'wish')];
+  for (const p of ordered) {
     if (seen.has(p.cc) || candidates.some((c) => c.cc === p.cc) || !byCode[p.cc]) continue;
     const [y, m] = (p.month || '').split('-').map(Number);
     const when = y && m ? `${MONTHS[l][m - 1]} ${y}` : '';
-    candidates.push({ cc: p.cc, note: t('Planlı', 'Planned') + (when ? ' · ' + when : '') });
+    const label = p.list === 'wish' ? t('Görmek istediğim', 'On my wish list') : t('Planlı', 'Planned');
+    candidates.push({ cc: p.cc, note: label + (when ? ' · ' + when : '') });
   }
   for (const [cc, k] of o.nb) {
     if (candidates.length >= 3) break;

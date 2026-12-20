@@ -10,14 +10,20 @@ export function addStop(entries: Plan[], cc: string, name: string) {
   if (entries.some((p) => p.cc === cc && hasStop(p, name))) return entries;
   // Never append silently to a published or scheduled trip. Group new picks by country.
   const target = entries.find(
-    (p) => p.cc === cc && !p.share && !p.month && !p.note && p.city.length + name.length + 3 <= 96,
+    (p) =>
+      p.cc === cc &&
+      p.list === 'trip' &&
+      !p.share &&
+      !p.month &&
+      !p.note &&
+      p.city.length + name.length + 3 <= 96,
   );
   if (target)
     return entries.map((p) =>
       p === target ? { ...p, city: [p.city, name].filter(Boolean).join(' · ') } : p,
     );
   if (entries.length >= 100) throw Error('Plan sınırına ulaştın. Önce planlarını düzenle.');
-  return [...entries, { cc, city: name, month: '', note: '', share: false }];
+  return [...entries, { cc, city: name, month: '', note: '', share: false, list: 'trip' as const }];
 }
 
 const api = '/api/seyir-defteri/atlas';

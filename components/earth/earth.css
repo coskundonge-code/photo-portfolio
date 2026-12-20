@@ -79,7 +79,8 @@
 }
 .eg-stats {
   justify-content: space-between;
-  width: min(100%, 302px);
+  align-items: flex-end;
+  width: min(100%, 340px);
   gap: 16px;
 }
 .eg-stats span {
@@ -106,6 +107,10 @@
   font: 500 clamp(32px, 3.2vw, 55px)/1 var(--ser);
   color: white;
   font-variant-numeric: lining-nums;
+}
+.eg-stats .eg-countries b {
+  font-size: clamp(54px, 5.6vw, 96px);
+  color: #7ad79c;
 }
 .eg-stats span + span {
   border-left: 1px solid #cfcfcf43;
@@ -543,6 +548,9 @@
 .eg-full .eg-stats b {
   font-size: 23px;
 }
+.eg-full .eg-stats .eg-countries b {
+  font-size: 31px;
+}
 @media (max-width: 420px) {
   .eg-full .eg-stats {
     padding: 7px 10px;
@@ -639,14 +647,19 @@
   }
 }
 @media (max-width: 850px) and (orientation: portrait) {
+  /* Telefonda başlık, sayılar ve küre üst üste binmez: küre, sayı satırının altından başlar. */
   .eg {
+    --tt: 2.5dvh;
+    --h1: clamp(36px, min(11.4vw, 6.7dvh), 72px);
+    --big: clamp(34px, 5.4dvh, 52px);
+    --gap: 2.6dvh;
     background: radial-gradient(ellipse 95% 67% at 48% 60%, #2f2f2f, #151515 63%, #0b0b0b);
   }
   .eg-title {
     left: 5%;
     right: 5%;
     width: auto;
-    top: calc(var(--head) + 2.5dvh);
+    top: calc(var(--head) + var(--tt));
     text-align: center;
     transform: none;
   }
@@ -654,9 +667,12 @@
     display: none;
   }
   .eg-title h1 {
-    font-size: clamp(36px, min(11.4vw, 6.7dvh), 72px);
+    font-size: var(--h1);
     margin: 0 0 2.5dvh;
     line-height: 0.96;
+  }
+  .eg-stats .eg-countries b {
+    font-size: var(--big);
   }
   .eg-title h1 em {
     display: inline;
@@ -698,6 +714,9 @@
   }
   .eg-zone {
     inset: calc(var(--head) + 19dvh) 0 calc(var(--base) + 124px);
+  }
+  .eg:not(.eg-full) .eg-zone {
+    top: calc(var(--head) + var(--tt) + var(--h1) + 2.5dvh + var(--big) + var(--gap));
   }
   .eg-tools {
     right: 3vw;
@@ -755,12 +774,13 @@
   }
 }
 @media (max-height: 690px) and (orientation: portrait) {
+  .eg {
+    --tt: 1dvh;
+    --gap: 2dvh;
+  }
   .eg-zone {
     top: calc(var(--head) + 17dvh);
     bottom: calc(var(--base) + 91px);
-  }
-  .eg-title {
-    top: calc(var(--head) + 1dvh);
   }
   .eg-find {
     bottom: calc(var(--base) + 48px);

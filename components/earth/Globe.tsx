@@ -308,8 +308,11 @@ export default function Globe({
         {markers.map(({ x, y, cc, seen, star, point, label }) => {
           const photo = covers[cc];
           const name = point ? placeName(point, l) : byCode[cc][l];
+          // Fotoğraf balonu yukarıda sığmıyorsa noktanın altına açılır; telefonda balon ~100 px yüksekliğindedir.
           const below =
-            cc === 'KH' ? y < h * 0.73 : y < Math.min(h * 0.35, Math.max(92, Math.min(171, h * 0.203)));
+            cc === 'KH'
+              ? y < h * 0.73
+              : y < Math.min(h * (w <= 600 ? 0.42 : 0.35), Math.max(w <= 600 ? 108 : 92, Math.min(171, h * 0.203)));
           const offset = clamp(x, Math.min(72, w * 0.16), w - Math.min(72, w * 0.16)) - x;
           return (
             <Link
