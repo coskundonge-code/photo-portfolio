@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useAdminStore, type AdminLoginError } from '@/lib/store';
+import { adminReturn } from '@/lib/adminReturn';
 import { Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
 
 const ERROR_MESSAGES: Record<AdminLoginError, string> = {
@@ -36,7 +37,8 @@ export default function AdminLoginPage() {
 
     if (result.ok) {
       // Tam sayfa geçişi: sunucu (middleware) yeni oturum çereziyle yeniden karar verir.
-      window.location.replace('/admin');
+      // Bir yönetim bağlantısıyla gelindiyse ("sonra") girişten sonra o sayfa açılır.
+      window.location.replace(adminReturn(new URLSearchParams(window.location.search).get('sonra')));
       return;
     }
 

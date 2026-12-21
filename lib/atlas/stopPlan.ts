@@ -2,8 +2,16 @@ import { countryStops } from './countryStops';
 import { calendarOrder, localPlanKey, planChange, type Plan } from './plans';
 import { norm } from './model';
 
+// Bir rotadaki durak adları: "Tahiti · Moʻorea · Bora Bora" → ["Tahiti", "Moʻorea", "Bora Bora"].
+export function stopNames(city: string) {
+  return city
+    .split(/\s*[·,;→|\n–—]\s*|\s+-\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 export function hasStop(plan: Plan, name: string) {
-  return plan.city.split(/\s*[·,;→|\n–—]\s*|\s+-\s+/).some((part) => norm(part.trim()) === norm(name));
+  return stopNames(plan.city).some((part) => norm(part) === norm(name));
 }
 
 export function addStop(entries: Plan[], cc: string, name: string) {

@@ -176,6 +176,23 @@ try {
   await save();
   await go('atlas?dil=tr#plan', '#istek .rp-plan');
   assert.doesNotMatch(await p.$eval('#istek', (e) => e.innerText), /2028/);
+  // goster=1: bağlantıyla gelen yerler kaydedilince sitede görünür. Rotası boş satıra rota yazılır, yeni satır açılmaz;
+  // taslakta gizli duran yer görünür yapılır; zaten görünen yer yeniden eklenmez.
+  await go('atolye/plan?' + new URLSearchParams({ ekle: 'GR,IS', liste: 'istek' }), '[data-list=wish] .plan-row');
+  await save();
+  const reveal = new URLSearchParams({ ekle: 'GR:Santorini · Milos,IS,CO', liste: 'istek', goster: '1' });
+  await go('atolye/plan?' + reveal, '[data-list=wish] .plan-row');
+  const only = (cc) => wished().then((all) => all.filter((r) => r[0] === cc));
+  assert.deepEqual(await only('GR'), [['GR', 'Santorini · Milos', true]]);
+  assert.deepEqual(await only('IS'), [['IS', '', true]]);
+  assert.deepEqual(await only('CO'), [['CO', '', true]]);
+  assert.match(
+    await p.$eval('.plan-editor output', (e) => e.textContent),
+    /2 yer taslağa eklendi\. Kaydet’e basınca sitede de görünür\. 1 tanesi zaten planlarındaydı\./,
+  );
+  await save();
+  await go('atlas?dil=tr#plan', '#istek .rp-plan');
+  assert.match(await p.$eval('#istek', (e) => e.innerText), /Yunanistan[\s\S]*Santorini[\s\S]*İzlanda/);
   await p.click('.rp-routes [data-cc="JO"] .rp-add');
   await wait('.plan-editor fieldset:not([disabled]) select');
   assert.equal(await p.$eval('.plan-row:nth-last-of-type(2) select', (e) => e.value), 'JO');
@@ -251,10 +268,22 @@ try {
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas?kapak')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas?miras')).status, 403);
   assert.equal((await fetch(base + '/api/seyir-defteri/atlas')).status, 403);
+  // Girişsiz açılan yönetim bağlantısı giriş sayfasına gider ve girişten sonra aynı sayfa açılır (yalnız /admin/ altı).
+  const gate = async (path) => {
+    const r = await fetch(base + path, { redirect: 'manual' });
+    const to = r.headers.get('location');
+    return [r.status, to ? new URL(to, base).pathname + new URL(to, base).search : ''];
+  };
+  assert.deepEqual(await gate('/admin/seyir-defteri/plan?ekle=CO&liste=istek'), [
+    307,
+    '/admin/login?sonra=%2Fadmin%2Fseyir-defteri%2Fplan%3Fekle%3DCO%26liste%3Distek',
+  ]);
+  assert.deepEqual(await gate('/admin'), [307, '/admin/login']);
+  assert.equal((await gate('/admin/login?sonra=https://example.com/admin/x'))[0], 200);
   assert.deepEqual(errors, []);
   assert.deepEqual(writes, []);
   console.log(
-    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, heritage fixes, country and city photos, access control',
+    'OK local create, private and visible, order, save, unshare, remove, reload, mobile, heritage fixes, country and city photos, add link reveals and fills routes, sign-in returns to the link, access control',
   );
 } finally {
   await browser.close();

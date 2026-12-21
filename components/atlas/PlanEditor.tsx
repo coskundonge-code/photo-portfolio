@@ -5,7 +5,7 @@ import { ArrowUpRight, ArrowLeft, Plus, Trash2, ArrowUp, ArrowDown, X } from 'lu
 import { atlas, world } from '@/lib/atlas/model';
 import { suggestedRoute } from '@/lib/atlas/destinations';
 import { countryStops } from '@/lib/atlas/countryStops';
-import { hasStop } from '@/lib/atlas/stopPlan';
+import { hasStop, stopNames } from '@/lib/atlas/stopPlan';
 import {
   calendarOrder,
   localPlanKey,
@@ -67,28 +67,48 @@ export default function PlanEditor({ local = false }: { local?: boolean }) {
         version(data.rev);
         const ordered = calendarOrder(data.entries);
         const params = new URLSearchParams(location.search);
-        // Birkaç ülkeyi birden özel taslağa ekleyen bağlantı: ?ekle=CO,LK,PA:Bocas del Toro&liste=istek
+        // Birkaç ülkeyi birden taslağa ekleyen bağlantı: ?ekle=CO,LK,PA:Bocas del Toro&liste=istek&goster=1
+        // goster=1 olunca eklenen yerler kaydedilince sitede de görünür. Rotası boş bir satır varsa
+        // aynı ülke için yeni satır açılmaz, rota o satıra yazılır.
         const batch = params.get('ekle');
         if (batch) {
           const list: PlanList = params.get('liste') === 'istek' ? 'wish' : 'trip';
+          const share = params.get('goster') === '1';
           let added = 0,
-            known = 0;
+            known = 0,
+            shown = 0;
           for (const item of batch.split(',').slice(0, 20)) {
             const [code, ...rest] = item.split(':');
             const cc = code.trim().toUpperCase(),
               city = rest.join(':').trim().slice(0, 96);
             if (!countries.some((c) => c.c === cc)) continue;
-            if (ordered.some((p) => p.cc === cc && (!city || hasStop(p, city)))) known++;
-            else if (ordered.length < 100) {
-              ordered.push({ ...empty(list), cc, city });
+            const stops = stopNames(city);
+            const same = ordered.findIndex(
+              (p) => p.cc === cc && stops.every((stop) => hasStop(p, stop)),
+            );
+            const blank = ordered.findIndex((p) => p.cc === cc && p.list === list && !p.city);
+            const at = same >= 0 ? same : city ? blank : -1;
+            if (at >= 0) {
+              const row = ordered[at];
+              const reveal = share && row.list === list && !row.share;
+              if (same < 0) added++;
+              else if (reveal) shown++;
+              else known++;
+              ordered[at] = { ...row, city: row.city || city, share: row.share || reveal };
+            } else if (ordered.length < 100) {
+              ordered.push({ ...empty(list), cc, city, share });
               added++;
             }
           }
           setEntries(ordered.length ? ordered : [empty()]);
-          if (added) edit(true);
+          if (added || shown) edit(true);
+          const changed = added + shown;
           message(
-            (added
-              ? added + ' yer özel taslağa eklendi. Sitede görünmesini istediklerini işaretleyip kaydet.'
+            (changed
+              ? changed +
+                (share
+                  ? ' yer taslağa eklendi. Kaydet’e basınca sitede de görünür.'
+                  : ' yer özel taslağa eklendi. Sitede görünmesini istediklerini işaretleyip kaydet.')
               : 'Eklenecek yeni yer yok.') + (known ? ' ' + known + ' tanesi zaten planlarındaydı.' : ''),
           );
           requestAnimationFrame(() => {
