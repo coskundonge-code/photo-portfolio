@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { hasAdminSession } from '@/lib/adminSession';
+import { adminReturn } from '@/lib/adminReturn';
 
 const LOGIN_PATH = '/admin/login';
 const ADMIN_HOME = '/admin';
@@ -35,8 +36,17 @@ export async function middleware(request: NextRequest) {
 
   if (redirectPath) {
     const target = request.nextUrl.clone();
+    const asked = request.nextUrl.pathname + request.nextUrl.search;
+    const back = adminReturn(isLoginPage ? request.nextUrl.searchParams.get('sonra') : asked);
     target.pathname = redirectPath;
     target.search = '';
+    // Bir yönetim bağlantısıyla gelen (ör. plan ekleme bağlantısı) girişten sonra aynı sayfaya döner.
+    if (redirectPath === LOGIN_PATH && back !== ADMIN_HOME) target.searchParams.set('sonra', back);
+    if (redirectPath === ADMIN_HOME && back !== ADMIN_HOME) {
+      const [path, query = ''] = back.split('?');
+      target.pathname = path;
+      target.search = query ? '?' + query : '';
+    }
     const redirect = NextResponse.redirect(target);
     response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
     response = redirect;
