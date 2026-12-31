@@ -148,8 +148,6 @@ export default function Footer({ settings }: FooterProps) {
               © {new Date().getFullYear()} {siteName}. {t('footer.allRightsReserved')}
             </p>
             <div className="flex gap-6 text-sm text-neutral-500">
-              <Link href="/privacy" className="hover:text-black transition-colors">{t('footer.privacyPolicy')}</Link>
-              <Link href="/terms" className="hover:text-black transition-colors">{t('footer.terms')}</Link>
               <button
                 onClick={handleAdminClick}
                 className="hover:text-black transition-colors"
